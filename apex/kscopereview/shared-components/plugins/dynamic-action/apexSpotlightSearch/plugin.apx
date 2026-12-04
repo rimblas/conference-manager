@@ -1,0 +1,26 @@
+plugin apexSpotlightSearch (
+    name: APEX Spotlight Search
+    staticId: DE.DANIELH.APEXSPOTLIGHT
+    type: dynamicAction
+    callbacks {
+        apiInterface: function
+        renderProcedureName: ks_plugins.render_apexspotlight
+        ajaxProcedureName: ks_plugins.ajax_apexspotlight
+    }
+    advanced {
+        category: initialize
+        substituteAttributeValues: true
+    }
+    css {
+        fileUrls: #PLUGIN_FILES#css/apexspotlight#MIN#.css
+    }
+    javaScript {
+        fileUrls: #PLUGIN_FILES#js/apexspotlight#MIN#.js
+    }
+    information {
+        version: 1.6.1
+        aboutUrl: https://github.com/Dani3lSun/apex-plugin-spotlight
+        helpText: <p>APEX Spotlight Search is a powerful search feature (like on MacOS) to search. It provides quick navigation and unified search experience across an APEX application.</p>
+    }
+)
+

@@ -1,0 +1,236 @@
+list reports (
+    name: REPORTS
+
+    entry ace-presenters-w-no-acceptances (
+        label: ACE Presenters w No Acceptances
+        icon {
+            imageIconCssClasses: fa-star-o
+        }
+        layout {
+            sequence: 130
+        }
+        link {
+            target: {
+                page: 1070
+                clearCache: 1070
+            }
+        }
+        userDefinedAttributes {
+            1: ACE Presenters with few or no accepted sessions for the same event.
+        }
+    )
+
+    entry all-sessions-report (
+        label: All Sessions Report
+        icon {
+            imageIconCssClasses: fa-table
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1020
+                clearCache: 1020
+            }
+        }
+        userDefinedAttributes {
+            1: View all the sessions you have access to even across tracks.
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry companies-with-multiple-sessions-per-track (
+        label: Companies with Multiple Sessions per Track
+        icon {
+            imageIconCssClasses: fa-building-o
+        }
+        layout {
+            sequence: 140
+        }
+        link {
+            target: {
+                page: 1080
+                clearCache: 1080
+            }
+        }
+        userDefinedAttributes {
+            1: Companies with multiple sessions per track
+        }
+    )
+
+    entry company-accepted-session-count (
+        label: Company Accepted Session Count
+        icon {
+            imageIconCssClasses: fa-building-o
+        }
+        layout {
+            sequence: 170
+        }
+        link {
+            target: {
+                page: 1091
+            }
+        }
+        userDefinedAttributes {
+            1: Counts and percentages of accepted sessions by company and track, both primary and co-speaker
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry general-voting-report (
+        label: General Voting Report
+        icon {
+            imageIconCssClasses: fa-columns
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 1010
+                clearCache: 1010
+            }
+        }
+        userDefinedAttributes {
+            1: Votes that have been recorded to date.
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry page-views (
+        label: Page Views
+        icon {
+            imageIconCssClasses: fa-file-search
+        }
+        layout {
+            sequence: 25
+        }
+        link {
+            target: {
+                page: 1050
+                clearCache: 1050
+            }
+        }
+        userDefinedAttributes {
+            1: Page activity in the system
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry presenters-with-multiple-acceptances (
+        label: Presenters with Multiple Acceptances
+        icon {
+            imageIconCssClasses: fa-check-square-o
+        }
+        layout {
+            sequence: 120
+        }
+        link {
+            target: {
+                page: 1060
+                clearCache: 1060
+            }
+        }
+        userDefinedAttributes {
+            1: Presenters that submitted multiple accepted session for the same event.
+        }
+    )
+
+    entry presenters-with-multiple-sessions (
+        label: Presenters with Multiple Sessions
+        icon {
+            imageIconCssClasses: fa-user-arrow-up
+        }
+        layout {
+            sequence: 110
+        }
+        link {
+            target: {
+                page: 1030
+                clearCache: 1030
+            }
+        }
+        userDefinedAttributes {
+            1: Presenters that submitted multiple session for the same event.
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry speaker-minutes-accepted (
+        label: Speaker Minutes Accepted
+        icon {
+            imageIconCssClasses: fa-window-clock
+        }
+        layout {
+            sequence: 160
+        }
+        link {
+            target: {
+                page: 1090
+            }
+        }
+        userDefinedAttributes {
+            1: How many minutes are each primary speaker accepted for? (Too few => no comp!)
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry submission-trends (
+        label: Submission Trends
+        icon {
+            imageIconCssClasses: fa-combo-chart
+        }
+        layout {
+            sequence: 27
+        }
+        link {
+            target: {
+                page: 1040
+                clearCache: 1040
+            }
+        }
+        userDefinedAttributes {
+            1: Breakdown of session submissions by week
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry submissions-by-track (
+        label: Submissions by Track
+        icon {
+            imageIconCssClasses: fa-bar-chart
+        }
+        layout {
+            sequence: 29
+        }
+        link {
+            target: {
+                page: 1042
+                clearCache: 1042
+            }
+        }
+        userDefinedAttributes {
+            1: Breakdown of session submissions by week
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+)
+

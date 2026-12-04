@@ -1,0 +1,525 @@
+page 5042 (
+    name: Submission Results
+    title: Submission Results
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region instructions (
+        name: Instructions
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                If you wish to send email notifications:<br><br>
+                1. Select the tracks that should be notified.<br>
+                2. Decide who should be notified: Track Owners, Voters, or both.
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @notification
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--hideHeader
+                t-Region--scrollBody
+                margin-top-lg
+            ]
+        }
+    )
+
+    region notification (
+        name: Notification
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @submission-results-2
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region session-loaded-summary (
+        name: Session Loaded Summary
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select c.seq_id
+                     , c.track_name
+                     , c.session_count
+                     , decode(c.notify_ind, 'N', '-', '-check-') notify_chk
+                  from ks_session_load_coll_v c
+                 order by c.track_name
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @submission-results-2
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: sessionSummary
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+                t-Report--inline
+            ]
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+
+        column NOTIFY_CHK (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Notify?
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #0
+                }
+                linkText: <span aria-hidden="true" class="fa cfa-1_5x fa#NOTIFY_CHK#square-o"></span>
+                linkAttributes: data-id="#SEQ_ID#" class="chkItem" title="Toggle"
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SEQ_ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column SESSION_COUNT (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: end
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TRACK_NAME (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    region submission-results (
+        name: Submission Results
+        type: list
+        source {
+            list: @wizard-progress-list
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @wizard-container
+            templateOptions: [
+                #DEFAULT#
+                t-Wizard--hideStepsXSmall
+            ]
+        }
+        componentAppearance {
+            listTemplate: @wizard-progress
+        }
+    )
+
+    region submission-results-2 (
+        name: Submission Results
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @submission-results
+            slot: wizardSubRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-left-lg
+                margin-right-lg
+            ]
+        }
+    )
+
+    pageItem P5042_NOTIFY_OWNER (
+        type: checkboxGroup
+        label {
+            label: Notify To
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Track Owners;OWNER
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 30
+            region: @notification
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                "Track Owners" means only people designated as <b>Owners</b> & <b>Viewers</b> for a track will receive an email.<br>
+                "All Voters" means all those with "<b>Abstract Reviewer</b>" and "<b>Public Voter</b>" roles will be notified.
+                ```
+        }
+    )
+
+    pageItem P5042_NOTIFY_VOTER (
+        type: checkboxGroup
+        label {
+            label: &nbsp;
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:All Voters;VOTER
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 40
+            region: @notification
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5042_RESULTS (
+        type: displayOnly
+        label {
+            label: Results
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @notification
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: &P5041_ROW_COUNT. sessions in &P5042_TRACK_COUNT. tracks successfully uploaded
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5042_SEQ_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @session-loaded-summary
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5042_TEMPLATE (
+        type: displayOnly
+        label {
+            label: Email Template
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @notification
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: This is the name of the template that contains the email text.  Go to Admin -&gt; Templates to change the text, or got to Admin -&gt; Parameters and change the <code>LOAD_NOTIFICATION_TEMPLATE</code> parameter to use a different template.
+        }
+    )
+
+    pageItem P5042_TRACK_COUNT (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @notification
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button done (
+        buttonName: DONE
+        label: Done (no notifications)
+        layout {
+            sequence: 40
+            region: @submission-results
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button notify (
+        buttonName: NOTIFY
+        label: Send Notifications
+        layout {
+            sequence: 10
+            region: @submission-results-2
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-send-o
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction toggle-item (
+        name: Toggle Item
+        execution {
+            sequence: 10
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .chkItem
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: ks_session_load_api.toggle_track_notification(p_seq_id => :P5042_SEQ_ID);
+                itemsToSubmit: P5042_SEQ_ID
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @session-loaded-summary
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.dataset.id
+            }
+            affectedElements {
+                selectionType: items
+                items: P5042_SEQ_ID
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+                stopExecutionOnError: false
+            }
+        )
+
+    )
+
+    process load-data (
+        name: Load Data
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                :P5042_TEMPLATE := ks_util.get_param('LOAD_NOTIFICATION_TEMPLATE');
+                :P5042_NOTIFY_OWNER := 'OWNER';
+                :P5042_NOTIFY_VOTER := null;
+                select count(*) 
+                  into :P5042_TRACK_COUNT
+                  from ks_session_load_coll_v;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47702023150362412707
+        }
+    )
+
+    process notify-track-users (
+        name: Notify Track Users
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ks_notification_api.notify_track_session_load (
+                    p_notify_owner => :P5042_NOTIFY_OWNER
+                  , p_notify_voter => :P5042_NOTIFY_VOTER
+                );
+                
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47702023766558412713
+        }
+        serverSideCondition {
+            whenButtonPressed: @notify
+        }
+    )
+
+    branch (
+        name: Go To Page 1
+        execution {
+            sequence: 1
+        }
+        behavior {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+)
+

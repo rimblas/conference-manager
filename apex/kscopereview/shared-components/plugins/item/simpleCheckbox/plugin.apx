@@ -1,0 +1,39 @@
+plugin simpleCheckbox (
+    name: Simple Checkbox
+    staticId: COM.ORACLE.APEX.SIMPLE_CHECKBOX
+    type: item
+    component {
+        supports: pageItems
+        standardAttributes: [
+            visibleWidget
+            sessionStateChangeable
+            readOnlyAttr
+            sourceAttrs
+            elementAttrs
+            encryptSessionStateAttr
+        ]
+    }
+    callbacks {
+        apiInterface: function
+        renderProcedureName: ks_plugins.render_simple_checkbox
+        validationProcedureName: ks_plugins.validate_simple_checkbox
+    }
+    advanced {
+        substituteAttributeValues: true
+    }
+    information {
+        version: 1.2.1
+        aboutUrl: http://apex.oracle.com/plugins/
+        helpText:
+            ```
+            <p>
+            	This item type plug-in displays a single checkbox but allows you to set 2 values (one for checked and another for unchecked). It&#39;s perfect for Y(es)/N(o) type checkboxes.</p>
+            <p>
+            	Without this plug-in, you would need to write a custom computation to get the same functionality.</p>
+            ```
+    }
+    comments {
+        comments: Updated for UT Look & Feel on April 10, 2018 by Jorge Rimblas
+    }
+)
+

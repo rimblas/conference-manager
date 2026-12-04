@@ -1,0 +1,8 @@
+event animapex-after (
+    name: AnimAPEX - After Animation
+)
+
+event animapex-before (
+    name: AnimAPEX - Before Animation
+)
+

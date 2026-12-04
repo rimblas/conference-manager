@@ -1,0 +1,360 @@
+page 8 (
+    name: Voting Members
+    title: Event Track Committee
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    css {
+        inline: "#event-admins .L {font-weight: bold;}"
+    }
+
+    region event-admins (
+        name: Event Admins
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT --e.username,
+                      -- u.first_name,
+                      -- u.last_name,
+                       listagg (u.full_name, ', ') within group (order by e.username)  event_admins
+                      -- u.email
+                from ks_event_admins e
+                    join ks_users_v u on (e.username = u.username)  
+                where e.event_id = :P1_EVENT_ID
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: event-admins
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            templateType: predefined
+            template: verticalReport
+            showNullValuesAs: -
+        }
+        pagination {
+            type: externalPaginationButtons
+        }
+
+        column EVENT_ADMINS (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Event admins:
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+    )
+
+    region event-track-committee (
+        name: Event Track Committee
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select uetr.id,
+                       u.first_name,
+                       u.last_name,
+                       u.full_name,
+                       u.email,
+                       u.username,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.selection_role_code,'-')),'') as selection_role,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.voting_role_code,'-')),'') as voting_role
+                from ks_user_event_track_roles uetr
+                    join ks_users_v u on (uetr.username = u.username)
+                where uetr.event_track_id = :P8_EVENT_TRACK_ID
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 405320420040240939
+        }
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            columnFormatting {
+                htmlExpression: <a href="mailto:#EMAIL#">#EMAIL#</a>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column FIRST_NAME (
+            type: plainText
+            heading {
+                heading: First name
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Name
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column LAST_NAME (
+            type: plainText
+            heading {
+                heading: Last name
+                alignment: center
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column SELECTION_ROLE (
+            type: plainText
+            heading {
+                heading: Selection Role
+                alignment: center
+            }
+            layout {
+                sequence: 80
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column USERNAME (
+            type: plainText
+            heading {
+                heading: Username
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column VOTING_ROLE (
+            type: plainText
+            heading {
+                heading: Voting Role
+                alignment: center
+            }
+            layout {
+                sequence: 90
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 5668188 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn EMAIL (
+                sequence: 2
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 1
+            )
+
+            displayColumn SELECTION_ROLE (
+                sequence: 3
+            )
+
+            displayColumn VOTING_ROLE (
+                sequence: 4
+            )
+
+            sort (
+                column: VOTING_ROLE
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: SELECTION_ROLE
+                sort {
+                    nulls: last
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: FULL_NAME
+                sort {
+                    sequence: 3
+                }
+            )
+
+            controlBreak (
+                column: VOTING_ROLE
+                layout {
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    pageItem P8_EVENT_TRACK_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @event-track-committee
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction set-title (
+        name: Set Title
+        execution {
+            sequence: 50
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", "Voting Members")
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+)
+

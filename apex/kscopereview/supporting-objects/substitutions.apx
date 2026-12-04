@@ -1,0 +1,18 @@
+substitution DATETIME_FORMAT_MASK (
+)
+
+substitution DATE_FORMAT_MASK (
+)
+
+substitution EDIT_BUTTON (
+)
+
+substitution G_NUMBER_FORMAT_MASK (
+)
+
+substitution LOV_NULL_TEXT (
+)
+
+substitution VIEW_BUTTON (
+)
+

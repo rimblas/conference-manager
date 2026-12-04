@@ -1,0 +1,718 @@
+page 5501 (
+    name: Schedule Grid Definition
+    alias: SCHEDULE-GRID-DEFINITION
+    title: Schedule Grid Definition
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: [
+            #DEFAULT#
+            ui-dialog--stretch
+        ]
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+    )
+
+    region rooms (
+        name: Rooms
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_GRIDROOMS
+            includeRowidColumn: true
+            whereClause: event_id = :P5501_EVENT_ID and grid_id = :P5501_GRID_ID
+        }
+        layout {
+            sequence: 30
+            slot: contentBody
+            columnSpan: 3
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                pdf
+                excel
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 109251584576766107147
+        }
+
+        savedReport 1092515850 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @GRID_ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @ROOM_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @EVENT_ID
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @ROWID
+                layout {
+                    sequence: 4
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5501_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column GRID_ID (
+            type: hidden
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: GRID_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5501_GRID_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ROOM_ID (
+            type: selectList
+            heading {
+                heading: Room
+            }
+            lov {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select name d, id r
+                    from ks_sched_rooms
+                    where event_id = :P5501_EVENT_ID
+                    ```
+                displayExtraValues: false
+            }
+            layout {
+                sequence: 50
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: ROOM_ID
+                dataType: number
+            }
+            columnFilter {
+                enabled: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+            enableUsersTo {
+                controlBreakAggregate: false
+                hide: false
+            }
+        )
+
+        column ROWID (
+            type: hidden
+            layout {
+                sequence: 70
+            }
+            source {
+                databaseColumn: ROWID
+                dataType: rowid
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Schedule Grid Definition
+        }
+    )
+
+    region timeslots (
+        name: Timeslots
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_GRIDTIMESLOTS
+            includeRowidColumn: true
+            whereClause: event_id = :P5501_EVENT_ID and grid_id = :P5501_GRID_ID
+        }
+        layout {
+            sequence: 40
+            slot: contentBody
+            startNewRow: false
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                pdf
+                excel
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 109225300008494864229
+        }
+
+        savedReport 1094835266 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @ALL_ROW
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @HEADER
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @BODY
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @FOOTER
+                layout {
+                    sequence: 8
+                }
+            )
+
+            displayColumn (
+                column: @URL
+                layout {
+                    sequence: 9
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @EVENT_ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @GRID_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @ROWID
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @TIMESLOT_ID
+                layout {
+                    sequence: 4
+                }
+            )
+
+        )
+
+        column ALL_ROW (
+            type: switch
+            heading {
+                heading: All Row
+                alignment: center
+            }
+            settings {
+                useDefaults: false
+                onValue: Y
+                onLabel: Yes
+                offValue: N
+                offLabel: No
+            }
+            layout {
+                sequence: 70
+                columnAlignment: center
+            }
+            source {
+                databaseColumn: ALL_ROW
+                dataType: varchar2
+            }
+            default {
+                type: static
+                staticValue: N
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column BODY (
+            type: textarea
+            heading {
+                heading: Body
+            }
+            layout {
+                sequence: 90
+            }
+            validation {
+                maxLength: 500
+            }
+            source {
+                databaseColumn: BODY
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+            enableUsersTo {
+                sort: false
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5501_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column FOOTER (
+            type: textField
+            heading {
+                heading: Footer
+            }
+            layout {
+                sequence: 100
+            }
+            validation {
+                maxLength: 200
+            }
+            source {
+                databaseColumn: FOOTER
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column GRID_ID (
+            type: hidden
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: GRID_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5501_GRID_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column HEADER (
+            type: textField
+            heading {
+                heading: Header
+            }
+            layout {
+                sequence: 80
+            }
+            validation {
+                maxLength: 200
+            }
+            source {
+                databaseColumn: HEADER
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column ROWID (
+            type: hidden
+            layout {
+                sequence: 60
+            }
+            source {
+                databaseColumn: ROWID
+                dataType: rowid
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column TIMESLOT_ID (
+            type: selectList
+            heading {
+                heading: Timeslot
+            }
+            lov {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select
+                        name || to_char(start_at, '" ("Dy DD-Mon-RR HH:MI AM")"')
+                         d
+                      , id r
+                    from ks_sched_timeslots
+                    where event_id = :P5501_EVENT_ID
+                    ```
+                displayExtraValues: false
+            }
+            layout {
+                sequence: 50
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: TIMESLOT_ID
+                dataType: number
+            }
+            columnFilter {
+                enabled: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+            enableUsersTo {
+                controlBreakAggregate: false
+                hide: false
+            }
+        )
+
+        column URL (
+            type: textarea
+            heading {
+                heading: Url
+            }
+            layout {
+                sequence: 110
+            }
+            validation {
+                maxLength: 512
+            }
+            source {
+                databaseColumn: URL
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+            enableUsersTo {
+                sort: false
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Schedule Grid Definition
+        }
+    )
+
+    pageItem P5501_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+        }
+    )
+
+    pageItem P5501_EVENT_NAME (
+        type: displayOnly
+        label {
+            label: Event
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 20
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select name from ks_events
+                where id = :P5501_EVENT_ID
+                ```
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5501_GRID_ID (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @parameters
+            slot: regionBody
+        }
+    )
+
+    pageItem P5501_GRID_NAME (
+        type: displayOnly
+        label {
+            label: Grid
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 50
+            region: @parameters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select name from ks_sched_grids
+                where id = :P5501_GRID_ID
+                ```
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    process rooms-save-interactive-grid-data (
+        name: Rooms - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @rooms
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 109251591980850107154
+        }
+    )
+
+    process timeslots-save-interactive-grid-data (
+        name: Timeslots - Save Interactive Grid Data_1
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @timeslots
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 109225300922537864237
+        }
+    )
+
+)
+

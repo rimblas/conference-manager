@@ -1,0 +1,2747 @@
+page 3 (
+    name: Session Details
+    title: Session Details
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: [
+            #DEFAULT#
+            ui-dialog--stretch
+        ]
+    }
+    dialog {
+        width: 1000
+        height: 800
+        cssClasses: session-details-modal
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+            var htmldb_ch_message='"OK_TO_GET_NEXT_PREV_PK_VALUE"';
+            ```
+    }
+    css {
+        inline:
+            ```css
+            td[headers="FULL_NAME"] {white-space: nowrap;}
+            #P3_OTHER_SESSIONS_DISPLAY, #P3_OTHER_SESSIONS_LABEL {color: #cc9633; font-weight: bold;}
+            td[headers~="VOTE"] {width: 85px;}
+            td[headers~="BAR"] {width: 80px;}
+            
+            #P3_PRESENTER_CONTAINER .t-Form-itemText--post {position: relative;}
+            .aceLogo {
+                width: 20px;
+                position: absolute;
+                top: 2px;
+                left: 37px;
+            }
+            #P3_PRESENTED_BEFORE_IND_DISPLAY,
+            #P3_PRESENTED_ANYTHING_IND_DISPLAY{
+              padding-right: .3rem;
+              padding-top: .1rem;
+            }
+            
+            #P3_PRESENTED_BEFORE_IND_DISPLAY:after, 
+            #P3_PRESENTED_ANYTHING_IND_DISPLAY:after {
+              content: ":";
+            }
+            
+            
+            #voteStatsRegion .t-Report-wrap {
+                margin: 0 auto;
+                width: 250px;
+                float: none;
+                padding-bottom: 15px;
+            }
+            
+            #voteStatsRegion .t-Report-colHead {
+              padding: 3px 7px;
+            }
+            #voteStatsRegion .t-Report-cell {
+              padding: 1px 5px;
+            }
+            #voteStatsRegion .a-Report-percentChart {
+              height: 10px;
+            }
+            #voteStatsRegion .a-Report-percentChart-fill {
+              height: 10px;
+              border-top-right-radius: 4px;
+              border-bottom-right-radius: 4px;
+            }
+            
+            .kv-solid-background .t-Region-header,
+            .kv-solid-background .t-Region-bodyWrap {
+            background-color: white!important;
+            }
+            
+            
+            ```
+    }
+    security {
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region abstract-for-review-committee (
+        name: Abstract/For Review Committee
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_abstract ks_sessions.session_abstract%type;
+                begin
+                    select session_abstract
+                      into l_abstract
+                      from ks_sessions
+                     where id = :P3_ID;
+                     
+                    htp.p(nvl(ks_session_api.html_whitelist_tokenize(l_abstract, :P3_ID, 'N'), 'N/A'));
+                    
+                    exception when no_data_found
+                    then
+                        htp.p('None');
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            parentRegion: @additional
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-showMaximizeButton
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+            cssClasses: kv-solid-background
+        }
+    )
+
+    region additional (
+        name: Additional
+        type: staticContent
+        layout {
+            sequence: 70
+            slot: contentBody
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-useLocalStorage
+                is-collapsed
+                t-Region--scrollBody
+                t-Form--labelsAbove
+            ]
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody: RETURN NOT apex_authorization.is_authorized('EDIT');
+        }
+    )
+
+    region average-and-total (
+        name: Average and Total
+        type: staticContent
+        layout {
+            sequence: 60
+            parentRegion: @public-voting-stats
+            slot: subRegions
+            startNewRow: false
+            column: 8
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogHeader
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: [
+                #DEFAULT#
+                t-ButtonRegion--slimPadding
+                t-ButtonRegion--noUI
+            ]
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region chart (
+        name: Chart
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(vote, null, 'All Votes', vote) vote, cnt, t.total_votes
+                , decode(t.total_votes,0, 0, round(cnt * 100 / t.total_votes ))  percent_complete
+                , apex_util.html_pct_graph_mask(decode(t.total_votes,0, 0, round(cnt * 100 / t.total_votes,2))) bar
+                from (
+                    select vote, sum(cnt) cnt
+                    from (
+                    select level vote, 0 cnt from dual connect by level <= 5
+                    union all
+                    select v.vote, count(*) cnt
+                      from ks_session_votes v
+                         , ks_sessions s
+                     where s.id = v.session_id
+                       and v.vote is not null
+                        and s.id = :P3_ID
+                        and v.vote_type = 'BLIND'
+                        and v.vote is not null
+                    group by v.vote
+                    )
+                    group by vote
+                    order by vote
+                )
+                , (select count(*) total_votes from ks_session_votes v where v.session_id = :P3_ID and v.vote_type = 'BLIND' and v.vote is not null) t;
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @public-voting-stats
+            slot: subRegions
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: voteStatsRegion
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column BAR (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+            columnFormatting {
+                htmlExpression: <div class="color#VOTE#">#BAR#</div>
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column CNT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Count
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: %
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990
+            }
+        )
+
+        column TOTAL_VOTES (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 5
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    region committee-results (
+        name: Committee Results
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @votes
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region committee-votes (
+        name: Committee Votes
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select u.full_name
+                     , v.vote
+                     , decode(v.decline_vote_flag, 'Y', apex_lang.message('DECLINED_VOTE') ||  v.comments, v.comments) comments
+                 from ks_session_votes v
+                    , ks_users_v u
+                where v.session_id = to_number(:P3_ID)
+                  and v.username = u.username
+                  and (v.vote is not null or v.decline_vote_flag is not null)
+                  and v.vote_type = 'COMMITTEE'
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @committee-results
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        reportLayout {
+            numberOfRows: 25
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        messages {
+            whenNoDataFound: There are no Committee votes for this session.
+        }
+        breakFormatting {
+            reportSumLabel: Total
+        }
+
+        column COMMENTS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Comments
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column FULL_NAME (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Voter
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+    )
+
+    region details (
+        name: Details
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select u.full_name
+                     , v.vote
+                     , decode(v.decline_vote_flag, 'Y', apex_lang.message('DECLINED_VOTE') ||  v.comments, v.comments) comments
+                 from ks_session_votes v, ks_users_v u
+                where v.session_id = to_number(:P3_ID)
+                  and v.username = u.username
+                  and (v.vote is not null or v.decline_vote_flag is not null)
+                  and v.vote_type = 'BLIND'
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            parentRegion: @public-results
+            slot: subRegions
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+        reportLayout {
+            numberOfRows: 50
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        messages {
+            whenNoDataFound: There are no Public votes for this session.
+        }
+        breakFormatting {
+            reportSumLabel: Total
+        }
+
+        column COMMENTS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Comments
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column FULL_NAME (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Voter
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                defaultSequence: 1
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+    )
+
+    region internal-values (
+        name: Internal Values
+        type: staticContent
+        layout {
+            sequence: 90
+            slot: contentBody
+        }
+        appearance {
+            template: @inline-dialog
+            templateOptions: [
+                #DEFAULT#
+                js-dialog-size600x400
+            ]
+        }
+        advanced {
+            htmlDomId: internalRegion
+            regionDisplaySelector: true
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody: RETURN NOT apex_authorization.is_authorized('EDIT');
+        }
+    )
+
+    region presenter-nav-buttons (
+        name: Presenter Nav Buttons
+        type: staticContent
+        layout {
+            sequence: 30
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region public-results (
+        name: Public Results
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @votes
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region public-voting-stats (
+        name: Public Voting Stats
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @public-results
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region session-details (
+        name: Session Details
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                t-Form--labelsAbove
+            ]
+        }
+        advanced {
+            htmlDomId: detailsRegion
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody: RETURN NOT apex_authorization.is_authorized('EDIT');
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region summary (
+        name: Summary
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_summary ks_sessions.session_summary%type;
+                begin
+                    select session_summary
+                      into l_summary
+                      from ks_sessions
+                     where id = :P3_ID;
+                     
+                    htp.p(nvl(ks_session_api.html_whitelist_tokenize(l_summary, :P3_ID, 'N'), 'N/A'));
+                    
+                    exception when no_data_found
+                    then
+                        htp.p('None');
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @additional
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-showMaximizeButton
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+            cssClasses: kv-solid-background
+        }
+    )
+
+    region votes (
+        name: Votes
+        type: staticContent
+        layout {
+            sequence: 80
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+    )
+
+    pageItem P3_ACE_LEVEL (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @session-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ACE_LEVEL
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_ACE_LOGO (
+        type: hidden
+        layout {
+            sequence: 60
+            region: @session-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_AVG (
+        type: displayOnly
+        label {
+            label: Avg
+            alignment: left
+        }
+        layout {
+            sequence: 100
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_AVG_BLIND_VOTES (
+        type: displayOnly
+        label {
+            label: Avg
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @average-and-total
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 4
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_CELEBRATION_FLAG (
+        type: hidden
+        layout {
+            sequence: 240
+            region: @session-details
+            slot: regionBody
+        }
+    )
+
+    pageItem P3_COMPANY (
+        type: textField
+        label {
+            label: Company
+            alignment: left
+        }
+        layout {
+            sequence: 160
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 60
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMPANY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Presenter's company name.<br>
+                Edit this name to standardize company names. This will give you better stat counts.
+                ```
+        }
+    )
+
+    pageItem P3_CO_PRESENTER (
+        type: textField
+        label {
+            label: Co Presenter
+            alignment: left
+        }
+        layout {
+            sequence: 170
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 25
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CO_PRESENTER
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_CO_PRESENTER_COMPANY (
+        type: textField
+        label {
+            label: Company
+            alignment: left
+        }
+        layout {
+            sequence: 180
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 35
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CO_PRESENTER_COMPANY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @session-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_EVENT_TRACK_ID (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @session-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_TRACK_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @session-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredAppLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_ID_COUNT (
+        type: displayOnly
+        label {
+            label: Presenter track sessions
+            alignment: left
+        }
+        settings {
+            showLineBreaks: false
+        }
+        layout {
+            sequence: 40
+            region: @presenter-nav-buttons
+            slot: regionBody
+            alignment: left
+            column: 5
+            labelColumnSpan: 2
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+        comments {
+            comments: This item is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    pageItem P3_ID_NEXT (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 20
+            region: @presenter-nav-buttons
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+        comments {
+            comments: This item is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    pageItem P3_ID_PREV (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 30
+            region: @presenter-nav-buttons
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+        comments {
+            comments: This item is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    pageItem P3_MINUTES (
+        type: selectList
+        label {
+            label: Minutes
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @session-minutes
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 110
+            region: @additional
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 3
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MINUTES
+            used: always
+        }
+    )
+
+    pageItem P3_NOTES (
+        type: textarea
+        label {
+            label: Notes
+            alignment: left
+        }
+        layout {
+            sequence: 130
+            region: @additional
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 70
+            height: 4
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: NOTES
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Notes internal and only visible to admins, track owners and viewers.
+        }
+    )
+
+    pageItem P3_OTHER_SESSIONS (
+        type: displayOnly
+        label {
+            label: Other sessions
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @presenter-nav-buttons
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 2
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText:
+                ```html
+                <button class="t-Button t-Button--noUI t-Button--helpButton ksToolTip" data-presenter="&P3_PRESENTER." title="View Tracks" aria-label="View Tracks" tabindex="-1" type="button">
+                <span class="a-Icon icon-help" aria-hidden="true"></span>
+                </button>
+                ```
+        }
+        serverSideCondition {
+            type: itemIsNotZero
+            item: P3_OTHER_SESSIONS
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PREFERRED_FORMAT (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @additional
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PREFERRED_FORMAT
+            used: always
+        }
+    )
+
+    pageItem P3_PRESENTED_ANYTHING_IND (
+        type: switch
+        label {
+            label: Presented anything before?
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @additional
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: &P3_PRESENTED_ANYTHING_WHERE.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTED_ANYTHING_IND
+            used: always
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        readOnly {
+            type: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PRESENTED_ANYTHING_WHERE (
+        type: hidden
+        layout {
+            sequence: 90
+            region: @additional
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTED_ANYTHING_WHERE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PRESENTED_BEFORE_IND (
+        type: switch
+        label {
+            label: Presented this session before?
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @additional
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: &P3_PRESENTED_BEFORE_WHERE.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTED_BEFORE_IND
+            used: always
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        readOnly {
+            type: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PRESENTED_BEFORE_WHERE (
+        type: hidden
+        layout {
+            sequence: 70
+            region: @additional
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTED_BEFORE_WHERE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PRESENTER (
+        type: textField
+        label {
+            label: Presenter <a href="#0" class="editInternal"><span class="fa fa-gear" aria-hidden="true"></span></a>
+            alignment: left
+        }
+        layout {
+            sequence: 150
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            columnSpan: 4
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--postTextBlock
+            ]
+            width: 40
+        }
+        validation {
+            maxLength: 500
+        }
+        advanced {
+            postText:
+                ```html
+                <a href="#0" onclick="javascript:$('#BIO_BTN').click();">Bio</a> 
+                <img class="aceLogo" src="#APP_IMAGES#img/&P3_ACE_LOGO." title="&P3_ACE_LEVEL.">
+                
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTER
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PRESENTER_EMAIL (
+        type: textField
+        label {
+            label: Presenter email
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @internal-values
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--postTextBlock
+            ]
+            width: 30
+        }
+        validation {
+            maxLength: 500
+        }
+        advanced {
+            postText: <a href="mailto:&P3_PRESENTER_EMAIL." title="Send email"><span class="fa fa-envelope-o" aria-hidden="true"></span></a>
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTER_EMAIL
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_PRESENTER_USER_ID (
+        type: textField
+        label {
+            label: Presenter User ID
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @internal-values
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 20
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTER_USER_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_RANKING (
+        type: numberField
+        label {
+            label: Rank
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 120
+            region: @additional
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 5
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        validation {
+            maxLength: 5
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: RANKING
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Enter a numeric value that represents the ranking of this session. In general this is useful for Alternate session.
+        }
+    )
+
+    pageItem P3_ROOM_SIZE_CODE (
+        type: selectList
+        label {
+            label: Room Size
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @room-size-code
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 100
+            region: @additional
+            slot: regionBody
+            alignment: left
+            column: 1
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ROOM_SIZE_CODE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_SESSION_LENGTH (
+        type: textField
+        label {
+            label: Session Length
+            alignment: left
+        }
+        layout {
+            sequence: 220
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_LENGTH
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_SESSION_NUM (
+        type: numberField
+        label {
+            label: Session Num
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 200
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 8
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_NUM
+            used: always
+        }
+        readOnly {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_SESSION_TYPE (
+        type: selectOne
+        label {
+            label: Session Type
+            alignment: left
+        }
+        settings {
+            infiniteScroll: false
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select session_type r, session_type d
+                from (
+                select st.session_type
+                     , st.seq
+                from ks_sboard_sessiontypes st
+                join ks_sboard_events se on se.sb_eventid = st.sb_eventid
+                join ks_events e on e.id = se.ks_event_id
+                where e.id = :P3_EVENT_ID
+                )
+                order by seq, session_type
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            region: @additional
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_TYPE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            inlineHelpText: Preferred format: &P3_PREFERRED_FORMAT.
+        }
+    )
+
+    pageItem P3_STATUS_CODE (
+        type: selectList
+        label {
+            label: Status
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @statuses
+            nullDisplayValue: - Pending -
+        }
+        layout {
+            sequence: 80
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: STATUS_CODE
+            used: always
+        }
+        quickPicks {
+            type: static
+            label1: Rejected
+            value1: REJECTED
+            label2: Accepted
+            value2: ACCEPTED
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Status for this session.<br>
+                Use the links below to quickly assign Accepted or Rejected.
+                ```
+        }
+    )
+
+    pageItem P3_STATUS_CODE_PREV (
+        type: hidden
+        layout {
+            sequence: 230
+            region: @session-details
+            slot: regionBody
+        }
+        source {
+            used: always
+        }
+        default {
+            type: item
+            item: P3_STATUS_CODE
+        }
+    )
+
+    pageItem P3_SUBMISSION_DATE (
+        type: displayOnly
+        label {
+            label: Submission date
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @additional
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &APP_DATE_TIME_FORMAT.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SUBMISSION_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_SUB_CATEGORY (
+        type: displayOnly
+        label {
+            label: Session Approval
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @additional
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SUB_CATEGORY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_TAGS (
+        type: plugin/select2
+        label {
+            label: Tags
+            alignment: left
+        }
+        settings {
+            selectListType: taggingSupport
+            width: 400px
+            tokenSeparators: RETURN
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select tag d, tag r
+                  from ks_tag_type_sums
+                 where content_type = 'SESSION' || ':' || :P3_EVENT_TRACK_ID
+                 order by tag_count desc, tag
+                ```
+        }
+        layout {
+            sequence: 190
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            columnSpan: 4
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TAGS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Use Tags to classify abstracts.<br>
+                Start typing to search existing tags. If the tag doesn't exist, type the name, and hit enter. The tag will be automatically created when the record is saved.
+                <br>
+                <br>
+                <strong>Note:</strong> Tags are case sensitive and you'll want to avoid ":" as this is the internal tag delimiter.
+                ```
+        }
+    )
+
+    pageItem P3_TARGET_AUDIENCE (
+        type: textFieldWithAutocomplete
+        label {
+            label: Target audience
+            alignment: left
+        }
+        settings {
+            infiniteScroll: false
+            fetchOnType: false
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select distinct(target_audience) 
+                  from ks_sessions
+                 where event_track_id = :P1_TRACK_ID
+                ```
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 210
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TARGET_AUDIENCE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_TITLE (
+        type: textField
+        label {
+            label: Title
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            columnSpan: 5
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 70
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TITLE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_TOTAL (
+        type: displayOnly
+        label {
+            label: Total
+            alignment: left
+        }
+        layout {
+            sequence: 110
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select sum(d.vote)
+                    from ks_session_votes d 
+                where d.session_id= to_number(:P3_ID)
+                    and d.vote_type = 'COMMITTEE'
+                ```
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_TOTAL_BLIND_VOTES (
+        type: displayOnly
+        label {
+            label: Total
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @average-and-total
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 4
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P3_VIDEO_LINK (
+        type: displayOnly
+        label {
+            label: Video
+            alignment: left
+        }
+        settings {
+            basedOn: plsql
+            plsqlCode: htp.p (ks_session_api.parse_video_link ('&P3_VIDEO_LINK.'));
+        }
+        layout {
+            sequence: 150
+            region: @additional
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            cssClasses: markdown
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: VIDEO_LINK
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_VIDEO_LINK
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button abstract (
+        buttonName: ABSTRACT
+        label: Abstract
+        layout {
+            sequence: 130
+            region: @session-details
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--iconRight
+                t-Button--pill
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5
+                items: {
+                    P5_ID: &P3_ID.
+                    P5_SHOW_TYPE: SESSION_ABSTRACT
+                }
+                clearCache: 5
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+    )
+
+    button admin-edit (
+        buttonName: ADMIN_EDIT
+        label: Edit
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: fa-pencil
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 15
+                items: {
+                    P15_ID: &P3_ID.
+                }
+                clearCache: 15
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add Session
+        layout {
+            sequence: 70
+            region: @buttons
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P3_ID
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: never
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    button get-next-session-id (
+        buttonName: GET_NEXT_SESSION_ID
+        label: Next
+        layout {
+            sequence: 60
+            region: @presenter-nav-buttons
+            slot: regionBody
+            startNewRow: false
+            column: 9
+            columnSpan: 1
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pillEnd
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.submit('GET_NEXT_SESSION_ID')
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID_NEXT
+        }
+        comments {
+            comments: This button is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    button get-previous-session-id (
+        buttonName: GET_PREVIOUS_SESSION_ID
+        label: Previous
+        layout {
+            sequence: 50
+            region: @presenter-nav-buttons
+            slot: regionBody
+            startNewRow: false
+            column: 8
+            columnSpan: 1
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pillStart
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.submit('GET_PREVIOUS_SESSION_ID')
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID_PREV
+        }
+        comments {
+            comments: This button is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    button move (
+        buttonName: MOVE
+        label: Move Session
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: fa-refresh
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 6
+                items: {
+                    P6_ID: &P3_ID.
+                }
+                clearCache: 6
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    button presenter-biography (
+        buttonName: PRESENTER_BIOGRAPHY
+        label: Presenter Bio
+        layout {
+            sequence: 140
+            region: @additional
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--link
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5
+                items: {
+                    P5_ID: &P3_ID.
+                    P5_SHOW_TYPE: PRESENTER_BIOGRAPHY
+                    P5_PRESENTER: &P3_PRESENTER.
+                }
+                clearCache: 5
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: BIO_BTN
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Save
+        layout {
+            sequence: 50
+            region: @buttons
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    button save-internal (
+        buttonName: SAVE_INTERNAL
+        label: Save
+        layout {
+            sequence: 60
+            region: @internal-values
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    button summary (
+        buttonName: SUMMARY
+        label: Summary
+        layout {
+            sequence: 120
+            region: @session-details
+            slot: regionBody
+            column: 2
+            columnSpan: 5
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--iconRight
+                t-Button--pillStart
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5
+                items: {
+                    P5_ID: &P3_ID.
+                    P5_SHOW_TYPE: SESSION_SUMMARY
+                }
+                clearCache: 5
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+    )
+
+    button video (
+        buttonName: VIDEO
+        label: Video
+        layout {
+            sequence: 140
+            region: @session-details
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--iconRight
+                t-Button--pillEnd
+            ]
+            icon: fa-file-video-o
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open($v('P3_VIDEO_LINK'), '_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_VIDEO_LINK
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-internal-values (
+        name: Edit Internal Values
+        execution {
+            sequence: 50
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .editInternal
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: openModal("internalRegion");
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction presenter-other-tracks-tooltip (
+        name: Presenter Other Tracks Tooltip
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .ksToolTip
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var el=this.triggeringElement,
+                        legend="<spand class=\"legend\">Hit ESC to close</span>",
+                        eventID = $v('P3_EVENT_ID'),
+                        presenter = this.triggeringElement.dataset.presenter,
+                        presenterUserId = $v("P3_PRESENTER_USER_ID");
+                    
+                    
+                    apex.server.process ( "PRESENTER_TRACKS_JSON", 
+                      {x01:eventID, x02:presenterUserId},
+                      {
+                       success: function( pData ) 
+                       {
+                        var lDialog$ = apex.jQuery( "#ksTracks" );
+                        if ( lDialog$.length === 0 ) {
+                    
+                            // add a new div to the page
+                            apex.jQuery( "#wwvFlowForm" ).after( '<div id="ksTracks" tabindex="0">' + pData[0].trackList + legend + '</div>' );
+                            lDialog$ = apex.jQuery("#ksTracks");
+                    
+                            // open created div as a dialog
+                            lDialog$
+                                .dialog({
+                                dialogClass: "ksjqTooltip",
+                                title:      presenter,
+                                autoResize:    true,
+                                maxWidth:      500,
+                                maxHeight:     350,
+                                position: { my: "left", at: "right center", of: el } }
+                                )
+                                .on('keydown', function(evt) {
+                                    if (evt.keyCode === $.ui.keyCode.ESCAPE) {
+                                        lDialog$.dialog('close');
+                                    }                
+                                    evt.stopPropagation();
+                                });
+                        } else {
+                            // replace the existing dialog and open it again
+                            lDialog$
+                                .html( pData[0].trackList + legend )
+                                .dialog( "option", "title", presenter)
+                                .dialog({position: { my: "left", at: "right center", of: el } })
+                                .dialog( "open" );
+                        }
+                        lDialog$.focus();
+                       }
+                      }
+                    );
+                    
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-dialog-title (
+        name: Set Dialog Title
+        execution {
+            sequence: 30
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", $v("P3_TITLE"));
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction set-dialog-title-new-session (
+        name: Set Dialog Title (New Session)
+        execution {
+            sequence: 40
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P3_ID
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", "New Session");
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    computation p3-other-sessions (
+        itemName: P3_OTHER_SESSIONS
+        execution {
+            sequence: 10
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select count(*)
+                from ks_sessions
+                where event_id = to_number(:P1_EVENT_ID)
+                  and presenter_user_id = :P3_PRESENTER_USER_ID
+                  and event_track_id <> to_number(:P3_EVENT_TRACK_ID)
+                ```
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            itemsToReturn: P3_CELEBRATION_FLAG
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 60
+        }
+        successMessage {
+            successMessage: &P3_PRESENTER!HTML. session updated successfully.
+        }
+        advanced {
+            executionMappingIdentifier: 239439715125558899204
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process determine-if-celebration (
+        name: Determine if Celebration
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                if nvl(:P3_STATUS_CODE_PREV, 'NA') != :P3_STATUS_CODE and :P3_STATUS_CODE = 'ACCEPTED' then
+                 :P3_CELEBRATION_FLAG := 'Y';
+                else
+                 :P3_CELEBRATION_FLAG := null;
+                end if;
+                ```
+        }
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 29232998220648168349
+        }
+    )
+
+    process fetch-row-from-ks-sessions (
+        name: Fetch Row from KS_SESSIONS
+        type: autoRowFetch
+        source {
+            tableName: KS_SESSIONS
+            pkColumn: ID
+            pkItem: P3_ID
+        }
+        execution {
+            sequence: 1
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 239439714855934899203
+        }
+    )
+
+    process get-next-or-previous-primary-key-value (
+        name: Get Next or Previous Primary Key Value
+        type: formPagination
+        target {
+            tableName: KS_SESSIONS_V
+            pkColumn: ID
+            pkItem: P3_ID
+            navigationOrderColumn: PRESENTER
+            secondaryNavigationOrderColumn: VOTES_AVERAGE
+            nextPkItem: P3_ID_NEXT
+            prevPkItem: P3_ID_PREV
+            currentRowCountItem: P3_ID_COUNT
+            runtimeWhereClause:
+                ```
+                presenter_user_id = :P3_PRESENTER_USER_ID
+                and event_track_id = to_number(:P3_EVENT_TRACK_ID)
+                ```
+        }
+        execution {
+            sequence: 11
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 239439716056622899278
+        }
+    )
+
+    process init (
+        name: Init
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                select sum(d.vote)
+                     , to_char(avg(d.vote),'99.90')
+                 into :P3_TOTAL
+                    , :P3_AVG
+                 from ks_session_votes d
+                where d.session_id= to_number(:P3_ID)
+                  and d.vote is not null
+                  and d.vote_type = 'COMMITTEE';
+                    
+                select sum(d.vote)
+                     , to_char(avg(d.vote),'99.90')
+                 into :P3_TOTAL_BLIND_VOTES
+                    , :P3_AVG_BLIND_VOTES
+                 from ks_session_votes d
+                where d.session_id= to_number(:P3_ID)
+                  and d.vote is not null
+                  and d.vote_type = 'BLIND';
+                
+                :P3_ACE_LOGO := case
+                  when :P3_ACE_LEVEL = 'Oracle ACE Director' then 'ACED.png'
+                  when :P3_ACE_LEVEL = 'Oracle ACE' then 'ACER.png'
+                  when :P3_ACE_LEVEL = 'Oracle ACE Associate' then 'ACEA.png'
+                  -->
+                  when :P3_ACE_LEVEL = 'ACE Director' then 'ACED.png'
+                  when :P3_ACE_LEVEL = 'ACE Pro' then 'ACER.png'
+                  when :P3_ACE_LEVEL = 'ACE Associate' then 'ACEA.png'
+                  --<
+                  when :P3_ACE_LEVEL = 'Groundbreaker Ambassador' then 'groundbreaker-ambassador.png'
+                  else 'blank.gif'
+                end;
+                ```
+        }
+        execution {
+            sequence: 21
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 181696923777926614360
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P3_ID
+        }
+    )
+
+    process presenter-tracks-json (
+        name: PRESENTER_TRACKS_JSON
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ks_session_api.presenter_tracks_json(
+                  p_event_id  => apex_application.g_x01,
+                  p_presenter_user_id => apex_application.g_x02
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 223630196399065966213
+        }
+    )
+
+    process process-row-of-ks-sessions (
+        name: Process Row of KS_SESSIONS
+        type: autoRowProcessing
+        target {
+            tableName: KS_SESSIONS
+            pkColumn: ID
+            pkItem: P3_ID
+        }
+        execution {
+            sequence: 40
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 239439714956040899203
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    branch (
+        name: Go To Page 2
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 2
+            }
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE,DELETE,CREATE
+        }
+    )
+
+    branch (
+        name: NEXT_SESSION_ID
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 3
+                items: {
+                    P3_ID: &P3_ID_NEXT.
+                }
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @get-next-session-id
+        }
+        comments {
+            comments: This button is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    branch (
+        name: PREV_SESSION_ID
+        execution {
+            sequence: 30
+        }
+        behavior {
+            target: {
+                page: 3
+                items: {
+                    P3_ID: &P3_ID_PREV.
+                }
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @get-previous-session-id
+        }
+        comments {
+            comments: This button is needed for Get Next or Previous Primary Key Value process.
+        }
+    )
+
+    branch (
+        name: Go To Page 3
+        execution {
+            sequence: 40
+        }
+        behavior {
+            target: {
+                page: 3
+            }
+        }
+    )
+
+)
+

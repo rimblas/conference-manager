@@ -1,0 +1,52 @@
+page 6045 (
+    name: KS24 KBH Room Plan
+    alias: KSCOPE24-ROOM-MAP
+    title: ODTUG Kscope24 Breakout Rooms
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1000
+        height: 500
+        chained: false
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    readOnly {
+        type: always
+    }
+    security {
+        authentication: public
+    }
+
+    pageItem P6045_MAGNOLIA_MEZZANINE (
+        type: displayImage
+        label {
+            label: Magnolia Mezzanine
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: #APP_FILES#img/magnoliamezzaninerooms.png
+        }
+    )
+
+)
+

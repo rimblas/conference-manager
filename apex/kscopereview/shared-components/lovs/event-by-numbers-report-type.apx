@@ -1,0 +1,20 @@
+lov event-by-numbers-report-type (
+    name: EVENT_BY_NUMBERS_REPORT_TYPE
+    source {
+        location: staticValues
+    }
+
+    entry by-community (
+        sequence: 2
+        display: Community
+        return: BY_COMMUNITY
+    )
+
+    entry by-track (
+        sequence: 1
+        display: Track
+        return: BY_TRACK
+    )
+
+)
+

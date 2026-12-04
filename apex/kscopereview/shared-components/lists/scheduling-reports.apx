@@ -1,0 +1,131 @@
+list scheduling-reports (
+    name: Scheduling Reports
+
+    entry scheduling-collisions-by-company (
+        label: Scheduling Collisions By Company
+        icon {
+            imageIconCssClasses: fa-calendar-week
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 5620
+            }
+        }
+        userDefinedAttributes {
+            1: List of sessions where a company is represented more than once in a given time slot
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-collisions-by-speaker (
+        label: Scheduling Collisions By Speaker
+        icon {
+            imageIconCssClasses: fa-calendar-ban
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 5615
+            }
+        }
+        userDefinedAttributes {
+            1: List of speakers with more than one appearance in the schedule, sorted by number of minutes between appearances. Zero minutes means a collision. Very few minutes means possibly not enough time to go from one room to another.
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-grid-cell-content (
+        label: Scheduling Grid Cell Content
+        icon {
+            imageIconCssClasses: fa-layout-grid-3x
+        }
+        layout {
+            sequence: 60
+        }
+        link {
+            target: {
+                page: 5635
+            }
+        }
+        userDefinedAttributes {
+            1: List of all cells in schedule grid and their content (track allocations and scheduled sessions)
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-grid-errors-and-warnings (
+        label: Scheduling Grid Errors And Warnings
+        icon {
+            imageIconCssClasses: fa-warning
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 5630
+            }
+        }
+        userDefinedAttributes {
+            1: List of errors and warnings in the schedule grid
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-speaker-daily-counts (
+        label: Scheduling Speaker Daily Counts
+        icon {
+            imageIconCssClasses: fa-calendar-o
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 5625
+            }
+        }
+        userDefinedAttributes {
+            1: List of session count and sum of minutes per speaker per day, to avoid that one speaker has a lot scheduled on same day rather than spread out
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-summary (
+        label: Scheduling Summary
+        icon {
+            imageIconCssClasses: fa-abacus
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5610
+            }
+        }
+        userDefinedAttributes {
+            1: Summary of accepted versus scheduled sessions
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+)
+

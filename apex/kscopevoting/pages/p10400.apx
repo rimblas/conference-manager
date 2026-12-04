@@ -1,0 +1,860 @@
+page 10400 (
+    name: Application Error Log
+    title: Application Error Log
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: [
+            #DEFAULT#
+            ui-dialog--stretch
+        ]
+    }
+    dialog {
+        resizable: false
+    }
+    css {
+        inline: "/* Remove padding around dialog page */ .t-Dialog-body {padding: 0;}"
+    }
+    security {
+        authorizationScheme: @administration-rights
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText:
+            ```html
+            <p>This page provides an interactive report of all unexpected errors logged by this application.</p>
+            <p>Click on the column headings to sort and filter data, or click on the <strong>Actions</strong> button to customize column display and many additional advanced features. Click the <strong>Reset</strong> button to reset the interactive report back to the default settings.</p>
+            ```
+    }
+    config {
+        buildOption: @activity-reporting
+    }
+
+    region application-error-log (
+        name: Application Error Log
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    ERR_TIME time_since,
+                    APP_USER,
+                    APP_PAGE_ID,
+                    procedure_name,
+                    MESSAGE,
+                    arg1_name,
+                    arg1_val,
+                    USER_AGENT,
+                    IP_ADDRESS,
+                    IP_ADDRESS2,
+                    PAGE_ITEM_NAME,
+                    REGION_ID,
+                    COLUMN_ALIAS,
+                    ROW_NUM,
+                    APEX_ERROR_CODE,
+                    ORA_SQLCODE,
+                    ORA_SQLERRM,
+                    ERROR_BACKTRACE,
+                    ERR_TIME,
+                    arg2_name,
+                    arg2_val,
+                    arg3_name,
+                    arg3_val,
+                    arg4_name,
+                    arg4_val,
+                    arg5_name,
+                    arg5_val,
+                    arg6_name,
+                    arg6_val,
+                    arg7_name,
+                    arg7_val,
+                    arg8_name,
+                    arg8_val,
+                    arg9_name,
+                    arg9_val,
+                    arg10_name,
+                    arg10_val,
+                    ID
+                from KV_errors
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: [
+                #DEFAULT#
+                t-IRR-region--noBorders
+            ]
+        }
+        link {
+            linkColumn: singleRowView
+            linkIcon: <img src="#IMAGE_PREFIX#app_ui/img/icons/apex-edit-view.png" class="apex-edit-view" alt="">
+        }
+        singleRowView {
+            excludeNullValues: true
+            onlyDisplayedColumns: true
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        actionsMenu {
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 28502402379113432041
+        }
+
+        column APEX_ERROR_CODE (
+            type: plainText
+            heading {
+                heading: Error Code
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column APP_PAGE_ID (
+            type: plainText
+            heading {
+                heading: Page
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column APP_USER (
+            type: plainText
+            heading {
+                heading: User
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column ARG10_NAME (
+            type: plainText
+            heading {
+                heading: Arg10
+            }
+            layout {
+                sequence: 390
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AJ
+            }
+        )
+
+        column ARG10_VAL (
+            type: plainText
+            heading {
+                heading: Arg10 Value
+            }
+            layout {
+                sequence: 400
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AK
+            }
+        )
+
+        column ARG1_NAME (
+            type: plainText
+            heading {
+                heading: Arg1
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column ARG1_VAL (
+            type: plainText
+            heading {
+                heading: Arg1 Value
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column ARG2_NAME (
+            type: plainText
+            heading {
+                heading: Arg2
+            }
+            layout {
+                sequence: 230
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column ARG2_VAL (
+            type: plainText
+            heading {
+                heading: Arg2 Value
+            }
+            layout {
+                sequence: 240
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column ARG3_NAME (
+            type: plainText
+            heading {
+                heading: Arg3
+            }
+            layout {
+                sequence: 250
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column ARG3_VAL (
+            type: plainText
+            heading {
+                heading: Arg3 Value
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column ARG4_NAME (
+            type: plainText
+            heading {
+                heading: Arg4
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column ARG4_VAL (
+            type: plainText
+            heading {
+                heading: Arg4 Value
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column ARG5_NAME (
+            type: plainText
+            heading {
+                heading: Arg5
+            }
+            layout {
+                sequence: 290
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column ARG5_VAL (
+            type: plainText
+            heading {
+                heading: Arg5 Value
+            }
+            layout {
+                sequence: 300
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column ARG6_NAME (
+            type: plainText
+            heading {
+                heading: Arg6
+            }
+            layout {
+                sequence: 310
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column ARG6_VAL (
+            type: plainText
+            heading {
+                heading: Arg6 Value
+            }
+            layout {
+                sequence: 320
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column ARG7_NAME (
+            type: plainText
+            heading {
+                heading: Arg7
+            }
+            layout {
+                sequence: 330
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column ARG7_VAL (
+            type: plainText
+            heading {
+                heading: Arg7 Value
+            }
+            layout {
+                sequence: 340
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column ARG8_NAME (
+            type: plainText
+            heading {
+                heading: Arg8
+            }
+            layout {
+                sequence: 350
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column ARG8_VAL (
+            type: plainText
+            heading {
+                heading: Arg8 Value
+            }
+            layout {
+                sequence: 360
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column ARG9_NAME (
+            type: plainText
+            heading {
+                heading: Arg9
+            }
+            layout {
+                sequence: 370
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column ARG9_VAL (
+            type: plainText
+            heading {
+                heading: Arg9 Value
+            }
+            layout {
+                sequence: 380
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column COLUMN_ALIAS (
+            type: plainText
+            heading {
+                heading: Column Alias
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column ERROR_BACKTRACE (
+            type: plainText
+            heading {
+                heading: Error Backtrace
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column ERR_TIME (
+            type: plainText
+            heading {
+                heading: Time
+            }
+            layout {
+                sequence: 220
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH24:MI:SS
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: ID
+                alignment: end
+            }
+            layout {
+                sequence: 410
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AL
+            }
+        )
+
+        column IP_ADDRESS (
+            type: plainText
+            heading {
+                heading: IP Address
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column IP_ADDRESS2 (
+            type: plainText
+            heading {
+                heading: IP Address 2
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column MESSAGE (
+            type: plainText
+            heading {
+                heading: Error Message
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column ORA_SQLCODE (
+            type: plainText
+            heading {
+                heading: SQLCODE
+                alignment: end
+            }
+            layout {
+                sequence: 190
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column ORA_SQLERRM (
+            type: plainText
+            heading {
+                heading: SQLERRM
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column PAGE_ITEM_NAME (
+            type: plainText
+            heading {
+                heading: Page Item
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column PROCEDURE_NAME (
+            type: plainText
+            heading {
+                heading: Procedure
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column REGION_ID (
+            type: plainText
+            heading {
+                heading: Region ID
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column ROW_NUM (
+            type: plainText
+            heading {
+                heading: Row Number
+                alignment: end
+            }
+            layout {
+                sequence: 170
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column TIME_SINCE (
+            type: plainText
+            heading {
+                heading: Occurrence
+            }
+            layout {
+                sequence: 30
+            }
+            appearance {
+                formatMask: since
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column USER_AGENT (
+            type: plainText
+            heading {
+                heading: User Agent
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 285024281 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn APP_PAGE_ID (
+                sequence: 3
+            )
+
+            displayColumn APP_USER (
+                sequence: 2
+            )
+
+            displayColumn ARG1_NAME (
+                sequence: 6
+            )
+
+            displayColumn ARG1_VAL (
+                sequence: 7
+            )
+
+            displayColumn MESSAGE (
+                sequence: 5
+            )
+
+            displayColumn PROCEDURE_NAME (
+                sequence: 4
+            )
+
+            displayColumn TIME_SINCE (
+                sequence: 1
+            )
+
+            sort (
+                column: TIME_SINCE
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: ERR_TIME
+                sort {
+                    direction: desc
+                    sequence: 2
+                }
+            )
+
+        )
+
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 10
+            region: @application-error-log
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button reset-report (
+        buttonName: RESET_REPORT
+        label: Reset
+        layout {
+            sequence: 20
+            region: @application-error-log
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: t-Button--iconLeft
+            icon: fa-undo-alt
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: &APP_PAGE_ID.
+                clearCache: [
+                    &APP_PAGE_ID.
+                    RIR
+                ]
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+)
+

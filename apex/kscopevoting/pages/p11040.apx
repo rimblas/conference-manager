@@ -1,0 +1,226 @@
+page 11040 (
+    name: View Email
+    title: View Email
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    css {
+        inline:
+            ```css
+            /* Remove padding around dialog page */
+            .t-Dialog-body {padding: 0;}
+            ```
+    }
+    security {
+        authorizationScheme: @administration-rights
+        pageAccessProtection: unrestricted
+    }
+    config {
+        buildOption: @email-framework
+    }
+
+    region email-body (
+        name: Email Body
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                for c1 in (
+                   select email_body
+                     from KV_emails
+                    where id = :P11040_EMAIL_ID
+                ) loop
+                   htp.p(c1.email_body);
+                end loop;
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region email-details (
+        name: Email Details
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select id,
+                       subject,
+                       allow_opt_out_yn allow_opt_out,
+                       (select listagg(username,',') within group (order by username)
+                          from KV_email_affects
+                         where email_id = e.id
+                        group by email_id) users_included,
+                       (select listagg(username,',') within group (order by username)
+                          from KV_email_affects
+                         where email_id = e.id
+                           and email_sent_on is not null
+                        group by email_id) users_emailed,
+                       (select listagg(username||':'||email_error,',') within group (order by username)
+                          from KV_email_affects
+                         where email_id = e.id
+                           and email_sent_on is not null
+                           and email_error is not null
+                        group by email_id) errors,
+                       nvl(nbr_emails_sent,0) nbr_emails_sent
+                  from KV_emails e
+                 where e.id = :P11040_EMAIL_ID
+                order by e.id
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        reportLayout {
+            numberOfRows: 500
+        }
+        componentAppearance {
+            template: @value-attribute-pairs-column
+            templateOptions: [
+                #DEFAULT#
+                t-AVPList--leftAligned
+            ]
+        }
+        pagination {
+            type: showAll
+        }
+        performance {
+            maxRowsToProcess: 500
+        }
+        messages {
+            whenNoDataFound: no data found
+        }
+
+        column ALLOW_OPT_OUT (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: plainTextBasedOnLov
+            heading {
+                heading: Allow Opt Out
+            }
+            lov {
+                type: sharedComponent
+                lov: @yes-no
+            }
+            layout {
+                sequence: 3
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column ERRORS (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Errors
+            }
+            layout {
+                sequence: 6
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column NBR_EMAILS_SENT (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Nbr Emails Sent
+            }
+            layout {
+                sequence: 7
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SUBJECT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Subject
+            }
+            layout {
+                sequence: 2
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column USERS_EMAILED (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Users Emailed
+            }
+            layout {
+                sequence: 5
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column USERS_INCLUDED (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Users Included
+            }
+            layout {
+                sequence: 4
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    pageItem P11040_EMAIL_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @email-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+)
+

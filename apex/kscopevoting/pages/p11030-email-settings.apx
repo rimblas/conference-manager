@@ -1,0 +1,273 @@
+page 11030 (
+    name: Email Settings
+    alias: EMAIL_SETTINGS
+    title: Email Settings
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    security {
+        authorizationScheme: @administration-rights
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText:
+            ```html
+            <p>Enable or disable the sending of emails by selecting one of the <strong>Dispatch Emails</strong> options.</p>
+            <p>Enter the <strong>Emails Sent From</strong> using the email address of the primary contact for application issues.  This value can be used or overwritten when using the email feature.</p>
+            
+            ```
+    }
+    config {
+        buildOption: @email-framework
+    }
+
+    region buttons-region (
+        name: Buttons Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region form-items-region (
+        name: Form Items Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P11030_EMAILS_FROM (
+        type: textField
+        label {
+            label: From Address
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 64
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            type: expression
+            plsqlExpression: KV_fw.get_preference_value('EMAILS_FROM')
+        }
+        security {
+            encryptSessionState: false
+            restrictedChars: webSafe
+        }
+        help {
+            inlineHelpText: This is the from address that will be used to send emails. It can be overwritten when using the email feature.
+        }
+    )
+
+    pageItem P11030_SEND_EMAIL_YN (
+        type: switch
+        label {
+            label: Dispatch Emails
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+        }
+        source {
+            type: expression
+            plsqlExpression: KV_fw.get_preference_value('SEND_EMAIL_YN')
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        security {
+            encryptSessionState: false
+            restrictedChars: webSafe
+        }
+        help {
+            inlineHelpText: Determines whether emails should be sent out from the Email Framework.
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 20
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 30
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 10
+            region: @buttons-region
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation verify-email-format (
+        name: Verify Email Format
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: itemMatchesRegexp
+            item: P11030_EMAILS_FROM
+            regexp: "^[-!#$%&''''*+/0-9=?A-Z^_a-z{|}~](\\.?[-!#$%&''''*+/0-9=?A-Z^_a-z{|}~])*@(-?[a-zA-Z0-9+])+(\\.(-?[a-zA-Z0-9+])*)+$"
+        }
+        error {
+            errorMessage: From Address is not a valid email.
+            displayLocation: inlineInNotification
+            associatedItem: @P11030_EMAILS_FROM
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P11030_EMAILS_FROM
+        }
+    )
+
+    process save-preferences (
+        name: Save Preferences
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                KV_fw.set_preference_value( 'SEND_EMAIL_YN',  :P11030_SEND_EMAIL_YN );
+                KV_fw.set_preference_value( 'EMAILS_FROM',    :P11030_EMAILS_FROM );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Email settings updated.
+        }
+        advanced {
+            executionMappingIdentifier: 28502526076803432188
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    branch (
+        name: Go To Admininstration Page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 10000
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+)
+

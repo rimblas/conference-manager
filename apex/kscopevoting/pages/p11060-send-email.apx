@@ -1,0 +1,629 @@
+page 11060 (
+    name: Send Email
+    alias: SEND_EMAIL
+    title: Send Email
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        authorizationScheme: @administration-rights
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText:
+            ```html
+            <p>Populate the following items and click [Send Email].  All emails sent are logged in the Email Log.
+                <ul>
+                    <li><strong>From</strong> - If a "From Address" is set within Email Settings, that email address will be an option to send from.  Otherwise, you can always have the Send From be the same as the Send To.</li>
+                    <li><strong>Email Addresses</strong> - Comma separated list of email addresses to receive the email. Those found to be invalid, will not be included.</li>
+                    <li><strong>Template</strong> - Select the email template to use to create the body of the email.</li>
+                    <li><strong>Subject</strong> - The subject of the email.</li>
+                    <li><strong>Email Body</strong> - Text to be included as the body of the email.</li>
+                    <li><strong>Allow Opt Out</strong> - Some emails should be sent regardless of the user opting out of receiving emails. These include outage messages, etc. This flag identifies if this email should be allowed to be opted out of or if it should be sent regardless of the user's preference.</li>
+            </ul>
+            </p>
+            ```
+    }
+    config {
+        buildOption: @email-framework
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region send-email (
+        name: Send Email
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P11060_ALLOW_OPT_OUT_YN (
+        type: switch
+        label {
+            label: Allow Opt Out
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+            restrictedChars: webSafe
+        }
+    )
+
+    pageItem P11060_BODY1_TEXT (
+        type: textarea
+        label {
+            label: Message
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 4000
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11060_FROM_WHO (
+        type: selectList
+        label {
+            label: Send From
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @p11060-from-who
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 5
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11060_SEND_TO (
+        type: textField
+        label {
+            label: Email Addresses
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 64
+        }
+        validation {
+            maxLength: 4000
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11060_SEND_TYPE (
+        type: radioGroup
+        label {
+            label: Send To
+            alignment: left
+        }
+        settings {
+            noOfCols: 3
+        }
+        lov {
+            type: sharedComponent
+            lov: @p11060-email-send-type
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: static
+            staticValue: E
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from KV_users
+                 where KV_fw.get_preference_value('USERNAME_FORMAT') = 'EMAIL'
+                ```
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11060_SUBJECT (
+        type: textField
+        label {
+            label: Subject
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 4000
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11060_TEMPLATE_ID (
+        type: selectList
+        label {
+            label: Template
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @p11060-email-templates
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 40
+            region: @send-email
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button send (
+        buttonName: SEND
+        label: Send Email
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-modal (
+        name: Cancel Modal
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction send-type-e-or-b (
+        name: send_type E or B
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P11060_SEND_TYPE
+        }
+        clientSideCondition {
+            type: itemIsInList
+            item: P11060_SEND_TYPE
+            list: [
+                E
+                B
+            ]
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P11060_SEND_TO
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P11060_SEND_TO
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction send-type-u-or-b (
+        name: send_type U or B
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P11060_SEND_TYPE
+        }
+        clientSideCondition {
+            type: itemIsInList
+            item: P11060_SEND_TYPE
+            list: [
+                U
+                B
+            ]
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P11060_SEND_TO_GROUP
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P11060_SEND_TO_GROUP
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction when-not-using-email-addresses (
+        name: when not using email addresses
+        execution {
+            sequence: 15
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: nvl(KV_fw.get_preference_value('USERNAME_FORMAT'),'NO') != 'EMAIL'
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P11060_SEND_TO_GROUP
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P11060_SEND_TO
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation send-to (
+        name: send to
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: itemIsNotNull
+            item: P11060_SEND_TO
+        }
+        error {
+            errorMessage: Must provide email addresses to send your email to.
+            displayLocation: inlineInNotification
+        }
+        serverSideCondition {
+            whenButtonPressed: @send
+            type: expression
+            plsqlExpression: nvl(:P11060_SEND_TYPE,'E') = 'E'
+        }
+    )
+
+    computation p11060-from-who (
+        itemName: P11060_FROM_WHO
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        computation {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                if KV_fw.get_preference_value('EMAILS_FROM') is not null then
+                   return 'setting';
+                elsif KV_fw.get_preference_value('USERNAME_FORMAT') = 'EMAIL' then
+                   return 'from_email';
+                else
+                   return 'send_to';
+                end if;
+                ```
+        }
+    )
+
+    process default (
+        name: default
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                for c1 in (
+                   select id
+                     from KV_email_templates
+                    where id = 1
+                ) loop
+                   :P11060_TEMPLATE_ID   := '1';
+                end loop;
+                
+                if :P11060_TEMPLATE_ID is null then
+                for c1 in (
+                   select id
+                     from KV_email_templates
+                    order by id
+                ) loop
+                   :P11060_TEMPLATE_ID   := c1.id;
+                   exit;
+                end loop;
+                end if;
+                ```
+        }
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 28502540600711432200
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P11060_SUBJECT
+        }
+    )
+
+    process send-email (
+        name: Send Email
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                   l_send_to     varchar2(32000);
+                   l_status      varchar2(60);
+                   l_error_code  varchar2(255);
+                begin
+                
+                if nvl(:P11060_SEND_TYPE,'E') in ('E','B') then
+                   l_send_to := :P11060_SEND_TO;
+                end if;
+                
+                KV_email.send (
+                   p_email_addresses   => l_send_to,
+                   p_template_id       => :P11060_TEMPLATE_ID,
+                   p_subject           => :P11060_SUBJECT,
+                   p_body1_text        => :P11060_BODY1_TEXT,
+                   p_allow_opt_out_yn  => :P11060_ALLOW_OPT_OUT_YN,
+                   p_from_who          => nvl(:P11060_FROM_WHO,'send_to'),
+                   p_from_email        => case when nvl(:P11060_FROM_WHO,'send_to') = 'from_email' then lower(:APP_USER) else null end,
+                   p_status            => l_status,
+                   p_error_code        => l_error_code );
+                
+                if l_status = 'FAILURE' then  
+                    apex_error.add_error (
+                       p_message          => apex_lang.message(l_error_code),
+                       p_display_location => apex_error.c_inline_in_notification );
+                end if;
+                
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Email processed.
+        }
+        advanced {
+            executionMappingIdentifier: 28502540227570432200
+        }
+        serverSideCondition {
+            whenButtonPressed: @send
+        }
+    )
+
+    branch (
+        name: Branch to Admin Page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 10000
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

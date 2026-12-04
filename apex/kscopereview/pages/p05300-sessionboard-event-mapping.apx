@@ -1,0 +1,427 @@
+page 5300 (
+    name: Sessionboard Event Mapping
+    alias: SESSIONBOARD-EVENT-MAPPING
+    title: Sessionboard Event Mapping
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region sessionboard-mapping (
+        name: Sessionboard Mapping
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SBOARD_EVENTS
+            orderByClause: sb_eventid desc
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                pdf
+                excel
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 105843226266028734460
+        }
+
+        savedReport 1058432267 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @SB_EVENTID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @KS_EVENT_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @KS_ALIAS
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @REPLICATION_ACTIVE
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @"Map Tracks"
+                layout {
+                    sequence: 5
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column KS_ALIAS (
+            type: textField
+            heading {
+                heading: Alias
+            }
+            layout {
+                sequence: 50
+            }
+            validation {
+                valueRequired: true
+                maxLength: 32
+            }
+            source {
+                databaseColumn: KS_ALIAS
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column KS_EVENT_ID (
+            type: popupLov
+            heading {
+                heading: Kscope Event
+            }
+            lov {
+                type: sharedComponent
+                lov: @all-events
+                displayExtraValues: false
+            }
+            layout {
+                sequence: 40
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: KS_EVENT_ID
+                dataType: number
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        column "Map Tracks" (
+            type: link
+            heading {
+                heading: Map Tracks
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            link {
+                target: {
+                    page: 5301
+                    items: {
+                        P5301_SB_EVENTID: &SB_EVENTID.
+                        P5301_KS_EVENT_ID: &KS_EVENT_ID.
+                    }
+                }
+                linkText: &"Map Tracks".
+            }
+            source {
+                type: sqlExpression
+                sqlExpression: case when rowid is not null and sb_eventid is not null and ks_event_id is not null then 'Map tracks' end
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+            enableUsersTo {
+                hide: false
+            }
+        )
+
+        column REPLICATION_ACTIVE (
+            type: checkbox
+            heading {
+                heading: Replication Active
+                alignment: center
+            }
+            settings {
+                useDefaults: false
+                checkedValue: Y
+                uncheckedValue: N
+            }
+            layout {
+                sequence: 60
+                columnAlignment: center
+            }
+            source {
+                databaseColumn: REPLICATION_ACTIVE
+                dataType: varchar2
+            }
+            default {
+                type: static
+                staticValue: N
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column SB_EVENTID (
+            type: numberField
+            heading {
+                heading: Sessionboard Event Id
+                alignment: end
+            }
+            settings {
+                virtualKeyboard: numeric
+            }
+            layout {
+                sequence: 30
+                columnAlignment: end
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: SB_EVENTID
+                dataType: number
+                primaryKey: true
+            }
+            default {
+                type: static
+                staticValue: 0
+            }
+            columnFilter {
+                lovType: none
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Sessionboard Mapping
+        }
+    )
+
+    pageItem P5300_LAST_REFRESH (
+        type: displayOnly
+        label {
+            label: Last Refresh of Sessionboard Data
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin
+                    return to_char(apex_automation.get_last_run_timestamp(p_static_id => 'ks-sboard-pck-refresh-all') at time zone 'America/Chicago', 'YYYY-MM-DD HH24:MI:SS tzr')
+                        || case when apex_automation.is_running(p_static_id => 'ks-sboard-pck-refresh-all') then ' (Currently running)' end;
+                end;
+                ```
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    button force-refresh (
+        buttonName: Force_Refresh
+        label: Force Refresh of Sessionboard Data
+        layout {
+            sequence: 20
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-refresh
+        }
+        behavior {
+            action: definedByDynamicAction
+            executeValidations: false
+        }
+    )
+
+    dynamicAction click-force-refresh (
+        name: Click Force Refresh
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @force-refresh
+        }
+
+        action execute-force-refresh (
+            name: Execute Force Refresh
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    begin
+                        apex_automation.execute(p_static_id => 'ks-sboard-pck-refresh-all', p_run_in_background => true);
+                    end;
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action show-refresh-initiated (
+            name: Show refresh initiated
+            action: alert
+            settings {
+                message: Refresh of Sessionboard data initiated
+                style: information
+                icon: fa-refresh
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process sessionboard-mapping-save-interactive-grid-data (
+        name: Sessionboard Mapping - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @sessionboard-mapping
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 105843232559701734465
+        }
+    )
+
+)
+

@@ -1,0 +1,169 @@
+page 20400 (
+    name: Preferences
+    alias: PREFERENCES
+    title: Preferences
+    appearance {
+        pageTemplate: @standard
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText: You can set application preferences for your account from this page. The preferences can affect several aspects of the application such as time zone. Click the item-level help icons to learn what each preference does.
+    }
+
+    region preferences (
+        name: Preferences
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @hero
+            templateOptions: [
+                #DEFAULT#
+                t-HeroRegion--hideIcon
+            ]
+        }
+    )
+
+    region preferences-2 (
+        name: Preferences
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--hideHeader
+                t-Region--hiddenOverflow
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P20400_RECEIVE_NOTIF_EMAILS (
+        type: switch
+        label {
+            label: Receive Emails
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @preferences-2
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: expression
+            plsqlExpression:
+                ```plsql
+                KV_fw.get_preference_value (
+                   p_preference_name       => 'RECEIVE_EMAILS_YN',
+                   p_username              => :APP_USER );
+                ```
+            used: always
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Set this option to No if you do not want to receive emails from this application.
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @preferences
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 10
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 20
+            region: @preferences
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process save-receive-email-preference (
+        name: Save Receive Email Preference
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                KV_fw.set_preference_value (
+                   p_preference_name  => 'RECEIVE_EMAILS_YN',
+                   p_username         => :APP_USER,
+                   p_preference_value => :P20400_RECEIVE_NOTIF_EMAILS );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Email preference updated.
+        }
+        advanced {
+            executionMappingIdentifier: 28502471322947432129
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    branch (
+        name: Go To Home Page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 10
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+)
+

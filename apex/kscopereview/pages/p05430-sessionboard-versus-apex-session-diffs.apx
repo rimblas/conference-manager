@@ -1,0 +1,628 @@
+page 5430 (
+    name: Sessionboard versus APEX Session Diffs
+    alias: SESSIONBOARD-VERSUS-APEX-SESSION-DIFFS
+    title: Sessionboard versus APEX Session Diffs
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region sessionboard-versus-apex-diffs (
+        name: Sessionboard versus APEX Diffs
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    sbs.friendly_id as sb_friendly_id
+                  , case when s.session_num is null then '{NOT IMPORTED}' else to_char(s.session_num) end as apex_session_num
+                  , sbs.title
+                  , sbs.track_name
+                
+                  , sbs.statuscode as sb_status
+                  , s.status_code as apex_status
+                  , case
+                        when sbs.statuscode =
+                            case s.status_code
+                                when 'ACCEPTED' then 'accepted'
+                                when 'ALT' then 'accept_queue'
+                                else 'declined'
+                            end
+                        then '' else 'DIFF'
+                    end as status_diff
+                
+                  , cast(sbs.starts_at as date) as sb_starts_at
+                  , cast(t.start_at as date) as apex_starts_at
+                  , case
+                        when sbs.starts_at is null and t.start_at is null then ''
+                        when sbs.starts_at is null and t.start_at is not null then 'ONLY APEX'
+                        when sbs.starts_at is not null and t.start_at is null then 'ONLY SB'
+                        when sbs.starts_at = t.start_at then ''
+                        else 'DIFF'
+                    end as starts_at_diff
+                
+                  , cast(sbs.ends_at as date) as sb_ends_at
+                  , cast(t.start_at + numtodsinterval(t.minutes, 'minute') as date) as apex_ends_at
+                  , case
+                        when sbs.ends_at is null and t.minutes is null then ''
+                        when sbs.ends_at is null and t.minutes is not null then 'ONLY APEX'
+                        when sbs.ends_at is not null and t.minutes is null then 'ONLY SB'
+                        when sbs.ends_at = t.start_at + numtodsinterval(t.minutes, 'minute') then ''
+                        else 'DIFF'
+                    end as ends_at_diff
+                
+                  , sbr.name as sb_room
+                  , r.name as apex_room
+                  , case
+                        when sbr.name is null and r.name is null then ''
+                        when sbr.name is null and r.name is not null then 'ONLY APEX'
+                        when sbr.name is not null and r.name is null then 'ONLY SB'
+                        when sbr.name like nvl(r.name,'zzz') || '%' then ''
+                        else 'DIFF'
+                    end as room_diff
+                
+                from ks_sboard_events e
+                join ks_sboard_sessions sbs
+                    on sbs.sb_eventid = e.sb_eventid
+                left join ks_sboard_rooms sbr
+                    on sbr.sb_eventid = sbs.sb_eventid
+                    and sbr.roomid = sbs.roomid
+                left join ks_sessions s
+                    on s.event_id = e.ks_event_id
+                    and s.external_sys_ref = sbs.sessionid
+                left join ks_event_tracks et
+                    on et.event_id = s.event_id
+                    and et.id = s.event_track_id
+                left join ks_sched_gridcells gc
+                    on gc.event_id = s.event_id
+                    and gc.session_id = s.id
+                left join ks_sched_timeslots t
+                    on t.event_id = gc.event_id
+                    and t.id = gc.timeslot_id
+                left join ks_sched_rooms r
+                    on r.event_id = gc.event_id
+                    and r.id = gc.room_id
+                where e.ks_event_id = :P5430_EVENT_ID
+                order by s.session_num nulls first
+                
+                ```
+            pageItemsToSubmit: P5430_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            savePublicReport: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 44591408382296573194
+        }
+
+        column APEX_ENDS_AT (
+            type: plainText
+            heading {
+                heading: Apex Ends At
+            }
+            layout {
+                sequence: 150
+            }
+            appearance {
+                formatMask: Dy DD Mon YYYY HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BO
+            }
+        )
+
+        column APEX_ROOM (
+            type: plainText
+            heading {
+                heading: Apex Room
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BR
+            }
+        )
+
+        column APEX_SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Apex Session Num
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BF
+            }
+        )
+
+        column APEX_STARTS_AT (
+            type: plainText
+            heading {
+                heading: Apex Starts At
+            }
+            layout {
+                sequence: 120
+            }
+            appearance {
+                formatMask: Dy DD Mon YYYY HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BL
+            }
+        )
+
+        column APEX_STATUS (
+            type: plainText
+            heading {
+                heading: Apex Status
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BI
+            }
+        )
+
+        column ENDS_AT_DIFF (
+            type: plainText
+            heading {
+                heading: Ends At Diff
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BP
+            }
+        )
+
+        column ROOM_DIFF (
+            type: plainText
+            heading {
+                heading: Room Diff
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BS
+            }
+        )
+
+        column SB_ENDS_AT (
+            type: plainText
+            heading {
+                heading: Sb Ends At
+            }
+            layout {
+                sequence: 140
+            }
+            appearance {
+                formatMask: Dy DD Mon YYYY HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BN
+            }
+        )
+
+        column SB_FRIENDLY_ID (
+            type: plainText
+            heading {
+                heading: Sb Friendly Id
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BE
+            }
+        )
+
+        column SB_ROOM (
+            type: plainText
+            heading {
+                heading: Sb Room
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BQ
+            }
+        )
+
+        column SB_STARTS_AT (
+            type: plainText
+            heading {
+                heading: Sb Starts At
+            }
+            layout {
+                sequence: 110
+            }
+            appearance {
+                formatMask: Dy DD Mon YYYY HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BK
+            }
+        )
+
+        column SB_STATUS (
+            type: plainText
+            heading {
+                heading: Sb Status
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BH
+            }
+        )
+
+        column STARTS_AT_DIFF (
+            type: plainText
+            heading {
+                heading: Starts At Diff
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BM
+            }
+        )
+
+        column STATUS_DIFF (
+            type: plainText
+            heading {
+                heading: Status Diff
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BJ
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track Name
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BG
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn APEX_ENDS_AT (
+                sequence: 11
+            )
+
+            displayColumn APEX_ROOM (
+                sequence: 14
+            )
+
+            displayColumn APEX_SESSION_NUM (
+                sequence: 2
+            )
+
+            displayColumn APEX_STARTS_AT (
+                sequence: 8
+            )
+
+            displayColumn APEX_STATUS (
+                sequence: 5
+            )
+
+            displayColumn ENDS_AT_DIFF (
+                sequence: 13
+            )
+
+            displayColumn ROOM_DIFF (
+                sequence: 16
+            )
+
+            displayColumn SB_ENDS_AT (
+                sequence: 12
+            )
+
+            displayColumn SB_FRIENDLY_ID (
+                sequence: 1
+            )
+
+            displayColumn SB_ROOM (
+                sequence: 15
+            )
+
+            displayColumn SB_STARTS_AT (
+                sequence: 9
+            )
+
+            displayColumn SB_STATUS (
+                sequence: 6
+            )
+
+            displayColumn STARTS_AT_DIFF (
+                sequence: 10
+            )
+
+            displayColumn STATUS_DIFF (
+                sequence: 7
+            )
+
+            displayColumn TITLE (
+                sequence: 3
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 4
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+            filter ir-condition (
+                column: ENDS_AT_DIFF
+                operator: isNotNull
+                advanced {
+                    enabled: false
+                }
+            )
+
+            filter ir-condition-2 (
+                column: ROOM_DIFF
+                operator: isNotNull
+                advanced {
+                    enabled: false
+                }
+            )
+
+            filter ir-condition-3 (
+                column: STATUS_DIFF
+                operator: isNotNull
+                advanced {
+                    enabled: false
+                }
+            )
+
+            filter ir-condition-4 (
+                column: STARTS_AT_DIFF
+                operator: isNotNull
+                advanced {
+                    enabled: false
+                }
+            )
+
+        )
+
+    )
+
+    pageItem P5430_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5430_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sessionboard-versus-apex-diffs
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

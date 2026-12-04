@@ -1,0 +1,220 @@
+file "css/app.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "css/app.css.map" (
+    mimeType: application/octet-stream
+    charSet: utf-8
+)
+
+file "css/app.min.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "icons/app-icon-144-rounded.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-192.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-256-rounded.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-32.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "icons/app-icon-512.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/ACEA.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/ACED.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/ACER.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/Kscope24DaySched2024-07-15.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/Kscope24DaySched2024-07-16.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/Kscope24DaySched2024-07-17.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/Kscope24DaySched2024-07-18.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/Kscope24DaySchedHeader.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/Kscope24SAGHeader.jpg" (
+    mimeType: image/jpeg
+    charSet: utf-8
+)
+
+file "img/Kscope25SAGHeader.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/app-icon.svg" (
+    mimeType: image/svg+xml
+    charSet: utf-8
+)
+
+file "img/appstore.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/blank.gif" (
+    mimeType: image/gif
+    charSet: utf-8
+)
+
+file "img/drag-handle.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/googleplay.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/groundbreaker-ambassador.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/iconacea.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/iconaced.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/iconacep.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/iconoracle.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/iconsym42.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/kscope24schedulebanner.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/logo.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/magnoliamezzaninerooms.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/odtugkscope24nashville.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/qrcode_kscope24_apple.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "img/qrcode_kscope24_googleplay.png" (
+    mimeType: image/png
+    charSet: utf-8
+)
+
+file "js/cm.js" (
+    mimeType: application/x-javascript
+    charSet: utf-8
+)
+
+file "js/cm.js.map" (
+    mimeType: application/octet-stream
+    charSet: utf-8
+)
+
+file "js/cm.min.js" (
+    mimeType: application/x-javascript
+    charSet: utf-8
+)
+
+file "js/p2.js" (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file "js/p2.js.map" (
+    mimeType: application/octet-stream
+    charSet: utf-8
+)
+
+file "js/p2.min.js" (
+    mimeType: text/javascript
+    charSet: utf-8
+)
+
+file "js/theme42.ext.js" (
+    mimeType: application/x-javascript
+    charSet: utf-8
+)
+
+file "js/theme42.ext.js.map" (
+    mimeType: application/octet-stream
+    charSet: utf-8
+)
+
+file "js/theme42.ext.min.js" (
+    mimeType: application/x-javascript
+    charSet: utf-8
+)
+

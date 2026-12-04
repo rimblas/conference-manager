@@ -1,0 +1,115 @@
+authorization admin (
+    name: ADMIN
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from ks_users
+            where username = :APP_USER
+              and active_ind = 'Y'
+              and admin_ind = 'Y'
+            
+            ```
+    }
+    error {
+        errorMessage: You don't have access.
+    }
+    advanced {
+        evaluationType: perSession
+    }
+)
+
+authorization administration-rights (
+    name: ADMINISTRATION RIGHTS
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from ks_users
+            where username = :APP_USER
+              and active_ind = 'Y'
+              and admin_ind = 'Y'
+            
+            ```
+    }
+    error {
+        errorMessage: Insufficient privileges, user is not an Administrator
+    }
+)
+
+authorization blind-voting (
+    name: BLIND_VOTING
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from ks_events_tracks_v
+            where event_track_id = :G_EVENT_TRACK_ID
+              and blind_vote_flag = 'Y'
+            ```
+    }
+    error {
+        errorMessage: Only for blind voting
+    }
+    advanced {
+        evaluationType: perSession
+    }
+)
+
+authorization comittee-voter (
+    name: COMITTEE_VOTER
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from  ks_users u,
+                  ks_user_event_track_roles r
+            where 1=1
+              and u.username = r.username
+              and r.event_track_id = :G_EVENT_TRACK_ID
+              and r.voting_role_code = 'COMMITTEE'
+              and u.username = :APP_USER
+              and u.active_ind = 'Y'
+            
+            
+            ```
+    }
+    error {
+        errorMessage: You don't have access.
+    }
+    comments {
+        comments: This is "Once per page view" because a user can be a committee member for one event, but a public voter for a different event. We user G_EVENT_TRACK_ID to keep track of what event we are.
+    }
+)
+
+authorization public-voter (
+    name: PUBLIC_VOTER
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from  ks_users u,
+                  ks_user_event_track_roles r
+            where 1=1
+              and u.username = r.username
+              and r.event_track_id = :G_EVENT_TRACK_ID
+              and r.voting_role_code = 'BLIND'
+              and u.username = :APP_USER
+              and u.active_ind = 'Y'
+            
+            
+            ```
+    }
+    error {
+        errorMessage: You don't have access.
+    }
+    comments {
+        comments: This is "Once per page view" because a user can be a committee member for one event, but a public voter for a different event. We user G_EVENT_TRACK_ID to keep track of what event we are.
+    }
+)
+

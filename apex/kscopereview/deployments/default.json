@@ -1,0 +1,11 @@
+{
+  "app" : {
+    "id" : 83791,
+    "sessionStateProtection" : {
+      "checksumSalt" : "E0C28915A61BB7F662B5EF6AE6AABA2A6085AEA2F944555EF2A288870C9DE07F"
+    },
+    "runtime" : {
+      "debugging" : true
+    }
+  }
+}

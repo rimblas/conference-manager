@@ -1,0 +1,695 @@
+page 1091 (
+    name: Company Accepted Session Count
+    alias: COMPANY-ACCEPTED-SESSION-COUNT
+    title: Company Accepted Session Count
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region company-accepted-session-count (
+        name: Company Accepted Session Count
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with ses as (
+                    select s.company, et.name as track, 'p' as speaker, s.minutes
+                    from ks_sessions s
+                    join ks_event_tracks et
+                        on et.id = s.event_track_id
+                    where s.status_code in ('ACCEPTED')
+                    and s.event_id = :P1091_EVENT_ID
+                    and et.name != 'Partner'
+                    union all
+                    select co_presenter_company as company, et.name as track, 'c' as speaker, s.minutes
+                    from ks_sessions s
+                    join ks_event_tracks et
+                        on et.id = s.event_track_id
+                    where s.status_code in ('ACCEPTED')
+                    and s.event_id = :P1091_EVENT_ID
+                    and co_presenter_company is not null
+                    and et.name != 'Partner'
+                )
+                select
+                   company
+                 , round(100 * sum(count(*)) over (partition by company) / sum(count(*)) over (), 1) as total_percent_sessions
+                 , sum(count(*)) over (partition by company) as total_count_sessions
+                 , round(100 * sum(count(case speaker when 'p' then 1 end)) over (partition by company) / sum(count(case speaker when 'p' then 1 end)) over (), 1) as total_percent_as_primary
+                 , sum(count(case speaker when 'p' then 1 end)) over (partition by company) as total_count_as_primary
+                 , round(100 * sum(count(case speaker when 'c' then 1 end)) over (partition by company) / sum(count(case speaker when 'c' then 1 end)) over (), 1) as total_percent_as_cospeaker
+                 , sum(count(case speaker when 'c' then 1 end)) over (partition by company) as total_count_as_cospeaker
+                 , sum(sum(minutes)) over (partition by company) as total_minutes_sum
+                 , sum(sum(case speaker when 'p' then minutes end)) over (partition by company) as total_minutes_as_primary
+                 , sum(sum(case speaker when 'c' then minutes end)) over (partition by company) as total_minutes_as_cospeaker
+                 , track
+                 , round(100 * ratio_to_report(count(*)) over (partition by track), 1) as track_percent_sessions
+                 , count(*) as track_count_sessions
+                 , round(100 * ratio_to_report(count(case speaker when 'p' then 1 end)) over (partition by track), 1) as track_percent_as_primary
+                 , count(case speaker when 'p' then 1 end) as track_count_as_primary
+                 , round(100 * ratio_to_report(count(case speaker when 'c' then 1 end)) over (partition by track), 1) as track_percent_as_cospeaker
+                 , count(case speaker when 'c' then 1 end) as track_count_as_cospeaker
+                 , sum(minutes) as track_minutes_sum
+                 , sum(case speaker when 'p' then minutes end) as track_minutes_as_primary
+                 , sum(case speaker when 'c' then minutes end) as track_minutes_as_cospeaker
+                from ses
+                group by company, track
+                order by
+                   total_count_sessions desc
+                 , company
+                 , track_count_sessions desc
+                ;
+                
+                ```
+            pageItemsToSubmit: P1091_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 37990556892788022962
+        }
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column TOTAL_COUNT_AS_COSPEAKER (
+            type: plainText
+            heading {
+                heading: Total Count As Cospeaker
+                alignment: end
+            }
+            layout {
+                sequence: 170
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AO
+            }
+        )
+
+        column TOTAL_COUNT_AS_PRIMARY (
+            type: plainText
+            heading {
+                heading: Total Count As Primary
+                alignment: end
+            }
+            layout {
+                sequence: 150
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AM
+            }
+        )
+
+        column TOTAL_COUNT_SESSIONS (
+            type: plainText
+            heading {
+                heading: Total Count Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 130
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AK
+            }
+        )
+
+        column TOTAL_MINUTES_AS_COSPEAKER (
+            type: plainText
+            heading {
+                heading: Total Minutes As Cospeaker
+                alignment: end
+            }
+            layout {
+                sequence: 200
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AR
+            }
+        )
+
+        column TOTAL_MINUTES_AS_PRIMARY (
+            type: plainText
+            heading {
+                heading: Total Minutes As Primary
+                alignment: end
+            }
+            layout {
+                sequence: 190
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AQ
+            }
+        )
+
+        column TOTAL_MINUTES_SUM (
+            type: plainText
+            heading {
+                heading: Total Minutes Sum
+                alignment: end
+            }
+            layout {
+                sequence: 180
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AP
+            }
+        )
+
+        column TOTAL_PERCENT_AS_COSPEAKER (
+            type: plainText
+            heading {
+                heading: Total Percent As Cospeaker
+                alignment: end
+            }
+            layout {
+                sequence: 160
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AN
+            }
+        )
+
+        column TOTAL_PERCENT_AS_PRIMARY (
+            type: plainText
+            heading {
+                heading: Total Percent As Primary
+                alignment: end
+            }
+            layout {
+                sequence: 140
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AL
+            }
+        )
+
+        column TOTAL_PERCENT_SESSIONS (
+            type: plainText
+            heading {
+                heading: Total Percent Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 120
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AJ
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column TRACK_COUNT_AS_COSPEAKER (
+            type: plainText
+            heading {
+                heading: Track Count As Cospeaker
+                alignment: end
+            }
+            layout {
+                sequence: 260
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AX
+            }
+        )
+
+        column TRACK_COUNT_AS_PRIMARY (
+            type: plainText
+            heading {
+                heading: Track Count As Primary
+                alignment: end
+            }
+            layout {
+                sequence: 240
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AV
+            }
+        )
+
+        column TRACK_COUNT_SESSIONS (
+            type: plainText
+            heading {
+                heading: Track Count Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 220
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AT
+            }
+        )
+
+        column TRACK_MINUTES_AS_COSPEAKER (
+            type: plainText
+            heading {
+                heading: Track Minutes As Cospeaker
+                alignment: end
+            }
+            layout {
+                sequence: 290
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BA
+            }
+        )
+
+        column TRACK_MINUTES_AS_PRIMARY (
+            type: plainText
+            heading {
+                heading: Track Minutes As Primary
+                alignment: end
+            }
+            layout {
+                sequence: 280
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AZ
+            }
+        )
+
+        column TRACK_MINUTES_SUM (
+            type: plainText
+            heading {
+                heading: Track Minutes Sum
+                alignment: end
+            }
+            layout {
+                sequence: 270
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AY
+            }
+        )
+
+        column TRACK_PERCENT_AS_COSPEAKER (
+            type: plainText
+            heading {
+                heading: Track Percent As Cospeaker
+                alignment: end
+            }
+            layout {
+                sequence: 250
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AW
+            }
+        )
+
+        column TRACK_PERCENT_AS_PRIMARY (
+            type: plainText
+            heading {
+                heading: Track Percent As Primary
+                alignment: end
+            }
+            layout {
+                sequence: 230
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AU
+            }
+        )
+
+        column TRACK_PERCENT_SESSIONS (
+            type: plainText
+            heading {
+                heading: Track Percent Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 210
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AS
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn COMPANY (
+                sequence: 1
+            )
+
+            displayColumn TOTAL_COUNT_AS_COSPEAKER (
+                sequence: 7
+            )
+
+            displayColumn TOTAL_COUNT_AS_PRIMARY (
+                sequence: 5
+            )
+
+            displayColumn TOTAL_COUNT_SESSIONS (
+                sequence: 3
+            )
+
+            displayColumn TOTAL_MINUTES_AS_COSPEAKER (
+                sequence: 10
+            )
+
+            displayColumn TOTAL_MINUTES_AS_PRIMARY (
+                sequence: 9
+            )
+
+            displayColumn TOTAL_MINUTES_SUM (
+                sequence: 8
+            )
+
+            displayColumn TOTAL_PERCENT_AS_COSPEAKER (
+                sequence: 6
+            )
+
+            displayColumn TOTAL_PERCENT_AS_PRIMARY (
+                sequence: 4
+            )
+
+            displayColumn TOTAL_PERCENT_SESSIONS (
+                sequence: 2
+            )
+
+            displayColumn TRACK (
+                sequence: 11
+            )
+
+            displayColumn TRACK_COUNT_AS_COSPEAKER (
+                sequence: 17
+            )
+
+            displayColumn TRACK_COUNT_AS_PRIMARY (
+                sequence: 15
+            )
+
+            displayColumn TRACK_COUNT_SESSIONS (
+                sequence: 13
+            )
+
+            displayColumn TRACK_MINUTES_AS_COSPEAKER (
+                sequence: 20
+            )
+
+            displayColumn TRACK_MINUTES_AS_PRIMARY (
+                sequence: 19
+            )
+
+            displayColumn TRACK_MINUTES_SUM (
+                sequence: 18
+            )
+
+            displayColumn TRACK_PERCENT_AS_COSPEAKER (
+                sequence: 16
+            )
+
+            displayColumn TRACK_PERCENT_AS_PRIMARY (
+                sequence: 14
+            )
+
+            displayColumn TRACK_PERCENT_SESSIONS (
+                sequence: 12
+            )
+
+            sort (
+                column: TOTAL_PERCENT_SESSIONS
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: COMPANY
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: TRACK_PERCENT_SESSIONS
+                sort {
+                    direction: desc
+                    sequence: 3
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P1091_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P1091_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @company-accepted-session-count
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

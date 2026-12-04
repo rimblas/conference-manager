@@ -1,0 +1,591 @@
+page 5045 (
+    name: Manage Load Mapping
+    title: Manage Load Mapping
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            var fixHelper = function(e, ui) {
+                        ui.children().each(function() {
+                        $(this).width($(this).width());
+                        });
+                  return ui;
+            }
+            function updateDisplaySeq(pRegionID) {
+                var results = $(pRegionID).sortable('toArray', {attribute: 'data-id'});
+                apex.server.process ( "UPDATE_DISPLAY_ORDER", 
+               {f01:results},
+               {
+                success: function( pData ) 
+                {
+                  //apex.jQuery.gritter.add({title: "Todos",text:"New order saved."});
+                  apex.event.trigger(pRegionID, 'apexrefresh');
+                },
+                dataType: "text"
+               }
+             );
+            }
+            
+            function _makeSortable(pRegionID) {
+                $r = $("#" + pRegionID).find('table');
+                var r = $r[1];
+                //Add ID element to TR
+                $r.find("[headers='LINK'] a:not('.disabled')").each(function(){ 
+                    $(this).parent().parent().attr('data-id', $(this).data("id"));
+                });
+                //Make the region sortable
+                $r.sortable({
+                      items: 'tr[data-id]'
+                    , containment : r
+                    , helper : fixHelper
+                    , update: function(event,ui) { updateDisplaySeq(r); }
+                });
+            }
+            
+            
+            function makeSortable(pRegionID) {
+              apex.server.process ( "HAS_FILTERS", 
+                {},
+                {
+                 success: function( pData ) 
+                 {
+                   if (pData.hasFilters) {
+                     // we do not want to allow sorting
+                     $(".drag-handle").addClass("disabled");
+                   }
+                   else {
+                      _makeSortable(pRegionID);
+                   }
+                 }
+                }
+              );
+            }
+            
+            ```
+    }
+    css {
+        inline:
+            ```css
+            td[headers="LINK"] {
+              text-align: center;
+            }
+            td[headers="DISPLAY_SEQ"]  {
+              position: relative;
+              cursor: move;
+            }
+            
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region load-mappings (
+        name: Load Mappings
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with not_mapped_column as 
+                (
+                  select column_name to_column_name
+                       , table_name
+                    from user_tab_cols
+                   where table_name = 'KS_FULL_SESSION_LOAD'
+                     and column_name not in ('APP_USER')
+                   minus
+                   select to_column_name
+                        , table_name
+                    from ks_load_mapping 
+                 )
+                select m.id
+                     , m.display_seq
+                     , m.table_name
+                     , m.header_name
+                     , m.to_column_name 
+                     , 'Y' mapped_ind
+                     , '' disabled_class
+                from ks_load_mapping m  
+                union all
+                select null id
+                     , null display_seq
+                     , mc.table_name
+                     , null header_name
+                     , mc.to_column_name
+                     , 'N' mapped_ind
+                     , 'disabled' disabled_class
+                  from not_mapped_column mc
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: loadMappingsID
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5050
+                items: {
+                    P5050_ID: #ID#
+                    P5050_TO_COLUMN_NAME: #TO_COLUMN_NAME#
+                }
+                clearCache: 5050
+                action: resetPagination
+            }
+            linkIcon: &EDIT_BUTTON.
+            linkAttributes: data-id="#ID#" class="#DISABLED_CLASS#"
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToYOfZ
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        actionsMenu {
+            flashback: false
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 645656678699921117
+        }
+
+        column DISABLED_CLASS (
+            type: hidden
+            heading {
+                heading: Disabled class
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: plainText
+            heading {
+                heading: Seq
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            columnFormatting {
+                htmlExpression: <span class="drag-handle #DISABLED_CLASS#"></span> #DISPLAY_SEQ#
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                htmlDomId: DISPLAY_SEQ
+                endUserAlias: A
+            }
+            enableUsersTo {
+                hide: false
+            }
+        )
+
+        column HEADER_NAME (
+            type: plainText
+            heading {
+                heading: Column
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+            enableUsersTo {
+                hide: false
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: &nbsp
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                htmlDomId: ID
+                endUserAlias: E
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column MAPPED_IND (
+            type: plainText
+            heading {
+                heading: Mapped
+                alignment: center
+            }
+            layout {
+                sequence: 60
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#MAPPED_IND# cfa-1_5x" title="#MAPPED_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+            enableUsersTo {
+                hide: false
+            }
+        )
+
+        column TABLE_NAME (
+            type: hidden
+            heading {
+                heading: Table name
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column TO_COLUMN_NAME (
+            type: plainText
+            heading {
+                heading: DB Column
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+            enableUsersTo {
+                hide: false
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 6457046 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100
+            }
+
+            displayColumn DISABLED_CLASS (
+                sequence: 6
+            )
+
+            displayColumn DISPLAY_SEQ (
+                sequence: 2
+            )
+
+            displayColumn HEADER_NAME (
+                sequence: 3
+            )
+
+            displayColumn ID (
+                sequence: 1
+            )
+
+            displayColumn MAPPED_IND (
+                sequence: 5
+            )
+
+            displayColumn TO_COLUMN_NAME (
+                sequence: 4
+            )
+
+            sort (
+                column: DISPLAY_SEQ
+                sort {
+                    nulls: first
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: HEADER_NAME
+                sort {
+                    sequence: 2
+                }
+            )
+
+            highlight ir-condition (
+                condition {
+                    column: MAPPED_IND
+                    value: N
+                }
+                colors {
+                    background: #FFF5C9
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+    )
+
+    button back (
+        buttonName: BACK
+        label: Back
+        layout {
+            sequence: 10
+            region: @load-mappings
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5040
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add New Map
+        layout {
+            sequence: 20
+            region: @load-mappings
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5050
+                clearCache: 5050
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction make-report-sortable (
+        name: Make Report Sortable
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterrefresh
+            selectionType: region
+            region: @load-mappings
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: makeSortable("loadMappingsID");
+            }
+            affectedElements {
+                selectionType: region
+                region: @load-mappings
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction refresh-on-close (
+        name: Refresh on Close
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @load-mappings
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @load-mappings
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process has-filters (
+        name: HAS_FILTERS
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  l_report    apex_ir.t_report;
+                  l_page_id   apex_application_page_regions.page_id%type := v('APP_PAGE_ID');
+                  l_static_id apex_application_page_regions.static_id%type := 'loadMappingsID';
+                  l_has_filters boolean;
+                begin
+                
+                  l_report := ks_util.get_ir_report (p_page_id   => l_page_id, p_static_id => l_static_id);
+                  l_has_filters := ks_util.ir_has_filters (p_ir_t => l_report);
+                  
+                  apex_json.open_object;
+                  apex_json.write(
+                      p_name => 'hasFilters'
+                    , p_value => l_has_filters
+                  );
+                  apex_json.close_object;
+                    
+                end;
+                ```
+        }
+        execution {
+            sequence: 20
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 47780861863285820200
+        }
+    )
+
+    process update-display-order (
+        name: UPDATE_DISPLAY_ORDER
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  s number;
+                begin
+                  for i in 1..apex_application.g_f01.count loop
+                   s := i * 10;
+                   update ks_load_mapping
+                      set display_seq = s
+                    where id = to_number(apex_application.g_f01(i))
+                      and display_seq != s;
+                  end loop;
+                  htp.prn('{"result":"OK"}');
+                  exception
+                    when OTHERS then
+                      htp.prn('{"result":"ERROR"}');
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 47780723972486296211
+        }
+    )
+
+)
+

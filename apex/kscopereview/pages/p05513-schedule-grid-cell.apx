@@ -1,0 +1,728 @@
+page 5513 (
+    name: Schedule Grid Cell
+    alias: SCHEDULE-GRID-CELL
+    title: Schedule Grid Cell
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1024
+        height: 800
+        attributes: position:top
+        chained: false
+        resizable: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region callparms (
+        name: "{Callparms}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region schedule-grid-cell (
+        name: Schedule Grid Cell
+        type: form
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_GRIDCELLS
+            whereClause: event_id = :P5513_EVENT_ID_1 and grid_id = :P5513_GRID_ID_1 and room_id = :P5513_ROOM_ID_1 and timeslot_id = :P5513_TIMESLOT_ID_1
+            pageItemsToSubmit: [
+                P5513_EVENT_ID_1
+                P5513_GRID_ID_1
+                P5513_ROOM_ID_1
+                P5513_TIMESLOT_ID_1
+            ]
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+    )
+
+    pageItem P5513_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @schedule-grid-cell
+            slot: regionBody
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: EVENT_ID
+            dataType: number
+        }
+        default {
+            type: item
+            item: P5513_EVENT_ID_1
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_EVENT_ID_1 (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @callparms
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_EVENT_TRACK_ID (
+        type: popupLov
+        label {
+            label: Track
+            alignment: left
+        }
+        settings {
+            fetchOnSearch: true
+            popupWidth: 400
+            popupHeight: 800
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select name as d, id as r
+                from ks_event_tracks et
+                where et.event_id = :P5513_EVENT_ID_1
+                order by et.display_seq
+                
+                ```
+            nullDisplayValue: "{All tracks}"
+        }
+        layout {
+            sequence: 90
+            region: @schedule-grid-cell
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: EVENT_TRACK_ID
+            dataType: number
+        }
+    )
+
+    pageItem P5513_GRID_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @schedule-grid-cell
+            slot: regionBody
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: GRID_ID
+            dataType: number
+        }
+        default {
+            type: item
+            item: P5513_GRID_ID_1
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_GRID_ID_1 (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @callparms
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @schedule-grid-cell
+            slot: regionBody
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: ID
+            dataType: number
+            queryOnly: true
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_PRESENTER (
+        type: displayOnly
+        label {
+            label: Presenter
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 110
+            region: @schedule-grid-cell
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5513_ROOM_ID (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @schedule-grid-cell
+            slot: regionBody
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: ROOM_ID
+            dataType: number
+        }
+        default {
+            type: item
+            item: P5513_ROOM_ID_1
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_ROOM_ID_1 (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @callparms
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_SESSION_ID (
+        type: plugin/pretiusEnhancedLovItem
+        label {
+            label: Session
+            alignment: left
+        }
+        settings {
+            generalSettings: popupReport
+            popupSettings: [
+                clickingOnRowSelectsIt
+                resizable
+                draggable
+                closeOnEscape
+                rowsPerPage
+                searchInAllColumns
+            ]
+            dialogWidth: 1000
+            dialogHeight: 640
+            reportBasicConfiguration: displayDisplayColumn
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    s.session_num as d
+                  , s.id as r
+                  , s.minutes
+                  , s.title
+                  , s.presenter
+                  , et.name as track
+                from ks_sessions s
+                join ks_event_tracks et
+                    on et.id = s.event_track_id
+                where s.event_id = :P5513_EVENT_ID_1
+                and (:P5513_EVENT_TRACK_ID is null or s.event_track_id = :P5513_EVENT_TRACK_ID)
+                and s.status_code = 'ACCEPTED'
+                and not exists (
+                    select null
+                    from ks_sched_gridcells gc
+                    where gc.event_id = s.event_id
+                    and gc.session_id = s.id
+                    and gc.id != :P5513_ID
+                )
+                ```
+        }
+        cascadingLov {
+            parentItems: P5513_EVENT_TRACK_ID
+            parentRequired: false
+        }
+        layout {
+            sequence: 70
+            region: @schedule-grid-cell
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: SESSION_ID
+            dataType: number
+        }
+    )
+
+    pageItem P5513_TIMESLOT_ID (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @schedule-grid-cell
+            slot: regionBody
+        }
+        source {
+            formRegion: @schedule-grid-cell
+            column: TIMESLOT_ID
+            dataType: number
+        }
+        default {
+            type: item
+            item: P5513_TIMESLOT_ID_1
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_TIMESLOT_ID_1 (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @callparms
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P5513_TITLE (
+        type: displayOnly
+        label {
+            label: Title
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 100
+            region: @schedule-grid-cell
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add to Schedule
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P5513_ID is null
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Remove from schedule
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--simple
+                t-Button--iconLeft
+            ]
+            icon: fa-eraser
+        }
+        behavior {
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
+            style: danger
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P5513_ID is not null
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: expression
+            language: sql
+            sqlExpression: :P5513_ID is not null
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction focus-session (
+        name: Focus Session
+        execution {
+            sequence: 40
+        }
+        when {
+            event: ready
+        }
+
+        action native-set-focus (
+            action: setFocus
+            affectedElements {
+                selectionType: items
+                items: P5513_SESSION_ID
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction on-change (
+        name: On change
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P5513_SESSION_NUM
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select id, event_track_id, title, presenter
+                    from ks_sessions
+                    where event_id = :P5513_EVENT_ID
+                    and session_num = :P5513_SESSION_NUM
+                    ```
+                itemsToSubmit: P5513_SESSION_NUM
+            }
+            affectedElements {
+                selectionType: items
+                items: [
+                    P5513_SESSION_ID
+                    P5513_EVENT_TRACK_ID
+                    P5513_TITLE
+                    P5513_PRESENTER
+                ]
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction on-change-session (
+        name: On Change Session
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P5513_SESSION_ID
+        }
+
+        action set-fields-for-chosen-session (
+            name: Set fields for chosen session
+            action: setValue
+            settings {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select title, presenter, event_track_id
+                    from ks_sessions
+                    where id = :P5513_SESSION_ID
+                    ```
+                itemsToSubmit: P5513_SESSION_ID
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: [
+                    P5513_TITLE
+                    P5513_PRESENTER
+                    P5513_EVENT_TRACK_ID
+                ]
+            }
+            execution {
+                sequence: 30
+            }
+            clientSideCondition {
+                type: itemIsNotNull
+                item: P5513_SESSION_ID
+            }
+        )
+
+        action set-fields-for-cleared-session (
+            name: Set fields for cleared session
+            action: setValue
+            settings {
+                type: plsqlExpression
+                plsqlExpression: NULL
+                escapeSpecialChars: false
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: [
+                    P5513_TITLE
+                    P5513_PRESENTER
+                ]
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: itemIsNull
+                item: P5513_SESSION_ID
+            }
+        )
+
+    )
+
+    dynamicAction on-change-track (
+        name: On Change Track
+        execution {
+            sequence: 50
+        }
+        when {
+            selectionType: items
+            items: P5513_EVENT_TRACK_ID
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlExpression
+                plsqlExpression: NULL
+                escapeSpecialChars: false
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: [
+                    P5513_TITLE
+                    P5513_PRESENTER
+                    P5513_SESSION_ID
+                ]
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: itemIsNotNull
+                item: P5513_SESSION_ID
+            }
+        )
+
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 11042665583068112959
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process initialize-form-schedule-grid-cell (
+        name: Initialize form Schedule Grid Cell
+        type: formInitialization
+        formRegion: @schedule-grid-cell
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 11042658662334112954
+        }
+    )
+
+    process process-form-schedule-grid-cell (
+        name: Process form Schedule Grid Cell
+        type: formAutoRowProcessing
+        formRegion: @schedule-grid-cell
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 11042659176729112955
+        }
+    )
+
+)
+

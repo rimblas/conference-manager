@@ -1,0 +1,299 @@
+page 9999 (
+    name: Login Page
+    alias: LOGIN_DESKTOP
+    title: Kscope Voting - Sign In
+    appearance {
+        pageTemplate: @login
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+        warnOnUnsavedChanges: false
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region a-application-title (
+        name: &A_APPLICATION_TITLE.
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @login
+            templateOptions: #DEFAULT#
+            icon: app-logo
+        }
+        advanced {
+            htmlDomId: voting-app
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region translations (
+        name: Translations
+        type: plSqlDynamicContent
+        source {
+            plsqlCode: sys.htp.p( wwv_flow_lang.get_language_selector_list );
+        }
+        layout {
+            sequence: 20
+            parentRegion: @a-application-title
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P9999_PASSWORD (
+        type: password
+        label {
+            label: password
+            alignment: right
+        }
+        layout {
+            sequence: 20
+            region: @a-application-title
+            slot: contentBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+            icon: fa-key
+            width: 40
+            valuePlaceholder: password
+        }
+        validation {
+            maxLength: 100
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P9999_USERNAME (
+        type: textField
+        label {
+            label: username
+            alignment: right
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 10
+            region: @a-application-title
+            slot: contentBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+            icon: fa-user
+            width: 40
+            valuePlaceholder: username
+        }
+        validation {
+            maxLength: 100
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button forgot-password (
+        buttonName: FORGOT_PASSWORD
+        label: Forgot password?
+        layout {
+            sequence: 40
+            region: @a-application-title
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button login (
+        buttonName: LOGIN
+        label: Sign In
+        layout {
+            sequence: 30
+            region: @a-application-title
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process clear-page-s-cache (
+        name: Clear Page(s) Cache
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 28502325709511431921
+        }
+    )
+
+    process forgot-password (
+        name: Forgot Password
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  l_voting_app_id ks_parameters.value%type;  
+                  user_not_found exception;
+                  pragma exception_init (user_not_found, -20001);
+                begin
+                  l_voting_app_id  := ks_util.get_param ('VOTING_APP_ID');
+                
+                  ks_sec.request_reset_password (
+                    p_username => :P9999_USERNAME
+                   ,p_app_id => l_voting_app_id
+                  );
+                exception
+                  when user_not_found then
+                    null;
+                end;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: If you entered a valid user you should expect an email within a few minutes.
+        }
+        advanced {
+            executionMappingIdentifier: 566959440396037649
+        }
+        serverSideCondition {
+            whenButtonPressed: @forgot-password
+        }
+    )
+
+    process get-username-cookie (
+        name: Get Username Cookie
+        type: executeCode
+        source {
+            plsqlCode: :P9999_USERNAME := apex_authentication.get_login_username_cookie;
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 28502325303900431920
+        }
+    )
+
+    process login (
+        name: Login
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                apex_authentication.login(
+                    p_username => :P9999_USERNAME,
+                    p_password => :P9999_PASSWORD );
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 28502324528647431919
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: LOGIN,P9999_PASSWORD
+        }
+    )
+
+    process set-username-cookie (
+        name: Set Username Cookie
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                apex_authentication.send_login_username_cookie (
+                    p_username => lower(:P9999_USERNAME) 
+                  , p_consent => true
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 28502324949547431920
+        }
+    )
+
+    branch (
+        name: Force Password Reset
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        behavior {
+            target: {
+                page: 102
+                items: {
+                    P102_USERNAME: &P9999_USERNAME.
+                }
+                clearCache: 102
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin
+                
+                  if :REQUEST in ('LOGIN','P9999_PASSWORD') 
+                         and :P9999_USERNAME is not null 
+                         and :P9999_PASSWORD is not null then
+                    if ks_sec.is_password_expired (:P9999_USERNAME) then
+                         
+                      return ks_sec.password_match (
+                         p_username => :P9999_USERNAME
+                        ,p_password => :P9999_PASSWORD
+                      );
+                
+                    end if;
+                  end if;
+                
+                  return false;
+                
+                end;
+                ```
+        }
+    )
+
+)
+

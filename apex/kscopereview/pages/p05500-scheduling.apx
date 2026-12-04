@@ -1,0 +1,1471 @@
+page 5500 (
+    name: Scheduling
+    alias: SCHEDULING
+    title: Scheduling
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region grids (
+        name: Grids
+        title: Grid Definitions
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_GRIDS
+            whereClause: event_id = :P5500_EVENT_ID
+            orderByClause: display_seq
+            pageItemsToSubmit: P5500_EVENT_ID
+        }
+        layout {
+            sequence: 30
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: tabGrids
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 107853774559366721447
+        }
+
+        savedReport 1092261112 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @SCHED_BUILD_LINK
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @VISIBLE
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @EVENT_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @DISPLAY_SEQ
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @NAME
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @DEF_LINK
+                layout {
+                    sequence: 5
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column DEF_LINK (
+            type: link
+            heading {
+                heading: Rooms and timeslots
+            }
+            layout {
+                sequence: 90
+            }
+            link {
+                target: {
+                    page: 5501
+                    items: {
+                        P5501_EVENT_ID: &EVENT_ID.
+                        P5501_GRID_ID: &ID.
+                    }
+                }
+                linkText: &DEF_LINK.
+            }
+            source {
+                type: sqlExpression
+                sqlExpression: 'Definition'
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+            enableUsersTo {
+                hide: false
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: numberField
+            heading {
+                heading: Display Seq
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: DISPLAY_SEQ
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            settings {
+                valueProtected: false
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5500_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ID
+                dataType: number
+                queryOnly: true
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column NAME (
+            type: textField
+            heading {
+                heading: Name
+            }
+            layout {
+                sequence: 70
+            }
+            validation {
+                valueRequired: true
+                maxLength: 100
+            }
+            source {
+                databaseColumn: NAME
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column SCHED_BUILD_LINK (
+            type: link
+            heading {
+                heading: Schedule Builder
+            }
+            layout {
+                sequence: 100
+            }
+            link {
+                target: {
+                    page: 5510
+                    items: {
+                        P5510_EVENT_ID: &EVENT_ID.
+                        P5510_GRID_ID: &ID.
+                        P5510_GRID_NAME: &NAME.
+                    }
+                }
+                linkText: &SCHED_BUILD_LINK.
+            }
+            source {
+                type: sqlExpression
+                sqlExpression: 'Schedule builder'
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column VISIBLE (
+            type: checkbox
+            heading {
+                heading: Visible
+                alignment: center
+            }
+            settings {
+                useDefaults: false
+                checkedValue: Y
+                uncheckedValue: N
+            }
+            layout {
+                sequence: 60
+                columnAlignment: center
+            }
+            source {
+                databaseColumn: VISIBLE
+                dataType: varchar2
+            }
+            default {
+                type: static
+                staticValue: Y
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Grid Definitions
+        }
+    )
+
+    region links (
+        name: Links
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_LINKS
+            whereClause: event_id = :P5500_EVENT_ID
+            orderByClause: display_seq
+            pageItemsToSubmit: P5500_EVENT_ID
+        }
+        layout {
+            sequence: 40
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 17819020450747487632
+        }
+
+        savedReport 262753486 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @EVENT_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @DISPLAY_SEQ
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @LABEL
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @URL
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @GRID_ID
+                layout {
+                    sequence: 6
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: numberField
+            heading {
+                heading: Display Seq
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: DISPLAY_SEQ
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            settings {
+                valueProtected: false
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5500_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column GRID_ID (
+            type: selectList
+            heading {
+                heading: Grid
+            }
+            lov {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select g.name as d, g.id as r
+                    from ks_sched_grids g
+                    where g.event_id = :P5500_EVENT_ID
+                    order by g.display_seq
+                    ```
+                displayExtraValues: false
+                nullDisplayValue: "{Select for display on all grids}"
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                databaseColumn: GRID_ID
+                dataType: number
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        column ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ID
+                dataType: number
+                queryOnly: true
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column LABEL (
+            type: textField
+            heading {
+                heading: Label
+            }
+            layout {
+                sequence: 60
+            }
+            validation {
+                valueRequired: true
+                maxLength: 100
+            }
+            source {
+                databaseColumn: LABEL
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column URL (
+            type: textarea
+            heading {
+                heading: URL
+            }
+            layout {
+                sequence: 70
+            }
+            validation {
+                valueRequired: true
+                maxLength: 512
+            }
+            source {
+                databaseColumn: URL
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: none
+            }
+            enableUsersTo {
+                sort: false
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region rooms (
+        name: Rooms
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_ROOMS
+            whereClause: event_id = :P5500_EVENT_ID
+            orderByClause: display_seq
+            pageItemsToSubmit: P5500_EVENT_ID
+        }
+        layout {
+            sequence: 10
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: tabRooms
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 105849648654894802617
+        }
+
+        savedReport 1058606627 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @EVENT_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @DISPLAY_SEQ
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @NAME
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @SETUP
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @KAPACITY
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: numberField
+            heading {
+                heading: Display Seq
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: DISPLAY_SEQ
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            settings {
+                valueProtected: false
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5500_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ID
+                dataType: number
+                queryOnly: true
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column KAPACITY (
+            type: numberField
+            heading {
+                heading: Kapacity
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                databaseColumn: KAPACITY
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column NAME (
+            type: textField
+            heading {
+                heading: Name
+            }
+            layout {
+                sequence: 60
+            }
+            validation {
+                valueRequired: true
+                maxLength: 100
+            }
+            source {
+                databaseColumn: NAME
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column SETUP (
+            type: selectList
+            heading {
+                heading: Setup
+            }
+            lov {
+                type: staticValues
+                staticValues: STATIC2:Theater;TH,Classroom;CL,Rounds;RO,Crescent Rounds;CR,Special;SP
+                displayExtraValues: false
+            }
+            layout {
+                sequence: 70
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: SETUP
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+    )
+
+    region tabs (
+        name: Tabs
+        type: regionDisplaySelector
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @tabs-container
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                t-TabsRegion-mod--simple
+                t-TabsRegion-mod--large
+            ]
+        }
+        advanced {
+            htmlDomId: tabsContainer
+        }
+        settings {
+            includeShowAll: false
+        }
+    )
+
+    region timeslots (
+        name: Timeslots
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_TIMESLOTS_V
+            whereClause: event_id = :P5500_EVENT_ID
+            orderByClause: display_seq
+            pageItemsToSubmit: P5500_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: tabTimeslots
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 107853772048402721422
+        }
+
+        savedReport 1084693611 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @ID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @EVENT_ID
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @DISPLAY_SEQ
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @NAME
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @START_AT_TZR
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @START_AT_DATE
+                layout {
+                    sequence: 6
+                }
+            )
+
+            displayColumn (
+                column: @MINUTES
+                layout {
+                    sequence: 7
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+            displayColumn (
+                column: @END_AT_DATE
+                layout {
+                    sequence: 8
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: numberField
+            heading {
+                heading: Display Seq
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: DISPLAY_SEQ
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column END_AT_DATE (
+            type: displayOnly
+            heading {
+                heading: End At Date
+            }
+            layout {
+                sequence: 100
+            }
+            appearance {
+                formatMask: DD-Mon-RR HH:MI:SS AM
+            }
+            source {
+                type: sqlExpression
+                sqlExpression: start_at_date + numtodsinterval(minutes,'minute')
+                dataType: date
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            settings {
+                valueProtected: false
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5500_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column ID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: ID
+                dataType: number
+                primaryKey: true
+            }
+            default {
+                type: sequence
+                sequence: ks_sched_timeslots_seq
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column MINUTES (
+            type: numberField
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: MINUTES
+                dataType: number
+            }
+            columnFilter {
+                lovType: none
+            }
+        )
+
+        column NAME (
+            type: textField
+            heading {
+                heading: Name
+            }
+            layout {
+                sequence: 60
+            }
+            validation {
+                valueRequired: true
+                maxLength: 100
+            }
+            source {
+                databaseColumn: NAME
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+        )
+
+        column START_AT_DATE (
+            type: datePicker
+            heading {
+                heading: Start At Date
+            }
+            settings {
+                showTime: true
+            }
+            layout {
+                sequence: 80
+            }
+            appearance {
+                formatMask: DD-Mon-RR HH:MI:SS AM
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: START_AT_DATE
+                dataType: date
+            }
+        )
+
+        column START_AT_TZR (
+            type: popupLov
+            heading {
+                heading: Start At Tzr
+            }
+            settings {
+                fetchOnSearch: true
+            }
+            lov {
+                type: sqlQuery
+                sqlQuery: select distinct tzname d, upper(tzname) r FROM V$TIMEZONE_NAMES
+                displayExtraValues: false
+            }
+            layout {
+                sequence: 70
+            }
+            validation {
+                valueRequired: true
+                maxLength: 32
+            }
+            source {
+                databaseColumn: START_AT_TZR
+                dataType: varchar2
+            }
+            default {
+                type: static
+                staticValue: America/Chicago
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+    )
+
+    pageItem P5500_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5500_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @links
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @rooms
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-3 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @timeslots
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-4 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @grids
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-end-date (
+        name: Set End Date
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            selectionType: columns
+            interactiveGrid: @timeslots
+            columns: [
+                START_AT_DATE
+                MINUTES
+            ]
+        }
+        serverSideCondition {
+            type: never
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: columns
+                columns: END_AT_DATE
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+            serverSideCondition {
+                type: never
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: plsqlExpression
+                plsqlExpression: to_char(to_date(:START_AT_DATE, 'DD-Mon-RR HH:MI:SS AM') + numtodsinterval(:MINUTES, 'minute'), 'DD-Mon-RR HH:MI:SS AM')
+                itemsToSubmit: [
+                    START_AT_DATE
+                    MINUTES
+                ]
+            }
+            affectedElements {
+                selectionType: columns
+                columns: END_AT_DATE
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process grids-save-interactive-grid-data (
+        name: Grids - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @grids
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 109225297507156864204
+        }
+    )
+
+    process links-save-interactive-grid-data (
+        name: Links - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @links
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 17819021658372487644
+        }
+    )
+
+    process rooms-save-interactive-grid-data (
+        name: Rooms - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @rooms
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 105849649518552802626
+        }
+    )
+
+    process timeslots-save-interactive-grid-data (
+        name: Timeslots - Save Interactive Grid Data
+        type: executeCode
+        editableRegion: @timeslots
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                begin
+                    case :APEX$ROW_STATUS
+                        when 'C' then
+                           insert into ks_sched_timeslots (
+                              event_id, display_seq, name, start_at, minutes
+                           ) values (
+                              :event_id, :display_seq, :name, from_tz(cast(:start_at_date as timestamp), :start_at_tzr), :minutes
+                           )
+                           returning id into :id;
+                        when 'U' then
+                           update ks_sched_timeslots
+                           set event_id = :event_id
+                             , display_seq = :display_seq
+                             , name = :name
+                             , start_at = from_tz(cast(:start_at_date as timestamp), :start_at_tzr)
+                             , minutes = :minutes
+                           where id = :id;
+                        when 'D' then
+                           delete ks_sched_timeslots
+                           where id = :id;
+                    end case;
+                end;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 107853773028566721432
+        }
+    )
+
+)
+

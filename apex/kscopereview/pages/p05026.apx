@@ -1,0 +1,1466 @@
+page 5026 (
+    name: Admin: Maintain Event Tracks
+    title: Maintain Event Tracks
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    security {
+        authorizationScheme: @event-admin
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region audit (
+        name: Audit
+        type: staticContent
+        layout {
+            sequence: 40
+            slot: contentBody
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5026_ID
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region event-track (
+        name: Event Track
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region users-with-access (
+        name: Users with Access
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select uetr.id,
+                       u.full_name,
+                       u.email,
+                       --u.username,
+                       --et.name as track_name,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.selection_role_code,'-')),' ') as selection_role
+                from ks_user_event_track_roles uetr
+                    join ks_users_v u on (uetr.username = u.username)
+                    join ks_event_tracks et on (uetr.event_track_id = et.id)
+                where uetr.event_track_id = :P5026_ID
+                 and uetr.selection_role_code is not null
+                
+                ```
+            pageItemsToSubmit: P5026_ID
+        }
+        layout {
+            sequence: 30
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5026_ID
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        messages {
+            whenNoDataFound: There are no users with access yet.
+        }
+
+        column EMAIL (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Email
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <a href="mailto:#EMAIL#">#EMAIL#</a>
+            }
+        )
+
+        column FULL_NAME (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Name
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+            sorting {
+                defaultSequence: 2
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: link
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    page: 5115
+                    items: {
+                        P5115_ID: #ID#
+                    }
+                    clearCache: 5115
+                    action: resetPagination
+                }
+                linkText: &EDIT_BUTTON.
+            }
+        )
+
+        column SELECTION_ROLE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Role
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: center
+            }
+            sorting {
+                defaultSequence: 1
+            }
+        )
+
+    )
+
+    region vote-help-text (
+        name: Vote Help Text
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-useLocalStorage
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P5026_ACTIVE_IND (
+        type: plugin/simpleCheckbox
+        label {
+            label: Active?
+            alignment: left
+        }
+        settings {
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 180
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ACTIVE_IND
+            used: always
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Indicates if the record is active or inactive.
+        }
+    )
+
+    pageItem P5026_ALIAS (
+        type: textField
+        label {
+            label: Alias
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 60
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 32
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ALIAS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_BLIND_VOTE_BEGIN_DATE (
+        type: datePickerJquery
+        label {
+            label: Public Voting
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 120
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            column: 1
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5026_BLIND_VOTE_BEGIN_DATE','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_BEGIN_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Date for when public voting begins. If this field is empty, public voting will default to this track's event's public voting date.
+        }
+    )
+
+    pageItem P5026_BLIND_VOTE_END_DATE (
+        type: datePickerJquery
+        label {
+            label: to
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 130
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5026_BLIND_VOTE_END_DATE','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_END_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Date for when public voting end. If this field is empty, public voting will default to this track's event's public voting date.
+        }
+    )
+
+    pageItem P5026_BLIND_VOTE_HELP (
+        type: textarea
+        label {
+            label: Blind Voter Help Text
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @vote-help-text
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            width: 30
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_HELP
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: This text is displayed to public voters once before voting on this track. If left empty, the public voter will see the default public voter text for the application instead.
+        }
+    )
+
+    pageItem P5026_COMMITTEE_VOTE_BEGIN_DAT (
+        type: datePickerJquery
+        label {
+            label: Committee Voting
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 100
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            column: 1
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5026_COMMITTEE_VOTE_BEGIN_DAT','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMMITTEE_VOTE_BEGIN_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Date for when committee voting begins. If this field is empty, committee voting will default to this track's event's committee voting date.
+        }
+    )
+
+    pageItem P5026_COMMITTEE_VOTE_END_DAT (
+        type: datePickerJquery
+        label {
+            label: to
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 110
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5026_COMMITTEE_VOTE_END_DAT','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMMITTEE_VOTE_END_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Date for when committee voting ends. If this field is empty, committee voting will default to this track's event's committee voting date.
+        }
+    )
+
+    pageItem P5026_COMMITTEE_VOTE_HELP (
+        type: textarea
+        label {
+            label: Committee Voter Help Text
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @vote-help-text
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            width: 30
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMMITTEE_VOTE_HELP
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: This text is displayed to committee voters once before voting on this track. If left empty, the committee voter will see the default committee voter text for the application instead.
+        }
+    )
+
+    pageItem P5026_CREATED_BY (
+        type: displayOnly
+        label {
+            label: Created By
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CREATED_BY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_CREATED_ON (
+        type: displayOnly
+        label {
+            label: Created On
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            formatMask: &DATETIME_FORMAT_MASK.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CREATED_ON
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_DISPLAY_SEQ (
+        type: numberField
+        label {
+            label: Display Seq
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 40
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: DISPLAY_SEQ
+            used: always
+        }
+        default {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                  i number;
+                begin
+                  select nvl(max(display_seq), 0) + 10
+                    into i
+                  from ks_event_tracks;
+                
+                  return i;
+                end;
+                ```
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select nvl(alias,name) d, id r
+                from ks_events
+                ```
+        }
+        layout {
+            sequence: 20
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_ID
+            used: always
+        }
+        readOnly {
+            type: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @event-track
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_MAX_30_SESSIONS (
+        type: numberField
+        label {
+            label: Max 30-mins
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 150
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_30_SESSIONS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P5026_MAX_50_SESSIONS (
+        type: numberField
+        label {
+            label: Max 50-mins
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 170
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_50_SESSIONS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P5026_MAX_60_SESSIONS (
+        type: numberField
+        label {
+            label: Max 60-mins
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 190
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_60_SESSIONS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P5026_MAX_COMPS (
+        type: numberField
+        label {
+            label: Max Comps/Speakers
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 160
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_COMPS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of event comps/speakers this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P5026_MAX_SESSIONS (
+        type: numberField
+        label {
+            label: Max Sessions
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 140
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 5
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_SESSIONS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P5026_NAME (
+        type: textField
+        label {
+            label: Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 50
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 40
+        }
+        validation {
+            valueRequired: true
+            maxLength: 100
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_SESSIONS (
+        type: displayOnly
+        label {
+            label: Sessions Loaded
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select count(*)
+                  from ks_sessions 
+                 where event_track_id = to_number(:P5026_ID)
+                ```
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5026_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Sessions loaded into this track
+        }
+    )
+
+    pageItem P5026_UPDATED_BY (
+        type: displayOnly
+        label {
+            label: Updated By
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: UPDATED_BY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5026_UPDATED_ON (
+        type: displayOnly
+        label {
+            label: Updated On
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATETIME_FORMAT_MASK.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: UPDATED_ON
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Back
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5025
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add Track
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5026_ID
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5026_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5026_ID
+        }
+    )
+
+    dynamicAction refresh-on-dialog-close (
+        name: Refresh On Dialog Close
+        execution {
+            sequence: 30
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @users-with-access
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @users-with-access
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction when-begin-date-changes-set-end-date-blind-vote (
+        name: When Begin Date Changes Set End Date (Blind Vote)
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5026_BLIND_VOTE_BEGIN_DATE
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var d = $v(this.triggeringElement);
+                    $(this.affectedElements).datepicker("option","minDate", d )
+                    .next('button').addClass('a-Button a-Button--calendar');
+                    ```
+            }
+            affectedElements {
+                selectionType: items
+                items: P5026_BLIND_VOTE_END_DATE
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction when-begin-date-changes-set-end-date-committee-vote (
+        name: When Begin Date Changes Set End Date (Committee Vote)
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P5026_COMMITTEE_VOTE_BEGIN_DAT
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var d = $v(this.triggeringElement);
+                    $(this.affectedElements).datepicker("option","minDate", d )
+                    .next('button').addClass('a-Button a-Button--calendar');
+                    ```
+            }
+            affectedElements {
+                selectionType: items
+                items: P5026_COMMITTEE_VOTE_END_DAT
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation end-date-requires-begin-date (
+        name: End Date Requires Begin Date
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                begin
+                    if    :P5026_BLIND_VOTE_BEGIN_DATE is null 
+                      and :P5026_BLIND_VOTE_END_DATE is not null
+                    then
+                        return false;
+                    end if;
+                
+                    if    :P5026_COMMITTEE_VOTE_BEGIN_DAT is null 
+                      and :P5026_COMMITTEE_VOTE_END_DAT is not null
+                    then
+                        return false;
+                    end if;
+                    
+                    return true;
+                
+                end;
+                ```
+        }
+        error {
+            errorMessage: Cannot Specify an end date without a begin date
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE, SAVE
+        }
+    )
+
+    validation end-dates-before-dates (
+        name: End Dates >= Before Dates
+        execution {
+            sequence: 30
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    retval boolean := true;
+                    l_blind_vote_end_date date;
+                    l_committee_vote_end_date date;
+                begin
+                    select blind_vote_end_date
+                      into l_blind_vote_end_date
+                      from ks_events
+                     where id = :P5026_EVENT_ID;
+                
+                    select committee_vote_end_date
+                      into l_committee_vote_end_date
+                      from ks_events
+                     where id = :P5026_EVENT_ID;
+                
+                    --Check if blind begin date comes AFTER this track's blind end date (if that's null, then check it against this event's blind end date)
+                    if    :P5026_BLIND_VOTE_BEGIN_DATE is not null
+                      and nvl(:P5026_BLIND_VOTE_END_DATE, l_blind_vote_end_date)  is not null 
+                      and nvl(to_date(:P5026_BLIND_VOTE_END_DATE, :DATE_FORMAT_MASK), l_blind_vote_end_date) < to_date(:P5026_BLIND_VOTE_BEGIN_DATE, :DATE_FORMAT_MASK)
+                    then
+                        retval := false;
+                    end if;
+                
+                
+                    --Do the same for committee begin date
+                    if    :P5026_COMMITTEE_VOTE_BEGIN_DAT is not null
+                      and nvl(:P5026_COMMITTEE_VOTE_END_DAT, l_committee_vote_end_date) is not null
+                      and nvl(to_date(:P5026_COMMITTEE_VOTE_END_DAT, :DATE_FORMAT_MASK), l_committee_vote_end_date) < to_date(:P5026_COMMITTEE_VOTE_BEGIN_DAT, :DATE_FORMAT_MASK)
+                    then
+                        retval := false;
+                    end if;
+                
+                
+                    return retval;
+                
+                end;
+                ```
+        }
+        error {
+            errorMessage: Begin Dates must occur before End Dates (if no end date is specified, it default's to this event's voting end date.)
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE, SAVE
+        }
+    )
+
+    validation sessions-present (
+        name: Sessions Present
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                from ks_sessions
+                where event_track_id = to_number(:P5026_ID)
+                ```
+        }
+        error {
+            errorMessage: This event has sessions already. If you really want to delete <button class="t-Button t-Button--danger" onclick="apex.submit('DELETE_FORCE');" type="button"><span class="t-Button-label">Delete Sessions & Votes</span></button>
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process delete-session-votes (
+        name: Delete Session & Votes
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete 
+                 from ks_session_votes 
+                where session_id in (select id from ks_sessions where event_track_id = to_number(:P5026_ID));
+                delete from ks_sessions where event_track_id = to_number(:P5026_ID);
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        error {
+            errorMessage: Sessions & Votes Deleted. You may now delete the track.
+        }
+        advanced {
+            executionMappingIdentifier: 223631814739269869725
+        }
+        serverSideCondition {
+            type: request=Value
+            value: DELETE_FORCE
+        }
+    )
+
+    process delete-track-user-roles (
+        name: Delete Track User Roles
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete from ks_user_event_track_roles
+                where event_track_id = to_number(:P5026_ID);
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 47328971325576031426
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process fetch-row-from-ks-event-tracks (
+        name: Fetch Row from KS_EVENT_TRACKS
+        type: autoRowFetch
+        source {
+            tableName: KS_EVENT_TRACKS
+            pkColumn: ID
+            pkItem: P5026_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 223629697713292315595
+        }
+    )
+
+    process process-row-of-ks-event-tracks (
+        name: Process Row of KS_EVENT_TRACKS
+        type: autoRowProcessing
+        target {
+            tableName: KS_EVENT_TRACKS
+            pkColumn: ID
+            pkItem: P5026_ID
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 223629698076721315596
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 223629698491377315596
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    branch (
+        name: Return to page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 5025
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

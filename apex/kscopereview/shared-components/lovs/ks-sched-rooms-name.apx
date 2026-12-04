@@ -1,0 +1,12 @@
+lov ks-sched-rooms-name (
+    name: KS_SCHED_ROOMS.NAME
+    source {
+        tableName: KS_SCHED_ROOMS
+    }
+    columnMapping {
+        return: ID
+        display: NAME
+        defaultSort: NAME
+    }
+)
+

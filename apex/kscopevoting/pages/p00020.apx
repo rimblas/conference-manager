@@ -1,0 +1,1911 @@
+page 20 (
+    name: Abstract Review
+    title: Abstract Review
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            var shakeTimer;
+            
+            function warnOnClose(event, ui){
+              var apexiFrame = $("iframe").get(0).contentWindow.apex;
+              var hasChange = apexiFrame.page.isChanged() && apexiFrame.item("pRequest").getValue()!=="P30_VOTE";
+            
+                if (hasChange) {
+                // var lMessage = apex.lang.getMessage( "APEX.WARN_ON_UNSAVED_CHANGES" );
+                var lMessage = "There are unsaved changes. Do you want to continue?";
+                var ok = confirm(lMessage);
+                if ( !ok ) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }
+              }
+              return hasChange;
+            }
+             
+            ```
+    }
+    css {
+        inline:
+            ```css
+            .skippedY:before {
+            content: "\f056";
+            color: #9dd4e7;
+            }
+            
+            td[headers~="PRESENTER"] {white-space: nowrap;}
+            
+            td[headers~="VOTE"] {width: 85px;}
+            td[headers~="BAR"] {width: 80px;}
+            
+            button.t-Button.reportSelection.is-selected {
+                background-color: #dedede;
+                color: #383838;
+                box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset, 0 2px 2px rgba(0,0,0,.1) inset;
+            }
+            
+            #voteStatsRegion .t-Report-wrap {
+                margin: 0 auto;
+                width: 250px;
+                float: none;
+            }
+            
+            #voteStatsRegion .t-Report-colHead {
+              padding: 3px 7px;
+            }
+            #voteStatsRegion .t-Report-cell {
+              padding: 1px 5px;
+            }
+            #voteStatsRegion .a-Report-percentChart {
+                height: 10px;
+            }
+            #voteStatsRegion .a-Report-percentChart-fill {
+              height: 10px;
+              border-top-right-radius: 4px;
+              border-bottom-right-radius: 4px;
+            }
+            #voteStatsRegion t-Region-headerItems--title {padding: 0;}
+            
+            #P20_COUNT_OF_TOTAL_CONTAINER .pie {
+              top: -3px;
+              left: 3px;
+            }
+            
+            #P20_COUNT_OF_TOTAL_CONTAINER .t-Form-labelContainer.col-null,
+            #P20_COUNT_OF_TOTAL_CONTAINER .t-Form-inputContainer.col-null {
+              width: auto;
+            }
+            
+            
+            ```
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText:
+            ```html
+            Here you can see all the sessions submitted to track. Use the buttons to filter the sessions as needed.<br>
+            As you open each session, you'll have a chance to enter an optional comment and register your vote.<br> Selecting a vote value will automatically advance to the next session and save your comment.
+            ```
+    }
+
+    region instructions (
+        name: Instructions
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                for v in (
+                  select decode(r.voting_role_code, 'BLIND', et.blind_vote_date_desc, et.committee_vote_date_desc) vote_info
+                       , decode(:G_VOTER_TYPE
+                                , 'BLIND',     nvl(et.blind_vote_help,     ks_util.get_param('DEFAULT_BLIND_VOTING_HELP'))
+                                , 'COMMITTEE', nvl(et.committee_vote_help, ks_util.get_param('DEFAULT_COMMITTEE_VOTING_HELP'))
+                               ) vote_help
+                    from ks_events_tracks_v et
+                       , ks_user_event_track_roles r
+                    where et.event_track_id = r.event_track_id
+                      and et.event_active_ind = 'Y'
+                      and et.track_active_ind = 'Y'
+                      and r.username = :APP_USER
+                      and et.event_track_id = :G_EVENT_TRACK_ID
+                )
+                loop
+                --  sys.htp.htitle(ctitle => 'Voting ' || v.vote_info, nsize => 4);
+                  sys.htp.prn(v.vote_help);
+                end loop;
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region no-grid-placeholder (
+        name: No Grid Placeholder
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @voting-stats
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region privacy-information-notice (
+        name: Privacy Information Notice
+        type: plSqlDynamicContent
+        source {
+            plsqlCode: htp.p(ks_util.get_param('VOTING_PRIVACY_NOTICE'));
+        }
+        layout {
+            sequence: 5
+            slot: contentBody
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--wizard
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VOTER_APP_PRIVACY_ACCEPTED
+        }
+    )
+
+    region session-inbox (
+        name: Session Inbox
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with all_session as (
+                select s.id 
+                    , ks_session_api.html_whitelist_tokenize(substr(s.session_summary,1,3700), s.id, case when exists (select e.blind_vote_flag from ks_events_tracks_v e where e.event_track_id = :G_EVENT_TRACK_ID and e.blind_vote_flag = 'Y') then 'Y' else 'N' end, 'N') session_summary_protected
+                    , ks_session_api.html_whitelist_tokenize(substr(s.session_abstract,1,3700), s.id, case when exists (select e.blind_vote_flag from ks_events_tracks_v e where e.event_track_id = :G_EVENT_TRACK_ID and e.blind_vote_flag = 'Y') then 'Y' else 'N' end, 'N') session_abstract_protected
+                from ks_sessions_v s
+                )
+                select s.id
+                     , s.session_num
+                     , decode(:G_VOTER_TYPE, 'COMMITTEE', s.title, ks_session_api.html_whitelist_tokenize(s.title, s.id, case when exists (select e.blind_vote_flag from ks_events_tracks_v e where e.event_track_id = :G_EVENT_TRACK_ID and e.blind_vote_flag = 'Y') then 'Y' else 'N' end, 'N')) title
+                     , s.presenter
+                     , s.company
+                     , s.co_presenter
+                     , s.co_presenter_company
+                     , decode(s.co_presenter, null, '', 'Y') co_presenter_flag
+                     , alls.session_summary_protected session_summary
+                     , alls.session_abstract_protected session_abstract
+                     , substr(alls.session_summary_protected,1000) session_summary_icon
+                     , substr(alls.session_abstract_protected,1000) session_abstract_icon
+                     , s.session_type
+                     , s.session_length
+                     , s.sub_category
+                     , s.tags
+                     , s.target_audience
+                     , s.video_link
+                     , s.first_video_link
+                     , decode(s.first_video_link, null, '', 'fa-file-video-o') video_icon
+                     , s.submission_date
+                     , v.comments
+                     , v.vote
+                     , v.id vote_id
+                     , v.decline_vote_flag
+                  from ks_sessions_v s
+                     , all_session alls
+                     , ks_session_votes v
+                 where s.id = alls.id
+                   and s.event_track_id = :G_EVENT_TRACK_ID
+                   and s.id = v.session_id (+)
+                   and v.username (+) = :APP_USER
+                
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: contentBody
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: [
+                #DEFAULT#
+                js-showMaximizeButton
+            ]
+        }
+        advanced {
+            htmlDomId: SESSION_INBOX
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: There are no sessions available for this track
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            pivot: false
+            flashback: false
+            subscription: false
+        }
+        download {
+            sendAsEmail: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 192281467755719046
+        }
+
+        column COMMENTS (
+            type: plainText
+            heading {
+                heading: Comments
+                alignment: center
+            }
+            layout {
+                sequence: 230
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+            serverSideCondition {
+                type: item=value
+                item: G_HIDE_PRESENTER_IND
+                value: N
+            }
+            security {
+                authorizationScheme: !@public-voter
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co-presenter
+                alignment: center
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                htmlDomId: PRESENTER
+                endUserAlias: U
+            }
+            serverSideCondition {
+                type: item=value
+                item: G_HIDE_PRESENTER_IND
+                value: N
+            }
+            security {
+                authorizationScheme: !@public-voter
+            }
+        )
+
+        column CO_PRESENTER_COMPANY (
+            type: plainText
+            heading {
+                heading: Co-Presenter company
+                alignment: center
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+            serverSideCondition {
+                type: item=value
+                item: G_HIDE_PRESENTER_IND
+                value: N
+            }
+            security {
+                authorizationScheme: !@public-voter
+            }
+        )
+
+        column CO_PRESENTER_FLAG (
+            type: plainText
+            heading {
+                heading: Co?
+                alignment: center
+            }
+            layout {
+                sequence: 140
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#CO_PRESENTER_FLAG# cfa-1_5x" title="#CO_PRESENTER#, #CO_PRESENTER_COMPANY#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+            serverSideCondition {
+                type: item=value
+                item: G_HIDE_PRESENTER_IND
+                value: N
+            }
+            security {
+                authorizationScheme: !@public-voter
+            }
+        )
+
+        column DECLINE_VOTE_FLAG (
+            type: plainText
+            heading {
+                heading: Decline to Vote?
+                alignment: center
+            }
+            layout {
+                sequence: 220
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#DECLINE_VOTE_FLAG# cfa-1_5x" title="#DECLINE_VOTE_FLAG#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column FIRST_VIDEO_LINK (
+            type: plainText
+            heading {
+                heading: First Video Link
+                alignment: center
+            }
+            layout {
+                sequence: 240
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: ID
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: K
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                htmlDomId: PRESENTER
+                endUserAlias: M
+            }
+            serverSideCondition {
+                type: item=value
+                item: G_HIDE_PRESENTER_IND
+                value: N
+            }
+            security {
+                authorizationScheme: !@public-voter
+            }
+        )
+
+        column SESSION_ABSTRACT (
+            type: plainText
+            heading {
+                heading: Abstract
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+            enableUsersTo {
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_ABSTRACT_ICON (
+            type: plainText
+            heading {
+                heading: Abstract?
+                alignment: center
+            }
+            layout {
+                sequence: 90
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa fa-comment cfa-1_5x" title="#SESSION_ABSTRACT#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AB
+            }
+            enableUsersTo {
+                sort: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_LENGTH (
+            type: plainText
+            heading {
+                heading: Session Length
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session num
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                htmlDomId: SESSION_NUM
+                endUserAlias: P
+            }
+        )
+
+        column SESSION_SUMMARY (
+            type: plainText
+            heading {
+                heading: Summary
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: S
+            }
+            enableUsersTo {
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_SUMMARY_ICON (
+            type: plainText
+            heading {
+                heading: Summary?
+                alignment: center
+            }
+            layout {
+                sequence: 60
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa fa-comment cfa-1_5x" title="#SESSION_SUMMARY#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+            enableUsersTo {
+                sort: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session type
+                alignment: center
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column SUBMISSION_DATE (
+            type: plainText
+            heading {
+                heading: Submission Date
+                alignment: center
+            }
+            layout {
+                sequence: 30
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column SUB_CATEGORY (
+            type: plainText
+            heading {
+                heading: Sub Category
+                alignment: center
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column TAGS (
+            type: plainText
+            heading {
+                heading: Tags
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            type: plainText
+            heading {
+                heading: Target audience
+                alignment: center
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column TITLE (
+            type: link
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            link {
+                target: {
+                    page: 30
+                    items: {
+                        P30_ID: #ID#
+                    }
+                    clearCache: 30
+                    action: resetPagination
+                }
+                linkText: #TITLE#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+            enableUsersTo {
+                hide: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column VIDEO_ICON (
+            type: link
+            heading {
+                heading: Vid
+                alignment: center
+            }
+            layout {
+                sequence: 160
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #FIRST_VIDEO_LINK#
+                }
+                linkText: " <span aria-hidden=\"true\" class=\"fa #VIDEO_ICON#\"></span>"
+                linkAttributes: title="Video" target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+            security {
+                authorizationScheme: !@public-voter
+            }
+        )
+
+        column VIDEO_LINK (
+            type: plainText
+            heading {
+                heading: Video link
+                alignment: center
+            }
+            layout {
+                sequence: 250
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column VOTE (
+            type: plainText
+            heading {
+                heading: My Vote
+                alignment: center
+            }
+            layout {
+                sequence: 200
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: #VOTE#<span class="fa skipped#DECLINE_VOTE_FLAG#"></span>
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column VOTE_ID (
+            type: plainText
+            heading {
+                heading: Vote ID
+                alignment: center
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport ALL (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn COMPANY (
+                sequence: 3
+            )
+
+            displayColumn CO_PRESENTER_FLAG (
+                sequence: 4
+            )
+
+            displayColumn PRESENTER (
+                sequence: 2
+            )
+
+            displayColumn SESSION_ABSTRACT_ICON (
+                sequence: 7
+            )
+
+            displayColumn SESSION_SUMMARY_ICON (
+                sequence: 6
+            )
+
+            displayColumn TITLE (
+                sequence: 1
+            )
+
+            displayColumn VIDEO_ICON (
+                sequence: 5
+            )
+
+            displayColumn VOTE (
+                sequence: 8
+            )
+
+            sort (
+                column: SESSION_NUM
+                sort {
+                    sequence: 1
+                }
+            )
+
+            highlight ir-condition (
+                name: Voted
+                condition {
+                    column: VOTE
+                    operator: isNotNull
+                }
+                colors {
+                    background: #81BB5F
+                    text: #FFF
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+            highlight ir-condition-2 (
+                name: Seen
+                condition {
+                    column: VOTE_ID
+                    operator: isNotNull
+                }
+                colors {
+                    background: #FFEBCD
+                    text: #0000000
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+    )
+
+    region track-p20-track-name-p20-event-name (
+        name: Track: &P20_TRACK_NAME. (&P20_EVENT_NAME.)
+        type: staticContent
+        source {
+            htmlCode: &P20_VOTING_INFO.
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @hero
+            templateOptions: [
+                #DEFAULT#
+                t-HeroRegion--noPadding
+            ]
+            icon: app-icon
+        }
+    )
+
+    region voting-stats (
+        name: Voting Stats
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(vote, null, 'Total', vote) vote, cnt, t.total_sessions
+                , decode(t.total_sessions,0, 0, round(cnt * 100 / t.total_sessions))  percent_complete
+                , apex_util.html_pct_graph_mask(decode(t.total_sessions,0, 0, round(cnt * 100 / t.total_sessions,2))) bar
+                from (
+                    select vote, sum(cnt) cnt
+                    from (
+                    select level vote, 0 cnt from dual connect by level < 6
+                    union all
+                    select v.vote, count(*) cnt
+                      from ks_session_votes v
+                         , ks_sessions s
+                     where s.id = v.session_id
+                       and v.username = :APP_USER
+                       and v.vote is not null
+                       and s.event_track_id = :G_EVENT_TRACK_ID
+                    group by v.vote
+                    )
+                    group by vote
+                    order by vote
+                )
+                , (select count(*) total_sessions from ks_sessions s where s.event_track_id = :G_EVENT_TRACK_ID) t
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: contentBody
+            startNewRow: false
+            column: 10
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                is-expanded
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: voteStatsRegion
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column BAR (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 5
+            }
+            columnFormatting {
+                htmlExpression: <div class="color#VOTE#">#BAR#</div>
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column CNT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Count
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: %
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990
+            }
+        )
+
+        column TOTAL_SESSIONS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 3
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    pageItem P20_COUNT_OF_TOTAL (
+        type: displayOnly
+        label {
+            label: Voted on
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @no-grid-placeholder
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <div class="pie" title="&P20_PERCENT_VOTED. % completed" style="animation-delay: -&P20_PERCENT_VOTED.s;">&P20_PERCENT_VOTED.</div>
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_EVENT_NAME (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @track-p20-track-name-p20-event-name
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_PERCENT_VOTED (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @session-inbox
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_REPORT_TYPE (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @session-inbox
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_TRACK_NAME (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @track-p20-track-name-p20-event-name
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_VOTE_COUNT (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @session-inbox
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_VOTE_TOTAL (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @session-inbox
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_VOTING_INFO (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @track-p20-track-name-p20-event-name
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button ok (
+        buttonName: OK
+        label: Ok
+        layout {
+            sequence: 10
+            region: @privacy-information-notice
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--simple
+            ]
+            icon: fa-check
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        advanced {
+            customAttributes: title="Ok, I agree"
+        }
+    )
+
+    button report-all (
+        buttonName: REPORT_ALL
+        label: All
+        layout {
+            sequence: 10
+            region: @session-inbox
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pillStart
+            ]
+            cssClasses: reportSelection
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20
+                items: {
+                    P20_REPORT_TYPE: REPORT_ALL
+                }
+                clearCache: [
+                    20
+                    RIR
+                ]
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: REPORT_ALL
+        }
+    )
+
+    button report-declined (
+        buttonName: REPORT_DECLINED
+        label: Skipped
+        layout {
+            sequence: 40
+            region: @session-inbox
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pillEnd
+            ]
+            cssClasses: reportSelection
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20
+                items: {
+                    P20_REPORT_TYPE: REPORT_DECLINED
+                    IRNN_DECLINE_VOTE_FLAG:
+                }
+                clearCache: [
+                    20
+                    RIR
+                ]
+                action: resetPagination
+                request: REPORT_DONE
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: REPORT_DECLINED
+        }
+    )
+
+    button report-done (
+        buttonName: REPORT_DONE
+        label: Voted
+        layout {
+            sequence: 50
+            region: @session-inbox
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pillEnd
+            ]
+            cssClasses: reportSelection
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20
+                items: {
+                    P20_REPORT_TYPE: REPORT_DONE
+                    IRNN_VOTE:
+                }
+                clearCache: [
+                    20
+                    RIR
+                ]
+                action: resetPagination
+                request: REPORT_DONE
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: REPORT_DONE
+        }
+    )
+
+    button report-pending (
+        buttonName: REPORT_PENDING
+        label: All Pending
+        layout {
+            sequence: 20
+            region: @session-inbox
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pill
+            ]
+            cssClasses: reportSelection
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20
+                items: {
+                    P20_REPORT_TYPE: REPORT_PENDING
+                    IRN_VOTE:
+                    IRN_DECLINE_VOTE_FLAG:
+                }
+                clearCache: [
+                    20
+                    RIR
+                ]
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: REPORT_PENDING
+        }
+    )
+
+    button report-seen-pending (
+        buttonName: REPORT_SEEN_PENDING
+        label: Seen & Pending
+        layout {
+            sequence: 30
+            region: @session-inbox
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--pill
+            ]
+            cssClasses: reportSelection
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20
+                items: {
+                    P20_REPORT_TYPE: REPORT_SEEN_PENDING
+                    IRN_VOTE:
+                    IRNN_VOTE_ID:
+                    IRN_DECLINE_VOTE_FLAG:
+                }
+                clearCache: [
+                    20
+                    RIR
+                ]
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: REPORT_SEEN_PENDING
+        }
+    )
+
+    dynamicAction cancel-shake-shake-privacy (
+        name: Cancel Shake Shake Privacy
+        execution {
+            sequence: 110
+        }
+        when {
+            event: mouseenter
+            selectionType: region
+            region: @privacy-information-notice
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VOTER_APP_PRIVACY_ACCEPTED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: clearTimeout(shakeTimer);
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction modal-close-refresh-all (
+        name: Modal Close: Refresh All
+        execution {
+            sequence: 40
+            eventScope: dynamic
+        }
+        when {
+            event: custom
+            customEvent: dialogclose
+            selectionType: jsExpression
+            javaScriptExpression: true
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    declare
+                        l_tens_column number;
+                        l_ones_column number;
+                    begin
+                        if :G_EVENT_TRACK_ID is null then
+                            return;
+                        end if;
+                        
+                        select count(*) 
+                          into :P20_VOTE_TOTAL
+                          from ks_sessions s
+                         where s.event_track_id = :G_EVENT_TRACK_ID;
+                        
+                        select count(*)
+                          into :P20_VOTE_COUNT
+                          from ks_session_votes v
+                             , ks_sessions s
+                         where v.session_id = s.id
+                           and s.event_track_id = :G_EVENT_TRACK_ID
+                           and v.vote_type = :G_VOTER_TYPE
+                           and v.username  = :APP_USER
+                           and (v.vote is not null or v.decline_vote_flag is not null);
+                    
+                        :P20_COUNT_OF_TOTAL := :P20_VOTE_COUNT || ' of ' || :P20_VOTE_TOTAL;
+                    
+                        if :P20_VOTE_COUNT = :P20_VOTE_TOTAL then
+                            :P20_PERCENT_VOTED := 100;
+                        else
+                            
+                          if :P20_VOTE_TOTAL = 0 then
+                            :P20_PERCENT_VOTED := 0;
+                          else
+                            :P20_PERCENT_VOTED := round((:P20_VOTE_COUNT * 100) / :P20_VOTE_TOTAL,2);
+                          end if;
+                    
+                        end if;
+                    
+                    end;
+                    ```
+                itemsToReturn: [
+                    P20_VOTE_TOTAL
+                    P20_VOTE_COUNT
+                    P20_COUNT_OF_TOTAL
+                    " P20_PERCENT_VOTED"
+                ]
+                showProcessing: true
+            }
+            execution {
+                sequence: 40
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    $(".pie").attr("title", $v("P20_PERCENT_VOTED") + " % completed" )
+                    .css("animation-delay", "-" + $v("P20_PERCENT_VOTED") + "s")
+                    .text($v("P20_PERCENT_VOTED"));
+                    
+                    $(".pie").toggleClass("full", $v("P20_PERCENT_VOTED")==="100");
+                    
+                    
+                    ```
+            }
+            execution {
+                sequence: 50
+            }
+            comments {
+                comments:
+                    ```
+                    This is how the pie HTML looks:
+                    <div class="pie" title="33.33 % completed" style="animation-delay: -33.33s;">33.33</div>
+                    ```
+            }
+        )
+
+        action native-javascript-code-2 (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    apex.server.process(
+                      'HEARTBEAT',                             // Process or AJAX Callback name
+                      {},  // Parameter "x01"
+                      {
+                        success: function (pData) {
+                          if (pData === "OK") {
+                            // we are alive
+                          } else {
+                            // we got an HTML error page
+                            apex.navigation.redirect("f?p=" + $v("pFlowId") + ":EXPIRED");
+                          }
+                        },
+                        error: function (pData) {
+                          // unexpected error
+                          apex.navigation.redirect("f?p=" + $v("pFlowId") + ":EXPIRED");
+                        },
+                        dataType: "text"                        // Response type (here: plain text)
+                      }
+                    );
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @session-inbox
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @voting-stats
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction relocate-stats (
+        name: Relocate Stats
+        execution {
+            sequence: 70
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var item=$("#P20_COUNT_OF_TOTAL_CONTAINER");
+                    $("#voteStatsRegion .t-Region-title").append(item)
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction remove-privacy-notice (
+        name: Remove Privacy Notice
+        execution {
+            sequence: 80
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @ok
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: apex_util.set_preference('VOTER_APP_PRIVACY_ACCEPTED', 'OK');
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "$(this.affectedElements[0]).slideUp();"
+            }
+            affectedElements {
+                selectionType: region
+                region: @privacy-information-notice
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction selected-report-buttons (
+        name: Selected Report Buttons
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .reportSelection
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    $(".reportSelection").removeClass("is-selected");
+                    $(this.triggeringElement).addClass("is-selected");
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-button-selected (
+        name: Set Button Selected
+        execution {
+            sequence: 60
+        }
+        when {
+            event: ready
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    apex_util.set_preference(
+                    	p_preference => 'LAST_REPORT_TYPE',
+                    	p_value => :P20_REPORT_TYPE );
+                    ```
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $('#' + $v(P20_REPORT_TYPE)).addClass("is-selected");
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction shake-privacy-button (
+        name: Shake Privacy Button
+        execution {
+            sequence: 100
+        }
+        when {
+            event: custom
+            customEvent: shake-shake-privacy
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action plugin-me-vmorneau-animapex (
+            action: plugin/animapex
+            settings {
+                animation: tada
+                delay: 0
+                iterationCount: 2
+            }
+            affectedElements {
+                selectionType: button
+                button: @ok
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction timer-shake-privacy-button (
+        name: Timer: Shake Privacy Button
+        execution {
+            sequence: 90
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VOTER_APP_PRIVACY_ACCEPTED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "shakeTimer = setTimeout(function(){apex.event.trigger('body', 'shake-shake-privacy');}, 4000);"
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    computation g-hide-presenter-ind (
+        itemName: G_HIDE_PRESENTER_IND
+        execution {
+            sequence: 60
+            point: beforeHeader
+        }
+        computation {
+            type: functionBody
+            plsqlFunctionBody: return nvl(apex_util.get_preference('HIDE_PRESENTER'), 'N');
+        }
+    )
+
+    computation g-voter-type (
+        itemName: G_VOTER_TYPE
+        execution {
+            sequence: 50
+            point: beforeHeader
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select r.voting_role_code
+                  from ks_user_event_track_roles r
+                 where 1=1
+                   and username       = :APP_USER
+                   and event_track_id = :G_EVENT_TRACK_ID
+                ```
+        }
+    )
+
+    computation p20-event-name (
+        itemName: P20_EVENT_NAME
+        execution {
+            sequence: 80
+            point: beforeHeader
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select nvl(e.alias, e.name)
+                from ks_events e
+                   , ks_event_tracks t
+                where e.id = t.event_id
+                  and t.id = :G_EVENT_TRACK_ID
+                ```
+        }
+    )
+
+    computation p20-report-type (
+        itemName: P20_REPORT_TYPE
+        execution {
+            sequence: 90
+            point: beforeHeader
+        }
+        computation {
+            type: expression
+            plsqlExpression: apex_util.get_preference('LAST_REPORT_TYPE')
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P20_REPORT_TYPE
+        }
+    )
+
+    computation p20-track-name (
+        itemName: P20_TRACK_NAME
+        execution {
+            sequence: 70
+            point: beforeHeader
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select nvl(t.alias, t.name)
+                from ks_event_tracks t
+                where t.id = :G_EVENT_TRACK_ID
+                ```
+        }
+    )
+
+    computation p20-voting-info (
+        itemName: P20_VOTING_INFO
+        execution {
+            sequence: 10
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                  select 'Vote status: ' || decode(r.voting_role_code, 'BLIND', et.blind_vote_date_desc, et.committee_vote_date_desc) vote_info
+                    from ks_events_tracks_v et
+                       , ks_user_event_track_roles r
+                    where et.event_track_id = r.event_track_id
+                      and et.event_active_ind = 'Y'
+                      and et.track_active_ind = 'Y'
+                      and r.username = :APP_USER
+                      and et.event_track_id = :G_EVENT_TRACK_ID
+                ```
+        }
+    )
+
+    process heartbeat (
+        name: HEARTBEAT
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                htp.prn('OK');
+                
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 567228693990350109
+        }
+    )
+
+    branch (
+        name: No APEX Session or direct URL
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        behavior {
+            target: {
+                page: 10
+                clearCache: 10
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: G_EVENT_TRACK_ID
+        }
+    )
+
+)
+

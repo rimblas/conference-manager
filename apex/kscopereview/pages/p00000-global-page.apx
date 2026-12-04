@@ -1,0 +1,114 @@
+page 0 (
+    name: Global Page - Desktop
+    appearance {
+        templateOptions: #DEFAULT#
+    }
+
+    region built-with-love-using-apex (
+        name: Built with love using APEX
+        type: plugin/builtWithLoveUsingApex
+        layout {
+            sequence: 10
+            slot: footer
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    dynamicAction open-voting-app-on-new-tab (
+        name: Open Voting App on new Tab
+        execution {
+            sequence: 50
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: never
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $("#navVotingApp a").attr("target", "target='_blank'");
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction spotlight-search (
+        name: Spotlight Search
+        execution {
+            sequence: 40
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: #navBarSpotlight a
+        }
+        serverSideCondition {
+            type: currentPage!=page
+            page: 101
+        }
+
+        action plugin-de-danielh-apexspotlight (
+            action: plugin/apexSpotlightSearch
+            settings {
+                enableKeyboardShortcuts: true
+                keyboardShortcuts: ctrl+k,command+k,/
+                dataSourceSql:
+                    ```sql
+                    select title
+                         , description
+                         , link
+                         , icon
+                    from (
+                    select nvl(e.alias, e.name) || ': ' || nvl(t.alias, t.name) AS title
+                         , 'Change to Track' AS description
+                         , apex_util.prepare_url (p_url => 'f?p='||:APP_ID||':100:'||:APP_SESSION||':BRANCH_TO_PAGE_ACCEPT:' || :DEBUG || '::P100_EVENT_ID,P100_TRACK_ID:' || t.event_id || ',' || t.id) as link
+                         , 'fa-rocket' AS icon
+                      FROM ks_events_allowed_v e
+                         , ks_event_tracks t
+                    where e.id = t.event_id
+                      and e.active_ind = 'Y'
+                    order by e.begin_date desc, nvl(t.alias, t.name)
+                    )
+                    union all
+                    select title
+                         , description
+                         , link
+                         , icon
+                    from (
+                    SELECT decode(aap.page_id, 1, 'Home', aap.page_title) AS title
+                          ,'Go to page > ' || decode(aap.page_id, 1, 'Home', aap.page_title) AS description
+                          ,apex_page.get_url(p_page => aap.page_id) AS link
+                          ,'fa-arrow-right' AS icon
+                      FROM apex_application_pages aap
+                     WHERE aap.application_id = :APP_ID
+                       AND aap.page_mode = 'Normal'
+                       AND aap.page_requires_authentication = 'Yes'
+                       AND (   aap.page_id between 1 and 5000       
+                           and aap.page_id != 100
+                           and (aap.page_id not in (2, 10, 20) and :P1_TRACK_ID is null or :P1_TRACK_ID is not null)
+                       )
+                     ORDER BY aap.page_id
+                    )
+                    ```
+                enablePrefillSelectedText: true
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

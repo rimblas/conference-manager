@@ -1,0 +1,67 @@
+buildOption activity-reporting (
+    name: Activity Reporting
+    status {
+        status: include
+    }
+    comments {
+        comments: Enable and disable application activity reporting
+    }
+)
+
+buildOption application-configuration (
+    name: Application Configuration
+    status {
+        status: include
+    }
+    comments {
+        comments: Enable and disable the ability to turn on and off application build options
+    }
+)
+
+buildOption application-settings (
+    name: Application Settings
+    status {
+        status: include
+    }
+    comments {
+        comments: Enable and disable application settings used to set application name and description
+    }
+)
+
+buildOption dev-only (
+    name: DEV_ONLY
+    status {
+        defaultOnExport: exclude
+    }
+)
+
+buildOption email-framework (
+    name: Email Framework
+    status {
+        status: include
+    }
+    comments {
+        comments: Enable and disable an Email framework that includes an Email API.
+    }
+)
+
+buildOption help-functionality (
+    name: Help Functionality
+    status {
+        status: include
+    }
+    comments {
+        comments: Enable and disable page and application level help functionality
+    }
+)
+
+buildOption user-profiles (
+    name: User Profiles
+    status {
+        status: include
+    }
+    comments {
+        comments: Enable and disable the user profile feature that allows for users to specify avatars and contact information.
+    }
+)
+

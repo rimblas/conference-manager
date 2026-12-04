@@ -1,0 +1,565 @@
+page 11020 (
+    name: Email Template Details
+    alias: EMAIL_TEMPLATE_DETAILS
+    title: Email Template Details
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    security {
+        authorizationScheme: @administration-rights
+    }
+    help {
+        helpText:
+            ```html
+            <p>Enter the following fields to define an email template:</p>
+            <ul>
+              <li><strong>Template Name</strong> (Mandatory) - Enter a meaningful name for the template.</li>
+              <li><strong>HTML Template</strong> (Mandatory) - Enter the HTML code used to construct the email sent to recipients that allow the delivery of HTML-based emails.
+                Substitution values include:
+                <ul>
+                    <li><strong>#APP_NAME#</strong> - will be replaced by the name of the application</li>
+                    <li><strong>#BODY1#</strong> - will be replaced by the value passed in as p_body1_text</li> 
+                    <li><strong>#TABLE#</strong> - will be replaced by the value passed in as p_table_content, using the the Table Open HTML, Table Row HTML and Table Close HTML</li> 
+                    <li><strong>#BODY2#</strong> - will be replaced by the value passed in as p_body2_text</li> 
+                    <li><strong>#ACTION#</strong> - will be replaced by the value passed in as p_action_label and p_action_link, using the Action Link template</li>
+                 </ul></li>
+              <li><strong>Plain Text Template</strong> (Mandatory) - Enter the plain text used to construct the email sent to recipients that do not accept HTML-based emails.  This uses the same substitutions as the HTML Template except the #TABLE# and #ACTION# will be rendered as plain text.</li>
+            <ul>
+            <p>Additional HTML Templates allow for more advanced emails.  These items include:</p>
+            <ul>
+              <li><strong>Before Rows</strong> - Enter HTML to replace #TABLE# in the HTML Template.  Only used if p_table_content is passed.</li>
+              <li><strong>Row Template</strong> - Enter HTML to render each row of the table.  This includes the row open/close and data open/close using the #LABEL# and #VALUE# substitutions.    Only used if p_table_content is passed.</li>
+              <li><strong>After Rows</strong> - Enter HTML to close the table or div.  Only used if p_table_content is passed.</li>
+              <li><strong>Action Link HTML</strong> - Enter HTML to replace #ACTION# in the HTML Template.  It should contain #ACTION_LINK# and #ACTION_TEXT#.  Only used if p_action_label and p_action_link are passed.</li>
+            </ul>
+            <p><em><strong>Note:</strong> Use the entries within the <strong>default template</strong> as an example for developing your own template. The default template uses all of the substitution variables which you may or may not want to include within your own email template.</em></p>
+            ```
+    }
+    config {
+        buildOption: @email-framework
+    }
+
+    region advanced (
+        name: Advanced
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--noUI
+                t-Region--scrollBody
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    region buttons-region (
+        name: Buttons Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region form-items-region (
+        name: Form Items Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P11020_ACTION_HTML (
+        type: textarea
+        label {
+            label: Action Link
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @advanced
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 80
+            height: 4
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ACTION_HTML
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11020_AFTER_ROWS_HTML (
+        type: textarea
+        label {
+            label: After Rows
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @advanced
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 80
+            height: 2
+        }
+        validation {
+            maxLength: 4000
+        }
+        advanced {
+            customAttributes: style="min-height: 32px"
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: AFTER_ROWS_HTML
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11020_BEFORE_ROWS_HTML (
+        type: textarea
+        label {
+            label: Before Rows
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @advanced
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 80
+            height: 2
+        }
+        validation {
+            maxLength: 4000
+        }
+        advanced {
+            customAttributes: style="min-height: 32px"
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BEFORE_ROWS_HTML
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11020_FULL_TEMPLATE_HTML (
+        type: textarea
+        label {
+            label: HTML Template
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            width: 80
+            height: 4
+        }
+        validation {
+            valueRequired: true
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: FULL_TEMPLATE_HTML
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11020_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @form-items-region
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11020_ROW_TEMPLATE_HTML (
+        type: textarea
+        label {
+            label: Row Template
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @advanced
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 80
+            height: 4
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ROW_TEMPLATE_HTML
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11020_TEMPLATE_NAME (
+        type: textField
+        label {
+            label: Template Name
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            width: 60
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TEMPLATE_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+            restrictedChars: webSafe
+        }
+    )
+
+    pageItem P11020_TEXT_TEMPLATE (
+        type: textarea
+        label {
+            label: Plain Text Template
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 80
+            height: 4
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TEXT_TEMPLATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add Email Template
+        layout {
+            sequence: 20
+            region: @buttons-region
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P11020_ID
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--simple
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P11020_ID
+        }
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 30
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 10
+            region: @buttons-region
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P11020_ID
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation unique-template-name (
+        name: Unique Template Name
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from KV_email_templates
+                 where lower(template_name) = lower(:P11020_TEMPLATE_NAME)
+                   and id != nvl(:P11020_ID,0)
+                ```
+        }
+        error {
+            errorMessage: This template name is already being used.
+            displayLocation: inlineInNotification
+            associatedItem: @P11020_TEMPLATE_NAME
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 28502520784213432183
+        }
+    )
+
+    process fetch-row (
+        name: Fetch Row
+        type: autoRowFetch
+        source {
+            tableName: KV_EMAIL_TEMPLATES
+            pkColumn: ID
+            pkItem: P11020_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 28502519514400432180
+        }
+    )
+
+    process process-row (
+        name: Process Row
+        type: autoRowProcessing
+        target {
+            tableName: KV_EMAIL_TEMPLATES
+            pkColumn: ID
+            pkItem: P11020_ID
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 28502519946730432180
+        }
+    )
+
+    process reset-page (
+        name: Reset Page
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 28502520386417432181
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+)
+

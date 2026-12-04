@@ -1,0 +1,24 @@
+lov p11060-from-who (
+    name: P11060_FROM_WHO
+    source {
+        type: legacySqlQuery
+        sqlQuery:
+            ```sql
+            select d, r
+              from (
+            select KV_fw.get_preference_value('EMAILS_FROM') d, 'setting' r, 1 ob
+              from dual
+             where KV_fw.get_preference_value('EMAILS_FROM') is not null
+            union
+            select lower(:APP_USER) d, 'from_email' r, 2 ob
+              from dual
+             where KV_fw.get_preference_value('USERNAME_FORMAT') = 'EMAIL' 
+            union
+            select apex_lang.message('SAME_AS_SEND_TO') d, 'send_to' r, 3 ob
+              from dual
+            )
+            order by ob
+            ```
+    }
+)
+

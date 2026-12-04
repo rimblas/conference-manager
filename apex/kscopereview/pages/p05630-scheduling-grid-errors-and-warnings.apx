@@ -1,0 +1,736 @@
+page 5630 (
+    name: Scheduling Grid Errors And Warnings
+    alias: SCHEDULING-GRID-ERRORS-AND-WARNINGS
+    title: Scheduling Grid Errors And Warnings
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region grid-errors-and-warnings (
+        name: Grid Errors And Warnings
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with sps as (
+                    select /*+ materialize */
+                        s.id, s.session_num, sp.spid, sbs.sessionid
+                    from ks_sboard_events e
+                    join ks_sboard_sessions sbs
+                        on sbs.sb_eventid = e.sb_eventid
+                    join ks_sessions s
+                        on s.event_id = e.ks_event_id
+                        and s.external_sys_ref = sbs.sessionid
+                    cross apply json_table(
+                        sbs.speakers, '$[*]' columns (spid path '$')
+                    ) sp
+                    where e.ks_event_id = 181
+                )
+                select *
+                from (
+                    select
+                        substr(
+                            case when status_code != 'ACCEPTED' then '<br/><b>ERROR:</b> Status not Accepted' end
+                         || case when s.minutes != t.minutes AND :P5630_IGNORE_SLOT_LENGTH != 'Y' then '<br/><b>ERROR:</b> Wrong slot length (slot minutes not equal accepted minutes)' end
+                         || case when exists (
+                                select null
+                                from sps
+                                join sps sp2
+                                    on sp2.spid = sps.spid
+                                    and sp2.id != sps.id
+                                join ks_sched_gridcells gc2
+                                    on gc2.event_id = gc.event_id
+                                    and gc2.session_id = sp2.id
+                                    and gc2.timeslot_id = gc.timeslot_id
+                                where sps.id = s.id
+                            ) then '<br/><b>ERROR:</b> At least one of the speakers is appearing twice in this slot' end
+                         || case when exists (
+                                select null
+                                from sps
+                                join sps sp2
+                                    on sp2.spid = sps.spid
+                                    and sp2.id != sps.id
+                                join ks_sched_gridcells gc2
+                                    on gc2.event_id = gc.event_id
+                                    and gc2.session_id = sp2.id
+                                    and gc2.timeslot_id != gc.timeslot_id
+                                join ks_sched_timeslots t2
+                                    on t2.event_id = gc2.event_id
+                                    and t2.id = gc2.timeslot_id
+                                    /*
+                                    and t2.start_at >= t.start_at - interval '30' minutes
+                                    and t2.start_at <= t.start_at + numtodsinterval(t.minutes,'minute') + interval '1' hour
+                                    */
+                                    and (
+                                        (
+                                            t2.start_at + numtodsinterval(t2.minutes,'minute') between t.start_at - interval '30' minute and t.start_at
+                                        ) or (
+                                            t2.start_at between t.start_at + numtodsinterval(t.minutes,'minute') and t.start_at + numtodsinterval(t.minutes,'minute') + interval '30' minute
+                                        )
+                                    )
+                                where sps.id = s.id
+                            ) then '<br/><em>Warning:</em> At least one of the speakers is scheduled within +/- 30 minutes' end
+                         || case when s.session_length not like '%'||case t.minutes when 50 then 45 else t.minutes end ||'%' AND :P5630_IGNORE_SLOT_LENGTH != 'Y' then '<br/><em>Warning:</em> Slot length is not one of the submitted length possibilities' end
+                          , 6
+                        )    as error_warning
+                      , s.session_num
+                      , s.title
+                      , et.name as track
+                      , s.session_type
+                      , s.target_audience
+                      , s.presenter
+                      , s.company
+                      , s.co_presenter
+                      , s.co_presenter_company
+                      , s.status_code
+                      , s.notes
+                      , g.name as grid
+                      , r.name as room
+                      , t.name as slot
+                      , cast(t.start_at as date) as start_at
+                      , t.minutes as slot_minutes
+                      , s.minutes as accepted_minutes
+                      , s.session_length as submitted_lengths
+                    from ks_sessions s
+                    join ks_event_tracks et
+                        on et.id = s.event_track_id
+                    join ks_sched_gridcells gc
+                        on gc.event_id = s.event_id
+                        and gc.session_id = s.id
+                    join ks_sched_grids g
+                        on g.event_id = gc.event_id
+                        and g.id = gc.grid_id
+                    join ks_sched_rooms r
+                        on r.event_id = gc.event_id
+                        and r.id = gc.room_id
+                    join ks_sched_timeslots t
+                        on t.event_id = gc.event_id
+                        and t.id = gc.timeslot_id
+                    join ks_sboard_events e
+                        on e.ks_event_id = s.event_id
+                    join ks_sboard_sessions sbs
+                        on sbs.sb_eventid = e.sb_eventid
+                        and sbs.sessionid = s.external_sys_ref
+                    where s.event_id = :P5630_EVENT_ID
+                )
+                where error_warning is not null
+                order by start_at, track, session_num
+                ;
+                ```
+            pageItemsToSubmit: [
+                P5630_EVENT_ID
+                P5630_IGNORE_SLOT_LENGTH
+            ]
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 81328519865515981203
+        }
+
+        column ACCEPTED_MINUTES (
+            type: plainText
+            heading {
+                heading: Accepted Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 180
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CV
+            }
+        )
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CL
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co Presenter
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CM
+            }
+        )
+
+        column CO_PRESENTER_COMPANY (
+            type: plainText
+            heading {
+                heading: Co Presenter Company
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CN
+            }
+        )
+
+        column ERROR_WARNING (
+            type: richText
+            heading {
+                heading: Error Warning
+            }
+            layout {
+                sequence: 10
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CE
+            }
+        )
+
+        column GRID (
+            type: plainText
+            heading {
+                heading: Grid
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CQ
+            }
+        )
+
+        column NOTES (
+            type: plainText
+            heading {
+                heading: Notes
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CP
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CK
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CR
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CF
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CI
+            }
+        )
+
+        column SLOT (
+            type: plainText
+            heading {
+                heading: Slot
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CS
+            }
+        )
+
+        column SLOT_MINUTES (
+            type: plainText
+            heading {
+                heading: Slot Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 170
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CU
+            }
+        )
+
+        column START_AT (
+            type: plainText
+            heading {
+                heading: Start At
+            }
+            layout {
+                sequence: 160
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: CT
+            }
+        )
+
+        column STATUS_CODE (
+            type: plainText
+            heading {
+                heading: Status Code
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CO
+            }
+        )
+
+        column SUBMITTED_LENGTHS (
+            type: plainText
+            heading {
+                heading: Submitted Lengths
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CW
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            type: plainText
+            heading {
+                heading: Target Audience
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CJ
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CG
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CH
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACCEPTED_MINUTES (
+                sequence: 18
+            )
+
+            displayColumn COMPANY (
+                sequence: 8
+            )
+
+            displayColumn CO_PRESENTER (
+                sequence: 9
+            )
+
+            displayColumn CO_PRESENTER_COMPANY (
+                sequence: 10
+            )
+
+            displayColumn ERROR_WARNING (
+                sequence: 1
+            )
+
+            displayColumn GRID (
+                sequence: 13
+            )
+
+            displayColumn NOTES (
+                sequence: 12
+            )
+
+            displayColumn PRESENTER (
+                sequence: 7
+            )
+
+            displayColumn ROOM (
+                sequence: 14
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 2
+            )
+
+            displayColumn SESSION_TYPE (
+                sequence: 5
+            )
+
+            displayColumn SLOT (
+                sequence: 15
+            )
+
+            displayColumn SLOT_MINUTES (
+                sequence: 17
+            )
+
+            displayColumn START_AT (
+                sequence: 16
+            )
+
+            displayColumn STATUS_CODE (
+                sequence: 11
+            )
+
+            displayColumn SUBMITTED_LENGTHS (
+                sequence: 19
+            )
+
+            displayColumn TARGET_AUDIENCE (
+                sequence: 6
+            )
+
+            displayColumn TITLE (
+                sequence: 3
+            )
+
+            displayColumn TRACK (
+                sequence: 4
+            )
+
+            sort (
+                column: ERROR_WARNING
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: SESSION_NUM
+                sort {
+                    sequence: 2
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P5630_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5630_IGNORE_SLOT_LENGTH (
+        type: checkbox
+        label {
+            label: Ignore Slot Length
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            checkedValue: Y
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 20
+            region: @parameters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: [
+                P5630_EVENT_ID
+                P5630_IGNORE_SLOT_LENGTH
+            ]
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @grid-errors-and-warnings
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

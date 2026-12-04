@@ -1,0 +1,211 @@
+page 11 (
+    name: Change Event Track
+    title: Change Event Track
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+
+    region change-event-track (
+        name: Change Event Track
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P11_PREVIOUS_PAGE (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @change-event-track
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P11_SELECT_TRACK_ID (
+        type: selectList
+        label {
+            label: Track
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select nvl(t.alias, t.name) d, t.id
+                from ks_event_tracks t
+                where t.event_id = to_number(:P1_SELECT_EVENT_ID)
+                  and ((:G_ADMIN = 'YES')
+                   or exists (select 1
+                                from ks_user_event_track_roles ut
+                               where ut.event_track_id = t.id 
+                                 and ut.selection_role_code is not null
+                                 and ut.username = :APP_USER)
+                   )
+                  and t.active_ind = 'Y'
+                order by t.display_seq
+                ```
+            displayExtraValues: false
+            nullDisplayValue: - All -
+        }
+        cascadingLov {
+            parentItems: P1_SELECT_EVENT_ID
+        }
+        layout {
+            sequence: 10
+            region: @change-event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            type: item
+            item: P1_SELECT_TRACK_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction change-p1-track-id (
+        name: Change P1_TRACK_ID
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P11_SELECT_TRACK_ID
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: :P1_TRACK_ID := :P11_SELECT_TRACK_ID;
+                itemsToSubmit: P11_SELECT_TRACK_ID
+                itemsToReturn: P1_TRACK_ID
+                showProcessing: true
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-submit-page (
+            action: submitPage
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-title (
+        name: Set Title
+        execution {
+            sequence: 10
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", "Change Event Track")
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    process validate-event-track (
+        name: Validate Event & Track
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                :P1_EVENT_ID := :P1_SELECT_EVENT_ID;
+                
+                -- validate the user has right to the track (don't allow hacks!)
+                select :P1_SELECT_TRACK_ID
+                  into :P1_TRACK_ID
+                  from ks_user_event_track_roles r
+                     , ks_users u
+                 where u.username = r.username (+)
+                   and u.username = :APP_USER
+                   and (r.selection_role_code is not null 
+                        or u.admin_ind = 'Y'
+                        or exists (select 1
+                                from ks_event_admins a
+                               where a.username = :APP_USER
+                             )
+                       )
+                   and r.event_track_id (+) = :P1_SELECT_TRACK_ID;
+                   
+                exception
+                  when NO_DATA_FOUND then
+                    raise_application_error(-20999, 'No track access');
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        error {
+            errorMessage: You do not have access to that track
+        }
+        advanced {
+            executionMappingIdentifier: 47701378919820616604
+        }
+    )
+
+    branch (
+        name: Go To Page &P11_PREVIOUS_PAGE.
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: &P11_PREVIOUS_PAGE.
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

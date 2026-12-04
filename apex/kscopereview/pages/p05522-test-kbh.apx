@@ -1,0 +1,209 @@
+page 5522 (
+    name: test kbh
+    alias: TEST-KBH
+    title: test kbh
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+
+    region test-kbh (
+        name: test kbh
+        type: interactiveReport
+        source {
+            location: localDatabase
+            tableName: KS_SCHED_GRIDCELLS
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5523
+                items: {
+                    P5523_GRID_ID: \#GRID_ID#\
+                    P5523_ROOM_ID: \#ROOM_ID#\
+                    P5523_TIMESLOT_ID: #TIMESLOT_ID#
+                }
+                action: resetPagination
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        advanced {
+            savedReportMappingIdentifier: 2062955018322295662
+        }
+
+        column EVENT_ID (
+            type: plainText
+            heading {
+                heading: Event
+            }
+            layout {
+                sequence: 4
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column EVENT_TRACK_ID (
+            type: plainText
+            heading {
+                heading: Event Track
+            }
+            layout {
+                sequence: 5
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column GRID_ID (
+            type: hidden
+            heading {
+                heading: Grid
+            }
+            layout {
+                sequence: 0
+            }
+            source {
+                primaryKey: true
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column ROOM_ID (
+            type: hidden
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 0
+            }
+            source {
+                primaryKey: true
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column SESSION_ID (
+            type: plainText
+            heading {
+                heading: Session
+            }
+            layout {
+                sequence: 6
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column TIMESLOT_ID (
+            type: hidden
+            heading {
+                heading: Timeslot
+            }
+            layout {
+                sequence: 3
+            }
+            source {
+                primaryKey: true
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: test kbh
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Create
+        layout {
+            sequence: 10
+            region: @test-kbh
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5523
+                clearCache: 5523
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @test-kbh
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @test-kbh
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

@@ -1,0 +1,1298 @@
+page 5115 (
+    name: Assign User to Track
+    title: User Assignment
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    css {
+        inline:
+            ```css
+            #P5115_OWER_WARNING {
+                position: relative;
+                top: -10px;
+                left: 110px;
+            }
+            #P5115_OWER_WARNING .fa:before {color: orange;}
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region event-and-track (
+        name: Event and Track
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @event-information
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region event-information (
+        name: Event Information
+        type: staticContent
+        layout {
+            sequence: 30
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region existing-user (
+        name: Existing User
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+    )
+
+    region new-user (
+        name: New User
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @user-creation
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5115_ID
+        }
+    )
+
+    region roles (
+        name: Roles
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @event-information
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region user-creation (
+        name: User creation
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+            renderComponents: belowContent
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    pageItem P5115_ACTIVE_IND (
+        type: hidden
+        layout {
+            sequence: 60
+            region: @event-information
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_EMAIL (
+        type: textField
+        label {
+            label: Email
+            alignment: left
+        }
+        settings {
+            subtype: email
+        }
+        layout {
+            sequence: 10
+            region: @new-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 55
+        }
+        validation {
+            maxLength: 254
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: The email will also be used as the username.
+        }
+    )
+
+    pageItem P5115_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            displayExtraValues: false
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @event-and-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        readOnly {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_EXISTING_USER (
+        type: plugin/select2
+        label {
+            label: Existing User
+            alignment: left
+        }
+        settings {
+            width: 100%
+            lazyLoading: attributeValue
+            lazyAppendRowCount: 50
+        }
+        lov {
+            type: sharedComponent
+            lov: @users
+            displayExtraValues: false
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 30
+            region: @user-creation
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5115_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_EXTERNAL_SYS_REF (
+        type: textField
+        label {
+            label: Socious User ID
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @new-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_FIRST_NAME (
+        type: textField
+        label {
+            label: First Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 30
+            region: @new-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @user-creation
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_LAST_NAME (
+        type: textField
+        label {
+            label: Last Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 40
+            region: @new-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_NOTIFY_USER (
+        type: checkboxGroup
+        label {
+            label: Notify User?
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:;Y
+        }
+        layout {
+            sequence: 20
+            region: @new-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Send an email to the new user letting them know of their new account and temporary password.
+        }
+    )
+
+    pageItem P5115_OWER_WARNING (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        settings {
+            format: htmlUnsafe
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 40
+            region: @roles
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: <span class="fa fa-exception" aria-hidden="true"></span> Make Abstract Reviewer?
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_SELECTION_ROLE (
+        type: selectList
+        label {
+            label: Selection Role
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @selection-role
+            displayExtraValues: false
+            nullDisplayValue: - None -
+        }
+        layout {
+            sequence: 10
+            region: @roles
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+            height: 1
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SELECTION_ROLE_CODE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                • Track Owners have full access to their track. They get to change session attributes including the Acceptance Status.<br>
+                • Viewer's have full view only rights to the track information, including the details of the votes.<br>
+                • Leave empty if you only want this person to vote on abstracts.
+                ```
+        }
+    )
+
+    pageItem P5115_SPACER (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @event-and-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_STOP1 (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @user-creation
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 11
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_TRACK_ID (
+        type: selectList
+        label {
+            label: Track
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select name as d,
+                       id as r
+                from ks_event_tracks
+                where event_id = :P5115_EVENT_ID
+                ```
+            displayExtraValues: false
+            nullDisplayValue: - Select Track -
+        }
+        cascadingLov {
+            parentItems: P5115_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            region: @event-and-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_TRACK_ID
+            used: always
+        }
+        readOnly {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_USERNAME (
+        type: displayOnly
+        label {
+            label: User
+            alignment: left
+        }
+        settings {
+            basedOn: lov
+        }
+        lov {
+            type: sharedComponent
+            lov: @users
+        }
+        layout {
+            sequence: 10
+            region: @existing-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: USERNAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_USER_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @existing-user
+            slot: regionBody
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery: select id from ks_users where username = :P5115_USERNAME
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5115_VOTING_ROLE (
+        type: selectList
+        label {
+            label: Voting Role
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @voting-role
+            displayExtraValues: false
+            nullDisplayValue: - None -
+        }
+        layout {
+            sequence: 20
+            region: @roles
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+            height: 1
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: VOTING_ROLE_CODE
+            used: always
+        }
+        readOnly {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                    from ks_session_votes sv,
+                         ks_sessions s
+                where sv.username = :P5115_USERNAME
+                    and s.event_id = :P5115_EVENT_ID
+                    and s.event_track_id = :P5115_TRACK_ID
+                    and sv.session_id = s.id
+                ```
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                • Abstract Reviewers will be able to see all information about the session, including Speaker &amp; Company.<br>
+                • Public Voters will be communitee volunteers that will not know who submitted the abstract.<br>
+                • Neither role is able to see other people's votes.
+                ```
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Assign User
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-user-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5115_ID
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Remove assignment
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+    )
+
+    button edit-user (
+        buttonName: EDIT_USER
+        label: Edit User
+        layout {
+            sequence: 30
+            region: @existing-user
+            slot: regionBody
+            column: 3
+            columnSpan: 2
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--simple
+                t-Button--iconRight
+            ]
+            icon: fa-user-edit
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5105
+                items: {
+                    P5105_ID: &P5115_USER_ID.
+                    P5105_CALLING_PAGE:
+                }
+                clearCache: 5105
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button reset-password (
+        buttonName: RESET_PASSWORD
+        label: Reset Password
+        layout {
+            sequence: 40
+            region: @existing-user
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: fa-exclamation-triangle
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: BTN_RESET_PASSWORD
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+    )
+
+    button switch-role (
+        buttonName: SWITCH_ROLE
+        label: "Switch Role...    "
+        layout {
+            sequence: 30
+            region: @roles
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: "fa-exchange "
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                    from ks_session_votes sv,
+                         ks_sessions s
+                where sv.username = :P5115_USERNAME
+                    and s.event_id = :P5115_EVENT_ID
+                    and s.event_track_id = :P5115_TRACK_ID
+                    and sv.session_id = s.id
+                ```
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction existing-user-selection (
+        name: Existing User Selection
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P5115_EXISTING_USER
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P5115_EXISTING_USER
+        }
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: [
+                    P5115_EMAIL
+                    P5115_FIRST_NAME
+                    P5115_LAST_NAME
+                    P5115_EXTERNAL_SYS_REF
+                ]
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: [
+                    P5115_EMAIL
+                    P5115_FIRST_NAME
+                    P5115_LAST_NAME
+                    P5115_EXTERNAL_SYS_REF
+                ]
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+    )
+
+    dynamicAction refresh-user (
+        name: Refresh User
+        execution {
+            sequence: 30
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @edit-user
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: items
+                items: P5115_USERNAME
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-dialog-title-from-page (
+        name: Set Dialog Title from Page 8
+        execution {
+            sequence: 50
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", "User Assignment")
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction warn-that-owner-should-vote (
+        name: Warn that Owner Should Vote
+        execution {
+            sequence: 40
+        }
+        when {
+            selectionType: items
+            items: [
+                P5115_SELECTION_ROLE
+                P5115_VOTING_ROLE
+            ]
+        }
+        clientSideCondition {
+            type: jsExpression
+            javaScriptExpression: $v("P5115_SELECTION_ROLE") === "OWNER" && $v("P5115_VOTING_ROLE") !== "COMMITTEE"
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P5115_OWER_WARNING
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P5115_OWER_WARNING
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation at-least-one-role-selected (
+        name: At least one role selected
+        execution {
+            sequence: 10
+        }
+        validation {
+            plsqlExpression:
+                ```plsql
+                :P5115_SELECTION_ROLE is not null 
+                   or 
+                :P5115_VOTING_ROLE is not null
+                ```
+            alwaysExecute: true
+        }
+        error {
+            errorMessage: You need to select at least one role (Selection or Voting).
+            displayLocation: inlineInNotification
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE
+        }
+    )
+
+    computation p5115-event-id (
+        itemName: P5115_EVENT_ID
+        execution {
+            sequence: 10
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select et.event_id
+                from ks_user_event_track_roles tr
+                   , ks_event_tracks et
+                where tr.event_track_id = et.id
+                  and tr.id = :P5115_ID
+                ```
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5115_ID
+        }
+        comments {
+            comments: Derive the EVENT_ID from an the existing record we're editing
+        }
+    )
+
+    computation p5115-event-id-2 (
+        itemName: P5115_EVENT_ID
+        execution {
+            sequence: 20
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select et.event_id
+                  from ks_event_tracks et
+                 where et.id = to_number(:P5115_TRACK_ID)
+                union all
+                select to_number(:P5110_EVENT_ID)
+                  from dual
+                 where :P5115_TRACK_ID is null
+                ```
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5115_ID
+        }
+        comments {
+            comments: Derive the EVENT_ID from: 1) The track that was defaulted in.  2) The event that is selected on the calling page
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            itemsToReturn: P5115_USER_ID
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 50
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47327384598209270197
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE,RESET_PASSWORD
+        }
+    )
+
+    process fetch-row-from-ks-user-event-track-roles (
+        name: Fetch Row from KS_USER_EVENT_TRACK_ROLES
+        type: autoRowFetch
+        source {
+            tableName: KS_USER_EVENT_TRACK_ROLES
+            pkColumn: ID
+            pkItem: P5115_ID
+        }
+        execution {
+            sequence: 20
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47328083505499837490
+        }
+    )
+
+    process process-row-of-user-event-track-roles (
+        name: Process Row of USER_EVENT_TRACK_ROLES
+        type: autoRowProcessing
+        target {
+            tableName: KS_USER_EVENT_TRACK_ROLES
+            pkColumn: ID
+            pkItem: P5115_ID
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47327383777707270197
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE,DELETE
+        }
+    )
+
+    process register-user-information (
+        name: Register User Information
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                begin
+                    ks_users_api.set_user_information(
+                        p_existing_user => :P5115_EXISTING_USER,
+                        p_first_name => :P5115_FIRST_NAME,
+                        p_last_name => :P5115_LAST_NAME,
+                        p_email => :P5115_EMAIL,
+                        p_password => null, -- password will be set via reset
+                        p_is_admin => 'N',
+                        p_event_id => :P5115_EVENT_ID,
+                        p_track_id => :P5115_TRACK_ID,
+                        p_selection_code => :P5115_SELECTION_ROLE,
+                        p_voting_code => :P5115_VOTING_ROLE,
+                        p_external_sys_ref => :P5115_EXTERNAL_SYS_REF
+                    );
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Action processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47327419307543288630
+        }
+        serverSideCondition {
+            whenButtonPressed: @create
+        }
+    )
+
+    process reset-password-existing-user (
+        name: Reset Password - Existing User
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare 
+                  l_admin_app_id ks_parameters.value%type;
+                begin
+                
+                  update  ks_users
+                  set     active_ind = 'Y'
+                         ,login_attempts = 0
+                  where   id = :P5115_USER_ID;
+                
+                  l_admin_app_id := ks_util.get_param('ADMIN_APP_ID');
+                
+                  ks_sec.request_reset_password (
+                      p_username => :P5115_USERNAME
+                    , p_app_id => l_admin_app_id
+                  );
+                  
+                end;
+                ```
+        }
+        execution {
+            sequence: 40
+        }
+        successMessage {
+            successMessage: Reset Password request sent.
+        }
+        advanced {
+            executionMappingIdentifier: 47710621729625093982
+        }
+        serverSideCondition {
+            whenButtonPressed: @reset-password
+        }
+    )
+
+    process reset-password-on-user-creation (
+        name: Reset Password on User Creation
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare 
+                  l_admin_app_id ks_parameters.value%type;
+                begin
+                  l_admin_app_id := ks_util.get_param ('ADMIN_APP_ID');
+                  
+                  ks_sec.request_reset_password (
+                      p_username => :P5115_EMAIL
+                    , p_app_id => l_admin_app_id
+                  );
+                end;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 47702025324411412728
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody: return :REQUEST = 'CREATE' and :P5115_EXISTING_USER is null and :P5115_NOTIFY_USER = 'Y';
+        }
+    )
+
+    branch (
+        name: Go to page 5120
+        execution {
+            sequence: 10
+            point: processing
+        }
+        behavior {
+            target: {
+                page: 5120
+                items: {
+                    P5120_EVENT_ID: &P5115_EVENT_ID.
+                    P5120_USERNAME: &P5115_USERNAME.
+                    P5120_TRACK_ID: &P5115_TRACK_ID.
+                    P5120_VOTING_ROLE: &P5115_VOTING_ROLE.
+                }
+                clearCache: 5120
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @switch-role
+        }
+    )
+
+)
+

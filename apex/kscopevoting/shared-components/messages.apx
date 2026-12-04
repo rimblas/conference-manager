@@ -1,0 +1,261 @@
+textMessage ADMINISTRATORS (
+    message {
+        text: Administrators
+        language: en
+    }
+)
+
+textMessage ALL_USERS (
+    message {
+        text: All Users
+        language: en
+    }
+)
+
+textMessage CONTRIBUTORS (
+    message {
+        text: Contributors
+        language: en
+    }
+)
+
+textMessage EMAIL_BAU_INSTRUCTIONS (
+    message {
+        text: Enter or copy and paste email addresses separated by commas, semicolons, or new lines. Note that if you copy and paste email addresses from email messages, extraneous text will be filtered out. All email users provided will be added as the selected role. Existing or duplicate email addresses will be ignored.
+        language: en
+    }
+)
+
+textMessage EMAIL_BAU_STRING_INSTRUCTIONS (
+    message {
+        text: Enter or copy and paste usernames separated by commas, semicolons, or whitespace. All usernames provided will be added as the selected role. Existing or duplicate usernames will be ignored.
+        language: en
+    }
+)
+
+textMessage EMAIL_DUPLICATE_USER (
+    message {
+        text: Duplicate user in list
+        language: en
+    }
+)
+
+textMessage EMAIL_ERROR_INVALID_SEND_FROM (
+    message {
+        text: Invalid send from email
+        language: en
+    }
+)
+
+textMessage EMAIL_ERROR_NO_EMAILS_FROM (
+    message {
+        text: Preference EMAILS_FROM is not set
+        language: en
+    }
+)
+
+textMessage EMAIL_ERROR_NO_VALID_EMAILS (
+    message {
+        text: No valid email addresses found
+        language: en
+    }
+)
+
+textMessage EMAIL_ERROR_OTHER (
+    message {
+        text: Unexpected error, view email and error log for more details
+        language: en
+    }
+)
+
+textMessage EMAIL_ERROR_TEMPLATE_NOT_FOUND (
+    message {
+        text: Specified template_id not found
+        language: en
+    }
+)
+
+textMessage EMAIL_MISSING_AT_SIGN (
+    message {
+        text: Missing @ sign
+        language: en
+    }
+)
+
+textMessage EMAIL_MISSING_DOT (
+    message {
+        text: Missing dot
+        language: en
+    }
+)
+
+textMessage EMAIL_STRING_USERNAME_FORMAT_MSG (
+    message {
+        text: This application is currently using a <strong>non-email address</strong> username format (e.g. JOHNDOE). <a href="%0">Change Username Format</a>
+        language: en
+    }
+)
+
+textMessage EMAIL_USERNAME_FORMAT_MSG (
+    message {
+        text: This application is currently using an <strong>email address</strong> username format (e.g. xyz@xyz.com). <a href="%0">Change Username Format</a>
+        language: en
+    }
+)
+
+textMessage EMAIL_USERNAME_TOO_LONG (
+    message {
+        text: Username too long
+        language: en
+    }
+)
+
+textMessage FEEDBACK_ALERT_MESSAGE (
+    message {
+        text: The following application has just had feedback submitted.
+        language: en
+    }
+)
+
+textMessage FEEDBACK_ALERT_SUBJECT (
+    message {
+        text: %0: Feedback Submitted
+        language: en
+    }
+)
+
+textMessage FEEDBACK_APPLICATION (
+    message {
+        text: Application
+        language: en
+    }
+)
+
+textMessage FEEDBACK_FEEDBACK (
+    message {
+        text: Feedback
+        language: en
+    }
+)
+
+textMessage FEEDBACK_PAGE (
+    message {
+        text: Page
+        language: en
+    }
+)
+
+textMessage FEEDBACK_SUBMITTER (
+    message {
+        text: Submitter
+        language: en
+    }
+)
+
+textMessage FEEDBACK_VIEW_FEEDBACK (
+    message {
+        text: View Feedback
+        language: en
+    }
+)
+
+textMessage HELP_ABOUT (
+    message {
+        text:
+            ```
+            <div class="aboutApp">
+            <h2>About this Application</h2>
+            <p>
+                You should insert some helpful text about your application here.
+            </p>
+            </div>
+            ```
+        language: en
+    }
+)
+
+textMessage HELP_FEATURES (
+    message {
+        text:
+            ```
+            <div class="textRegion">
+            <h2>Features</h2>
+            <ul>
+                <li>Flexible Access Control (reader, contributor, administrator model)</li>
+            </ul>
+            </div>
+            ```
+        language: en
+    }
+)
+
+textMessage N_DAY (
+    message {
+        text: %0 day
+        language: en
+    }
+)
+
+textMessage N_DAYS (
+    message {
+        text: %0 days
+        language: en
+    }
+)
+
+textMessage N_HOUR (
+    message {
+        text: %0 hour
+        language: en
+    }
+)
+
+textMessage N_HOURS (
+    message {
+        text: %0 hours
+        language: en
+    }
+)
+
+textMessage N_MINUTES (
+    message {
+        text: %0 minutes
+        language: en
+    }
+)
+
+textMessage N_WEEK (
+    message {
+        text: %0 week
+        language: en
+    }
+)
+
+textMessage N_WEEKS (
+    message {
+        text: %0 weeks
+        language: en
+    }
+)
+
+textMessage OPERATOR_AND (
+    message {
+        text: and
+        language: en
+    }
+)
+
+textMessage READERS (
+    message {
+        text: Readers
+        language: en
+    }
+)
+
+textMessage SAME_AS_SEND_TO (
+    message {
+        text: Same as Send To
+        language: en
+    }
+)
+

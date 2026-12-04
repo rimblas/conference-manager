@@ -1,0 +1,87 @@
+page 31 (
+    name: Presenter Bio
+    title: &P30_PRESENTER.
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            //Since warnOnClose is getting called (due to page 20), we simply define the function and do nothing in it
+            function warnOnClose() {
+               //Do nothing.
+            }
+            ```
+    }
+    security {
+        authorizationScheme: !@public-voter
+        pageAccessProtection: unrestricted
+    }
+
+    region biography (
+        name: Biography
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_bio ks_sessions.presenter_biography%type;
+                begin
+                    select presenter_biography
+                      into l_bio
+                      from ks_sessions
+                     where id = :P31_ID;
+                
+                    sys.htp.p(l_bio);
+                /*
+                    sys.htp.p(nvl(ks_session_api.html_whitelist_tokenize(l_bio, :P31_ID, (case 
+                                                                                             when :G_VOTER_TYPE = 'BLIND'
+                                                                                             then 'Y'
+                                                                                             else 'N'
+                                                                                           end)), 'N/A'));
+                */
+                
+                    -- The exception below could occur if the user somehow gets logged out.
+                    exception when no_data_found
+                    then
+                        null;
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--hideHeader
+                t-Region--textContent
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    pageItem P31_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @biography
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+)
+

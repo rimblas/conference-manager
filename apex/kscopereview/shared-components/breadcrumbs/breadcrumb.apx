@@ -1,0 +1,761 @@
+breadcrumb breadcrumb (
+    name: " Breadcrumb"
+
+    entry acceptance-stats (
+        name: Acceptance Stats
+        pageNumber: 10
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessions
+        }
+        link {
+            target: {
+                page: 10
+            }
+        }
+    )
+
+    entry ace-presenters-with-few-acceptances (
+        name: ACE Presenters with few Acceptances
+        pageNumber: 1070
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+            longName: ACE Presenters with few or no Acceptances
+        }
+        link {
+            target: {
+                page: 1070
+                clearCache: 1070
+            }
+        }
+    )
+
+    entry admin (
+        name: Admin
+        pageNumber: 5000
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5000
+            }
+        }
+    )
+
+    entry all-sessions (
+        name: All Sessions
+        pageNumber: 1020
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1020
+            }
+        }
+    )
+
+    entry companies-with-multiple-acceptances-per-track (
+        name: Companies with Multiple Acceptances per Track
+        pageNumber: 1080
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+            longName: Companies with Multiple Acceptances per Track
+        }
+        link {
+            target: {
+                page: 1080
+                clearCache: 1080
+            }
+        }
+    )
+
+    entry company-accepted-session-count (
+        name: Company Accepted Session Count
+        pageNumber: 1091
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1091
+            }
+        }
+    )
+
+    entry email-templates (
+        name: Email Templates
+        pageNumber: 5150
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5150
+            }
+        }
+    )
+
+    entry event-types (
+        name: Event Types
+        pageNumber: 5130
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5130
+            }
+        }
+    )
+
+    entry events (
+        name: Events
+        pageNumber: 5020
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5020
+            }
+        }
+    )
+
+    entry export-sessions (
+        name: Export Sessions
+        pageNumber: 5140
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5140
+            }
+        }
+    )
+
+    entry general-voting-report (
+        name: General Voting Report
+        pageNumber: 1010
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1010
+            }
+        }
+    )
+
+    entry home (
+        name: Home
+        pageNumber: 1
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry load-sessions (
+        name: Load Sessions
+        pageNumber: 5040
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5040
+            }
+        }
+    )
+
+    entry maintain-event (
+        name: Maintain Event
+        pageNumber: 5025
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @events
+        }
+        link {
+            target: {
+                page: 5025
+            }
+        }
+    )
+
+    entry maintain-parameters (
+        name: Maintain Parameters
+        pageNumber: 5065
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5065
+            }
+        }
+    )
+
+    entry maintain-track-seed (
+        name: Maintain Track Seed
+        pageNumber: 5015
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @track-seed
+        }
+        link {
+            target: {
+                page: 5015
+            }
+        }
+    )
+
+    entry maintain-users (
+        name: Maintain Users
+        pageNumber: 5105
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @users
+        }
+        link {
+            target: {
+                page: 5105
+            }
+        }
+    )
+
+    entry manage-load-mapping (
+        name: Manage Load Mapping
+        pageNumber: 5045
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @load-sessions
+        }
+        link {
+            target: {
+                page: 5045
+                clearCache: 5045
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry page-views-activity-log (
+        name: Page Views/Activity Log
+        pageNumber: 1050
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1050
+            }
+        }
+    )
+
+    entry parameters (
+        name: Parameters
+        pageNumber: 5060
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5060
+            }
+        }
+    )
+
+    entry presenters-w-multiple-acceptances (
+        name: Presenters w Multiple Acceptances
+        pageNumber: 1060
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+            longName: Presenters w Multiple Acceptances
+        }
+        link {
+            target: {
+                page: 1060
+            }
+        }
+    )
+
+    entry presenters-with-multiple-sessions (
+        name: Presenters with Multiple Sessions
+        pageNumber: 1030
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1030
+            }
+        }
+    )
+
+    entry reports (
+        name: Reports
+        pageNumber: 1000
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1000
+            }
+        }
+    )
+
+    entry scheduling-collisions-by-company (
+        name: Scheduling Collisions By Company
+        pageNumber: 5620
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @scheduling-reports
+        }
+        link {
+            target: {
+                page: 5620
+            }
+        }
+    )
+
+    entry scheduling-collisions-by-speaker (
+        name: Scheduling Collisions By Speaker
+        pageNumber: 5615
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @scheduling-reports
+        }
+        link {
+            target: {
+                page: 5615
+            }
+        }
+    )
+
+    entry scheduling-grid-cell-content (
+        name: Scheduling Grid Cell Content
+        pageNumber: 5635
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @scheduling-reports
+        }
+        link {
+            target: {
+                page: 5635
+            }
+        }
+    )
+
+    entry scheduling-grid-errors-and-warnings (
+        name: Scheduling Grid Errors And Warnings
+        pageNumber: 5630
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @scheduling-reports
+        }
+        link {
+            target: {
+                page: 5630
+            }
+        }
+    )
+
+    entry scheduling-reports (
+        name: Scheduling Reports
+        pageNumber: 5600
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5600
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-speaker-daily-counts (
+        name: Scheduling Speaker Daily Counts
+        pageNumber: 5625
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @scheduling-reports
+        }
+        link {
+            target: {
+                page: 5625
+            }
+        }
+    )
+
+    entry scheduling-summary (
+        name: Scheduling Summary
+        pageNumber: 5610
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @scheduling-reports
+        }
+        link {
+            target: {
+                page: 5610
+            }
+        }
+    )
+
+    entry sessionboard-mapping (
+        name: Sessionboard Mapping
+        pageNumber: 5300
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5300
+            }
+        }
+    )
+
+    entry sessionboard-reports (
+        name: Sessionboard Reports
+        pageNumber: 5400
+        execution {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5400
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-session-and-speaker-data (
+        name: Sessionboard Session And Speaker Data
+        pageNumber: 5425
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessionboard-reports
+        }
+        link {
+            target: {
+                page: 5425
+            }
+        }
+    )
+
+    entry sessionboard-session-data (
+        name: Sessionboard Session Data
+        pageNumber: 5420
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessionboard-reports
+        }
+        link {
+            target: {
+                page: 5420
+            }
+        }
+    )
+
+    entry sessionboard-speaker-data (
+        name: Sessionboard Speaker Data
+        pageNumber: 5415
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessionboard-reports
+        }
+        link {
+            target: {
+                page: 5415
+            }
+        }
+    )
+
+    entry sessionboard-speaker-duplicates (
+        name: Sessionboard Speaker Duplicates
+        pageNumber: 5410
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessionboard-reports
+        }
+        link {
+            target: {
+                page: 5410
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-versus-apex-session-diffs (
+        name: Sessionboard versus APEX Session Diffs
+        pageNumber: 5430
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessionboard-reports
+        }
+        link {
+            target: {
+                page: 5430
+            }
+        }
+    )
+
+    entry sessions (
+        name: Sessions
+        pageNumber: 2
+        execution {
+            sequence: 20
+        }
+        appearance {
+            parentEntry: @home
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+    )
+
+    entry speakers-minutes-accepted (
+        name: Speakers Minutes Accepted
+        pageNumber: 1090
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1090
+            }
+        }
+    )
+
+    entry submission-results (
+        name: Submission Results
+        pageNumber: 5042
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5042
+            }
+        }
+    )
+
+    entry submission-trends (
+        name: Submission Trends
+        pageNumber: 1040
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 1040
+            }
+        }
+    )
+
+    entry submissions-by-track (
+        name: Submissions by Track
+        pageNumber: 1042
+        execution {
+            sequence: 90
+        }
+        appearance {
+            parentEntry: @reports
+            longName: Submissions by Track
+        }
+        link {
+            target: {
+                page: 1042
+            }
+        }
+    )
+
+    entry track-seed (
+        name: Track Seed
+        pageNumber: 5010
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5010
+            }
+        }
+    )
+
+    entry user-assignments (
+        name: User Assignments
+        pageNumber: 5110
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5110
+            }
+        }
+    )
+
+    entry users (
+        name: Users
+        pageNumber: 5100
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5100
+            }
+        }
+    )
+
+    entry validate-data (
+        name: Validate Data
+        pageNumber: 5041
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5041
+            }
+        }
+    )
+
+    entry voting-stats (
+        name: Voting Stats
+        pageNumber: 20
+        execution {
+            sequence: 10
+        }
+        appearance {
+            parentEntry: @sessions
+        }
+        link {
+            target: {
+                page: 20
+            }
+        }
+    )
+
+)
+

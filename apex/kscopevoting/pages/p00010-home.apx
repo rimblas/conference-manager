@@ -1,0 +1,639 @@
+page 10 (
+    name: Home
+    alias: HOME
+    title: &A_APPLICATION_TITLE.
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var shakeTimer;
+    }
+    css {
+        inline:
+            ```css
+            .t-Report-cell[headers="TRACK"] {
+                font-size: 1.5rem;
+            }
+            
+            .t-Report-cell[headers="TRACK"] .vote_extra_info {
+             color: #777;
+             font-size: 1.1rem;
+             margin-top: 2px;
+            }
+            
+            ```
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText: The tracks where you are assigned to vote are displayed on this page. If the voting period is open you can click on the track link and begin your voting process.  Otherwise, you'll see the date that voting opens or closed.
+    }
+
+    region a-application-title (
+        name: &A_APPLICATION_TITLE.
+        type: staticContent
+        source {
+            htmlCode: &P10_APPLICATION_SUBTITLE.
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @hero
+            templateOptions: #DEFAULT#
+            icon: app-icon
+        }
+    )
+
+    region privacy-information-notice (
+        name: Privacy Information Notice
+        type: plSqlDynamicContent
+        source {
+            plsqlCode: htp.p(ks_util.get_param('VOTING_PRIVACY_NOTICE'));
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--wizard
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VOTER_APP_PRIVACY_ACCEPTED
+        }
+    )
+
+    region select-the-track-you-would-like-to-score (
+        name: Select the track you would like to score
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with session_stats as (
+                    select t.id event_track_id
+                         , count(s.id) total_sessions
+                         , sum(decode(v.vote, null, 0, 1)) scored_sessions
+                      from ks_event_tracks t,
+                           ks_sessions s,
+                           ks_user_event_track_roles r,
+                           ks_session_votes v
+                     where 1=1
+                       and t.id = s.event_track_id (+)
+                       and t.id = r.event_track_id
+                       and s.id = v.session_id (+)
+                       and r.username = v.username (+)
+                       and r.username = :APP_USER
+                    group by t.id
+                )
+                select case when
+                              sysdate
+                                     between decode(r.voting_role_code, 'BLIND', et.blind_vote_begin_date, 
+                                                                                 et.committee_vote_begin_date)
+                                         and decode(r.voting_role_code, 'BLIND', et.blind_vote_end_date, 
+                                                                                 et.committee_vote_end_date) + .99999
+                             then
+                                '<a href="' || 'javascript:apex.submit({ request:''SUBMIT'', set:{''P10_TRACK_ID'':' || et.event_track_id || '}});"' || '>' || et.event_name || ' - ' || et.track_alias || '</a>'
+                             else
+                                et.event_name || ' - ' || et.track_alias
+                         end track 
+                      , s.total_sessions
+                      , s.scored_sessions
+                      , decode(s.total_sessions, 0, 0, round(s.scored_sessions * 100 / s.total_sessions,2))  percent_complete
+                      , decode(s.total_sessions, 0, 0, round(s.scored_sessions * 100 / s.total_sessions,0))  percent_complete_pie
+                      , decode(s.total_sessions, 0, '', s.scored_sessions, 'full', '') full_class
+                      , decode(r.voting_role_code, 'BLIND', et.blind_vote_date_desc, et.committee_vote_date_desc) vote_date_desc 
+                      , decode(r.voting_role_code, 'BLIND', et.blind_voting_current_ind, et.committee_voting_current_ind) open_ind
+                  from  ks_events_tracks_v et,
+                        session_stats s,
+                        ks_user_event_track_roles r
+                  where et.event_track_id = s.event_track_id (+)
+                    and et.event_track_id = r.event_track_id
+                    and r.voting_role_code is not null
+                    and r.username = :APP_USER
+                    and et.begin_date > add_months(sysdate, -6)
+                    and sysdate
+                                     between decode(r.voting_role_code, 'BLIND', et.blind_vote_begin_date, 
+                                                                                 et.committee_vote_begin_date) - (4 * 30)
+                                         and decode(r.voting_role_code, 'BLIND', et.blind_vote_end_date, 
+                                                                                 et.committee_vote_end_date) + (2 * 30)
+                
+                    and et.event_active_ind = 'Y'
+                    and et.track_active_ind = 'Y'
+                  order by et.begin_date desc, et.event_name || ' - ' || et.track_alias
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--wizard
+                t-Alert--noIcon
+                t-Alert--warning
+            ]
+        }
+        reportLayout {
+            numberOfRows: 9999
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+        messages {
+            whenNoDataFound: You have no viewing/scoring permissions for any tracks
+        }
+
+        column FULL_CLASS (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 7
+            }
+        )
+
+        column OPEN_IND (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: Open?
+                alignment: center
+            }
+            layout {
+                sequence: 8
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-open_#OPEN_IND# cfa-1_5x" title="#OPEN_IND#"></i>
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: %
+                alignment: center
+            }
+            layout {
+                sequence: 5
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <div class="pie #FULL_CLASS#" title="#PERCENT_COMPLETE# % completed" style="animation-delay: -#PERCENT_COMPLETE_PIE#s;">#PERCENT_COMPLETE_PIE#</div>
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PERCENT_COMPLETE_PIE (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 6
+            }
+        )
+
+        column SCORED_SESSIONS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Voted
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TOTAL_SESSIONS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Total
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TRACK (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            columnFormatting {
+                htmlExpression: #TRACK# <div class="vote_extra_info">#VOTE_DATE_DESC#<div>
+            }
+            sorting {
+                sortable: false
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column VOTE_DATE_DESC (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+    )
+
+    pageItem P10_APPLICATION_SUBTITLE (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @a-application-title
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P10_TRACK_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @select-the-track-you-would-like-to-score
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button ok (
+        buttonName: OK
+        label: Ok
+        layout {
+            sequence: 10
+            region: @privacy-information-notice
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--simple
+            ]
+            icon: fa-check
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        advanced {
+            customAttributes: title="Ok, I agree"
+        }
+    )
+
+    dynamicAction cancel-shake-shake-privacy (
+        name: Cancel Shake Shake Privacy
+        execution {
+            sequence: 40
+        }
+        when {
+            event: mouseenter
+            selectionType: region
+            region: @privacy-information-notice
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VOTER_APP_PRIVACY_ACCEPTED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: clearTimeout(shakeTimer);
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction remove-privacy-notice (
+        name: Remove Privacy Notice
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @ok
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: apex_util.set_preference('VOTER_APP_PRIVACY_ACCEPTED', 'OK');
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "$(this.affectedElements[0]).slideUp();"
+            }
+            affectedElements {
+                selectionType: region
+                region: @privacy-information-notice
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction shake-privacy-button (
+        name: Shake Privacy Button
+        execution {
+            sequence: 20
+        }
+        when {
+            event: custom
+            customEvent: shake-shake-privacy
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action plugin-me-vmorneau-animapex (
+            action: plugin/animapex
+            settings {
+                animation: tada
+                delay: 0
+                iterationCount: 2
+            }
+            affectedElements {
+                selectionType: button
+                button: @ok
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction timer-shake-privacy-button (
+        name: Timer: Shake Privacy Button
+        execution {
+            sequence: 30
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VOTER_APP_PRIVACY_ACCEPTED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "shakeTimer = setTimeout(function(){apex.event.trigger('body', 'shake-shake-privacy');}, 4000);"
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    computation p10-application-subtitle (
+        itemName: P10_APPLICATION_SUBTITLE
+        execution {
+            sequence: 10
+        }
+        computation {
+            type: expression
+            plsqlExpression: KV_fw.get_preference_value('APPLICATION_SUBTITLE')
+        }
+    )
+
+    process redirect-to-p20-if-only-1-track-is-available (
+        name: Redirect to P20 (If only 1 track is available)
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_track_count number;
+                    l_event_track_id number;
+                begin
+                    select count(*)
+                      into l_track_count
+                      from ks_user_event_track_roles r,
+                           ks_events_tracks_v et,
+                           ks_events e
+                      where 1=1
+                        and r.event_track_id = et.event_track_id
+                        and et.event_id = e.id
+                        and e.active_ind = 'Y'
+                        and et.track_active_ind = 'Y'
+                        and r.voting_role_code is not null
+                        and r.username = :APP_USER
+                        and r.voting_role_code in ('BLIND', 'COMMITTEE')
+                        and sysdate
+                                     between decode(r.voting_role_code, 'BLIND', et.blind_vote_begin_date, 
+                                                                                 et.committee_vote_begin_date)
+                                         and decode(r.voting_role_code, 'BLIND', et.blind_vote_end_date, 
+                                                                                 et.committee_vote_end_date) + .99999;
+                
+                        
+                    if l_track_count = 1
+                    then
+                        -- set global Track Item
+                        select et.event_track_id
+                          into :G_EVENT_TRACK_ID
+                          from ks_user_event_track_roles r,
+                               ks_events_tracks_v et,
+                               ks_events e
+                          where 1=1
+                            and r.event_track_id = et.event_track_id
+                            and et.event_id = e.id
+                            and e.active_ind = 'Y'
+                            and et.track_active_ind = 'Y'
+                            and r.voting_role_code is not null
+                            and r.voting_role_code in ('BLIND', 'COMMITTEE')                
+                            and r.username = :APP_USER
+                            and sysdate
+                                     between decode(r.voting_role_code, 'BLIND', et.blind_vote_begin_date, 
+                                                                                 et.committee_vote_begin_date)
+                                         and decode(r.voting_role_code, 'BLIND', et.blind_vote_end_date, 
+                                                                                 et.committee_vote_end_date) + .99999;
+                
+                        -- Defaulting to :P20_REPORT_TYPE = REPORT_PENDING (which means IRN_VOTE = Null Vote)
+                        owa_util.redirect_url(APEX_UTIL.PREPARE_URL(p_url => 'f?p=' || :APP_ID 
+                                                                                    || ':20:' 
+                                                                                    || :APP_SESSION 
+                                                                                    || '::' || :DEBUG || ':RP,20,RIR:P20_REPORT_TYPE,IRN_VOTE,IRN_DECLINE_VOTE_FLAG:' || :P20_REPORT_TYPE)
+                                             );
+                    end if;
+                end;
+                
+                
+                ```
+        }
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 100778516159685632
+        }
+    )
+
+    process reset-report-type (
+        name: Reset Report Type
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                -- Enhancement: Set report to the report type, but for now, always start with REPORT_ALL
+                -- :P20_REPORT_TYPE := nvl(apex_util.get_preference(p_preference => 'LAST_REPORT_TYPE'), 'REPORT_ALL');
+                
+                -- Reset Preference to REPORT_PENDING
+                :P20_REPORT_TYPE :=  'REPORT_PENDING';
+                apex_util.set_preference(p_preference => 'LAST_REPORT_TYPE', p_value => :P20_REPORT_TYPE);
+                
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 212746563146913530
+        }
+    )
+
+    process set-track-id (
+        name: Set TRACK_ID
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    select t.id
+                      into :G_EVENT_TRACK_ID
+                      from ks_events e,
+                           ks_event_tracks t,
+                           ks_user_event_track_roles r
+                    where e.id = t.event_id
+                      and t.id = r.event_track_id
+                      and r.voting_role_code in ('BLIND', 'COMMITTEE')
+                      and r.username = :APP_USER
+                      and e.active_ind = 'Y'
+                      and t.active_ind = 'Y'
+                      and t.id = to_number(:P10_TRACK_ID);
+                
+                  -- Changing tracks has implications if Blind Voting is selected
+                  apex_authorization.reset_cache;
+                
+                exception
+                  when NO_DATA_FOUND then
+                    raise_application_error(-20999, 'You don''t have access');
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        error {
+            errorMessage: You don't have access to that track.
+        }
+        advanced {
+            executionMappingIdentifier: 193439953331512008
+        }
+    )
+
+    branch (
+        name: Go To Page 20
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 20
+                items: {
+                    IRN_VOTE:
+                    IRN_DECLINE_VOTE_FLAG:
+                }
+                clearCache: [
+                    20
+                    RIR
+                ]
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

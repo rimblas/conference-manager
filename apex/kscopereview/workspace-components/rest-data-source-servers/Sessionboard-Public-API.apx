@@ -1,0 +1,14 @@
+restDataSourceServer Sessionboard_Public_API (
+    name: Sessionboard Public API
+    endpointUrl {
+        url: https://public-api.sessionboard.com/v1
+    }
+    comments {
+        comments:
+            ```
+            See docs at:
+            https://sessionboard.stoplight.io/docs/sessionboard/ae7ezpu15k7z6-sessions
+            ```
+    }
+)
+

@@ -1,0 +1,802 @@
+page 5510 (
+    name: Schedule Grid Builder
+    alias: SCHEDULE-GRID-BUILDER
+    title: Schedule Grid Builder
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            .ks_empty_pick:hover {
+              background-color: var(--u-color-45);
+            }
+            .ks_empty_pick:hover i:before {
+                content: "Pick";
+                color: white;
+            }
+            
+            @keyframes -ks-glow-blue {
+              from {
+                box-shadow: 0 0 10px -10px #aeddf4;
+              }
+              to {
+                box-shadow: 0 0 10px 10px #aeddf4;
+              }
+            }
+            
+            .-ks-animate-glow-blue {
+             animation: -ks-glow-blue 1s infinite alternate;
+            }
+            
+            .ks_sess:hover,
+            .ks_pick:hover {
+             animation: -ks-glow-blue 1s infinite alternate;
+            }
+            
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region header (
+        name: Header
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: fullWidthContent
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-sm
+                margin-bottom-none
+            ]
+        }
+    )
+
+    region schedgrid (
+        name: SchedGrid
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    htp.p('<div class="ks_grid">');
+                
+                    for i in (
+                
+                with rooms as (
+                    select
+                        row_number() over (order by r.display_seq) + 1 as gridx
+                      , 'u-color-45-bg' as css_class
+                      , '<p><b>'||r.name||'</b> / '||r.setup||' / '||r.kapacity||'</p>' as content
+                      , gr.room_id
+                    from ks_sched_gridrooms gr
+                    join ks_sched_rooms r
+                        on r.event_id = gr.event_id
+                        and r.id = gr.room_id
+                    where gr.event_id = :P5510_EVENT_ID
+                    and gr.grid_id = :P5510_GRID_ID
+                ), slots as (
+                    select
+                        row_number() over (order by ts.display_seq) + 1 as gridy
+                      , 'u-color-15-bg' as css_class
+                /*
+                      , '<p><b>' || ts.name || '</b><br/>' ||
+                        to_char(ts.start_at_date, 'FM"<b><br/>&nbsp;"HH:FMMIam"<br/>"-')||to_char(ts.end_at_date, 'FMHH:FMMIam"</b>"') ||
+                        '<br/><br/><i>'||to_char(ts.minutes)||' minutes</i></p>' as content
+                */
+                      , '<p>'
+                        ||'<b>' || ts.name || '</b><br/><br/>'
+                        ||'<i>'||to_char(ts.minutes)||' minutes</i><br/>'
+                        ||to_char(ts.start_at_date, 'FMDy Mon DD"<br/>"')
+                        ||to_char(ts.start_at_date, 'FM"<b>&nbsp;"HH:FMMIam"</b><br/>"')
+                        ||to_char(ts.end_at_date, 'FM"-<b>"HH:FMMIam"</b>"')
+                        ||'</p>'
+                         as content
+                      , gts.timeslot_id
+                    from ks_sched_gridtimeslots gts
+                    join ks_sched_timeslots_v ts
+                        on ts.event_id = gts.event_id
+                        and ts.id = gts.timeslot_id
+                    where gts.event_id = :P5510_EVENT_ID
+                    and gts.grid_id = :P5510_GRID_ID
+                ), g as (
+                    select
+                        r.gridx
+                      , ts.gridy
+                      , case
+                           when s.status_code != 'ACCEPTED' then 'ks_errorsess'
+                           --when s.id is not null and count(*) over (partition by s.id) > 1 then 'ks_errorsess'
+                           when s.id is not null and (
+                                    select count(*)
+                                    from ks_sched_gridcells gc2
+                                    where gc2.event_id = s.event_id
+                                    and gc2.session_id = s.id
+                                    and gc2.id != gc.id
+                                ) > 0 then 'ks_errorsess'
+                           when et.display_seq is null then  'u-color-44-border'
+                           else 'u-color-'||(29+trunc(et.display_seq/10))||'-bg'
+                        end as css_class
+                
+                --      , '<div id="gc-'||r.gridx||'-'||ts.gridy||'" style="height: 58%; overflow: hidden; text-overflow: ellipsis; cursor: pointer;"'||
+                      , case
+                           when s.id is not null then
+                               -- Session Div
+                        '<div title="'||
+                        case
+                           when s.status_code != 'ACCEPTED' then 'ERROR: Session status = '||s.status_code
+                           --when s.id is not null and count(*) over (partition by s.id) > 1 then 'ERROR: Session used '||(count(*) over (partition by s.id))||' times in grid(s)'
+                           when s.id is not null and (
+                                    select count(*)
+                                    from ks_sched_gridcells gc2
+                                    where gc2.event_id = s.event_id
+                                    and gc2.session_id = s.id
+                                    and gc2.id != gc.id
+                                ) > 0 then 'ERROR: Session scheduled more than once in grid(s)'
+                        end
+                        ||'" style="height: 20%; overflow: hidden; text-overflow: ellipsis; cursor: pointer; font-size: 112%;"'||
+                             ' onclick="'||
+                                  'apex.navigation.redirect('''||
+                                  apex_page.get_url(
+                                      p_page=>5513
+                                    , p_items=>'P5513_ID,P5513_EVENT_ID_1,P5513_GRID_ID_1,P5513_ROOM_ID_1,P5513_TIMESLOT_ID_1'
+                                    , p_values=>gc.id||','||:P5510_EVENT_ID||','||:P5510_GRID_ID||','||r.room_id||','||ts.timeslot_id
+                                   )
+                                   ||''');'
+                              ||'">'||
+                            '<b>'||nvl(to_char(s.session_num,'TM9'),'&nbsp;')||'</b>&nbsp|&nbsp;<i>'||nvl(et.name,'&nbsp;')||'</i></div>'||
+                        '<div class="ks_pick" style="height: 44%; overflow: hidden; text-overflow: ellipsis; cursor: pointer;"'||
+                             ' onclick="'||
+                                  /*
+                                  'apex.navigation.redirect('''||
+                                  apex_page.get_url(
+                                      p_page=>3
+                                    , p_items=>'P3_ID'
+                                    , p_values=>s.id
+                                   )
+                                   ||''');'
+                                   */
+                                  'apex.navigation.dialog('''||
+                                  apex_page.get_url(
+                                      p_page=>3
+                                    , p_items=>'P3_ID'
+                                    , p_values=>s.id
+                                   )
+                                   ||''',
+                                   { position:top },
+                                   ''t-Dialog-page--standard'',
+                                   ''#SchedGrid'' 
+                                   );'
+                              ||'">'||
+                            nvl(s.title,'&nbsp;')||'</div>'||
+                        '<div style="height: 18%; overflow: hidden; text-overflow: ellipsis;"><b>'||s.presenter||'</b>, <i>'||s.company||'</i></div>'||
+                        '<div style="height: 18%; overflow: hidden; text-overflow: ellipsis;">'||case when s.co_presenter is not null then '<b>'||s.co_presenter||'</b>, <i>'||s.co_presenter_company||'</i>' else '&nbsp;' end ||'</div>'
+                              --
+                           else
+                              -- Non-session Div
+                        '<div class="ks_empty_pick" style="height: 20%; overflow: hidden; text-overflow: ellipsis; cursor: pointer; font-size: 112%;"'||
+                             ' onclick="'||
+                                  'apex.navigation.redirect('''||
+                                  apex_page.get_url(
+                                      p_page=>5513
+                                    , p_items=>'P5513_ID,P5513_EVENT_ID_1,P5513_GRID_ID_1,P5513_ROOM_ID_1,P5513_TIMESLOT_ID_1'
+                                    , p_values=>gc.id||','||:P5510_EVENT_ID||','||:P5510_GRID_ID||','||r.room_id||','||ts.timeslot_id
+                                   )
+                                   ||''');'
+                              ||'">'||
+                            '<i>'||nvl(et.name,'&nbsp;')||'</i></div>'||
+                        '<div style="height: 44%; overflow: hidden; text-overflow: ellipsis;">&nbsp;</div>'||
+                        '<div style="height: 18%; overflow: hidden; text-overflow: ellipsis;">&nbsp;</div>'||
+                        '<div style="height: 18%; overflow: hidden; text-overflow: ellipsis;">&nbsp;</i></div>'
+                              --
+                        end
+                            as content
+                
+                    from rooms r
+                    cross join slots ts
+                    left outer join ks_sched_gridcells gc
+                        on gc.event_id = :P5510_EVENT_ID
+                        and gc.grid_id = :P5510_GRID_ID
+                        and gc.room_id = r.room_id
+                        and gc.timeslot_id = ts.timeslot_id
+                    left outer join ks_event_tracks et
+                        on et.id = gc.event_track_id
+                        and et.event_id = gc.event_id
+                    left outer join ks_sessions s
+                        on s.id = gc.session_id
+                        and s.event_id = gc.event_id
+                ), grid (gridx, gridy, css_class, content) as (
+                    select
+                        corners.gridx
+                      , corners.gridy
+                      , 'u-color-44-bg' as css_class
+                      , '<p><b>'||:P5510_GRID_NAME||'</b></p>' as content
+                    from dual
+                    cross join (
+                        select 1 as gridx, 1 as gridy from dual union all
+                        select 1 as gridx, :P5510_SLOT_COUNT + 2 as gridy from dual union all
+                        select :P5510_ROOM_COUNT + 2 as gridx, :P5510_SLOT_COUNT + 2 as gridy from dual union all
+                        select :P5510_ROOM_COUNT + 2 as gridx, 1 as gridy from dual
+                    ) corners
+                UNION ALL
+                    select
+                        r.gridx
+                      , hs.gridy
+                      , r.css_class
+                      , r.content
+                    from rooms r
+                    cross join (
+                        select 1 as gridy from dual
+                        union all
+                        select :P5510_SLOT_COUNT + 2 as gridy from dual
+                    ) hs
+                UNION ALL
+                    select
+                        hr.gridx
+                      , s.gridy
+                      , s.css_class
+                      , s.content
+                    from slots s
+                    cross join (
+                        select 1 as gridx from dual
+                        union all
+                        select :P5510_ROOM_COUNT + 2 as gridx from dual
+                    ) hr
+                UNION ALL
+                    select
+                        g.gridx
+                      , g.gridy
+                      , g.css_class
+                      , g.content
+                    from g
+                )
+                select *
+                from grid
+                order by gridy, gridx
+                
+                    ) loop
+                        htp.p('
+                <div class="ks_grid_item">
+                    <div class="ks_sess '||i.css_class||'" style="grid-column: '||i.gridx||' / '||i.gridx||'; grid-row: '||i.gridy||' / '||i.gridy||'; opacity: 1;">
+                    '||i.content||'
+                    </div>
+                </div>');
+                    end loop;
+                    
+                    htp.p('</div>');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: SchedGrid
+            customAttributes: style="transform: scale(&P5510_GRID_ZOOM.); transform-origin: top left;"
+        }
+    )
+
+    pageItem P5510_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+        }
+        layout {
+            sequence: 20
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 2
+            columnSpan: 2
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        source {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+    )
+
+    pageItem P5510_GRID_ID (
+        type: selectList
+        label {
+            label: Grid
+            alignment: left
+        }
+        settings {
+            pageActionOnSelection: submitPage
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select name as d, id as r
+                from ks_sched_grids
+                where event_id = :P5510_EVENT_ID
+                order by display_seq
+                ```
+        }
+        cascadingLov {
+            parentItems: P5510_EVENT_ID
+        }
+        layout {
+            sequence: 30
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 4
+            columnSpan: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            height: 1
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select
+                    coalesce(
+                        (
+                            select min(grid_id)
+                            from ks_sched_gridcells
+                            where event_id = :P5510_EVENT_ID
+                        )
+                      , (
+                            select min(grid_id)
+                            from ks_sched_gridrooms
+                            where event_id = :P5510_EVENT_ID
+                        )
+                      , (
+                            select min(id)
+                            from ks_sched_grids
+                            where event_id = :P5510_EVENT_ID
+                        )
+                    ) as grid_id
+                from dual
+                ```
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                select
+                    coalesce(
+                        (
+                            select min(grid_id)
+                            from ks_sched_gridcells
+                            where event_id = :P5510_EVENT_ID
+                        )
+                      , (
+                            select min(grid_id)
+                            from ks_sched_gridrooms
+                            where event_id = :P5510_EVENT_ID
+                        )
+                      , (
+                            select min(id)
+                            from ks_sched_grids
+                            where event_id = :P5510_EVENT_ID
+                        )
+                    ) as grid_id
+                from dual
+                ```
+        }
+    )
+
+    pageItem P5510_GRID_NAME (
+        type: hidden
+        layout {
+            sequence: 80
+            region: @header
+            slot: regionBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5510_GRID_ZOOM (
+        type: radioGroup
+        label {
+            label: Zoom
+            alignment: left
+        }
+        settings {
+            noOfCols: 5
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:33%;0.33,50%;0.50,66%;0.66,80%;0.80,100%;1.00
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 60
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 9
+            columnSpan: 4
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: 0.66
+        }
+    )
+
+    pageItem P5510_ROOM_COUNT (
+        type: displayOnly
+        label {
+            label: Rooms
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 40
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 5
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                select count(*)
+                from ks_sched_gridrooms
+                where event_id = :P5510_EVENT_ID
+                and grid_id = :P5510_GRID_ID
+                ```
+        }
+    )
+
+    pageItem P5510_SLOT_COUNT (
+        type: displayOnly
+        label {
+            label: Slots
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 50
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 7
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                select count(*)
+                from ks_sched_gridtimeslots
+                where event_id = :P5510_EVENT_ID
+                and grid_id = :P5510_GRID_ID
+                ```
+        }
+    )
+
+    button colors (
+        buttonName: COLORS
+        label: Colors
+        layout {
+            sequence: 10
+            region: @header
+            slot: regionBody
+            column: 1
+            columnSpan: 1
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5512
+                items: {
+                    P5512_EVENT_ID: &P5510_EVENT_ID.
+                }
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction change-grid-zoom (
+        name: Change Grid Zoom
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5510_GRID_ZOOM
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: null;
+                itemsToSubmit: P5510_GRID_ZOOM
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: document.getElementById('SchedGrid').style.transform = "scale("+$v("P5510_GRID_ZOOM")+")";
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction on-dialog-close (
+        name: On Dialog Close
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @schedgrid
+        }
+
+        action native-alert (
+            action: alert
+            settings {
+                message: Dialog Closed
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            config {
+                buildOption: @commented-out
+            }
+        )
+
+        action native-submit-page (
+            action: submitPage
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action refresh-schedgrid (
+            name: Refresh SchedGrid
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @schedgrid
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+            config {
+                buildOption: @commented-out
+            }
+        )
+
+    )
+
+    process create-grid-css (
+        name: Create Grid CSS
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                
+                if :P5510_EVENT_ID is null then
+                    :P5510_EVENT_ID := apex_util.get_preference('DEFAULT_EVENT_ID');
+                end if;
+                
+                if :P5510_GRID_ID is null then
+                    select
+                        coalesce(
+                            (
+                                select min(grid_id)
+                                from ks_sched_gridcells
+                                where event_id = :P5510_EVENT_ID
+                            )
+                          , (
+                                select min(grid_id)
+                                from ks_sched_gridrooms
+                                where event_id = :P5510_EVENT_ID
+                            )
+                          , (
+                                select min(id)
+                                from ks_sched_grids
+                                where event_id = :P5510_EVENT_ID
+                            )
+                        ) as grid_id
+                    into
+                        :P5510_GRID_ID
+                    from dual;
+                end if;
+                
+                select name
+                into :P5510_GRID_NAME
+                from ks_sched_grids
+                where event_id = :P5510_EVENT_ID
+                and id = :P5510_GRID_ID;
+                
+                select count(*)
+                into :P5510_ROOM_COUNT
+                from ks_sched_gridrooms
+                where event_id = :P5510_EVENT_ID
+                and grid_id = :P5510_GRID_ID;
+                
+                select count(*)
+                into :P5510_SLOT_COUNT
+                from ks_sched_gridtimeslots
+                where event_id = :P5510_EVENT_ID
+                and grid_id = :P5510_GRID_ID;
+                
+                htp.p('
+                <style>
+                .ks_grid {
+                    display: grid;
+                    grid-template-columns: 115px repeat('||:P5510_ROOM_COUNT||', 250px) 115px;
+                    grid-template-rows: 40px repeat('||:P5510_SLOT_COUNT||', 150px) 40px;
+                    justify-items: center;
+                    align-items: center;
+                    gap: 3px;
+                }
+                ');
+                htp.p('
+                .ks_grid_item {
+                    height: 100%;
+                    width: 100%;
+                    background-color: lightgrey;
+                }
+                .ks_sess {
+                    max-height: 150px;
+                    height: 100%;
+                    width: 100%;
+                    text-align: center;
+                    color: white;
+                }
+                ');
+                htp.p('
+                .ks_errorsess {
+                    color: white;
+                    background-color: black;
+                }
+                </style>
+                ');
+                
+                /*
+                .standardLook {
+                    font-size: 26px; font-style: bold;
+                }
+                .standardLook td {
+                    padding: 5px;
+                }
+                .ks_grid {
+                    display: grid;
+                    grid-template-columns: 115px repeat(14, 250px) 115px;
+                    grid-template-rows: 40px repeat(5, 150px) 40px repeat(7, 150px) 40px repeat(7, 150px) 40px repeat(2, 150px)
+                    justify-items: center;
+                    align-items: center;
+                    gap: 3px;
+                }
+                .ks_legend_grid {
+                    transform: scale(var(--vw-scale));
+                    transform-origin: left top;
+                    display: grid;
+                    grid-template-columns: repeat(3, 250px);
+                    grid-template-rows: repeat(6, 50px);
+                    justify-items: center;
+                    align-items: center;
+                    gap: 3px;
+                }
+                .ks_grid_item {
+                    height: 100%;
+                    width: 100%;
+                    background-color: lightgrey;
+                }
+                .ks_sess {
+                    max-height: 150px;
+                    height: 100%;
+                    width: 100%;
+                    text-align: center;
+                    color: white;
+                }
+                .ks_filter {
+                    background-color: #f5f5f5;
+                }
+                */
+                
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        error {
+            errorMessage: Select an event
+        }
+        advanced {
+            executionMappingIdentifier: 1477422828338950502
+        }
+    )
+
+)
+

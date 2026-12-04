@@ -1,0 +1,386 @@
+page 5165 (
+    name: Add Tracks
+    title: Add Tracks
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region buttons-region (
+        name: "{Buttons region}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region track-list (
+        name: "{Track List}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P5165_COMMUNITY_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @track-list
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5165_DISPLAY_MESSAGE (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @track-list
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5165_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @track-list
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5165_MESSAGE (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        settings {
+            format: htmlUnsafe
+        }
+        layout {
+            sequence: 50
+            region: @track-list
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: There are no more tracks left to assign. </br>Please review the current configuration for tracks and communities.
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P5165_DISPLAY_MESSAGE = 'Y'
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5165_PAGE_TITLE (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @track-list
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5165_TRACK_LIST (
+        type: shuttle
+        label {
+            label: Tracks
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select t.name
+                     , t.id
+                 from ks_event_tracks t
+                where t.event_id = to_number(:P5165_EVENT_ID)
+                and not exists (
+                      select 1
+                        from ks_event_community_tracks ct
+                       where ct.community_id not in ( to_number (:P5165_COMMUNITY_ID) )
+                         and ct.track_id = t.id )
+                order by t.display_seq;
+                ```
+        }
+        layout {
+            sequence: 60
+            region: @track-list
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 5
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: nvl(:P5165_DISPLAY_MESSAGE, '~') not in ('Y')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button apply-changes (
+        buttonName: APPLY_CHANGES
+        label: Apply Changes
+        layout {
+            sequence: 20
+            region: @buttons-region
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons-region
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+            executeValidations: false
+        }
+    )
+
+    dynamicAction cancel-modal (
+        name: Cancel Modal
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-page-title (
+        name: Set Page Title
+        execution {
+            sequence: 20
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", $v("P5165_PAGE_TITLE"));
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: Action processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47777779852241361731
+        }
+    )
+
+    process compute-page-title (
+        name: Compute page title
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                  select concat ('Add Tracks for ', name) into :P5165_PAGE_TITLE
+                    from ks_event_communities
+                   where id = to_number(:P5165_COMMUNITY_ID);
+                
+                  exception 
+                    when others then
+                     :P5165_PAGE_TITLE:= 'Add Tracks';
+                 end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47777778395405361716
+        }
+    )
+
+    process get-track-list (
+        name: Get track list
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare 
+                 l_total_available number(3);
+                 l_current_assigned number(3);
+                 l_community_id number(32) :=  to_number (:P5165_COMMUNITY_ID);
+                 l_event_id number(32) :=  to_number (:P5165_EVENT_ID);
+                begin
+                 :P5165_DISPLAY_MESSAGE := null;
+                 select listagg( ct.track_id, ':') within group (order by (select t.display_seq from ks_event_tracks t where t.id = ct.track_id)) into :P5165_TRACK_LIST
+                   from ks_event_community_tracks ct
+                  where community_id = l_community_id;
+                  
+                 select count(1) into l_current_assigned
+                   from ks_event_community_tracks
+                  where community_id = l_community_id;
+                  
+                 select count(1) into l_total_available
+                   from ks_event_tracks t
+                  where t.event_id =l_event_id
+                    and not exists ( select 1
+                                       from ks_event_community_tracks ct
+                                      where ct.community_id not in (l_community_id )
+                                        and ct.track_id = t.id );
+                  if l_current_assigned = 0 and l_total_available = 0
+                  then
+                    :P5165_DISPLAY_MESSAGE := 'Y';
+                  end if;
+                end;  
+                ```
+        }
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47777779638969361729
+        }
+    )
+
+    process save-tracks-list (
+        name: Save tracks list
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  l_tracks     varchar2(4000) := :P5165_TRACK_LIST;
+                  l_tracks_arr apex_t_varchar2;
+                  l_community_id number(32) := to_number(:P5165_COMMUNITY_ID);
+                  l_exists number(1);
+                begin  
+                  apex_debug.message (p_message => 'START Save track list process');
+                  l_tracks_arr := apex_string.split(p_str => l_tracks, p_sep => ':'); 
+                  delete 
+                    from ks_event_community_tracks
+                   where community_id = l_community_id
+                    and ':' || :P5165_TRACK_LIST || ':' not like '%:' || to_char (track_id) || ':%';
+                  apex_debug.message (p_message => '..deleted total of ' || sql%rowcount || ' row(s)');
+                  
+                  for idx in 1..l_tracks_arr.count
+                  loop
+                    begin
+                     select 1 into l_exists 
+                       from ks_event_community_tracks
+                      where community_id = l_community_id
+                        and track_id =  l_tracks_arr(idx);
+                    exception
+                      when no_data_found then
+                        apex_debug.message (p_message => '..insert row with track_id ' || l_tracks_arr(idx) || ' and community_id ' || l_community_id);
+                        insert into ks_event_community_tracks(community_id, track_id) 
+                         values (l_community_id, l_tracks_arr(idx));
+                    end;  
+                  end loop;
+                  
+                  apex_debug.message (p_message => 'END Save track list process');
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47777779096829361723
+        }
+    )
+
+)
+

@@ -1,0 +1,309 @@
+page 20300 (
+    name: Feedback
+    alias: FEEDBACK
+    title: Feedback
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region feedback (
+        name: Feedback
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @wizard-container
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    pageItem P20300_APPLICATION_ID (
+        type: hidden
+        layout {
+            sequence: 1
+            region: @feedback
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Identifies Application.
+        }
+        comments {
+            comments: select application_id||'. '||application_name d, application_id v from apex_applications where application_id = :P20300_APPLICATION_ID
+        }
+    )
+
+    pageItem P20300_FEEDBACK (
+        type: textarea
+        label {
+            label: Feedback
+            alignment: above
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 10
+            region: @feedback
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 60
+            height: 4
+        }
+        validation {
+            maxLength: 4000
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Enter your feedback and press the submit feedback button.
+        }
+    )
+
+    pageItem P20300_FEEDBACK_TYPE (
+        type: radioGroup
+        label {
+            label: Feedback Type
+            alignment: left
+        }
+        settings {
+            noOfCols: 3
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery: select the_name, id from APEX_FEEDBACK_TYPES order by id
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 30
+            region: @feedback
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: 1
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Please identify the type of feedback you are providing.
+        }
+    )
+
+    pageItem P20300_PAGE_ID (
+        type: displayOnly
+        label {
+            label: Page:
+            alignment: right
+        }
+        settings {
+            basedOn: lov
+            showLineBreaks: false
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery: select page_id||'. '||page_name d, page_id v from apex_application_pages where page_id = :P20300_PAGE_ID and application_id = :P20300_APPLICATION_ID
+        }
+        layout {
+            sequence: 2
+            region: @feedback
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+        }
+        advanced {
+            customAttributes: class="fielddatabold"
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Identifies page within application.
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @feedback
+            slot: top
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+        }
+        behavior {
+            action: definedByDynamicAction
+            executeValidations: false
+        }
+    )
+
+    button submit (
+        buttonName: SUBMIT
+        label: Submit Feedback
+        layout {
+            sequence: 20
+            region: @feedback
+            slot: top
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation p20300-feedback (
+        name: P20300_FEEDBACK
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: itemIsNotNull
+            item: P20300_FEEDBACK
+        }
+        error {
+            errorMessage: #LABEL# must have some value.
+            associatedItem: @P20300_FEEDBACK
+        }
+        serverSideCondition {
+            whenButtonPressed: @submit
+        }
+    )
+
+    process close-window (
+        name: Close Window
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 198222194926246690
+        }
+    )
+
+    process submit-feedback (
+        name: Submit Feedback
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  l_to ks_parameters.value%TYPE;
+                  l_from varchar2(200);
+                  g_email_prefix ks_parameters.value%TYPE;
+                  l_body clob;
+                  l_subject varchar2(200);
+                  i number;
+                begin
+                
+                  apex_util.submit_feedback (
+                      p_comment         => :P20300_FEEDBACK,
+                      p_type            => :P20300_FEEDBACK_TYPE,
+                      p_application_id  => :P20300_APPLICATION_ID,
+                      p_page_id         => :P20300_PAGE_ID,
+                      p_email           => null);
+                
+                  l_to := ks_util.get_param('FEEDBACK_EMAIL');
+                  l_from := nvl(ks_util.get_email(:APP_USER), 'jorge@rimblas.com');
+                  g_email_prefix := ks_util.get_param('EMAIL_PREFIX');
+                  l_body := 'New feedback for page: ' || :P20300_PAGE_ID || utl_tcp.crlf
+                   || 'From: ' || :APP_USER || utl_tcp.crlf
+                   || utl_tcp.crlf
+                   || :P20300_FEEDBACK || utl_tcp.crlf;
+                
+                  i :=  instr(:P20300_FEEDBACK, chr(10));
+                  if i = 0 or i > 80 then
+                    -- if the first line entered is too long or it's all in one line
+                    -- then grab the first 90 charachters entered by the user
+                    i := 90;
+                  end if;
+                
+                  l_subject := g_email_prefix || 'Feedback: ' || substr(:P20300_FEEDBACK, 1, i);
+                
+                  apex_mail.send(p_to   => l_to
+                               , p_from => l_from
+                               , p_subj => l_subject
+                               , p_body => l_body);
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 198221727877246690
+        }
+        serverSideCondition {
+            whenButtonPressed: @submit
+        }
+    )
+
+)
+

@@ -1,0 +1,58 @@
+list session-tag-filter (
+    name: Session Tag Filter
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            select level
+                , decode(parent, null
+                   , '<span class="title">' || name || '<span class="ind"></span> <a id="' || id || '_top_clear" href="#" class="selectAll clearopt">Clear</a> <a id="' || id || '_top" href="#" class="selectAll">All</a></span>'
+                   , '<input type="checkbox" name="f01" value="'||id||'" id="' || parent || '_' || id ||'" '||nvl2(checked, 'checked="checked"', null)||'>'
+                    || '<label for="' || decode(parent, null, id || '_top', parent || '_' || id) ||'">'
+                    ||   name
+                    || '</label>'
+                ) as label
+                , '#0' as target
+                , 'NO' is_current
+                , null    image
+                , null    image_attribute
+                , null    image_alt_attribute
+                , cnt attribute1
+                , null attribute2
+            from (
+            with s as (
+                select collection_name, c001 tag
+                  from apex_collections
+                 where collection_name = 'SESSIONTAGFILTER'
+              )
+            select 'SESSIONTAGFILTER' id
+               , null parent
+               , 'Tags' name
+               , null cnt
+               , null checked
+               , 10 display_seq
+             from dual
+            union all
+            select t.tag id
+                 , 'SESSIONTAGFILTER' parent
+                 , t.tag
+                 , t.tag_count cnt
+                 , s.tag checked
+                 , 100 display_seq
+            from ks_tag_type_sums t
+                , s
+            where ( 
+                  (:P1_TRACK_ID is not null and t.content_type = 'SESSION' || ':' || :P1_TRACK_ID)
+               or (:P1_TRACK_ID is null and t.content_type like 'SESSION' || ':' || '%')
+              )
+              and t.tag = s.tag (+)
+              and s.collection_name (+) = 'SESSIONTAGFILTER'
+            )
+            start with parent is null
+            connect by prior id = parent
+            order siblings by display_seq, name
+            
+            ```
+    }
+)
+

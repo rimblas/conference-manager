@@ -1,0 +1,13 @@
+lov statuses (
+    name: STATUSES
+    source {
+        type: legacySqlQuery
+        sqlQuery:
+            ```sql
+            select name d, code r
+            from ks_session_status
+            order by display_seq
+            ```
+    }
+)
+

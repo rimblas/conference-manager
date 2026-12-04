@@ -1,0 +1,456 @@
+page 5635 (
+    name: Scheduling Grid Cell Content
+    alias: SCHEDULING-GRID-CELL-CONTENT
+    title: Scheduling Grid Cell Content
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region grid-cell-content (
+        name: Grid Cell Content
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    g.name as grid
+                  , r.name as room
+                  , r.setup
+                  , r.kapacity as capacity
+                  , t.name as timeslot
+                  , cast(t.start_at as date) as start_at
+                  , t.minutes
+                  , nvl(et.name, '{Not allocated}') as track
+                  , nvl(s.title, '{No session chosen}') as session_title
+                  , s.session_num
+                  , s.presenter
+                from ks_sched_grids g
+                join ks_sched_gridrooms gr
+                    on gr.event_id = g.event_id
+                    and gr.grid_id = g.id
+                join ks_sched_rooms r
+                    on r.event_id = gr.event_id
+                    and r.id = gr.room_id
+                join ks_sched_gridtimeslots gt
+                    on gt.event_id = g.event_id
+                    and gt.grid_id = g.id
+                join ks_sched_timeslots t
+                    on t.event_id = gt.event_id
+                    and t.id = gt.timeslot_id
+                left join ks_sched_gridcells gc
+                    on gc.event_id = g.event_id
+                    and gc.grid_id = g.id
+                    and gc.room_id = gr.room_id
+                    and gc.timeslot_id = gt.timeslot_id
+                left join ks_event_tracks et
+                    on et.event_id = gc.event_id
+                    and et.id = gc.event_track_id
+                left join ks_sessions s
+                    on s.event_id = gc.event_id
+                    and s.id = gc.session_id
+                where g.event_id = :P5635_EVENT_ID
+                order by t.start_at, r.display_seq
+                ```
+            pageItemsToSubmit: P5635_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 85290706275989036833
+        }
+
+        column CAPACITY (
+            type: plainText
+            heading {
+                heading: Capacity
+                alignment: end
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CH
+            }
+        )
+
+        column GRID (
+            type: plainText
+            heading {
+                heading: Grid
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CE
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CK
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CO
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CF
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: end
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CN
+            }
+        )
+
+        column SESSION_TITLE (
+            type: plainText
+            heading {
+                heading: Session Title
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CM
+            }
+        )
+
+        column SETUP (
+            type: plainText
+            heading {
+                heading: Setup
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CG
+            }
+        )
+
+        column START_AT (
+            type: plainText
+            heading {
+                heading: Start At
+            }
+            layout {
+                sequence: 60
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: CJ
+            }
+        )
+
+        column TIMESLOT (
+            type: plainText
+            heading {
+                heading: Timeslot
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CI
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: CL
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn CAPACITY (
+                sequence: 7
+            )
+
+            displayColumn GRID (
+                sequence: 1
+            )
+
+            displayColumn MINUTES (
+                sequence: 4
+            )
+
+            displayColumn PRESENTER (
+                sequence: 11
+            )
+
+            displayColumn ROOM (
+                sequence: 5
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 9
+            )
+
+            displayColumn SESSION_TITLE (
+                sequence: 10
+            )
+
+            displayColumn SETUP (
+                sequence: 6
+            )
+
+            displayColumn START_AT (
+                sequence: 3
+            )
+
+            displayColumn TIMESLOT (
+                sequence: 2
+            )
+
+            displayColumn TRACK (
+                sequence: 8
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P5635_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5635_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @grid-cell-content
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

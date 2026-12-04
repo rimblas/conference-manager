@@ -1,0 +1,14 @@
+buildOption commented-out (
+    name: Commented Out
+)
+
+buildOption dev-only (
+    name: DEV_ONLY
+    status {
+        defaultOnExport: exclude
+    }
+    comments {
+        comments: Exclude features that are under development
+    }
+)
+

@@ -1,0 +1,26 @@
+lov room-size-code (
+    name: ROOM_SIZE_CODE
+    source {
+        location: staticValues
+    }
+
+    entry l (
+        sequence: 3
+        display: Large
+        return: L
+    )
+
+    entry m (
+        sequence: 2
+        display: Medium
+        return: M
+    )
+
+    entry s (
+        sequence: 1
+        display: Small
+        return: S
+    )
+
+)
+

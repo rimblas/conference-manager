@@ -1,0 +1,26 @@
+automation ks24-sb-api-refresh-all (
+    name: ks24_sb_api_refresh_all
+    execution {
+        scheduleExpression: FREQ=HOURLY;INTERVAL=1;BYMINUTE=0
+        actionsInitiatedOn: always
+    }
+
+    action ks24-sb-api-refresh-all-action (
+        name: ks24_sb_api_refresh_all_action
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                   ks24_sb_api.refresh_all(p_partial_commit => true);
+                   commit;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+    )
+
+)
+

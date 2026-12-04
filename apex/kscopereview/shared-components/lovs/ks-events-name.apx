@@ -1,0 +1,12 @@
+lov ks-events-name (
+    name: KS_EVENTS.NAME
+    source {
+        tableName: KS_EVENTS
+    }
+    columnMapping {
+        return: ID
+        display: NAME
+        defaultSort: NAME
+    }
+)
+

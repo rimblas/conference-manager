@@ -1,0 +1,1334 @@
+page 1020 (
+    name: All Sessions
+    title: All Sessions
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            #P1020_EVENT_ID_CONTAINER .t-Form-labelContainer {
+                width: auto;
+            }
+            
+            /* Gray out the links on "Rejected" sessions */
+            .rule_44088850439870827468 td a {
+                color: #D9C1D9 !important;
+            }
+            
+            td[headers~="STATUS_CODE"] {white-space: nowrap;}
+            
+            .otherTracks {cursor: pointer;}
+            
+            .aceBadge {
+                width: 20px;
+            }
+            
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region all-sessions (
+        name: All Sessions
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    s.id
+                  , s.event_track_id track_id
+                  , nvl(t.alias, t.name) track_name
+                  , s.session_num
+                  , s.sub_category
+                  , s.session_type
+                  , s.title
+                  , s.session_summary
+                  , s.session_abstract
+                  , s.presenter
+                  , s.company
+                  , s.co_presenter
+                  , s.co_presenter_company
+                  , decode(s.co_presenter, null, '', 'Y') co_presenter_flag
+                  , decode(s.notes, null, '', 'Y') notes_flag
+                  , s.notes
+                  , s.room_size_code
+                  , (select sum(d.vote) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'COMMITTEE') total
+                  , (select round(avg(d.vote),2) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'COMMITTEE') Average
+                  , (select sum(d.vote) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'BLIND') total_blind
+                  , (select round(avg(d.vote),2) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'BLIND') average_blind
+                  , decode((select count(*)
+                              from ks_event_tracks t_sub
+                                 , ks_sessions s_sub
+                             where t_sub.id = s_sub.event_track_id
+                               and t_sub.id <> s.event_track_id
+                               and s_sub.event_id = s.event_id
+                               and s_sub.presenter_user_id = s.presenter_user_id
+                             ), 0, '', 'Y') other_tracks_flag
+                  , (select count(*)
+                       from ks_event_tracks t_sub
+                          , ks_sessions s_sub
+                      where t_sub.id = s_sub.event_track_id
+                        and t_sub.id <> s.event_track_id
+                        and s_sub.event_id = s.event_id
+                        and s_sub.presenter_user_id = s.presenter_user_id
+                      ) other_tracks
+                  , s.tags
+                  , s.status_code
+                  , s.video_link
+                  , decode(s.video_link, null, '', 'fa-file-video-o') video_icon
+                  , s.presented_before_ind
+                  , s.presented_before_where
+                  , s.presented_anything_ind
+                  , s.presented_anything_where
+                  , s.ace_level
+                  , case s.ace_level
+                     when 'Oracle ACE Director' then 'ACED.png'
+                     when 'Oracle ACE' then 'ACER.png'
+                     when 'Oracle ACE Associate' then 'ACEA.png'
+                     when 'Groundbreaker Ambassador' then 'groundbreaker-ambassador.png'
+                     else 'blank.gif'
+                   end ace_logo
+                  , s.submission_date
+                  , s.presenter_user_id
+                  , s.session_length
+                  , s.minutes
+                  , s.target_audience
+                 from ks_events_allowed_v e
+                    , ks_sessions s
+                    , ks_event_tracks t
+                where e.id = t.event_id
+                  and t.event_id = s.event_id
+                  and s.event_track_id = t.id
+                  and s.event_id = to_number(:P1020_EVENT_ID)
+                
+                ```
+            pageItemsToSubmit: P1020_EVENT_ID
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: sessionsIR
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 3
+                items: {
+                    P3_ID: #ID#
+                }
+                clearCache: 3
+                action: resetPagination
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+            linkAttributes: class="editSession"
+            conditionType: never
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 10000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            savePublicReport: true
+            savePublicReportAuthorization: @admin
+            subscription: false
+        }
+        download {
+            sendAsEmail: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 192517351827870317357
+        }
+
+        column ACE_LEVEL (
+            type: plainText
+            heading {
+                heading: ACE?
+                alignment: center
+            }
+            layout {
+                sequence: 340
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <img class="aceBadge" title="#ACE_LEVEL#" src="#APP_IMAGES#img/#ACE_LOGO#">
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AK
+            }
+        )
+
+        column ACE_LOGO (
+            type: hidden
+            heading {
+                heading: ACE Logo
+            }
+            layout {
+                sequence: 350
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AL
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column AVERAGE (
+            type: plainText
+            heading {
+                heading: Average
+                alignment: center
+            }
+            layout {
+                sequence: 180
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D00
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column AVERAGE_BLIND (
+            type: plainText
+            heading {
+                heading: Average (Public)
+                alignment: center
+            }
+            layout {
+                sequence: 200
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D00
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column COMPANY (
+            type: link
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 120
+            }
+            link {
+                target: {
+                    page: 1020
+                    items: {
+                        IREQ_COMPANY: #COMPANY#
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+                linkText: #COMPANY#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column CO_PRESENTER_COMPANY (
+            type: plainText
+            heading {
+                heading: Co-presenter Company
+                alignment: center
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column CO_PRESENTER_FLAG (
+            type: plainText
+            heading {
+                heading: Co?
+                alignment: center
+            }
+            layout {
+                sequence: 150
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <i class="fa cfa-check_#CO_PRESENTER_FLAG# cfa-1_5x" title="#CO_PRESENTER#, #CO_PRESENTER_COMPANY#"></i>
+                    
+                    ```
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: P
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 370
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AO
+            }
+        )
+
+        column NOTES (
+            type: plainText
+            heading {
+                heading: Notes
+                alignment: center
+            }
+            layout {
+                sequence: 220
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column NOTES_FLAG (
+            type: plainText
+            heading {
+                heading: Note?
+                alignment: center
+            }
+            layout {
+                sequence: 210
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <i class="fa cfa-note_#NOTES_FLAG# cfa-1_5x" title="#NOTES#"></i>
+                    
+                    ```
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column OTHER_TRACKS (
+            type: plainText
+            heading {
+                heading: OT
+                alignment: center
+            }
+            layout {
+                sequence: 250
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column OTHER_TRACKS_FLAG (
+            type: plainText
+            heading {
+                heading: OT?
+                alignment: center
+            }
+            layout {
+                sequence: 260
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="otherTracks fa cfa-other_#OTHER_TRACKS_FLAG#" title="#OTHER_TRACKS# session(s) in other tracks" data-presenter="#PRESENTER#" data-presenteruserid="#PRESENTER_USER_ID#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column PRESENTED_ANYTHING_IND (
+            type: plainText
+            heading {
+                heading: Presented anything?
+                alignment: center
+            }
+            layout {
+                sequence: 320
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#PRESENTED_ANYTHING_IND# cfa-1_5x" title="#PRESENTED_ANYTHING_WHERE#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column PRESENTED_ANYTHING_WHERE (
+            type: plainText
+            heading {
+                heading: Presented anything where?
+                alignment: center
+            }
+            layout {
+                sequence: 330
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AJ
+            }
+        )
+
+        column PRESENTED_BEFORE_IND (
+            type: plainText
+            heading {
+                heading: Presented this before?
+                alignment: center
+            }
+            layout {
+                sequence: 300
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#PRESENTED_BEFORE_IND# cfa-1_5x" title="#PRESENTED_BEFORE_WHERE#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column PRESENTED_BEFORE_WHERE (
+            type: plainText
+            heading {
+                heading: Presented this before where?
+                alignment: center
+            }
+            layout {
+                sequence: 310
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column PRESENTER (
+            type: link
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 110
+            }
+            link {
+                target: {
+                    page: 1020
+                    items: {
+                        IREQ_PRESENTER: #PRESENTER#
+                    }
+                    clearCache: RIR
+                }
+                linkText: #PRESENTER#
+                linkAttributes: title="#COMPANY#" class="presenter"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column PRESENTER_USER_ID (
+            type: hidden
+            heading {
+                heading: Presenter user id
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AM
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column ROOM_SIZE_CODE (
+            type: plainText
+            heading {
+                heading: Room
+                alignment: center
+            }
+            layout {
+                sequence: 160
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column SESSION_ABSTRACT (
+            type: plainText
+            heading {
+                heading: Abstract
+                alignment: center
+            }
+            layout {
+                sequence: 100
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa fa-comment cfa-1_5x" title="#SESSION_ABSTRACT#"></i>
+            }
+            source {
+                dataType: clob
+            }
+            columnFilter {
+                type: none
+            }
+            advanced {
+                endUserAlias: W
+            }
+            enableUsersTo {
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_LENGTH (
+            type: plainText
+            heading {
+                heading: Session Length
+            }
+            layout {
+                sequence: 360
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AN
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: center
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column SESSION_SUMMARY (
+            type: plainText
+            heading {
+                heading: Summary
+                alignment: center
+            }
+            layout {
+                sequence: 90
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa fa-comment cfa-1_5x" title="#SESSION_SUMMARY#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+            enableUsersTo {
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column STATUS_CODE (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Status
+                alignment: center
+            }
+            lov {
+                lov: @statuses
+            }
+            layout {
+                sequence: 240
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                htmlDomId: STATUS_CODE
+                endUserAlias: O
+            }
+        )
+
+        column SUBMISSION_DATE (
+            type: plainText
+            heading {
+                heading: Submission Date
+                alignment: center
+            }
+            layout {
+                sequence: 290
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column SUB_CATEGORY (
+            type: plainText
+            heading {
+                heading: Session Approval
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column TAGS (
+            type: plainText
+            heading {
+                heading: Tags
+                alignment: center
+            }
+            layout {
+                sequence: 230
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            type: plainText
+            heading {
+                heading: Target Audience
+            }
+            layout {
+                sequence: 380
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AP
+            }
+        )
+
+        column TITLE (
+            type: link
+            heading {
+                heading: Title
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            link {
+                target: {
+                    page: 3
+                    items: {
+                        P3_ID: #ID#
+                    }
+                    clearCache: 3
+                    action: resetPagination
+                    request: RP
+                }
+                linkText: #TITLE#
+                linkAttributes: class="editSession"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column TOTAL (
+            type: plainText
+            heading {
+                heading: Total
+                alignment: center
+            }
+            layout {
+                sequence: 170
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: G
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column TOTAL_BLIND (
+            type: plainText
+            heading {
+                heading: Total (Public)
+                alignment: center
+            }
+            layout {
+                sequence: 190
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column TRACK_ID (
+            type: hidden
+            heading {
+                heading: Track ID
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AE
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column TRACK_NAME (
+            type: link
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            link {
+                target: {
+                    page: 1020
+                    items: {
+                        IREQ_TRACK_ID: #TRACK_ID#
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+                linkText: #TRACK_NAME#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column VIDEO_ICON (
+            type: link
+            heading {
+                heading: Vid
+                alignment: center
+            }
+            layout {
+                sequence: 280
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #VIDEO_LINK#
+                }
+                linkText: " <span aria-hidden=\"true\" class=\"fa #VIDEO_ICON#\"></span>"
+                linkAttributes: title="Video" target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column VIDEO_LINK (
+            type: link
+            heading {
+                heading: Video Link
+                alignment: center
+            }
+            layout {
+                sequence: 270
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #VIDEO_LINK#
+                }
+                linkText: #VIDEO_LINK#
+                linkAttributes: title="Video" target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 2127171 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 500
+            }
+
+            displayColumn AVERAGE (
+                sequence: 10
+            )
+
+            displayColumn COMPANY (
+                sequence: 6
+            )
+
+            displayColumn CO_PRESENTER_FLAG (
+                sequence: 7
+            )
+
+            displayColumn NOTES_FLAG (
+                sequence: 9
+            )
+
+            displayColumn OTHER_TRACKS_FLAG (
+                sequence: 4
+            )
+
+            displayColumn PRESENTER (
+                sequence: 5
+            )
+
+            displayColumn PRESENTER_USER_ID (
+                sequence: 13
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 2
+            )
+
+            displayColumn STATUS_CODE (
+                sequence: 12
+            )
+
+            displayColumn TITLE (
+                sequence: 3
+            )
+
+            displayColumn TOTAL (
+                sequence: 11
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 1
+            )
+
+            displayColumn VIDEO_ICON (
+                sequence: 8
+            )
+
+            sort (
+                column: TRACK_NAME
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: TITLE
+                sort {
+                    sequence: 2
+                }
+            )
+
+            highlight ir-condition (
+                name: Accepted
+                condition {
+                    column: STATUS_CODE
+                    value: Accepted
+                }
+                colors {
+                    background: #99FF99
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+            highlight ir-condition-2 (
+                name: Rejected
+                condition {
+                    column: STATUS_CODE
+                    value: Rejected
+                }
+                colors {
+                    text: #D9C1D9
+                }
+                execution {
+                    sequence: 5
+                }
+            )
+
+        )
+
+    )
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P1020_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction presenter-other-tracks-tooltip (
+        name: Presenter Other Tracks Tooltip
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .otherTracks
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var el=this.triggeringElement,
+                        legend="<spand class=\"legend\">Hit ESC to close</span>",
+                        eventID = &P1020_EVENT_ID.,
+                        presenter=this.triggeringElement.dataset.presenter,
+                        presenterUserId=this.triggeringElement.dataset.presenteruserid;
+                    
+                    
+                    apex.server.process ( "PRESENTER_TRACKS_JSON", 
+                      {x01:eventID, x02:presenterUserId},
+                      {
+                       success: function( pData ) 
+                       {
+                        var lDialog$ = apex.jQuery( "#ksTracks" );
+                        if ( lDialog$.length === 0 ) {
+                    
+                            // add a new div to the page
+                            apex.jQuery( "#wwvFlowForm" ).after( '<div id="ksTracks" tabindex="0">' + pData[0].trackList + legend + '</div>' );
+                            lDialog$ = apex.jQuery("#ksTracks");
+                    
+                            // open created div as a dialog
+                            lDialog$
+                                .dialog({
+                                dialogClass: "ksjqTooltip",
+                                title:         presenter,
+                                autoResize:    true,
+                                maxWidth:      500,
+                                maxHeight:     350,
+                                position: { my: "left", at: "right center", of: el } }
+                                )
+                                .on('keydown', function(evt) {
+                                    if (evt.keyCode === $.ui.keyCode.ESCAPE) {
+                                        lDialog$.dialog('close');
+                                    }                
+                                    evt.stopPropagation();
+                                });
+                        } else {
+                            // replace the existing dialog and open it again
+                            lDialog$
+                                .html( pData[0].trackList + legend )
+                                .dialog( "option", "title", presenter)
+                                .dialog({position: { my: "left", at: "right center", of: el } })
+                                .dialog( "open" );
+                        }
+                        lDialog$.focus();
+                       }
+                      }
+                    );
+                    
+                    this.browserEvent.preventDefault ? this.browserEvent.preventDefault() : (this.browserEvent.returnValue = false);
+                    
+                    ```
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refresh (
+        name: Refresh
+        execution {
+            sequence: 30
+            eventScope: dynamic
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @all-sessions
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ( this.data.successMessage ) {
+                        // use new API to show the success message if any that came from the dialog
+                        apex.message.showPageSuccess(this.data.successMessage.text);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-sessions
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P1020_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-sessions
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process presenter-tracks-json (
+        name: PRESENTER_TRACKS_JSON
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ks_session_api.presenter_tracks_json(
+                  p_event_id  => apex_application.g_x01,
+                  p_presenter_user_id => apex_application.g_x02
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 47347796451162214025
+        }
+    )
+
+)
+

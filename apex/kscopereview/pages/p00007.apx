@@ -1,0 +1,238 @@
+page 7 (
+    name: Maintain Tags
+    title: Maintain Tags
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region empty-tags (
+        name: Empty Tags
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select *
+                from ks_tag_type_sums t
+                where t.content_type = 'SESSION' || ':' || :P1_TRACK_ID
+                  and tag_count = 0
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        performance {
+            maxRowsToProcess: 500
+        }
+        messages {
+            whenNoDataFound: There are no zero count tags.
+        }
+        componentAdvanced {
+            stripHtml: true
+        }
+        download {
+            csvExportEnabled: true
+            linkText: Download Tags
+        }
+
+        column CONTENT_TYPE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 3
+            }
+        )
+
+        column TAG (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Tag
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                defaultSequence: 1
+            }
+        )
+
+        column TAG_COUNT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Count
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+        )
+
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button delete-empty-tags (
+        buttonName: DELETE_EMPTY_TAGS
+        label: Remove Empty Tags
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: fa-tag
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-dialog-title (
+        name: Set Dialog Title
+        execution {
+            sequence: 20
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", "Maintain Tags")
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    process remove-empty-tags (
+        name: Remove Empty Tags
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete
+                from ks_tag_type_sums t
+                where t.content_type = 'SESSION' || ':' || :P1_TRACK_ID
+                  and t.tag_count = 0;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Action Processed
+        }
+        advanced {
+            executionMappingIdentifier: 47349742384717728226
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete-empty-tags
+        }
+    )
+
+    branch (
+        name: Reload Calling Page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 2
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

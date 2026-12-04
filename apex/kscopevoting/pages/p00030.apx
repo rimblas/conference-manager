@@ -1,0 +1,1882 @@
+page 30 (
+    name: Session Detail
+    title: Session
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: [
+            #DEFAULT#
+            ui-dialog--stretch
+        ]
+    }
+    dialog {
+        attributes: beforeClose:warnOnClose
+        resizable: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            function warnOnClose(event, ui){
+            // var apexiFrame = $("iframe").get(0).contentWindow.apex;
+            // Added last() because apex.oracle.com is running Boomerang and effecting this selector
+              var apexiFrame,
+                  hasChange = false;
+            
+              try {
+                 apexiFrame = $("iframe").last().get(0).contentWindow.apex;
+                 hasChange = apexiFrame.page.isChanged();
+              }
+              catch (e) {
+                  console.error(e);
+              }
+             
+              if (hasChange) {
+                // var lMessage = apex.lang.getMessage( "APEX.WARN_ON_UNSAVED_CHANGES" );
+                var lMessage = "There are unsaved changes. Do you want to continue?";
+                var ok = confirm(lMessage);
+                if ( !ok ) {
+                  event.preventDefault();
+                }
+              }
+              return hasChange;
+            }
+            
+            
+            ```
+    }
+    css {
+        inline:
+            ```css
+            .showSkippedIcon_ {display: none;}
+            .showSkippedIcon_Y {
+                margin-top: 2px;
+                margin-left: 7px;
+                color: #5bb8d7;
+            }
+            
+            .t-Alert--colorBG.kv-Decline-Vote{background-color:#d6edf5;}
+            
+            #VIEW_BIO .t-Button-label {
+                text-decoration: underline;    
+            }
+            .kv-solid-background .t-Region-bodyWrap {
+            background-color: white;
+            }
+            /* make sure we can still see the Session Title */
+            .js-showMaximizeButton.is-maximized {top:12px;}
+            
+            /* highlight selected vote */
+            #voteRegion .t-Form-fieldContainer--radioButtonGroup .apex-item-radio input:checked+label {
+                background-color: #81BB5F;
+                color: #FFF;
+                box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset, 0 2px 2px rgba(0,0,0,.1) inset;
+            }
+            
+            #P30_VOTE_CHECK_CONTAINER,
+            #P30_DECLINE_CHECK_CONTAINER {
+                position: fixed;
+                top: 10px;
+                right: 20px;
+            }
+            #P30_VOTE_CHECK_CONTAINER span.fa {
+              color: #81BB5F; 
+            }
+            
+            #P30_DECLINE_CHECK_CONTAINER span.fa {
+              color: #9dd4e7; 
+            }
+            ```
+    }
+    help {
+        helpText:
+            ```html
+            After you review the session, enter an optional comment and click on your vote score.  1 is the lowest value, 5 is the highest.<br>
+            Selecting a vote will automatically save the comment, capture your score, and advance to the next session.<br>
+            
+            ```
+    }
+
+    region abstract-for-review-committee (
+        name: Abstract/For Review Committee
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_abstract ks_sessions.session_abstract%type;
+                    l_tokenize_ind varchar2(1) := 'N';
+                begin
+                    select session_abstract
+                      into l_abstract
+                      from ks_sessions
+                     where id = :P30_ID;
+                
+                    select nvl(e.blind_vote_flag,'N') 
+                      into l_tokenize_ind
+                      from ks_events_tracks_v e 
+                     where e.event_track_id = :G_EVENT_TRACK_ID;
+                
+                    
+                    htp.p(nvl(ks_session_api.html_whitelist_tokenize(l_abstract, :P30_ID, l_tokenize_ind), 'N/A'));
+                    
+                    
+                    exception when no_data_found
+                    then
+                        htp.p('None');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 48
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-showMaximizeButton
+                i-h240
+                t-Region--noUI
+                t-Region--scrollBody
+                margin-bottom-sm
+            ]
+            cssClasses: kv-solid-background
+        }
+    )
+
+    region comment-area (
+        name: Comment Area
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @vote
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region navigation-area (
+        name: Navigation Area
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region no-vote (
+        name: No vote
+        type: staticContent
+        source {
+            htmlCode: This is your submission. Presenters & Co-Presenters cannot vote on their own.
+        }
+        layout {
+            sequence: 28
+            slot: contentBody
+            column: 3
+            columnSpan: 8
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--info
+                t-Alert--removeHeading
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: item=value
+            item: P30_USER_IS_OWNER
+            value: Y
+        }
+    )
+
+    region see-more (
+        name: See More
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select s.sub_category 
+                     , s.presented_before_ind 
+                     , s.presented_before_where 
+                     , s.technology_product  
+                     , s.ace_level
+                     , ks_session_api.parse_video_link (s.video_link) as video_link
+                     , s.contains_demo_ind 
+                     , s.webinar_willing_ind  
+                     , s.submission_date
+                     , s.presented_anything_ind
+                     , s.presented_anything_where
+                     , s.tags
+                     , s.session_length
+                  from ks_sessions s
+                 where 1=1
+                   and s.id = :P30_ID
+                
+                
+                
+                ```
+        }
+        layout {
+            sequence: 58
+            slot: contentBody
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        security {
+            authorizationScheme: !@public-voter
+        }
+        componentAppearance {
+            template: @value-attribute-pairs-column
+            templateOptions: [
+                #DEFAULT#
+                t-AVPList--leftAligned
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column ACE_LEVEL (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: ACE Level
+                alignment: center
+            }
+            layout {
+                sequence: 61
+            }
+            serverSideCondition {
+                type: item=value
+                item: G_HIDE_PRESENTER_IND
+                value: N
+            }
+        )
+
+        column CONTAINS_DEMO_IND (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            type: plainTextBasedOnLov
+            heading {
+                heading: Contains Demo?
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @yes-no
+            }
+            layout {
+                sequence: 81
+            }
+        )
+
+        column PRESENTED_ANYTHING_IND (
+            reportColumnQueryId: 10
+            derivedColumn: N
+            type: plainTextBasedOnLov
+            heading {
+                heading: Presented Anything Before?
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @yes-no
+            }
+            layout {
+                sequence: 111
+            }
+        )
+
+        column PRESENTED_ANYTHING_WHERE (
+            reportColumnQueryId: 11
+            derivedColumn: N
+            heading {
+                heading: Presented Anything at
+                alignment: center
+            }
+            layout {
+                sequence: 121
+            }
+        )
+
+        column PRESENTED_BEFORE_IND (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: plainTextBasedOnLov
+            heading {
+                heading: Session Presented Before
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @yes-no
+            }
+            layout {
+                sequence: 31
+            }
+        )
+
+        column PRESENTED_BEFORE_WHERE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Session Presented at
+                alignment: center
+            }
+            layout {
+                sequence: 41
+            }
+        )
+
+        column SESSION_LENGTH (
+            reportColumnQueryId: 13
+            derivedColumn: N
+            heading {
+                heading: Session Length
+            }
+            layout {
+                sequence: 11
+            }
+        )
+
+        column SUBMISSION_DATE (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            heading {
+                heading: Submission date
+                alignment: center
+            }
+            layout {
+                sequence: 101
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+        )
+
+        column SUB_CATEGORY (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Session Approval
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+        column TAGS (
+            reportColumnQueryId: 12
+            derivedColumn: N
+            heading {
+                heading: Tags
+                alignment: center
+            }
+            layout {
+                sequence: 21
+            }
+        )
+
+        column TECHNOLOGY_PRODUCT (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            type: plainTextBasedOnLov
+            heading {
+                heading: Technologies/Products Used
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @yes-no
+            }
+            layout {
+                sequence: 51
+            }
+        )
+
+        column VIDEO_LINK (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Video
+                alignment: center
+            }
+            layout {
+                sequence: 71
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column WEBINAR_WILLING_IND (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            type: plainTextBasedOnLov
+            heading {
+                heading: Would give as webinar?
+                alignment: center
+            }
+            lov {
+                type: sharedComponent
+                lov: @yes-no
+            }
+            layout {
+                sequence: 91
+            }
+        )
+
+    )
+
+    region session-basics (
+        name: Session Basics
+        type: staticContent
+        layout {
+            sequence: 17
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region speaker-info (
+        name: Speaker Info
+        type: staticContent
+        layout {
+            sequence: 15
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: item=value
+            item: G_HIDE_PRESENTER_IND
+            value: N
+        }
+        security {
+            authorizationScheme: !@public-voter
+        }
+    )
+
+    region summary (
+        name: Summary
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_summary ks_sessions.session_summary%type;
+                    l_tokenize_ind varchar2(1) := 'N';
+                begin
+                    select session_summary
+                      into l_summary
+                      from ks_sessions
+                     where id = :P30_ID;
+                     
+                    select nvl(e.blind_vote_flag,'N') 
+                      into l_tokenize_ind
+                      from ks_events_tracks_v e 
+                     where e.event_track_id = :G_EVENT_TRACK_ID;
+                     
+                    htp.p(nvl(ks_session_api.html_whitelist_tokenize(l_summary, :P30_ID, l_tokenize_ind), 'N/A'));
+                    
+                    exception when no_data_found
+                    then
+                        htp.p('None');
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 38
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-showMaximizeButton
+                t-Region--noUI
+                t-Region--scrollBody
+                margin-bottom-none
+            ]
+            cssClasses: kv-solid-background
+        }
+    )
+
+    region top-details (
+        name: Top Details
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region vote (
+        name: Vote
+        type: staticContent
+        layout {
+            sequence: 18
+            slot: contentBody
+            column: 3
+            columnSpan: 8
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: voteRegion
+        }
+        serverSideCondition {
+            type: item!=value
+            item: P30_USER_IS_OWNER
+            value: Y
+        }
+    )
+
+    region vote-area (
+        name: Vote Area
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @vote
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P30_COMMENTS (
+        type: textarea
+        label {
+            label: Comments
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @comment-area
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            width: 50
+            height: 3
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_COMPANY (
+        type: displayOnly
+        label {
+            label: Company
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @speaker-info
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMPANY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_COUNT (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 40
+            region: @navigation-area
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_CO_PRESENTER (
+        type: displayOnly
+        label {
+            label: Co-Presenter
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @speaker-info
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CO_PRESENTER
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P30_CO_PRESENTER
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_CO_PRESENTER_COMPANY (
+        type: displayOnly
+        label {
+            label: Company
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @speaker-info
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CO_PRESENTER_COMPANY
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P30_CO_PRESENTER
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_DECLINE_CHECK (
+        type: displayOnly
+        label {
+            label: Vote check
+            alignment: left
+        }
+        layout {
+            sequence: 90
+            region: @top-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 11
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <span aria-hidden="true" class="fa fa-minus-circle fa-4x" title="Declined"></span>
+        }
+        serverSideCondition {
+            type: item=value
+            item: P30_DECLINE_VOTE_FLAG
+            value: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_DECLINE_VOTE_FLAG (
+        type: hidden
+        layout {
+            sequence: 100
+            region: @top-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @top-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_NEXT_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @top-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_NEXT_PREV_ID (
+        type: hidden
+        layout {
+            sequence: 110
+            region: @top-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_PRESENTER (
+        type: displayOnly
+        label {
+            label: Presenter
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @speaker-info
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <a href="&P30_VIDEO_LINK." title="Video" target="_blank"><span aria-hidden="true" class="fa &P30_VIDEO_ICON."></span></a>
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTER
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_PREV_ID (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @top-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_SESSION_NUM (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @top-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_NUM
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_SESSION_TYPE (
+        type: displayOnly
+        label {
+            label: Session type
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @session-basics
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_TYPE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_TARGET_AUDIENCE (
+        type: displayOnly
+        label {
+            label: Target audience
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @session-basics
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TARGET_AUDIENCE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_TITLE (
+        type: displayOnly
+        label {
+            label: Session
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @top-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                t-Form-fieldContainer--large
+            ]
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TITLE
+            used: always
+            postCalculationComputation:
+                ```plsql
+                case 
+                  when :G_VOTER_TYPE = 'COMMITTEE'
+                  then :P30_TITLE
+                  else ks_session_api.html_whitelist_tokenize(:P30_TITLE, :P30_ID, :P30_TOKENIZE_IND, 'N' )
+                end
+                ```
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_TOKENIZE_IND (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @top-details
+            slot: regionBody
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select nvl(e.blind_vote_flag,'N') 
+                  from ks_events_tracks_v e 
+                 where e.event_track_id = :G_EVENT_TRACK_ID;
+                ```
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_USER_IS_OWNER (
+        type: hidden
+        layout {
+            sequence: 70
+            region: @speaker-info
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_VIDEO_ICON (
+        type: hidden
+        layout {
+            sequence: 100
+            region: @speaker-info
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_VIDEO_LINK (
+        type: hidden
+        layout {
+            sequence: 90
+            region: @speaker-info
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: VIDEO_LINK
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_VOTE (
+        type: radioGroup
+        label {
+            label: Vote: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 = Low/Poor &nbsp;&nbsp;&mdash;&nbsp;&nbsp;    5 = High/Best
+            alignment: left
+        }
+        settings {
+            noOfCols: 6
+            pageActionOnSelection: submitPage
+        }
+        lov {
+            type: sharedComponent
+            lov: @score-choices
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @vote-area
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+        advanced {
+            postText:
+                ```html
+                <span aria-hidden="true" class="showSkippedIcon_&P30_DECLINE_VOTE_FLAG. fa fa-minus-circle cfa-1_5x" title="Declined to vote"></span>
+                
+                ```
+            warnOnUnsavedChanges: ignore
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_VOTED_ON (
+        type: displayOnly
+        label {
+            label: Voted/Viewed
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @vote-area
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P30_VOTE_CHECK (
+        type: displayOnly
+        label {
+            label: Vote check
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @top-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 11
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <span aria-hidden="true" class="fa fa-check-circle fa-4x" title="Voted &P30_VOTE."></span>
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P30_VOTE
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button apply-changes-decline (
+        buttonName: APPLY_CHANGES_DECLINE
+        label: Skip from voting
+        layout {
+            sequence: 10
+            region: @vote
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-minus-circle
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P30_DECLINE_VOTE_FLAG
+        }
+    )
+
+    button apply-changes-next (
+        buttonName: APPLY_CHANGES_NEXT
+        label: Next
+        layout {
+            sequence: 50
+            region: @navigation-area
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+                t-Button--gapLeft
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            customAttributes: title="Save & Next"
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P30_NEXT_ID
+        }
+    )
+
+    button apply-changes-previous (
+        buttonName: APPLY_CHANGES_PREVIOUS
+        label: Previous
+        layout {
+            sequence: 20
+            region: @navigation-area
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--simple
+                t-Button--iconLeft
+                t-Button--gapLeft
+                t-Button--gapRight
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            customAttributes: title="Save & Previous"
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P30_PREV_ID
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Close
+        layout {
+            sequence: 10
+            region: @navigation-area
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 60
+            region: @navigation-area
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button mark-unread (
+        buttonName: MARK_UNREAD
+        label: Mark Unread
+        layout {
+            sequence: 20
+            region: @vote
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-eye-slash
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P30_ID is not null and :P30_VOTE is null
+        }
+    )
+
+    button no-vote-next (
+        buttonName: NO_VOTE_NEXT
+        label: Next
+        layout {
+            sequence: 60
+            region: @no-vote
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+                t-Button--gapLeft
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            customAttributes: title="Next"
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P30_NEXT_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Save
+        layout {
+            sequence: 30
+            region: @vote
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button view-bio (
+        buttonName: VIEW_BIO
+        label: View Bio
+        layout {
+            sequence: 30
+            region: @speaker-info
+            slot: regionBody
+            startNewRow: false
+            columnSpan: 1
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--link
+                t-Button--iconRight
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 31
+                items: {
+                    P31_ID: &P30_ID.
+                }
+                clearCache: 31
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: VIEW_BIO
+        }
+        security {
+            authorizationScheme: !@public-voter
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-close (
+            action: closeDialog
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction previous-success-message (
+        name: Previous Success Message
+        execution {
+            sequence: 30
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ( this.data.successMessage ) {
+                        // use new API to show the success message if any that came from the dialog
+                        apex.message.showPageSuccess(this.data.successMessage.text);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction skipped-voted-registered-ui (
+        name: Skipped Voted Registered UI
+        execution {
+            sequence: 50
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @apply-changes-decline
+        }
+
+        action native-add-class (
+            action: addClass
+            settings {
+                class: t-Alert--colorBG kv-Decline-Vote
+            }
+            affectedElements {
+                selectionType: region
+                region: @vote
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction voted-registered-ui-indicator (
+        name: Voted Registered UI indicator
+        execution {
+            sequence: 40
+        }
+        when {
+            selectionType: items
+            items: P30_VOTE
+        }
+
+        action native-add-class (
+            action: addClass
+            settings {
+                class: t-Alert--colorBG t-Alert--success
+            }
+            affectedElements {
+                selectionType: region
+                region: @vote
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    computation p30-user-is-owner (
+        itemName: P30_USER_IS_OWNER
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        computation {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                return ks_session_api.is_session_owner (
+                        p_session_id => :P30_ID
+                       ,p_username => :APP_USER
+                    );
+                
+                ```
+        }
+    )
+
+    computation p30-video-icon (
+        itemName: P30_VIDEO_ICON
+        execution {
+            sequence: 10
+        }
+        computation {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                return case when :P30_VIDEO_LINK is not null then 'fa-file-video-o cfa-1_5x' else '' end;
+                
+                ```
+        }
+    )
+
+    process cancel (
+        name: Cancel
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 193248492639756927
+        }
+        serverSideCondition {
+            whenButtonPressed: @cancel
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 40
+        }
+        successMessage {
+            successMessage: Action processed.
+        }
+        advanced {
+            executionMappingIdentifier: 193902595086656318
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression:
+                ```plsql
+                (:REQUEST in ('APPLY_CHANGES_NEXT', 'P30_VOTE') and :P30_NEXT_ID is null) /*handles closing on the last page*/
+                or
+                (:REQUEST = 'P30_VOTE' and :P30_VOTE = 'NULL') /*handles the user hitting "Clear".*/
+                or
+                (:REQUEST = 'MARK_UNREAD')
+                ```
+        }
+    )
+
+    process fetch-from-ks-sessions (
+        name: Fetch from ks_sessions
+        type: autoRowFetch
+        source {
+            tableName: KS_SESSIONS
+            pkColumn: ID
+            pkItem: P30_ID
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 193246789908756910
+        }
+    )
+
+    process get-next-prev-id-s (
+        name: Get Next/Prev ID's
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_next_id number;
+                    l_previous_id number;
+                    l_total_rows number;
+                    l_row_num number;
+                    
+                begin
+                
+                    ks_session_api.session_id_navigation (
+                         p_id => :P30_ID
+                        ,p_region_static_id => 'SESSION_INBOX'
+                        ,p_page_id => 20
+                        ,p_previous_id => l_previous_id
+                        ,p_next_id => l_next_id
+                        ,p_total_rows => l_total_rows
+                        ,p_current_row => l_row_num
+                    );
+                
+                    :P30_PREV_ID := l_previous_id;
+                    :P30_COUNT := l_row_num || ' of ' || l_total_rows;
+                    :P30_NEXT_ID := l_next_id;
+                    
+                end;
+                ```
+        }
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 566955113116037606
+        }
+    )
+
+    process init-ks-session-vote-items (
+        name: Init ks_session_vote items
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    select comments, vote, apex_util.get_since(nvl(updated_on, created_on)) || ' (' || nvl(updated_on, created_on) || ')' voted_on
+                         , decline_vote_flag
+                      into :P30_COMMENTS, :P30_VOTE, :P30_VOTED_ON
+                         , :P30_DECLINE_VOTE_FLAG
+                     from ks_session_votes 
+                    where 1=1
+                      and session_id = :P30_ID
+                      and username = :APP_USER;
+                
+                    exception when no_data_found
+                    then 
+                       :P30_VOTED_ON := '-New-';
+                end;
+                ```
+        }
+        execution {
+            sequence: 40
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 193360824312073517
+        }
+    )
+
+    process mark-unread (
+        name: Mark Unread
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete 
+                  from ks_session_votes 
+                 where 1=1
+                       and username = :APP_USER
+                       and session_id = :P30_ID;
+                
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 195219978336403002
+        }
+        serverSideCondition {
+            whenButtonPressed: @mark-unread
+        }
+    )
+
+    process mark-viewed (
+        name: Mark Viewed
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_scope ks_log.scope := 'Mark Viewed';
+                    l_count number;
+                    l_decline_vote_flag ks_session_votes.decline_vote_flag%type;
+                begin
+                    -- If there is no vote corresponding to this session id for this user
+                    -- Create one with no vote_type
+                    -- This is how we keep track the user has seen this session.
+                
+                    select count(*) 
+                      into l_count
+                      from ks_session_votes v
+                     where 1=1
+                       and v.session_id = :P30_ID
+                       and v.username = :APP_USER
+                       and v.vote_type = :G_VOTER_TYPE;
+                      
+                  ks_log.log('Found count:' || l_count, l_scope);
+                  ks_log.log('P30_USER_IS_OWNER:' || :P30_USER_IS_OWNER, l_scope);
+                  
+                  if :P30_USER_IS_OWNER = 'Y' then
+                    l_decline_vote_flag := 'Y';
+                  end if;
+                  
+                  
+                  :P30_DECLINE_VOTE_FLAG := l_decline_vote_flag;
+                
+                  if l_count = 0 then
+                    insert into ks_session_votes(vote
+                                               , comments
+                                               , username
+                                               , session_id
+                                               , session_num
+                                               , vote_type
+                                               , decline_vote_flag
+                                                )
+                                          values(:P30_VOTE
+                                               , null
+                                               , :APP_USER
+                                               , :P30_ID
+                                               , :P30_SESSION_NUM
+                                               , :G_VOTER_TYPE
+                                               , l_decline_vote_flag
+                                                );
+                   end if;
+                
+                end;
+                ```
+        }
+        execution {
+            sequence: 30
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 100779256350685639
+        }
+    )
+
+    process process-vote (
+        name: Process Vote
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_vote ks_session_votes.vote%type;
+                begin
+                  
+                  --This block uses a simple update-else-insert pattern
+                  if :P30_USER_IS_OWNER = 'Y' or :REQUEST = 'APPLY_CHANGES_DECLINE' then
+                      l_vote := null;
+                  elsif :P30_VOTE != 'NULL' then
+                      l_vote := :P30_VOTE;
+                  end if;
+                
+                  update ks_session_votes 
+                     set vote     = l_vote,
+                         comments = :P30_COMMENTS,
+                         vote_type = :G_VOTER_TYPE,
+                         decline_vote_flag = case    
+                            when :P30_USER_IS_OWNER = 'Y' then 'Y'
+                            when :REQUEST = 'APPLY_CHANGES_DECLINE' then 'Y'
+                            when :REQUEST in ('SAVE', 'APPLY_CHANGES_NEXT', 'APPLY_CHANGES_PREVIOUS') then decline_vote_flag
+                            when :REQUEST = 'P30_VOTE' then null
+                            else decline_vote_flag 
+                            end
+                   where 1=1
+                     and username = :APP_USER
+                     and session_id = :P30_ID
+                     and (vote_type is null or vote_type = :G_VOTER_TYPE);
+                
+                  if sql%rowcount = 0 then
+                    insert into ks_session_votes(vote
+                                               , comments
+                                               , username
+                                               , session_id
+                                               , session_num
+                                               , vote_type
+                                               , decline_vote_flag
+                                                )
+                                          values(l_vote
+                                               , :P30_COMMENTS
+                                               , :APP_USER
+                                               , :P30_ID
+                                               , :P30_SESSION_NUM
+                                               , :G_VOTER_TYPE
+                                               , case    
+                                                    when :P30_USER_IS_OWNER = 'Y' then 'Y'
+                                                    when :REQUEST = 'APPLY_CHANGES_DECLINE' then 'Y'
+                                                    when :REQUEST in ('SAVE', 'APPLY_CHANGES_NEXT', 'APPLY_CHANGES_PREVIOUS') then :P30_DECLINE_VOTE_FLAG
+                                                    when :REQUEST = 'P30_VOTE' then null
+                                                    else :P30_DECLINE_VOTE_FLAG
+                                                    end
+                                                );
+                  end if;    
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 100778828586685635
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: P30_VOTE,APPLY_CHANGES_NEXT,APPLY_CHANGES_PREVIOUS,APPLY_CHANGES_DECLINE,SAVE
+        }
+    )
+
+    branch (
+        name: BRANCH_TO_NEXT
+        execution {
+            sequence: 30
+        }
+        behavior {
+            target: {
+                page: 30
+                items: {
+                    P30_ID: &P30_NEXT_ID.
+                }
+                clearCache: 30
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :REQUEST in ('APPLY_CHANGES_NEXT', 'APPLY_CHANGES_DECLINE', 'P30_VOTE', 'NO_VOTE_NEXT') and :P30_NEXT_ID is not null
+        }
+    )
+
+    branch (
+        name: BRANCH_TO_PREV
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 30
+                items: {
+                    P30_ID: &P30_PREV_ID.
+                }
+                clearCache: 30
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @apply-changes-previous
+        }
+    )
+
+    branch (
+        name: No APEX Session or direct URL
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        behavior {
+            target: {
+                page: 10
+                clearCache: 10
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: G_EVENT_TRACK_ID
+        }
+    )
+
+)
+

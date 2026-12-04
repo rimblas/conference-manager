@@ -1,0 +1,7 @@
+textMessage DECLINED_VOTE (
+    message {
+        text: - Declined to vote -
+        language: en
+    }
+)
+

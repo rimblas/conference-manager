@@ -1,0 +1,978 @@
+page 5415 (
+    name: Sessionboard Speaker Data
+    alias: SESSIONBOARD-SPEAKER-DATA
+    title: Sessionboard Speaker Data
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region speaker-data-from-sessionboard (
+        name: Speaker Data from Sessionboard
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    sp.speakerid
+                  , sp.last_name
+                  , sp.first_name
+                  , sp.full_name
+                  , sp.title
+                  , sp.company_name
+                  , sp.country
+                  , sp.email
+                  , case when sp.linkedin_url not like 'https://%' then 'https://' end || sp.linkedin_url as linkedin_url
+                  , sp.photo_url
+                  , sp.oracle_employee
+                  , sp.oracle_ace_program
+                  , sp.symposium42_member
+                  --, sp.icon_html
+                  , sp.new_speaker
+                  , sp.mash_help_desired
+                  , sp.about
+                  , sp.speaker_experience
+                  , prs.*
+                  , cos.*
+                from ks_sboard_events e
+                join ks_sboard_speakers sp
+                    on sp.sb_eventid = e.sb_eventid
+                outer apply (
+                    select
+                        count(case ks.status_code when 'ACCEPTED' then 1 end) as pri_cnt_accepted
+                      , count(case ks.status_code when 'ALT' then 1 end) as pri_cnt_alternate
+                      , count(case ks.status_code when 'WEBINAR' then 1 end) as pri_cnt_webinar
+                      , count(case ks.status_code when 'ONHOLD' then 1 end) as pri_cnt_onhold
+                      , count(case ks.status_code when 'TBA' then 1 end) as pri_cnt_tba
+                      , count(case ks.status_code when 'REJECTED' then 1 end) as pri_cnt_rejected
+                      , count(case ks.status_code when 'CANCELED' then 1 end) as pri_cnt_canceled
+                      , count(case when ks.status_code is null then 1 end) as pri_cnt_unknown
+                    from ks_sboard_sessions s
+                    join ks_sessions ks
+                        on ks.event_id = e.ks_event_id
+                        and ks.external_sys_ref = s.sessionid
+                    where s.sb_eventid = sp.sb_eventid
+                    and s.presenterid = sp.speakerid
+                ) prs
+                outer apply (
+                    select
+                        count(case ks.status_code when 'ACCEPTED' then 1 end) as co_cnt_accepted
+                      , count(case ks.status_code when 'ALT' then 1 end) as co_cnt_alternate
+                      , count(case ks.status_code when 'WEBINAR' then 1 end) as co_cnt_webinar
+                      , count(case ks.status_code when 'ONHOLD' then 1 end) as co_cnt_onhold
+                      , count(case ks.status_code when 'TBA' then 1 end) as co_cnt_tba
+                      , count(case ks.status_code when 'REJECTED' then 1 end) as co_cnt_rejected
+                      , count(case ks.status_code when 'CANCELED' then 1 end) as co_cnt_canceled
+                      , count(case when ks.status_code is null then 1 end) as co_cnt_unknown
+                    from ks_sboard_sessions s
+                    join ks_sessions ks
+                        on ks.event_id = e.ks_event_id
+                        and ks.external_sys_ref = s.sessionid
+                    where s.sb_eventid = sp.sb_eventid
+                    and s.copresenterid = sp.speakerid
+                ) cos
+                where e.ks_event_id = :P5415_EVENT_ID
+                ;
+                ```
+            pageItemsToSubmit: P5415_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            savePublicReport: true
+            savePublicReportAuthorization: @event-admin
+        }
+        advanced {
+            savedReportMappingIdentifier: 26412124435291195314
+        }
+
+        column ABOUT (
+            type: richText
+            heading {
+                heading: About
+            }
+            layout {
+                sequence: 170
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: clob
+            }
+            advanced {
+                endUserAlias: AN
+            }
+        )
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column COUNTRY (
+            type: plainText
+            heading {
+                heading: Country
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column CO_CNT_ACCEPTED (
+            type: plainText
+            heading {
+                heading: Co Cnt Accepted
+                alignment: end
+            }
+            layout {
+                sequence: 270
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AX
+            }
+        )
+
+        column CO_CNT_ALTERNATE (
+            type: plainText
+            heading {
+                heading: Co Cnt Alternate
+                alignment: end
+            }
+            layout {
+                sequence: 280
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AY
+            }
+        )
+
+        column CO_CNT_CANCELED (
+            type: plainText
+            heading {
+                heading: Co Cnt Canceled
+                alignment: end
+            }
+            layout {
+                sequence: 330
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BD
+            }
+        )
+
+        column CO_CNT_ONHOLD (
+            type: plainText
+            heading {
+                heading: Co Cnt Onhold
+                alignment: end
+            }
+            layout {
+                sequence: 300
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BA
+            }
+        )
+
+        column CO_CNT_REJECTED (
+            type: plainText
+            heading {
+                heading: Co Cnt Rejected
+                alignment: end
+            }
+            layout {
+                sequence: 320
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BC
+            }
+        )
+
+        column CO_CNT_TBA (
+            type: plainText
+            heading {
+                heading: Co Cnt Tba
+                alignment: end
+            }
+            layout {
+                sequence: 310
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BB
+            }
+        )
+
+        column CO_CNT_UNKNOWN (
+            type: plainText
+            heading {
+                heading: Co Cnt Unknown
+                alignment: end
+            }
+            layout {
+                sequence: 340
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BE
+            }
+        )
+
+        column CO_CNT_WEBINAR (
+            type: plainText
+            heading {
+                heading: Co Cnt Webinar
+                alignment: end
+            }
+            layout {
+                sequence: 290
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AZ
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column FIRST_NAME (
+            type: plainText
+            heading {
+                heading: First Name
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column LAST_NAME (
+            type: plainText
+            heading {
+                heading: Last Name
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column LINKEDIN_URL (
+            type: link
+            heading {
+                heading: Linkedin Url
+            }
+            layout {
+                sequence: 90
+            }
+            link {
+                target: {
+                    type: url
+                    url: #LINKEDIN_URL#
+                }
+                linkText: #LINKEDIN_URL#
+                linkAttributes: target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column MASH_HELP_DESIRED (
+            type: plainText
+            heading {
+                heading: Mash Help Desired
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AM
+            }
+        )
+
+        column NEW_SPEAKER (
+            type: plainText
+            heading {
+                heading: New Speaker
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AL
+            }
+        )
+
+        column ORACLE_ACE_PROGRAM (
+            type: plainText
+            heading {
+                heading: Oracle Ace Program
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column ORACLE_EMPLOYEE (
+            type: plainText
+            heading {
+                heading: Oracle Employee
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column PHOTO_URL (
+            type: link
+            heading {
+                heading: Photo Url
+            }
+            layout {
+                sequence: 100
+            }
+            link {
+                target: {
+                    type: url
+                    url: #PHOTO_URL#
+                }
+                linkText: #PHOTO_URL#
+                linkAttributes: target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column PRI_CNT_ACCEPTED (
+            type: plainText
+            heading {
+                heading: Pri Cnt Accepted
+                alignment: end
+            }
+            layout {
+                sequence: 190
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AP
+            }
+        )
+
+        column PRI_CNT_ALTERNATE (
+            type: plainText
+            heading {
+                heading: Pri Cnt Alternate
+                alignment: end
+            }
+            layout {
+                sequence: 200
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AQ
+            }
+        )
+
+        column PRI_CNT_CANCELED (
+            type: plainText
+            heading {
+                heading: Pri Cnt Canceled
+                alignment: end
+            }
+            layout {
+                sequence: 250
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AV
+            }
+        )
+
+        column PRI_CNT_ONHOLD (
+            type: plainText
+            heading {
+                heading: Pri Cnt Onhold
+                alignment: end
+            }
+            layout {
+                sequence: 220
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AS
+            }
+        )
+
+        column PRI_CNT_REJECTED (
+            type: plainText
+            heading {
+                heading: Pri Cnt Rejected
+                alignment: end
+            }
+            layout {
+                sequence: 240
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AU
+            }
+        )
+
+        column PRI_CNT_TBA (
+            type: plainText
+            heading {
+                heading: Pri Cnt Tba
+                alignment: end
+            }
+            layout {
+                sequence: 230
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AT
+            }
+        )
+
+        column PRI_CNT_UNKNOWN (
+            type: plainText
+            heading {
+                heading: Pri Cnt Unknown
+                alignment: end
+            }
+            layout {
+                sequence: 260
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AW
+            }
+        )
+
+        column PRI_CNT_WEBINAR (
+            type: plainText
+            heading {
+                heading: Pri Cnt Webinar
+                alignment: end
+            }
+            layout {
+                sequence: 210
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AR
+            }
+        )
+
+        column SPEAKERID (
+            type: plainText
+            heading {
+                heading: Speakerid
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column SPEAKER_EXPERIENCE (
+            type: plainText
+            heading {
+                heading: Speaker Experience
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AO
+            }
+        )
+
+        column SYMPOSIUM42_MEMBER (
+            type: plainText
+            heading {
+                heading: Symposium42 Member
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AJ
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ABOUT (
+                sequence: 11
+            )
+
+            displayColumn COMPANY_NAME (
+                sequence: 7
+            )
+
+            displayColumn COUNTRY (
+                sequence: 8
+            )
+
+            displayColumn CO_CNT_ACCEPTED (
+                sequence: 26
+            )
+
+            displayColumn CO_CNT_ALTERNATE (
+                sequence: 27
+            )
+
+            displayColumn CO_CNT_CANCELED (
+                sequence: 28
+            )
+
+            displayColumn CO_CNT_ONHOLD (
+                sequence: 29
+            )
+
+            displayColumn CO_CNT_REJECTED (
+                sequence: 30
+            )
+
+            displayColumn CO_CNT_TBA (
+                sequence: 31
+            )
+
+            displayColumn CO_CNT_UNKNOWN (
+                sequence: 32
+            )
+
+            displayColumn CO_CNT_WEBINAR (
+                sequence: 33
+            )
+
+            displayColumn EMAIL (
+                sequence: 6
+            )
+
+            displayColumn FIRST_NAME (
+                sequence: 3
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 4
+            )
+
+            displayColumn LAST_NAME (
+                sequence: 2
+            )
+
+            displayColumn LINKEDIN_URL (
+                sequence: 9
+            )
+
+            displayColumn MASH_HELP_DESIRED (
+                sequence: 17
+            )
+
+            displayColumn NEW_SPEAKER (
+                sequence: 16
+            )
+
+            displayColumn ORACLE_ACE_PROGRAM (
+                sequence: 14
+            )
+
+            displayColumn ORACLE_EMPLOYEE (
+                sequence: 13
+            )
+
+            displayColumn PHOTO_URL (
+                sequence: 10
+            )
+
+            displayColumn PRI_CNT_ACCEPTED (
+                sequence: 18
+            )
+
+            displayColumn PRI_CNT_ALTERNATE (
+                sequence: 19
+            )
+
+            displayColumn PRI_CNT_CANCELED (
+                sequence: 20
+            )
+
+            displayColumn PRI_CNT_ONHOLD (
+                sequence: 21
+            )
+
+            displayColumn PRI_CNT_REJECTED (
+                sequence: 22
+            )
+
+            displayColumn PRI_CNT_TBA (
+                sequence: 23
+            )
+
+            displayColumn PRI_CNT_UNKNOWN (
+                sequence: 24
+            )
+
+            displayColumn PRI_CNT_WEBINAR (
+                sequence: 25
+            )
+
+            displayColumn SPEAKERID (
+                sequence: 1
+            )
+
+            displayColumn SPEAKER_EXPERIENCE (
+                sequence: 12
+            )
+
+            displayColumn SYMPOSIUM42_MEMBER (
+                sequence: 15
+            )
+
+            displayColumn TITLE (
+                sequence: 5
+            )
+
+            sort (
+                column: LAST_NAME
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: FIRST_NAME
+                sort {
+                    sequence: 2
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    pageItem P5415_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5415_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @speaker-data-from-sessionboard
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

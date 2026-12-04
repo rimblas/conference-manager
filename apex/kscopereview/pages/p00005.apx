@@ -1,0 +1,126 @@
+page 5 (
+    name: Show Bio/Abstract/Summary
+    title: Loading...
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        cssClasses: P5-Page
+        chained: false
+        resizable: false
+    }
+    javaScript {
+        executeWhenPageLoads:
+            ```javascript-browser
+            var show_type = $v('P5_SHOW_TYPE');
+            switch(show_type) {
+                case "SESSION_SUMMARY": show_type = 'Summary';
+                break;
+                case "SESSION_ABSTRACT": show_type =  'Abstract/For Review Committee';
+                break;
+                case "PRESENTER_BIOGRAPHY": show_type =  $v('P5_PRESENTER');
+                break;
+            }
+            apex.util.getTopApex().jQuery(".P5-Page .ui-dialog-content").dialog("option", "title", show_type);
+            
+            ```
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+
+    region content (
+        name: Content
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_content_clob clob;
+                    l_content_char ks_sessions.session_summary%type;
+                begin
+                    if :P5_SHOW_TYPE = 'SESSION_SUMMARY'
+                    then
+                        select session_summary
+                          into l_content_char
+                          from ks_sessions
+                         where id = :P5_ID;
+                    else
+                        select case 
+                          when :P5_SHOW_TYPE = 'SESSION_ABSTRACT' then
+                            session_abstract
+                          else 
+                            presenter_biography
+                        end
+                          into l_content_clob
+                          from ks_sessions
+                         where id = :P5_ID;
+                    end if;
+                    
+                    sys.htp.p(
+                        case when :P5_SHOW_TYPE = 'PRESENTER_BIOGRAPHY'
+                              then l_content_clob
+                              else ks_session_api.html_whitelist_tokenize (nvl(l_content_char, to_char(l_content_clob)), :P5_ID) 
+                        end
+                    );    
+                end;
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--hideHeader
+                t-Region--textContent
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P5_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @content
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5_PRESENTER (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @content
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5_SHOW_TYPE (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @content
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+)
+

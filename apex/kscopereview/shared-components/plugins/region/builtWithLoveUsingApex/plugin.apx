@@ -1,0 +1,21 @@
+plugin builtWithLoveUsingApex (
+    name: Built with love using APEX
+    staticId: ORG.ORCLAPEX.BUILTWITHLOVE
+    type: region
+    callbacks {
+        apiInterface: function
+        renderProcedureName: ks_plugins.built_with_love_render_region
+    }
+    advanced {
+        substituteAttributeValues: true
+    }
+    css {
+        fileUrls: #PLUGIN_FILES#orclapexlove#MIN#.css
+    }
+    information {
+        version: 1.1
+        aboutUrl: http://joelkallman.blogspot.de/2017/07/built-with-using-oracle-application.html
+        helpText: Built with love using Application Express (APEX) footer. A must have for every proud #orclapex community member.
+    }
+)
+

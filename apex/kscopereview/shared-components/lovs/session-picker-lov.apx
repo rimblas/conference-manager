@@ -1,0 +1,113 @@
+lov session-picker-lov (
+    name: SESSION_PICKER_LOV
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            select
+                s.id
+              , s.session_num
+              , s.title
+              , s.presenter
+              , et.name as track
+              , s.event_track_id
+            from ks_sessions s
+            join ks_event_tracks et
+                on et.id = s.event_track_id
+            where s.event_id = :P5511_EVENT_ID_1
+            and (:P5511_EVENT_TRACK_ID is null or s.event_track_id = :P5511_EVENT_TRACK_ID)
+            and s.status_code = 'ACCEPTED'
+            and not exists (
+                select null
+                from ks_sched_gridcells gc
+                where gc.event_id = s.event_id
+                and gc.session_id = s.id
+            )
+            ```
+    }
+    columnMapping {
+        return: ID
+        display: SESSION_NUM
+        defaultSort: SESSION_NUM
+        sortDirection: ascNullsFirst
+    }
+
+    column EVENT_TRACK_ID (
+        show: false
+        heading {
+            heading: Event Track Id
+        }
+        layout {
+            sequence: 60
+        }
+        source {
+            dataType: number
+        }
+        advanced {
+            searchable: false
+        }
+    )
+
+    column ID (
+        show: false
+        layout {
+            sequence: 10
+        }
+        source {
+            dataType: number
+        }
+        advanced {
+            searchable: false
+        }
+    )
+
+    column PRESENTER (
+        heading {
+            heading: Presenter
+        }
+        layout {
+            sequence: 40
+        }
+        source {
+            dataType: varchar2
+        }
+    )
+
+    column SESSION_NUM (
+        heading {
+            heading: Session Num
+        }
+        layout {
+            sequence: 20
+        }
+        source {
+            dataType: number
+        }
+    )
+
+    column TITLE (
+        heading {
+            heading: Title
+        }
+        layout {
+            sequence: 30
+        }
+        source {
+            dataType: varchar2
+        }
+    )
+
+    column TRACK (
+        heading {
+            heading: Track
+        }
+        layout {
+            sequence: 50
+        }
+        source {
+            dataType: varchar2
+        }
+    )
+
+)
+

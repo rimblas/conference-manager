@@ -1,0 +1,20 @@
+list main-nav (
+    name: Main Nav
+
+    entry kscope16-sessions (
+        label: Kscope16 Sessions
+        icon {
+            imageIconCssClasses: fa-check-square-o
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+    )
+
+)
+

@@ -1,0 +1,59 @@
+page 5512 (
+    name: Schedule Track Colors
+    alias: SCHEDULE-TRACK-COLORS
+    title: Schedule Track Colors
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        attributes: position:top
+    }
+
+    region schedule-track-colors (
+        name: Schedule Track Colors
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    et.name
+                  , 'u-color-'||(29+trunc(et.display_seq/10))||'-bg' css_class
+                from ks_event_tracks et
+                where et.event_id = :P5512_EVENT_ID
+                order by et.display_seq
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        card {
+            cssClasses: &CSS_CLASS.
+        }
+        title {
+            column: NAME
+        }
+    )
+
+    pageItem P5512_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+    )
+
+)
+

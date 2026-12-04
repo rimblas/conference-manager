@@ -1,0 +1,1038 @@
+page 5105 (
+    name: Maintain Users
+    title: Maintain Users
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region maintain-users (
+        name: Maintain Users
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region user-roles (
+        name: User Roles
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select uetr.id,
+                       e.begin_date event_date,
+                       e.name event_name,
+                       et.name as track_name,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.selection_role_code,'-')),' ') as selection_role,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.voting_role_code,'-')),' ') as voting_role
+                from ks_user_event_track_roles uetr
+                    join ks_event_tracks et on (uetr.event_track_id = et.id)
+                    join ks_events e on (e.id = et.event_id)
+                where uetr.username = :P5105_USERNAME
+                ```
+            pageItemsToSubmit: P5105_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5105_ID
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5115
+                items: {
+                    P5115_ID: #ID#
+                }
+            }
+            linkIcon: &EDIT_BUTTON.
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        actionsMenu {
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 385918225133574289
+        }
+
+        column EVENT_DATE (
+            type: plainText
+            heading {
+                heading: Event Date
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column EVENT_NAME (
+            type: plainText
+            heading {
+                heading: Event
+                alignment: center
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: R
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column SELECTION_ROLE (
+            type: plainText
+            heading {
+                heading: Selection Role
+                alignment: center
+            }
+            layout {
+                sequence: 50
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column VOTING_ROLE (
+            type: plainText
+            heading {
+                heading: Voting Role
+                alignment: center
+            }
+            layout {
+                sequence: 60
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 1936024 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn EVENT_NAME (
+                sequence: 1
+            )
+
+            displayColumn SELECTION_ROLE (
+                sequence: 3
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 2
+            )
+
+            displayColumn VOTING_ROLE (
+                sequence: 4
+            )
+
+            sort (
+                column: EVENT_DATE
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: TRACK_NAME
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: SELECTION_ROLE
+                sort {
+                    sequence: 3
+                }
+            )
+
+            highlight ir-condition (
+                name: Owners & Viewers
+                condition {
+                    column: SELECTION_ROLE
+                    operator: regexp
+                    value: ..
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #FFFF99
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+    )
+
+    pageItem P5105_ACTIVE_IND (
+        type: switch
+        label {
+            label: Active?
+            alignment: left
+        }
+        layout {
+            sequence: 90
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ACTIVE_IND
+            used: always
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Indicates if the record is active or inactive.
+        }
+    )
+
+    pageItem P5105_ADMIN_IND (
+        type: switch
+        label {
+            label: Administrator?
+            alignment: left
+        }
+        layout {
+            sequence: 100
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ADMIN_IND
+            used: always
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        security {
+            authorizationScheme: @admin
+            encryptSessionState: false
+        }
+        help {
+            helpText: System Admins have visibility to all events and tracks. They can also create users and make them admin users.
+        }
+    )
+
+    pageItem P5105_CALLING_PAGE (
+        type: hidden
+        layout {
+            sequence: 110
+            region: @maintain-users
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5105_EMAIL (
+        type: textField
+        label {
+            label: Email
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 20
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 254
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EMAIL
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5105_EXTERNAL_SYS_REF (
+        type: textField
+        label {
+            label: Socious User ID
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 40
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EXTERNAL_SYS_REF
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5105_FIRST_NAME (
+        type: textField
+        label {
+            label: First Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 60
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: FIRST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5105_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @maintain-users
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5105_LAST_NAME (
+        type: textField
+        label {
+            label: Last Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 70
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: LAST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5105_USERNAME (
+        type: textField
+        label {
+            label: Username
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 30
+            region: @maintain-users
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            valueRequired: true
+            maxLength: 60
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: USERNAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5105_CALLING_PAGE
+        }
+    )
+
+    button cancel-back (
+        buttonName: CANCEL_BACK
+        label: Back
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: &P5105_CALLING_PAGE.
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5105_CALLING_PAGE
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add User
+        layout {
+            sequence: 50
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5105_ID
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5105_ID
+        }
+    )
+
+    button reset-password (
+        buttonName: RESET_PASSWORD
+        label: Reset Password
+        layout {
+            sequence: 40
+            region: @maintain-users
+            slot: regionBody
+            column: 3
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: fa-exclamation-triangle
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: BTN_RESET_PASSWORD
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5105_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5105_ID
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction generate-uppercase-code (
+        name: Generate Uppercase Code
+        execution {
+            sequence: 40
+        }
+        when {
+            event: keyup
+            selectionType: items
+            items: P5105_EMAIL
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5105_ID
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.value.toUpperCase().replace(/\s+/g, '_').substring(0, 60);
+                suppressChangeEvent: true
+            }
+            affectedElements {
+                selectionType: items
+                items: P5105_USERNAME
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction make-uppercase (
+        name: Make uppercase
+        execution {
+            sequence: 20
+        }
+        when {
+            event: keyup
+            selectionType: items
+            items: P5105_USERNAME
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.value.toUpperCase()
+            }
+            affectedElements {
+                selectionType: triggeringElement
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction refresh-after-dialog-close (
+        name: Refresh After Dialog Close
+        execution {
+            sequence: 30
+            eventScope: dynamic
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @user-roles
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @user-roles
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation user-has-votes (
+        name: User has votes?
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                    from ks_session_votes
+                where username = :P5105_USERNAME
+                ```
+        }
+        error {
+            errorMessage: Can't change or delete user because they have vote history.
+            displayLocation: inlineInNotification
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    computation p5105-username (
+        itemName: P5105_USERNAME
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        computation {
+            type: expression
+            plsqlExpression: upper(:P5105_USERNAME)
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 70
+        }
+        advanced {
+            executionMappingIdentifier: 223629838839654555405
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P5105_CALLING_PAGE is null and :REQUEST in ('SAVE','DELETE','RESET_PASSWORD')
+        }
+    )
+
+    process fetch-row-from-ks-users (
+        name: Fetch Row from KS_USERS
+        type: autoRowFetch
+        source {
+            tableName: KS_USERS
+            pkColumn: ID
+            pkItem: P5105_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 223629837714951555404
+        }
+    )
+
+    process message-on-create (
+        name: Message on Create
+        type: executeCode
+        source {
+            plsqlCode: null;
+        }
+        execution {
+            sequence: 40
+        }
+        successMessage {
+            successMessage: To notify user of new account click "Reset Password"
+        }
+        advanced {
+            executionMappingIdentifier: 47703698890627972809
+        }
+        serverSideCondition {
+            whenButtonPressed: @create
+        }
+    )
+
+    process process-row-of-ks-users (
+        name: Process Row of KS_USERS
+        type: autoRowProcessing
+        target {
+            tableName: KS_USERS
+            pkColumn: ID
+            pkItem: P5105_ID
+            returnKeyIntoItem: P5105_ID
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 223629838051427555405
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 60
+        }
+        advanced {
+            executionMappingIdentifier: 223629838477997555405
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process reset-password (
+        name: Reset Password
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare 
+                  l_admin_app_id ks_parameters.value%type;
+                begin
+                
+                  update  ks_users
+                  set     active_ind = 'Y'
+                         ,login_attempts = 0
+                  where   id = :P5105_ID;
+                
+                  l_admin_app_id := ks_util.get_param('ADMIN_APP_ID');
+                
+                  ks_sec.request_reset_password (
+                      p_username => :P5105_USERNAME
+                    , p_app_id => l_admin_app_id
+                  );
+                  
+                end;
+                ```
+        }
+        execution {
+            sequence: 50
+        }
+        successMessage {
+            successMessage: Reset Password request sent.
+        }
+        advanced {
+            executionMappingIdentifier: 47702024934972412724
+        }
+        serverSideCondition {
+            whenButtonPressed: @reset-password
+        }
+    )
+
+    branch (
+        name: Return to calling page
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: &P5105_CALLING_PAGE.
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5105_CALLING_PAGE
+        }
+    )
+
+    branch (
+        name: Remain on create to allow for "Create password"
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 5105
+                items: {
+                    P5105_ID: &P5105_ID.
+                }
+                clearCache: 5105
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @create
+        }
+    )
+
+)
+

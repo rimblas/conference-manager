@@ -1,0 +1,12 @@
+lov ks-event-tracks-name (
+    name: KS_EVENT_TRACKS.NAME
+    source {
+        tableName: KS_EVENT_TRACKS
+    }
+    columnMapping {
+        return: ID
+        display: NAME
+        defaultSort: NAME
+    }
+)
+

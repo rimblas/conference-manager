@@ -1,0 +1,49 @@
+list application-configuration (
+    name: Application Configuration
+
+    entry application-settings (
+        label: Application Settings
+        icon {
+            imageIconCssClasses: fa-window-wrench
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 10700
+                clearCache: 10700
+            }
+        }
+        userDefinedAttributes {
+            1: Set application name and short description
+        }
+        config {
+            buildOption: @application-settings
+        }
+    )
+
+    entry configuration-options (
+        label: Configuration Options
+        icon {
+            imageIconCssClasses: fa-sliders
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 10200
+                clearCache: 10200
+            }
+        }
+        userDefinedAttributes {
+            1: Enable or disable application features
+        }
+        config {
+            buildOption: @application-configuration
+        }
+    )
+
+)
+

@@ -1,0 +1,1064 @@
+page 5110 (
+    name: Admin: User Track Assignments
+    title: User Track Assignments
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    css {
+        inline:
+            ```css
+            a.nestedreport--slideup {
+              float: right;
+            }
+            
+            #tracksRegion .t-Report-wrap {
+                min-width: 650px;
+            }
+            #tracksRegion .t-Report-report {
+                width: 100%;
+            }
+            #P5110_EVENT_ID_CONTAINER .t-Form-labelContainer {
+                width: auto;
+            }
+            
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region all-users (
+        name: All Users
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select uetr.id,
+                       u.first_name,
+                       u.last_name,
+                       u.full_name,
+                       u.email,
+                       u.username,
+                       u.expired_passwd_flag,
+                       u.login_attempts,
+                       u.last_login_date,
+                       u.active_ind,
+                       et.name as track_name,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.selection_role_code,'-')),' ') as selection_role,
+                       nvl((select r.name from ks_roles r where r.code = nvl(uetr.voting_role_code,'-')),' ') as voting_role
+                from ks_user_event_track_roles uetr
+                    join ks_users_v u on (uetr.username = u.username)
+                    join ks_event_tracks et on (uetr.event_track_id = et.id)
+                where et.event_id = :P5110_EVENT_ID
+                
+                ```
+            pageItemsToSubmit: P5110_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5115
+                items: {
+                    P5115_ID: #ID#
+                }
+            }
+            linkIcon: &EDIT_BUTTON.
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        actionsMenu {
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 192320492928895150
+        }
+
+        column ACTIVE_IND (
+            type: plainText
+            heading {
+                heading: Active?
+                alignment: center
+            }
+            layout {
+                sequence: 130
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#ACTIVE_IND# cfa-1_5x" title="#ACTIVE_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column EXPIRED_PASSWD_FLAG (
+            type: plainText
+            heading {
+                heading: Expired password?
+                alignment: center
+            }
+            layout {
+                sequence: 90
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#EXPIRED_PASSWD_FLAG# cfa-1_5x" title="#EXPIRED_PASSWD_FLAG#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column FIRST_NAME (
+            type: plainText
+            heading {
+                heading: First name
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Name
+                alignment: center
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: R
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column LAST_LOGIN_DATE (
+            type: plainText
+            heading {
+                heading: Last login date
+                alignment: center
+            }
+            layout {
+                sequence: 120
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column LAST_NAME (
+            type: plainText
+            heading {
+                heading: Last name
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column LOGIN_ATTEMPTS (
+            type: plainText
+            heading {
+                heading: Login attempts
+                alignment: center
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column SELECTION_ROLE (
+            type: plainText
+            heading {
+                heading: Selection Role
+                alignment: center
+            }
+            layout {
+                sequence: 140
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column USERNAME (
+            type: plainText
+            heading {
+                heading: Username
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column VOTING_ROLE (
+            type: plainText
+            heading {
+                heading: Voting Role
+                alignment: center
+            }
+            layout {
+                sequence: 150
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 1923284 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVE_IND (
+                sequence: 6
+            )
+
+            displayColumn EMAIL (
+                sequence: 3
+            )
+
+            displayColumn EXPIRED_PASSWD_FLAG (
+                sequence: 4
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 2
+            )
+
+            displayColumn LAST_LOGIN_DATE (
+                sequence: 7
+            )
+
+            displayColumn LOGIN_ATTEMPTS (
+                sequence: 5
+            )
+
+            displayColumn SELECTION_ROLE (
+                sequence: 8
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 1
+            )
+
+            displayColumn VOTING_ROLE (
+                sequence: 9
+            )
+
+            sort (
+                column: TRACK_NAME
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: VOTING_ROLE
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: FULL_NAME
+                sort {
+                    sequence: 3
+                }
+            )
+
+            highlight ir-condition (
+                name: Owners & Viewers
+                condition {
+                    column: SELECTION_ROLE
+                    operator: regexp
+                    value: ..
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #FFFF99
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+        savedReport 1931549 (
+            visibility: alternativeDefault
+            name: Owners
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVE_IND (
+                sequence: 4
+            )
+
+            displayColumn EMAIL (
+                sequence: 3
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 2
+            )
+
+            displayColumn SELECTION_ROLE (
+                sequence: 5
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 1
+            )
+
+            displayColumn VOTING_ROLE (
+                sequence: 6
+            )
+
+            filter ir-condition (
+                column: SELECTION_ROLE
+                value: Owner
+            )
+
+        )
+
+    )
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region tabs (
+        name: Tabs
+        type: regionDisplaySelector
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @tabs-container
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                t-TabsRegion-mod--simple
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        settings {
+            includeShowAll: false
+            rememberSelection: bySession
+        }
+    )
+
+    region tracks (
+        name: Tracks
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select et.id,
+                       '' VIEW_BTN, 
+                       et.name track,
+                       (select count(1)
+                        from ks_user_event_track_roles uetr
+                        where uetr.event_track_id = et.id) as Users,
+                        '' ADD_BTN
+                from ks_event_tracks et
+                where event_id = :P5110_EVENT_ID
+                ```
+            pageItemsToSubmit: P5110_EVENT_ID
+        }
+        layout {
+            sequence: 10
+            parentRegion: @tabs
+            slot: tabs
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: tracksRegion
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column ADD_BTN (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Add User
+                alignment: center
+            }
+            layout {
+                sequence: 5
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    page: 5115
+                    items: {
+                        P5115_TRACK_ID: #ID#
+                    }
+                    clearCache: 5115
+                    action: resetPagination
+                }
+                linkText: <span class="fa fa-user-plus" title="Assign user"></span>
+                linkAttributes: class="t-Button t-Button--small" title="Assign new user"
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+        column TRACK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+            sorting {
+                defaultSequence: 1
+            }
+        )
+
+        column USERS (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Users
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: end
+            }
+        )
+
+        column VIEW_BTN (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: link
+            heading {
+                heading: View
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #0
+                }
+                linkText: <span class="fa fa-search-plus"></span><span class="ID" style="display:none">#ID#</span>
+                linkAttributes: class="showUsers" title="View assignments"
+            }
+        )
+
+    )
+
+    pageItem P5110_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @tabs
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Assign New User
+        layout {
+            sequence: 20
+            region: @tabs
+            slot: regionBody
+            startNewRow: false
+            column: 6
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-user-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5115
+                clearCache: 5115
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction change-in-event-selection (
+        name: Change in Event Selection
+        execution {
+            sequence: 50
+        }
+        when {
+            selectionType: items
+            items: P5110_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-users
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction create-button-dialog-closed (
+        name: Create Button - Dialog Closed
+        execution {
+            sequence: 40
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @create
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-users
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction dialog-closed-on-refresh-nested-tracks-region (
+        name: Dialog Closed on Refresh Nested Tracks Region
+        execution {
+            sequence: 30
+            eventScope: dynamic
+            staticContainer: body
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: jQuerySelector
+            jquerySelector: .trackEventEdit
+        }
+        comments {
+            comments: This is to refresh the nested report
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    $(this.triggeringElement).trigger('nestedreportrefresh');
+                    if ( this.data.successMessage ) {
+                        // use new API to show the success message if any that came from the dialog
+                        apex.message.showPageSuccess(this.data.successMessage.text);
+                        setTimeout(function(){apex.message.hidePageSuccess();}, 6000);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-users
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction dialog-closed-on-tracks-region (
+        name: Dialog Closed on Tracks Region
+        execution {
+            sequence: 20
+            eventScope: dynamic
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @tracks
+        }
+        clientSideCondition {
+            type: jsExpression
+            javaScriptExpression: this.data.P5115_USER_ID === ""
+        }
+        comments {
+            comments: The JS is so it only runs for new records, not updates
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ( this.data.successMessage ) {
+                        // use new API to show the success message if any that came from the dialog
+                        apex.message.showPageSuccess(this.data.successMessage.text);
+                        setTimeout(function(){apex.message.hidePageSuccess();}, 6000);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-users
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @all-users
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @all-users
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction toggle-view-icon-on-collapse (
+        name: Toggle View Icon on collapse
+        execution {
+            sequence: 70
+            eventScope: dynamic
+            staticContainer: #tracksRegion
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .nestedCollapseBtn
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "$(this.triggeringElement).parents(\"tr.pretius_plugin_row\").prev(\"tr\").find(\"[headers='VIEW_BTN']\").find(\"span.fa\").toggleClass(\"fa-search-minus\").toggleClass(\"fa-search-plus\");"
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction track-users-drill-down (
+        name: Track Users Drill Down
+        execution {
+            sequence: 60
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .showUsers
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $(this.triggeringElement).find("span.fa").toggleClass("fa-search-minus").toggleClass("fa-search-plus");
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action plugin-pretius-apex-nested-reports (
+            action: plugin/pretiusApexNestedReports
+            settings {
+                mode: customTemplateDefaultCallback
+                defaultCallbackOptions: [
+                    addAnimation
+                    loadingIndicator
+                ]
+                loadingIndicatorStyle: cellIconSpinner
+                detailsQuery:
+                    ```sql
+                    select apex_page.get_url(
+                            p_page               =>  5115
+                          , p_debug              =>  :DEBUG
+                          , p_clear_cache        =>  5115
+                          , p_items              =>  'P5115_ID'
+                          , p_values             =>  uetr.id
+                         ) URL
+                         , u.full_name
+                         , u.email
+                         , nvl((select r.name from ks_roles r where r.code = nvl(uetr.selection_role_code,'')),'') as selection_role
+                         , nvl((select r.name from ks_roles r where r.code = nvl(uetr.voting_role_code,'')),'') as voting_role
+                    from ks_user_event_track_roles uetr
+                        join ks_users_v u on (uetr.username = u.username)
+                    where uetr.event_track_id = #ID#
+                    order by 4,5
+                    ```
+                whenNoDataFound:
+                    ```
+                    <table class="t-Report-report">
+                    <tr>
+                      <td class="t-Report-cell">There are no users for this track yet.</td>
+                    </tr>
+                    </table>
+                    ```
+                customTemplate:
+                    ```
+                    <table class="t-Report-report">
+                    <thead>
+                    <tr>
+                      <th class="t-Report-colHead">&nbsp;</th>
+                      <th class="t-Report-colHead">Name</th>
+                      <th class="t-Report-colHead">email</th>
+                      <th class="t-Report-colHead">Selection Role</th>
+                      <th class="t-Report-colHead">Voting Role</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#data}}
+                    <tr>
+                      <td class="t-Report-cell"><a href="javascript:void(0)" onclick="apex.navigation.redirect('{{URL}}')" class="trackEventEdit">&EDIT_BUTTON.</a></td>
+                      <td class="t-Report-cell" headers="FULL_NAME">{{FULL_NAME}}</td>
+                      <td class="t-Report-cell" headers="EMAIL">{{EMAIL}}</td>
+                      <td class="t-Report-cell" align="center">{{SELECTION_ROLE}}</td>
+                      <td class="t-Report-cell" align="center">{{VOTING_ROLE}}</td>
+                    </tr>
+                    {{/data}}
+                    </tbody>
+                    </table>
+                    ```
+            }
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

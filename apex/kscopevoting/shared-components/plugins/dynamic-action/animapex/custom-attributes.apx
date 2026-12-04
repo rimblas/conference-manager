@@ -1,0 +1,612 @@
+customAttribute attribute_01 (
+    apexlangName: animation
+    attribute: 1
+    name: Animation
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 10
+    }
+    default {
+        value: pulse
+    }
+
+    entry bounce (
+        sequence: 10
+        display: bounce
+        return: bounce
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry bouncein (
+        sequence: 110
+        display: bounceIn
+        return: bounceIn
+    )
+
+    entry bounceindown (
+        sequence: 120
+        display: bounceInDown
+        return: bounceInDown
+    )
+
+    entry bounceinleft (
+        sequence: 130
+        display: bounceInLeft
+        return: bounceInLeft
+    )
+
+    entry bounceinright (
+        sequence: 140
+        display: bounceInRight
+        return: bounceInRight
+    )
+
+    entry bounceinup (
+        sequence: 150
+        display: bounceInUp
+        return: bounceInUp
+    )
+
+    entry bounceout (
+        sequence: 160
+        display: bounceOut
+        return: bounceOut
+    )
+
+    entry bounceoutdown (
+        sequence: 170
+        display: bounceOutDown
+        return: bounceOutDown
+    )
+
+    entry bounceoutleft (
+        sequence: 180
+        display: bounceOutLeft
+        return: bounceOutLeft
+    )
+
+    entry bounceoutright (
+        sequence: 190
+        display: bounceOutRight
+        return: bounceOutRight
+    )
+
+    entry bounceoutup (
+        sequence: 200
+        display: bounceOutUp
+        return: bounceOutUp
+    )
+
+    entry fadein (
+        sequence: 210
+        display: fadeIn
+        return: fadeIn
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry fadeindown (
+        sequence: 220
+        display: fadeInDown
+        return: fadeInDown
+    )
+
+    entry fadeindownbig (
+        sequence: 230
+        display: fadeInDownBig
+        return: fadeInDownBig
+    )
+
+    entry fadeinleft (
+        sequence: 240
+        display: fadeInLeft
+        return: fadeInLeft
+    )
+
+    entry fadeinleftbig (
+        sequence: 250
+        display: fadeInLeftBig
+        return: fadeInLeftBig
+    )
+
+    entry fadeinright (
+        sequence: 260
+        display: fadeInRight
+        return: fadeInRight
+    )
+
+    entry fadeinrightbig (
+        sequence: 270
+        display: fadeInRightBig
+        return: fadeInRightBig
+    )
+
+    entry fadeinup (
+        sequence: 280
+        display: fadeInUp
+        return: fadeInUp
+    )
+
+    entry fadeinupbig (
+        sequence: 290
+        display: fadeInUpBig
+        return: fadeInUpBig
+    )
+
+    entry fadeout (
+        sequence: 300
+        display: fadeOut
+        return: fadeOut
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry fadeoutdown (
+        sequence: 310
+        display: fadeOutDown
+        return: fadeOutDown
+    )
+
+    entry fadeoutdownbig (
+        sequence: 320
+        display: fadeOutDownBig
+        return: fadeOutDownBig
+    )
+
+    entry fadeoutleft (
+        sequence: 330
+        display: fadeOutLeft
+        return: fadeOutLeft
+    )
+
+    entry fadeoutleftbig (
+        sequence: 340
+        display: fadeOutLeftBig
+        return: fadeOutLeftBig
+    )
+
+    entry fadeoutright (
+        sequence: 350
+        display: fadeOutRight
+        return: fadeOutRight
+    )
+
+    entry fadeoutrightbig (
+        sequence: 360
+        display: fadeOutRightBig
+        return: fadeOutRightBig
+    )
+
+    entry fadeoutup (
+        sequence: 370
+        display: fadeOutUp
+        return: fadeOutUp
+    )
+
+    entry fadeoutupbig (
+        sequence: 380
+        display: fadeOutUpBig
+        return: fadeOutUpBig
+    )
+
+    entry flash (
+        sequence: 20
+        display: flash
+        return: flash
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry flip (
+        sequence: 390
+        display: flip
+        return: flip
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry flipinx (
+        sequence: 400
+        display: flipInX
+        return: flipInX
+    )
+
+    entry flipiny (
+        sequence: 410
+        display: flipInY
+        return: flipInY
+    )
+
+    entry flipoutx (
+        sequence: 420
+        display: flipOutX
+        return: flipOutX
+    )
+
+    entry flipouty (
+        sequence: 430
+        display: flipOutY
+        return: flipOutY
+    )
+
+    entry headshake (
+        sequence: 60
+        display: headShake
+        return: headShake
+    )
+
+    entry hinge (
+        sequence: 560
+        display: hinge
+        return: hinge
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry jackinthebox (
+        sequence: 570
+        display: jackInTheBox
+        return: jackInTheBox
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry jello (
+        sequence: 100
+        display: jello
+        return: jello
+    )
+
+    entry lightspeedin (
+        sequence: 440
+        display: lightSpeedIn
+        return: lightSpeedIn
+    )
+
+    entry lightspeedout (
+        sequence: 450
+        display: lightSpeedOut
+        return: lightSpeedOut
+    )
+
+    entry pulse (
+        sequence: 30
+        display: pulse
+        return: pulse
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry rollin (
+        sequence: 580
+        display: rollIn
+        return: rollIn
+    )
+
+    entry rollout (
+        sequence: 590
+        display: rollOut
+        return: rollOut
+    )
+
+    entry rotatein (
+        sequence: 460
+        display: rotateIn
+        return: rotateIn
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry rotateindownleft (
+        sequence: 470
+        display: rotateInDownLeft
+        return: rotateInDownLeft
+    )
+
+    entry rotateindownright (
+        sequence: 480
+        display: rotateInDownRight
+        return: rotateInDownRight
+    )
+
+    entry rotateinupleft (
+        sequence: 490
+        display: rotateInUpLeft
+        return: rotateInUpLeft
+    )
+
+    entry rotateinupright (
+        sequence: 500
+        display: rotateInUpRight
+        return: rotateInUpRight
+    )
+
+    entry rotateout (
+        sequence: 510
+        display: rotateOut
+        return: rotateOut
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry rotateoutdownleft (
+        sequence: 520
+        display: rotateOutDownLeft
+        return: rotateOutDownLeft
+    )
+
+    entry rotateoutdownright (
+        sequence: 530
+        display: rotateOutDownRight
+        return: rotateOutDownRight
+    )
+
+    entry rotateoutupleft (
+        sequence: 540
+        display: rotateOutUpLeft
+        return: rotateOutUpLeft
+    )
+
+    entry rotateoutupright (
+        sequence: 550
+        display: rotateOutUpRight
+        return: rotateOutUpRight
+    )
+
+    entry rubberband (
+        sequence: 40
+        display: rubberBand
+        return: rubberBand
+    )
+
+    entry shake (
+        sequence: 50
+        display: shake
+        return: shake
+    )
+
+    entry slideindown (
+        sequence: 700
+        display: slideInDown
+        return: slideInDown
+    )
+
+    entry slideinleft (
+        sequence: 710
+        display: slideInLeft
+        return: slideInLeft
+    )
+
+    entry slideinright (
+        sequence: 720
+        display: slideInRight
+        return: slideInRight
+    )
+
+    entry slideinup (
+        sequence: 730
+        display: slideInUp
+        return: slideInUp
+    )
+
+    entry slideoutdown (
+        sequence: 740
+        display: slideOutDown
+        return: slideOutDown
+    )
+
+    entry slideoutleft (
+        sequence: 750
+        display: slideOutLeft
+        return: slideOutLeft
+    )
+
+    entry slideoutright (
+        sequence: 760
+        display: slideOutRight
+        return: slideOutRight
+    )
+
+    entry slideoutup (
+        sequence: 770
+        display: slideOutUp
+        return: slideOutUp
+    )
+
+    entry swing (
+        sequence: 70
+        display: swing
+        return: swing
+    )
+
+    entry tada (
+        sequence: 80
+        display: tada
+        return: tada
+    )
+
+    entry wobble (
+        sequence: 90
+        display: wobble
+        return: wobble
+    )
+
+    entry zoomin (
+        sequence: 600
+        display: zoomIn
+        return: zoomIn
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry zoomindown (
+        sequence: 610
+        display: zoomInDown
+        return: zoomInDown
+    )
+
+    entry zoominleft (
+        sequence: 620
+        display: zoomInLeft
+        return: zoomInLeft
+    )
+
+    entry zoominright (
+        sequence: 630
+        display: zoomInRight
+        return: zoomInRight
+    )
+
+    entry zoominup (
+        sequence: 640
+        display: zoomInUp
+        return: zoomInUp
+    )
+
+    entry zoomout (
+        sequence: 650
+        display: zoomOut
+        return: zoomOut
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry zoomoutdown (
+        sequence: 660
+        display: zoomOutDown
+        return: zoomOutDown
+    )
+
+    entry zoomoutleft (
+        sequence: 670
+        display: zoomOutLeft
+        return: zoomOutLeft
+    )
+
+    entry zoomoutright (
+        sequence: 680
+        display: zoomOutRight
+        return: zoomOutRight
+    )
+
+    entry zoomoutup (
+        sequence: 690
+        display: zoomOutUp
+        return: zoomOutUp
+    )
+
+)
+
+customAttribute attribute_02 (
+    apexlangName: duration
+    attribute: 2
+    name: Duration
+    type: number
+    appearance {
+        sequence: 20
+    }
+    builder {
+        unit: sec
+    }
+    help {
+        helpText: Default duration is either 1 or 2 seconds depending on which animation.
+    }
+)
+
+customAttribute attribute_03 (
+    apexlangName: delay
+    attribute: 3
+    name: Delay
+    type: number
+    appearance {
+        sequence: 30
+    }
+    builder {
+        unit: sec
+    }
+)
+
+customAttribute attribute_04 (
+    apexlangName: iterationCount
+    attribute: 4
+    name: Iteration Count
+    type: selectList
+    componentLov {
+        nullText: Default
+    }
+    appearance {
+        sequence: 40
+    }
+
+    entry 1 (
+        sequence: 20
+        display: 1
+        return: 1
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry 2 (
+        sequence: 30
+        display: 2
+        return: 2
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry 3 (
+        sequence: 40
+        display: 3
+        return: 3
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry 4 (
+        sequence: 50
+        display: 4
+        return: 4
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry 5 (
+        sequence: 60
+        display: 5
+        return: 5
+        advanced {
+            quickPick: true
+        }
+    )
+
+    entry infinite (
+        sequence: 10
+        display: Infinite
+        return: infinite
+        advanced {
+            quickPick: true
+        }
+    )
+
+)
+

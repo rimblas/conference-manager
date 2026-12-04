@@ -1,0 +1,404 @@
+page 6054 (
+    name: KS24 New KBH Session List
+    alias: KS24-NEW-SB-SESSION-LIST
+    title: ODTUG Kscope24 Search Results
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1000
+        chained: false
+        resizable: false
+    }
+    security {
+        authentication: public
+    }
+
+    region session-list (
+        name: Session List
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    to_clob('<div style="width: 100%;">')
+                        ||'<table>'
+                            ||'<tr>'
+                                ||'<td style="width: 240px;">'||sess_div||'</td>'
+                                ||'<td style="width: 240px;">'||date_div||'</td>'
+                                ||'<td style="width: 240px;">'||type_div||'</td>'
+                                ||'<td style="width: 240px;">'||room_div||'</td>'
+                --                ||'<td style="width: 200px; vertical-align: top;" rowspan="4"><div style="color: darkgrey; height: 200px; width: 200px; vertical-align: top; text-align: left;"><img style="max-width: 200px; max-height: 180px;" src="'||speaker1_photo_url||'"/></div></td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4">'||title_div||'</td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 480px;" colspan="2">'||s1_speaker_div||'</td>'
+                                ||'<td style="width: 480px;" colspan="2">'||s1_company_div||'</td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4">'||tags_div||'</td>'
+                            ||'</tr>'
+                        ||'</table>'
+                    ||'</div>' as row_div
+                from (
+                    select sb.sessionid as ID,
+                
+                            '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 50px; width: 100%; text-align: center; cursor: pointer;" onclick="'||apex_page.get_url(p_page=>6053,p_items=>'P6053_ID',p_values=>sb.sessionid)||'">'||
+                                '<div style="height: 50%; text-align: center;"><b>'||sb.friendly_id||'</b></div>'||
+                                '<div style="height: 50%; text-align: center;"><i>'||to_char(sl.minutes)||' minutes</i></div>'||
+                            '</div>' as sess_div,
+                
+                            '<div class="u-color-15-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                                '<div style="height: 50%; text-align: center;"><b>'||to_char(sb.starts_at, 'Day Month DD')||'</b></div>'||
+                                '<div style="height: 50%; text-align: center;"><b>'||to_char(sb.starts_at, 'HH:MI am - ')||to_char(sb.ends_at, 'HH:MI am')||'</b></div>'||
+                            '</div>' as date_div,
+                
+                            '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                                '<div style="height: 48%; text-align: center;"><b>'||t.session_type||'</b></div>'||
+                                '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||t.icon||' fa-flip-horizontal '||a.modifier||' fam-is-disabled"></span></div>'||
+                                '<div style="height: 48%; text-align: center;"><i>'||a.target_audience||'</i></div>'||
+                            '</div>' as type_div,
+                
+                            '<div class="u-color-45-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                                '<div style="height: 50%; text-align: center;">Room:</div>'||
+                                '<div style="height: 50%; text-align: center;"><b>'||r.name||'</b></div>'||
+                            '</div>' as room_div,
+                
+                            
+                            '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; min-height: 50px; max-height: 150px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px; overflow: hidden; text-overflow: ellipsis; cursor: pointer;" onclick="'||apex_page.get_url(p_page=>6053,p_items=>'P6053_ID',p_values=>sb.sessionid)||'"><b>'||sb.title||'</b></div>'||
+                            '</div>' as title_div,
+                
+                            '<div style="color: darkgrey; height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; font-size: 88%;"><b>Tags:</b>&nbsp;<i>'||(
+                                select listagg(t.name, ', ') within group (order by t.name)
+                                from json_table(
+                                    sb.tags, '$[*]'
+                                    columns (tagid path '$')
+                                ) j
+                                join ks24_sb_tags t
+                                    on t.eventid = sb.eventid
+                                    and t.tagid = j.tagid
+                            )||'</i></div>'||
+                            '</div>' as tags_div,
+                /*     
+                            '<div style="color: black; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;">'||sb.description||'</div>'||
+                            '</div>' as desc_div,
+                */
+                
+                            '<div class="u-color-4-bg" style="color: white; height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                                replace(sp1.icon_html,'#'||'APP_FILES'||'#','#APP_FILES#')||  --< Hack to execute string substitution
+                                '&nbsp;<b>'||sp1.full_name||'</b></div>'||
+                            '</div>' as s1_speaker_div,
+                
+                            '<div class="u-color-19-bg" style="color: white; height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||sp1.title||case when sp1.title is not null then ', ' end||sp1.company_name||'</i></div>'||
+                            '</div>' as s1_company_div,
+                /*
+                            '<div style="color: black; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;">'||sp1.about||'</div>'||
+                            '</div>' as s1_about_div,
+                
+                
+                            '<div class="u-color-4-bg" style="color: white; min-height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                                replace(sp2.icon_html,'#'||'APP_FILES'||'#','#APP_FILES#')||  --< Hack to execute string substitution
+                                '&nbsp;<b>'||sp2.full_name||'</b></div>'||
+                            '</div>' as s2_speaker_div,
+                
+                            '<div class="u-color-19-bg" style="color: white; min-height: 30px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||sp2.title||case when sp2.title is not null then ', ' end||sp2.company_name||'</i></div>'||
+                            '</div>' as s2_company_div,
+                
+                            '<div style="color: black; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;">'||sp2.about||'</div>'||
+                            '</div>' as s2_about_div,
+                */
+                           sp1.photo_url as SPEAKER1_PHOTO_URL
+                
+                    from ks24_sb_sessions sb
+                    join ks24_sb_speakers sp1
+                        on sp1.eventid = sb.eventid
+                        and sp1.speakerid = sb.presenterid
+                    left outer join ks24_sb_speakers sp2
+                        on sp2.eventid = sb.eventid
+                        and sp2.speakerid = sb.copresenterid
+                    join ks24_sb_sessiontypes t
+                        on t.eventid = sb.eventid
+                        and t.formatid = sb.formatid
+                    join ks24_sb_audiences a
+                        on a.eventid = sb.eventid
+                        and a.levelid = sb.levelid
+                    join ks24_sb_rooms r
+                        on r.eventid = sb.eventid
+                        and r.roomid = sb.roomid
+                    join ks24_sb_slots sl
+                        on sl.eventid = sb.eventid
+                        and sl.starts_at = sb.starts_at
+                    where sb.eventid = 4507
+                    and  sb.starts_at is not null
+                    and sb.roomid is not null
+                    --
+                    and (
+                            (:P6054_TAG_FILTER is null)
+                         or (:P6054_FILTER_TYPE = 'ANY'
+                                and
+                                     exists (
+                                            select null
+                                            from apex_string.split(
+                                                :P6054_TAG_FILTER, ':'
+                                            ) t
+                                            join ks24_sb_tags_used tu
+                                                on tu.eventid = 4507
+                                                and tu.name = t.column_value
+                                            join json_table(
+                                                sb.tags, '$[*]'
+                                                columns (tagid path '$')
+                                            ) j
+                                                on j.tagid = tu.tagid
+                                         )
+                            )
+                         or (:P6054_FILTER_TYPE = 'ALL'
+                                and
+                                     (
+                                            select
+                                                case when count(*) = count(j.tagid) then 1 else 0 end
+                                            from apex_string.split(
+                                                :P6054_TAG_FILTER, ':'
+                                            ) t
+                                            join ks24_sb_tags_used tu
+                                                on tu.eventid = 4507
+                                                and tu.name = t.column_value
+                                            left outer join json_table(
+                                                sb.tags, '$[*]'
+                                                columns (tagid path '$')
+                                            ) j
+                                                on j.tagid = tu.tagid
+                                         ) = 1
+                             )
+                    )
+                    and (
+                            ( :P6054_SPEAKER_FILTER is null )
+                         or (
+                                    exists (
+                                            select null
+                                            from apex_string.split(
+                                                :P6054_SPEAKER_FILTER, ':'
+                                            ) t
+                                            join ks24_sb_speakers sp
+                                                on sp.eventid = 4507
+                                                and sp.full_name = t.column_value
+                                            join json_table(
+                                                sb.speakers, '$[*]'
+                                                columns (speakerid path '$')
+                                            ) j
+                                                on j.speakerid = sp.speakerid
+                                         )
+                         )
+                    )
+                    and (
+                            ( :P6054_COMPANY_FILTER is null )
+                         or (
+                                    exists (
+                                            select null
+                                            from apex_string.split(
+                                                :P6054_COMPANY_FILTER, ':'
+                                            ) t
+                                            join ks24_sb_speakers sp
+                                                on sp.eventid = 4507
+                                                and sp.company_name = t.column_value
+                                            join json_table(
+                                                sb.speakers, '$[*]'
+                                                columns (speakerid path '$')
+                                            ) j
+                                                on j.speakerid = sp.speakerid
+                                         )
+                             )
+                      )
+                      and (
+                            ( :P6054_SESSIONTYPE_FILTER is null )
+                         or ( sb.formatid = :P6054_SESSIONTYPE_FILTER )
+                      )
+                      and (
+                            ( :P6054_AUDIENCE_FILTER is null )
+                         or (sb.levelid = :P6054_AUDIENCE_FILTER)
+                      )
+                      and (
+                            (:P6054_TEXT_FILTER is null)
+                         or (
+                                lower(sb.title) like lower('%'||:P6054_TEXT_FILTER||'%')
+                             or lower(sb.description) like lower('%'||:P6054_TEXT_FILTER||'%')
+                         )
+                      )
+                
+                    order by sb.starts_at, r.seq
+                )
+                ```
+            pageItemsToSubmit: [
+                P6054_FILTER_TYPE
+                P6054_AUDIENCE_FILTER
+                P6054_SESSIONTYPE_FILTER
+                P6054_COMPANY_FILTER
+                P6054_SPEAKER_FILTER
+                P6054_TEXT_FILTER
+                P6054_TAG_FILTER
+            ]
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: [
+                #DEFAULT#
+                t-Form--standardPadding
+                margin-top-lg
+                margin-bottom-lg
+            ]
+        }
+        reportLayout {
+            numberOfRows: 1000
+        }
+        componentAppearance {
+            templateType: predefined
+        }
+        pagination {
+            type: showAll
+        }
+        heading {
+            type: none
+        }
+
+        column ROW_DIV (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+            advanced {
+                cellWidth: 1200
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+    )
+
+    pageItem P6054_AUDIENCE_FILTER (
+        type: hidden
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6054_COMPANY_FILTER (
+        type: hidden
+        layout {
+            sequence: 40
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6054_FILTER_TYPE (
+        type: hidden
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6054_SESSIONTYPE_FILTER (
+        type: hidden
+        layout {
+            sequence: 30
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6054_SPEAKER_FILTER (
+        type: hidden
+        layout {
+            sequence: 50
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6054_TAG_FILTER (
+        type: hidden
+        layout {
+            sequence: 70
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6054_TEXT_FILTER (
+        type: hidden
+        layout {
+            sequence: 60
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+)
+

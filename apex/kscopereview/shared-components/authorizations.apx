@@ -1,0 +1,113 @@
+authorization admin (
+    name: ADMIN
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from ks_users
+            where username = :APP_USER
+              and active_ind = 'Y'
+              and admin_ind = 'Y'
+            
+            ```
+    }
+    error {
+        errorMessage: You don't have access.
+    }
+    advanced {
+        evaluationType: perSession
+    }
+)
+
+authorization application-access (
+    name: Application Access
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from ks_users
+            where username = :APP_USER
+              and admin_ind = 'Y'
+            union
+            select 1
+              from ks_user_event_track_roles
+             where username = :APP_USER
+               and selection_role_code is not null
+            union
+            select 1
+              from ks_event_admins
+             where username = :APP_USER
+            ```
+    }
+    error {
+        errorMessage: You don't have rights to this application.
+    }
+    advanced {
+        evaluationType: perSession
+    }
+)
+
+authorization edit (
+    name: EDIT
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            select 1
+            from ks_users
+            where username = :APP_USER
+              and admin_ind = 'Y'
+            union
+            select 1
+              from ks_user_event_track_roles
+             where event_track_id =  to_number(:P1_TRACK_ID)
+               and username = :APP_USER
+               and selection_role_code = 'OWNER'
+            union
+            select 1
+              from ks_event_admins
+             where event_id = to_number(:P1_EVENT_ID)
+               and username = :APP_USER
+            ```
+    }
+    error {
+        errorMessage: You're not and edit user.
+    }
+    comments {
+        comments: Check on every page view if the user has access (is OWNER) to the selected Event / Track or if they are Admin
+    }
+)
+
+authorization event-admin (
+    name: EVENT ADMIN
+    type: existsSqlQuery
+    settings {
+        sqlQuery:
+            ```sql
+            with p as (select sys_context('APEX$SESSION','app_user') app_user from sys.dual)
+            select e.id
+              from ks_events e
+             where (
+              -- Global Admin
+              exists (select 1 
+                        from ks_users u, p 
+                       where u.admin_ind = 'Y' and u.active_ind = 'Y'
+                         and u.username = p.app_user
+                     )
+                or e.id in (
+                 -- Event Admin
+                 select a.event_id
+                   from ks_event_admins a, p
+                  where a.username = p.app_user
+                    and a.event_id = :P1_EVENT_ID
+                )
+            );
+            ```
+    }
+    error {
+        errorMessage: You don't have access.
+    }
+)
+

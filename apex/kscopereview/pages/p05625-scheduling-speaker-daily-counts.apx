@@ -1,0 +1,589 @@
+page 5625 (
+    name: Scheduling Speaker Daily Counts
+    alias: SCHEDULING-SPEAKER-DAILY-COUNTS
+    title: Scheduling Speaker Daily Counts
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region speaker-daily-counts (
+        name: Speaker Daily Counts
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    full_name, company_name, day
+                  , sum(session_count) as total_sessions
+                  , sum(minutes) as total_minutes
+                  , sum(case role when 'Primary' then session_count end) as primary_sessions
+                  , sum(case role when 'Primary' then minutes end) as primary_minutes
+                  , sum(case role when 'Co-presenter' then session_count end) as copresenter_sessions
+                  , sum(case role when 'Co-presenter' then minutes end) as copresenter_minutes
+                  , sum(case role when 'Moderator' then session_count end) as moderator_sessions
+                  , sum(case role when 'Moderator' then minutes end) as moderator_minutes
+                  , sum(case role when 'Panelist' then session_count end) as panelist_sessions
+                  , sum(case role when 'Panelist' then minutes end) as panelist_minutes
+                  , sum(sum(session_count)) over (partition by full_name) as total_sessions_all_days
+                  , sum(sum(minutes)) over (partition by full_name) as total_minutes_all_days
+                from (
+                    select
+                        full_name, company_name, day, role
+                      , count(*) as session_count
+                      , sum(minutes) as minutes
+                    from (
+                        select
+                            trunc(cast(t.start_at as date),'DD') as day
+                          , t.minutes
+                          , case
+                                when sbs.moderators is not null then
+                                    case sp.speakerid
+                                        when json_value(sbs.moderators, '$[0]') then 'Moderator'
+                                        else 'Panelist'
+                                    end
+                                else
+                                    case sp.speakerid
+                                        when sbs.presenterid then 'Primary'
+                                        else 'Co-presenter'
+                                    end
+                                end as role
+                          , sp.full_name
+                          , sp.company_name
+                        from ks_sessions s
+                        join ks_event_tracks et
+                            on et.id = s.event_track_id
+                        join ks_sched_gridcells gc
+                            on gc.event_id = s.event_id
+                            and gc.session_id = s.id
+                        join ks_sched_grids g
+                            on g.event_id = gc.event_id
+                            and g.id = gc.grid_id
+                        join ks_sched_rooms r
+                            on r.event_id = gc.event_id
+                            and r.id = gc.room_id
+                        join ks_sched_timeslots t
+                            on t.event_id = gc.event_id
+                            and t.id = gc.timeslot_id
+                        join ks_sboard_events e
+                            on e.ks_event_id = s.event_id
+                        join ks_sboard_sessions sbs
+                            on sbs.sb_eventid = e.sb_eventid
+                            and sbs.sessionid = s.external_sys_ref
+                        cross apply json_table(
+                            sbs.speakers, '$[*]' columns (spid path '$')
+                        ) j
+                        join ks_sboard_speakers sp
+                            on sp.sb_eventid = sbs.sb_eventid
+                            and sp.speakerid = j.spid
+                        where s.status_code in ('ACCEPTED')
+                        and s.event_id = :P5625_EVENT_ID
+                --to_number(181)
+                    ) s
+                    group by full_name, company_name, day, role
+                ) s2
+                group by full_name, company_name, day
+                order by total_sessions_all_days desc, full_name, total_sessions desc, day
+                ;
+                
+                ```
+            pageItemsToSubmit: P5625_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 67656329441000059624
+        }
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 330
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BE
+            }
+        )
+
+        column COPRESENTER_MINUTES (
+            type: plainText
+            heading {
+                heading: Copresenter Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 400
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BX
+            }
+        )
+
+        column COPRESENTER_SESSIONS (
+            type: plainText
+            heading {
+                heading: Copresenter Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 390
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BW
+            }
+        )
+
+        column DAY (
+            type: plainText
+            heading {
+                heading: Day
+            }
+            layout {
+                sequence: 340
+            }
+            appearance {
+                formatMask: Dy DD Mon
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BR
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 320
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BD
+            }
+        )
+
+        column MODERATOR_MINUTES (
+            type: plainText
+            heading {
+                heading: Moderator Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 420
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BZ
+            }
+        )
+
+        column MODERATOR_SESSIONS (
+            type: plainText
+            heading {
+                heading: Moderator Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 410
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BY
+            }
+        )
+
+        column PANELIST_MINUTES (
+            type: plainText
+            heading {
+                heading: Panelist Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 440
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CB
+            }
+        )
+
+        column PANELIST_SESSIONS (
+            type: plainText
+            heading {
+                heading: Panelist Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 430
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CA
+            }
+        )
+
+        column PRIMARY_MINUTES (
+            type: plainText
+            heading {
+                heading: Primary Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 380
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BV
+            }
+        )
+
+        column PRIMARY_SESSIONS (
+            type: plainText
+            heading {
+                heading: Primary Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 370
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BU
+            }
+        )
+
+        column TOTAL_MINUTES (
+            type: plainText
+            heading {
+                heading: Total Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 360
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BT
+            }
+        )
+
+        column TOTAL_MINUTES_ALL_DAYS (
+            type: plainText
+            heading {
+                heading: Total Minutes All Days
+                alignment: end
+            }
+            layout {
+                sequence: 460
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CD
+            }
+        )
+
+        column TOTAL_SESSIONS (
+            type: plainText
+            heading {
+                heading: Total Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 350
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BS
+            }
+        )
+
+        column TOTAL_SESSIONS_ALL_DAYS (
+            type: plainText
+            heading {
+                heading: Total Sessions All Days
+                alignment: end
+            }
+            layout {
+                sequence: 450
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: CC
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY_NAME (
+                sequence: 2
+            )
+
+            displayColumn COPRESENTER_MINUTES (
+                sequence: 9
+            )
+
+            displayColumn COPRESENTER_SESSIONS (
+                sequence: 8
+            )
+
+            displayColumn DAY (
+                sequence: 3
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 1
+            )
+
+            displayColumn MODERATOR_MINUTES (
+                sequence: 11
+            )
+
+            displayColumn MODERATOR_SESSIONS (
+                sequence: 10
+            )
+
+            displayColumn PANELIST_MINUTES (
+                sequence: 13
+            )
+
+            displayColumn PANELIST_SESSIONS (
+                sequence: 12
+            )
+
+            displayColumn PRIMARY_MINUTES (
+                sequence: 7
+            )
+
+            displayColumn PRIMARY_SESSIONS (
+                sequence: 6
+            )
+
+            displayColumn TOTAL_MINUTES (
+                sequence: 5
+            )
+
+            displayColumn TOTAL_MINUTES_ALL_DAYS (
+                sequence: 15
+            )
+
+            displayColumn TOTAL_SESSIONS (
+                sequence: 4
+            )
+
+            displayColumn TOTAL_SESSIONS_ALL_DAYS (
+                sequence: 14
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    pageItem P5625_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5625_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @speaker-daily-counts
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

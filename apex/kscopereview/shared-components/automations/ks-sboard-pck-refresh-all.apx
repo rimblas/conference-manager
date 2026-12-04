@@ -1,0 +1,21 @@
+automation ks-sboard-pck-refresh-all (
+    name: ks_sboard_pck_refresh_all
+    execution {
+        scheduleExpression: FREQ=HOURLY;INTERVAL=3;BYMINUTE=59
+        scheduleStatus: active
+        actionsInitiatedOn: always
+    }
+
+    action ks-sboard-pck-refresh-all-action (
+        name: ks_sboard_pck_refresh_all_action
+        type: executeCode
+        source {
+            plsqlCode: begin ks_sboard_pck.refresh_all_action(null /*all events with active replication*/); end;
+        }
+        execution {
+            sequence: 10
+        }
+    )
+
+)
+

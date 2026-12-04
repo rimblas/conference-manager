@@ -1,0 +1,495 @@
+list desktop-navigation-menu (
+    name: Desktop Navigation Menu
+
+    entry acceptance-stats (
+        label: Acceptance Stats
+        icon {
+            imageIconCssClasses: fa-line-chart
+        }
+        layout {
+            sequence: 30
+            parentEntry: @home
+        }
+        isCurrent {
+            type: pages
+            pages: 10
+        }
+        link {
+            target: {
+                page: 10
+            }
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P1_EVENT_ID
+        }
+    )
+
+    entry admin (
+        label: Admin
+        icon {
+            imageIconCssClasses: fa-gears
+        }
+        layout {
+            sequence: 40
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5000
+                5150
+                5160
+                13
+                5170
+                5045
+                5050
+            ]
+        }
+        link {
+            target: {
+                page: 5000
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry email-templates (
+        label: Email Templates
+        layout {
+            sequence: 105
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: 5150
+        }
+        link {
+            target: {
+                page: 5150
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry event-types (
+        label: Event Types
+        layout {
+            sequence: 65
+            parentEntry: @admin
+        }
+        link {
+            target: {
+                page: 5130
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry events (
+        label: Events
+        layout {
+            sequence: 60
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5020
+                5025
+            ]
+        }
+        link {
+            target: {
+                page: 5020
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry export-sessions (
+        label: Export Sessions
+        layout {
+            sequence: 100
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: 5140
+        }
+        link {
+            target: {
+                page: 5140
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry home (
+        label: Home
+        icon {
+            imageIconCssClasses: fa-home
+        }
+        layout {
+            sequence: 10
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                1
+                9
+            ]
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry load-session-votes-old (
+        label: Load Session & Votes (old)
+        layout {
+            sequence: 80
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5030
+                5031
+                5032
+                5033
+            ]
+        }
+        link {
+            target: {
+                page: 5030
+            }
+        }
+        serverSideCondition {
+            type: never
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry load-sessions (
+        label: Load Sessions
+        layout {
+            sequence: 90
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: 5040
+        }
+        link {
+            target: {
+                page: 5040
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry parameters (
+        label: Parameters
+        layout {
+            sequence: 110
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: 5060
+        }
+        link {
+            target: {
+                page: 5060
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry reports (
+        label: Reports
+        icon {
+            imageIconCssClasses: fa-columns
+        }
+        layout {
+            sequence: 38
+        }
+        isCurrent {
+            type: expression
+            plsqlExpression: :APP_PAGE_ID between 1000 and 1999
+        }
+        link {
+            target: {
+                page: 1000
+                clearCache: 1000
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry schedule-builder (
+        label: Schedule Builder
+        icon {
+            imageIconCssClasses: fa-calendar-wrench
+        }
+        layout {
+            sequence: 34
+            parentEntry: @scheduling
+        }
+        link {
+            target: {
+                page: 5510
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling (
+        label: Scheduling
+        icon {
+            imageIconCssClasses: fa-calendar-month
+        }
+        layout {
+            sequence: 33
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-reports (
+        label: Scheduling Reports
+        icon {
+            imageIconCssClasses: fa-calendar-chart
+        }
+        layout {
+            sequence: 37
+            parentEntry: @scheduling
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5600
+                5610
+                5620
+                5635
+            ]
+        }
+        link {
+            target: {
+                page: 5600
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry scheduling-setup (
+        label: Scheduling Setup
+        icon {
+            imageIconCssClasses: fa-calendar-edit
+        }
+        layout {
+            sequence: 35
+            parentEntry: @scheduling
+        }
+        isCurrent {
+            type: pages
+            pages: 5500
+        }
+        link {
+            target: {
+                page: 5500
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-mapping (
+        label: Sessionboard Mapping
+        layout {
+            sequence: 120
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: 5300
+        }
+        link {
+            target: {
+                page: 5300
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry sessionboard-reports (
+        label: Sessionboard Reports
+        layout {
+            sequence: 39
+            parentEntry: @reports
+        }
+        isCurrent {
+            type: pages
+            pages: 5400
+        }
+        link {
+            target: {
+                page: 5400
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessions (
+        label: Sessions
+        icon {
+            imageIconCssClasses: fa-list-alt
+        }
+        layout {
+            sequence: 20
+            parentEntry: @home
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                2
+                3
+            ]
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P1_EVENT_ID
+        }
+    )
+
+    entry track-seed (
+        label: Track Seed
+        layout {
+            sequence: 70
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5010
+                5015
+            ]
+        }
+        link {
+            target: {
+                page: 5010
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry users (
+        label: Users
+        layout {
+            sequence: 45
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5100
+                5105
+            ]
+        }
+        link {
+            target: {
+                page: 5100
+            }
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry users-assignments (
+        label: Users Assignments
+        layout {
+            sequence: 50
+            parentEntry: @admin
+        }
+        isCurrent {
+            type: pages
+            pages: [
+                5110
+                5115
+            ]
+        }
+        link {
+            target: {
+                page: 5110
+                clearCache: 5110
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry voting-stats (
+        label: Voting Stats
+        icon {
+            imageIconCssClasses: fa-table-heart
+        }
+        layout {
+            sequence: 32
+            parentEntry: @home
+        }
+        isCurrent {
+            type: pages
+            pages: 20
+        }
+        link {
+            target: {
+                page: 20
+            }
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P1_EVENT_ID
+        }
+    )
+
+)
+

@@ -1,0 +1,12 @@
+lov ks-sched-timeslots-name (
+    name: KS_SCHED_TIMESLOTS.NAME
+    source {
+        tableName: KS_SCHED_TIMESLOTS
+    }
+    columnMapping {
+        return: ID
+        display: NAME
+        defaultSort: NAME
+    }
+)
+

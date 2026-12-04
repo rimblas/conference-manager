@@ -1,0 +1,74 @@
+plugin select2 (
+    name: Select2
+    staticId: BE.CTB.SELECT2
+    type: item
+    component {
+        supports: pageItems
+        standardAttributes: [
+            visibleWidget
+            sessionStateChangeable
+            readOnlyAttr
+            escapeSpecialCharsAttr
+            quickPickAttrs
+            sourceAttrs
+            elementAttrs
+            elementOptionAttr
+            encryptSessionStateAttr
+            listOfValues
+            lovDisplayNullAttrs
+            cascadingLovAttrs
+        ]
+    }
+    callbacks {
+        apiInterface: function
+        renderProcedureName: ks_plugins.select2_render
+        ajaxProcedureName: ks_plugins.select2_ajax
+    }
+    advanced {
+        substituteAttributeValues: true
+    }
+    information {
+        version: 3.0.3
+        aboutUrl: http://apex.oracle.com/pls/apex/f?p=64237:20
+        helpText:
+            ```
+            <div>
+            	The Select2 plugin is a jQuery based replacement for select lists in Oracle Application Express. It supports searching, multiselection, tagging, lazy loading and infinite scrolling of results.</div>
+            ```
+    }
+
+    standardAttributeConfig (
+        name: hasLov
+        validation {
+            required: true
+        }
+        sqlQuery {
+            minColumns: 2
+            maxColumns: 3
+        }
+        examples {
+            examples:
+                ```
+                1. Dynamic LOV
+                <pre>
+                SELECT ename,
+                       empno
+                FROM emp
+                ORDER by ename
+                </pre>
+                
+                2. Dynamic LOV with Option Grouping
+                <pre>
+                SELECT e.ename d,
+                       e.empno r,
+                       d.dname grp
+                FROM emp e
+                LEFT JOIN dept d ON d.deptno = e.deptno
+                ORDER BY grp, d
+                </pre>
+                ```
+        }
+    )
+
+)
+

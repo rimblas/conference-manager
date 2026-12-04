@@ -1,0 +1,904 @@
+page 5041 (
+    name: Validate Data
+    title: Validate Data
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            #Wizard .t-Wizard-body{
+              display:none
+            }
+            
+            #DISABLED_NEXT{
+              border: 1px solid #999999 !important;
+              background-color: #cccccc !important;
+              color: #666666            !important;
+              text-decoration: line-through !important;
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region data-to-upload-b-p5041-num-rows-rows-b (
+        name: Data To Upload (<b>&P5041_NUM_ROWS. Rows</b>)
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select 
+                      external_sys_ref
+                    , session_num
+                    , sub_category
+                    , session_type
+                    , title
+                    , presenter
+                    , company
+                    , co_presenter
+                    , co_presenter_company
+                    , tags
+                    , session_length
+                    , event_track_id
+                    , presenter_email               
+                    , session_abstract
+                    , session_summary
+                    , target_audience               
+                    , presented_before_ind
+                    , presented_before_where
+                    , technology_product        
+                    , ace_level
+                    , video_link        
+                    , contains_demo_ind
+                    , webinar_willing_ind        
+                    , presenter_biography
+                    , co_presenter_user_id
+                    , presenter_user_id
+                    , presented_anything_ind
+                    , presented_anything_where
+                    , analytics_persona
+                    , apex_persona
+                    , coredb_persona
+                    , emergingtech_persona
+                    , mad_persona
+                    , persona
+                from ks_full_session_load
+                   where app_user = :APP_USER
+                order by external_sys_ref
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body-1
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: DATA_TO_UPLOAD
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+
+        column ACE_LEVEL (
+            reportColumnQueryId: 20
+            derivedColumn: N
+            heading {
+                heading: Ace level
+                alignment: center
+            }
+            layout {
+                sequence: 22
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column ANALYTICS_PERSONA (
+            reportColumnQueryId: 29
+            derivedColumn: N
+            heading {
+                heading: Analytics Persona
+                alignment: center
+            }
+            layout {
+                sequence: 47
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column APEX_PERSONA (
+            reportColumnQueryId: 30
+            derivedColumn: N
+            heading {
+                heading: Apex Persona
+                alignment: center
+            }
+            layout {
+                sequence: 57
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column COMPANY (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 11
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column CONTAINS_DEMO_IND (
+            reportColumnQueryId: 22
+            derivedColumn: N
+            heading {
+                heading: Contains demo ind
+                alignment: center
+            }
+            layout {
+                sequence: 23
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column COREDB_PERSONA (
+            reportColumnQueryId: 31
+            derivedColumn: N
+            heading {
+                heading: Coredb Persona
+                alignment: center
+            }
+            layout {
+                sequence: 67
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column CO_PRESENTER (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: Co presenter
+                alignment: center
+            }
+            layout {
+                sequence: 12
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column CO_PRESENTER_COMPANY (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            heading {
+                heading: Co presenter Co
+                alignment: center
+            }
+            layout {
+                sequence: 13
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column CO_PRESENTER_USER_ID (
+            reportColumnQueryId: 25
+            derivedColumn: N
+            heading {
+                heading: Co presenter user id
+                alignment: center
+            }
+            layout {
+                sequence: 24
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column EMERGINGTECH_PERSONA (
+            reportColumnQueryId: 32
+            derivedColumn: N
+            heading {
+                heading: Emergingtech Persona
+                alignment: center
+            }
+            layout {
+                sequence: 77
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column EVENT_TRACK_ID (
+            reportColumnQueryId: 12
+            derivedColumn: N
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column EXTERNAL_SYS_REF (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: External sys ref
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column MAD_PERSONA (
+            reportColumnQueryId: 33
+            derivedColumn: N
+            heading {
+                heading: Mad Persona
+                alignment: center
+            }
+            layout {
+                sequence: 87
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PERSONA (
+            reportColumnQueryId: 34
+            derivedColumn: N
+            heading {
+                heading: Persona
+                alignment: center
+            }
+            layout {
+                sequence: 97
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTED_ANYTHING_IND (
+            reportColumnQueryId: 27
+            derivedColumn: N
+            heading {
+                heading: Presented Anything Before?
+                alignment: center
+            }
+            layout {
+                sequence: 26
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTED_ANYTHING_WHERE (
+            reportColumnQueryId: 28
+            derivedColumn: N
+            heading {
+                heading: Presented Anything at
+                alignment: center
+            }
+            layout {
+                sequence: 27
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTED_BEFORE_IND (
+            reportColumnQueryId: 17
+            derivedColumn: N
+            heading {
+                heading: Presented before ind
+                alignment: center
+            }
+            layout {
+                sequence: 7
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTED_BEFORE_WHERE (
+            reportColumnQueryId: 18
+            derivedColumn: N
+            heading {
+                heading: Presented before where
+                alignment: center
+            }
+            layout {
+                sequence: 8
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTER (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 10
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTER_BIOGRAPHY (
+            reportColumnQueryId: 24
+            derivedColumn: N
+            heading {
+                heading: Presenter biography
+                alignment: center
+            }
+            layout {
+                sequence: 14
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTER_EMAIL (
+            reportColumnQueryId: 13
+            derivedColumn: N
+            heading {
+                heading: Presenter email
+                alignment: center
+            }
+            layout {
+                sequence: 19
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PRESENTER_USER_ID (
+            reportColumnQueryId: 26
+            derivedColumn: N
+            heading {
+                heading: Presenter user id
+                alignment: center
+            }
+            layout {
+                sequence: 25
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSION_ABSTRACT (
+            reportColumnQueryId: 14
+            derivedColumn: N
+            heading {
+                heading: Session abstract
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSION_LENGTH (
+            reportColumnQueryId: 11
+            derivedColumn: N
+            heading {
+                heading: Session Length
+                alignment: center
+            }
+            layout {
+                sequence: 37
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSION_NUM (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Session num
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSION_SUMMARY (
+            reportColumnQueryId: 15
+            derivedColumn: N
+            heading {
+                heading: Session summary
+                alignment: center
+            }
+            layout {
+                sequence: 21
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSION_TYPE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Session type
+                alignment: center
+            }
+            layout {
+                sequence: 5
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SUB_CATEGORY (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Sub category
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TAGS (
+            reportColumnQueryId: 10
+            derivedColumn: N
+            heading {
+                heading: Tags
+                alignment: center
+            }
+            layout {
+                sequence: 15
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            reportColumnQueryId: 16
+            derivedColumn: N
+            heading {
+                heading: Target audience
+                alignment: center
+            }
+            layout {
+                sequence: 16
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TECHNOLOGY_PRODUCT (
+            reportColumnQueryId: 19
+            derivedColumn: N
+            heading {
+                heading: Technology product
+                alignment: center
+            }
+            layout {
+                sequence: 17
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TITLE (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Title
+                alignment: center
+            }
+            layout {
+                sequence: 6
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column VIDEO_LINK (
+            reportColumnQueryId: 21
+            derivedColumn: N
+            heading {
+                heading: Video link
+                alignment: center
+            }
+            layout {
+                sequence: 9
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column WEBINAR_WILLING_IND (
+            reportColumnQueryId: 23
+            derivedColumn: N
+            heading {
+                heading: Webinar willing ind
+                alignment: center
+            }
+            layout {
+                sequence: 18
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    region validate-data (
+        name: Validate Data
+        type: list
+        source {
+            list: @wizard-progress-list
+        }
+        layout {
+            sequence: 10
+            slot: body
+            column: 1
+            columnSpan: 12
+        }
+        appearance {
+            template: @wizard-container
+            templateOptions: [
+                #DEFAULT#
+                t-Wizard--hideStepsXSmall
+            ]
+        }
+        advanced {
+            htmlDomId: Wizard
+        }
+        componentAppearance {
+            listTemplate: @wizard-progress
+        }
+    )
+
+    pageItem P5041_NUM_ROWS (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @data-to-upload-b-p5041-num-rows-rows-b
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5041_ROW_COUNT (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @validate-data
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5041_VALID_DATA (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @validate-data
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button disabled-next (
+        buttonName: DISABLED_NEXT
+        label: Confirm Upload
+        layout {
+            sequence: 40
+            region: @validate-data
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: #
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: DISABLED_NEXT
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P5041_VALID_DATA = 'TRUE'
+        }
+    )
+
+    button next (
+        buttonName: NEXT
+        label: Confirm Upload
+        layout {
+            sequence: 30
+            region: @validate-data
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P5041_VALID_DATA = 'FALSE'
+        }
+    )
+
+    button previous (
+        buttonName: PREVIOUS
+        label: Previous
+        layout {
+            sequence: 20
+            region: @validate-data
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: #DEFAULT#
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5040
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process check-validation (
+        name: Check Validation
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_is_valid boolean;
+                begin
+                    l_is_valid := ks_session_load_api.validate_data(p_into_event_id => :P5040_EVENT_ID);
+                    if not l_is_valid
+                    then
+                        :P5041_VALID_DATA := 'TRUE';
+                    else 
+                        :P5041_VALID_DATA := 'FALSE';        
+                    end if;
+                    
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 20
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47326827965124950809
+        }
+    )
+
+    process delete-old-ks-full-session-load (
+        name: Delete Old ks_full_session_load
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete 
+                  from ks_full_session_load s
+                 where s.app_user = :APP_USER;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 47327792997893359701
+        }
+        serverSideCondition {
+            whenButtonPressed: @next
+        }
+    )
+
+    process init-defaults (
+        name: Init Defaults
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    select count(*)
+                        into :P5041_NUM_ROWS
+                        from ks_full_session_load;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47326593384666494320
+        }
+    )
+
+    process upload-data-to-ks-sessions (
+        name: Upload Data to ks_sessions
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                -- _22 for testing
+                ks_session_load_api.load_sessions(
+                    p_event_id   => :P5040_EVENT_ID
+                  , x_load_count => :P5041_ROW_COUNT
+                );
+                
+                ks_session_load_api.create_loaded_session_coll (
+                    p_event_id   => :P5040_EVENT_ID
+                  , p_username   => :APP_USER
+                );
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 47327347222779094124
+        }
+        serverSideCondition {
+            whenButtonPressed: @next
+            type: rowsReturned
+            sqlQuery: select 1 from ks_full_session_load where app_user = :APP_USER
+        }
+    )
+
+    branch (
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 5042
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @next
+        }
+    )
+
+)
+

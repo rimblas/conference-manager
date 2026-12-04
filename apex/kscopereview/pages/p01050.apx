@@ -1,0 +1,556 @@
+page 1050 (
+    name: Page Views/Activity Log
+    title: Page Views/Activity Log
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    css {
+        inline:
+            ```css
+            #P1050_EXCLUDE_ME_CONTAINER .t-Form-labelContainer {
+             width: auto;
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region page-views-activity-log (
+        name: Page Views/Activity Log
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select 
+                    a.application_id
+                  , a.application_name
+                  , a.apex_user
+                  , a.apex_session_id
+                  , a.page_id
+                  , a.page_name
+                  , a.seconds_ago
+                  , (current_timestamp-numtodsinterval(a.seconds_ago,'SECOND')) as activity_time
+                  , to_char(round((a.seconds_ago)/3600,2),'9,999.99') as hours_ago
+                  , a.elapsed_time
+                  , a.ERROR_MESSAGE
+                  , a.ERROR_ON_COMPONENT_TYPE
+                  , a.ERROR_ON_COMPONENT_NAME
+                  , a.ip_address
+                  , a.agent
+                from apex_workspace_activity_log a
+                where a.application_id= to_number(:APP_ID)
+                  and a.apex_user is not null
+                  and (
+                   (:P1050_EXCLUDE_ME = 'Y' and a.apex_user <> :APP_USER)
+                   or 
+                   (:P1050_EXCLUDE_ME = 'N')
+                 )
+                ```
+            pageItemsToSubmit: P1050_EXCLUDE_ME
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: [
+                #DEFAULT#
+                js-showMaximizeButton
+            ]
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        actionsMenu {
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 575494346223347022
+        }
+
+        column ACTIVITY_TIME (
+            type: plainText
+            heading {
+                heading: Activity Time
+            }
+            layout {
+                sequence: 8
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column AGENT (
+            type: plainText
+            heading {
+                heading: Agent
+            }
+            layout {
+                sequence: 15
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column APEX_SESSION_ID (
+            type: plainText
+            heading {
+                heading: Session ID
+                alignment: end
+            }
+            layout {
+                sequence: 4
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column APEX_USER (
+            type: plainText
+            heading {
+                heading: User
+            }
+            layout {
+                sequence: 3
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column APPLICATION_ID (
+            type: plainText
+            heading {
+                heading: Application ID
+                alignment: end
+            }
+            layout {
+                sequence: 1
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column APPLICATION_NAME (
+            type: plainText
+            heading {
+                heading: Application
+            }
+            layout {
+                sequence: 2
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column ELAPSED_TIME (
+            type: plainText
+            heading {
+                heading: Elapsed Time
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D0000
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column ERROR_MESSAGE (
+            type: plainText
+            heading {
+                heading: Error Message
+            }
+            layout {
+                sequence: 11
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column ERROR_ON_COMPONENT_NAME (
+            type: plainText
+            heading {
+                heading: Error On Component Name
+            }
+            layout {
+                sequence: 13
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column ERROR_ON_COMPONENT_TYPE (
+            type: plainText
+            heading {
+                heading: Error On Component Type
+            }
+            layout {
+                sequence: 12
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column HOURS_AGO (
+            type: plainText
+            heading {
+                heading: Hours Ago
+            }
+            layout {
+                sequence: 9
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D00
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column IP_ADDRESS (
+            type: plainText
+            heading {
+                heading: IP Address
+            }
+            layout {
+                sequence: 14
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column PAGE_ID (
+            type: plainText
+            heading {
+                heading: Page ID
+                alignment: end
+            }
+            layout {
+                sequence: 5
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column PAGE_NAME (
+            type: plainText
+            heading {
+                heading: Page
+            }
+            layout {
+                sequence: 6
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column SECONDS_AGO (
+            type: plainText
+            heading {
+                heading: Seconds Ago
+                alignment: end
+            }
+            layout {
+                sequence: 7
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 5755027 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVITY_TIME (
+                sequence: 6
+            )
+
+            displayColumn APEX_SESSION_ID (
+                sequence: 2
+            )
+
+            displayColumn APEX_USER (
+                sequence: 1
+            )
+
+            displayColumn ELAPSED_TIME (
+                sequence: 8
+            )
+
+            displayColumn ERROR_MESSAGE (
+                sequence: 9
+            )
+
+            displayColumn ERROR_ON_COMPONENT_NAME (
+                sequence: 11
+            )
+
+            displayColumn ERROR_ON_COMPONENT_TYPE (
+                sequence: 10
+            )
+
+            displayColumn HOURS_AGO (
+                sequence: 7
+            )
+
+            displayColumn PAGE_ID (
+                sequence: 3
+            )
+
+            displayColumn PAGE_NAME (
+                sequence: 4
+            )
+
+            displayColumn SECONDS_AGO (
+                sequence: 5
+            )
+
+            sort (
+                column: SECONDS_AGO
+                sort {
+                    sequence: 1
+                }
+            )
+
+        )
+
+        savedReport 5755108 (
+            visibility: alternativeDefault
+            name: View Errors
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVITY_TIME (
+                sequence: 6
+            )
+
+            displayColumn APEX_SESSION_ID (
+                sequence: 2
+            )
+
+            displayColumn APEX_USER (
+                sequence: 1
+            )
+
+            displayColumn ELAPSED_TIME (
+                sequence: 8
+            )
+
+            displayColumn ERROR_MESSAGE (
+                sequence: 9
+            )
+
+            displayColumn ERROR_ON_COMPONENT_NAME (
+                sequence: 11
+            )
+
+            displayColumn ERROR_ON_COMPONENT_TYPE (
+                sequence: 10
+            )
+
+            displayColumn HOURS_AGO (
+                sequence: 7
+            )
+
+            displayColumn PAGE_ID (
+                sequence: 3
+            )
+
+            displayColumn PAGE_NAME (
+                sequence: 4
+            )
+
+            displayColumn SECONDS_AGO (
+                sequence: 5
+            )
+
+            sort (
+                column: SECONDS_AGO
+                sort {
+                    sequence: 1
+                }
+            )
+
+            filter ir-condition (
+                column: ERROR_MESSAGE
+                operator: isNotNull
+            )
+
+        )
+
+    )
+
+    pageItem P1050_EXCLUDE_ME (
+        type: plugin/simpleCheckbox
+        label {
+            label: Exclude me?
+            alignment: left
+        }
+        settings {
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 10
+            region: @page-views-activity-log
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-on-change (
+        name: Refresh on Change
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P1050_EXCLUDE_ME
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @page-views-activity-log
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

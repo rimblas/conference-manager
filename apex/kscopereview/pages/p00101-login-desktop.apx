@@ -1,0 +1,381 @@
+page 101 (
+    name: Login Page
+    alias: LOGIN_DESKTOP
+    title: ODTUG Abstract Review - Log In
+    appearance {
+        pageTemplate: @login
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+        warnOnUnsavedChanges: false
+    }
+    css {
+        inline:
+            ```css
+            .app-community-requests {
+                background-image: url(#IMAGE_PREFIX#apex_ui/img/icons_src/pkg-apps/app-community-requests.svg);
+                background-repeat: no-repeat;
+            }
+            .t-Login-region {
+                background-color: #e0e6eb;
+            }
+            .t-Login-logo {
+                background-image: url(#APP_IMAGES#img/logo.png);
+                background-repeat: no-repeat;
+                background-size: contain;
+                background-color: #E0E6EB;
+            }
+            .page-101 .t-Login-logo {
+                width: auto;
+                height: 73px;
+                border-radius: 0;
+            }
+            ```
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region odtug-abstract-review (
+        name: ODTUG Abstract Review
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @login
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    pageItem P101_PASSWORD (
+        type: password
+        label {
+            label: Password
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @odtug-abstract-review
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+            cssClasses: icon-login-password
+            width: 40
+            valuePlaceholder: password
+        }
+        validation {
+            maxLength: 100
+        }
+        advanced {
+            postText: <span class="t-Login-iconValidation a-Icon icon-check"></span>
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P101_REMEMBER_ME (
+        type: checkbox
+        label {
+            label: Remember Me?
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @odtug-abstract-review
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: apex_authentication.persistent_cookies_enabled
+        }
+    )
+
+    pageItem P101_USERNAME (
+        type: textField
+        label {
+            label: Username
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 10
+            region: @odtug-abstract-review
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+            cssClasses: icon-login-username
+            width: 40
+            valuePlaceholder: username
+        }
+        validation {
+            valueRequired: true
+            maxLength: 100
+        }
+        advanced {
+            postText: <span class="t-Login-iconValidation a-Icon icon-check"></span>
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button forgot-password (
+        buttonName: FORGOT_PASSWORD
+        label: Forgot password?
+        layout {
+            sequence: 40
+            region: @odtug-abstract-review
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button login (
+        buttonName: LOGIN
+        label: Log In
+        layout {
+            sequence: 30
+            region: @odtug-abstract-review
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    validation need-username-or-email-for-forgot-password (
+        name: Need Username or Email for Forgot Password
+        execution {
+            sequence: 20
+        }
+        validation {
+            plsqlExpression: :P101_USERNAME is not null
+        }
+        error {
+            errorMessage: Please enter your email or username.
+        }
+        serverSideCondition {
+            whenButtonPressed: @forgot-password
+        }
+    )
+
+    validation p101-password-required (
+        name: P101_PASSWORD required
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: itemIsNotNull
+            item: P101_PASSWORD
+        }
+        error {
+            errorMessage: Value required.
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :REQUEST in ('LOGIN','P101_PASSWORD')
+        }
+    )
+
+    process clear-page-s-cache (
+        name: Clear Page(s) Cache
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 239439709387956898785
+        }
+    )
+
+    process forgot-password (
+        name: Forgot Password
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  l_admin_app_id ks_parameters.value%type;  
+                begin
+                  l_admin_app_id  := ks_util.get_param ('ADMIN_APP_ID');
+                
+                  ks_sec.request_reset_password (
+                    p_username => :P101_USERNAME
+                   ,p_app_id => l_admin_app_id
+                  );
+                exception
+                  when ks_sec.user_not_found then
+                  --We don't want the UI show an error message to avoid a malicious user to know if a user is registered.
+                    null;
+                end;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: If you entered a valid user you should expect an email within a few minutes.
+        }
+        advanced {
+            executionMappingIdentifier: 47703697476857972795
+        }
+        serverSideCondition {
+            whenButtonPressed: @forgot-password
+        }
+    )
+
+    process get-username-cookie (
+        name: Get Username Cookie
+        type: executeCode
+        source {
+            plsqlCode: :P101_USERNAME := apex_authentication.get_login_username_cookie;
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 239439709320492898785
+        }
+    )
+
+    process login (
+        name: Login
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                 l_remember_me boolean;
+                begin
+                  l_remember_me := case when :P101_REMEMBER_ME = 'Y' then true else false end;
+                apex_authentication.login(
+                    p_username => :P101_USERNAME,
+                    p_password => :P101_PASSWORD,
+                    p_set_persistent_auth => l_remember_me );
+                end;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 239439709103444898784
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: LOGIN,P101_PASSWORD
+        }
+    )
+
+    process set-username-cookie (
+        name: Set Username Cookie
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                apex_authentication.send_login_username_cookie (
+                    p_username => lower(:P101_USERNAME) 
+                  , p_consent => true
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 239439709193635898785
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: LOGIN,P101_PASSWORD
+        }
+    )
+
+    branch (
+        name: Force Password Reset
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        behavior {
+            target: {
+                page: 102
+                items: {
+                    P102_USERNAME: &P101_USERNAME.
+                }
+                clearCache: 102
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                  l_expired_passwd_flag ks_users.expired_passwd_flag%TYPE;
+                  l_old_pass_w_salt ks_sec.password_type;
+                begin
+                
+                  if :REQUEST in ('LOGIN','P101_PASSWORD') 
+                         and :P101_USERNAME is not null 
+                         and :P101_PASSWORD is not null then
+                    if ks_sec.is_password_expired (:P101_USERNAME) then
+                         
+                      select  u.password
+                      into    l_old_pass_w_salt
+                      from    ks_users u
+                      where   u.username = upper (:P101_USERNAME);
+                
+                      return ks_sec.password_match (
+                         p_username => :P101_USERNAME
+                        ,p_password => :P101_PASSWORD
+                      );
+                
+                    end if;
+                  end if;
+                
+                  return false;
+                
+                end;
+                ```
+        }
+    )
+
+)
+

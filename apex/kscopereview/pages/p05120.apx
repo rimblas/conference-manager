@@ -1,0 +1,328 @@
+page 5120 (
+    name: Switch Voting Role
+    title: Switch Voting Role
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+
+    region event-track (
+        name: Event / Track
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region switch-roles-information (
+        name: Switch Roles Information
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                You are about to switch the voting role for this user. 
+                As a result, all current votes will also be switched (from <b>PUBLIC</b> to <b>COMMITTEE</b> or vice versa).
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P5120_EVENT_ID (
+        type: displayOnly
+        label {
+            label: Event
+            alignment: left
+        }
+        settings {
+            basedOn: lov
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+        }
+        layout {
+            sequence: 20
+            region: @event-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5120_TRACK_ID (
+        type: selectList
+        label {
+            label: Track
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select name as d,
+                       id as r
+                from ks_event_tracks
+                where event_id = :P5120_EVENT_ID
+                ```
+            displayNullValue: false
+        }
+        layout {
+            sequence: 30
+            region: @event-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        readOnly {
+            type: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5120_USERNAME (
+        type: displayOnly
+        label {
+            label: User
+            alignment: left
+        }
+        settings {
+            basedOn: lov
+        }
+        lov {
+            type: sharedComponent
+            lov: @users
+        }
+        layout {
+            sequence: 10
+            region: @event-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5120_VOTE_NUMBER (
+        type: displayOnly
+        label {
+            label: Current Votes
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @event-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select count(1)
+                    from ks_session_votes
+                where username = :P5120_USERNAME
+                    and session_id in (
+                        select id
+                            from ks_sessions
+                        where event_id = :P5120_EVENT_ID
+                            and event_track_id = :P5120_TRACK_ID
+                        )
+                ```
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5120_VOTING_ROLE (
+        type: selectList
+        label {
+            label: New Voting Role
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @voting-role
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 50
+            region: @event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            column: 5
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Back
+        layout {
+            sequence: 20
+            region: @event-track
+            slot: bottom
+            horizontalAlignment: left
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button switch-roles (
+        buttonName: SWITCH_ROLES
+        label: Switch Roles
+        layout {
+            sequence: 10
+            region: @event-track
+            slot: bottom
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--iconRight
+            ]
+            icon: fa-exchange
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    process switch-roles (
+        name: Switch Roles
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                begin
+                   ks_session_api.switch_votes
+                        (p_event_id => :P5120_EVENT_ID
+                       , p_track_id => :P5120_TRACK_ID
+                       , p_username => :P5120_USERNAME
+                       , p_voting_role => :P5120_VOTING_ROLE);
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47329009679255664821
+        }
+        serverSideCondition {
+            whenButtonPressed: @switch-roles
+        }
+    )
+
+    branch (
+        name: Go to page 5115
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        behavior {
+            target: {
+                page: 5115
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @cancel
+        }
+    )
+
+    branch (
+        name: Go to page 5115
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 5115
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

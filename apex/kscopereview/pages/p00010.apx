@@ -1,0 +1,673 @@
+page 10 (
+    name: Acceptance  Stats
+    title: Acceptance Stats
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        pageAccessProtection: unrestricted
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region company-counts-top (
+        name: Company Counts (Top 10)
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select s.company, count(*) totals
+                  from ks_sessions s
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by s.company
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                i-h320
+                t-Region--scrollBody
+            ]
+        }
+        reportLayout {
+            numberOfRows: 10
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+        }
+        pagination {
+            type: rowRangesXToYNoPagination
+        }
+        performance {
+            maxRowsToProcess: 500
+        }
+        messages {
+            whenNoDataFound: No data found.
+        }
+        componentAdvanced {
+            stripHtml: true
+        }
+
+        column COMPANY (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+        column TOTALS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Totals
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            link {
+                target: {
+                    page: 2
+                    items: {
+                        IREQ_COMPANY: #COMPANY#
+                        IREQ_STATUS_CODE: Accepted
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                    request: &P10_IR_REQUEST.
+                }
+                linkText: #TOTALS#
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+    )
+
+    region content-category (
+        name: Content Category
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select s.sub_category, count(*) totals
+                  from ks_sessions s
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by s.sub_category
+                
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                i-h320
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column SUB_CATEGORY (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Sub category
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+        column TOTALS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Totals
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            link {
+                target: {
+                    page: 2
+                    items: {
+                        IREQ_SUB_CATEGORY: #SUB_CATEGORY#
+                        IREQ_STATUS_CODE: Accepted
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                    request: &P10_IR_REQUEST.
+                }
+                linkText: #TOTALS#
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    region content-tags (
+        name: Content Tags
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    t.column_value as id
+                  , t.column_value as tag
+                  , count(*) as tag_count
+                  from ks_sessions s
+                cross apply apex_string.split(s.tags,':') t
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by t.column_value
+                
+                
+                /* old query gave tag counts of all submitted sessions, not accepted ones...
+                
+                select t.tag id
+                     , t.tag
+                     , t.tag_count
+                from ks_tag_type_sums t
+                where t.content_type = 'SESSION' || ':' || :P1_TRACK_ID
+                
+                */
+                ```
+        }
+        layout {
+            sequence: 60
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 6992562638532292537
+        }
+
+        column ID (
+            type: plainText
+            heading {
+                heading: Id
+                alignment: center
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column TAG (
+            type: plainText
+            heading {
+                heading: Tag
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column TAG_COUNT (
+            type: plainText
+            heading {
+                heading: Tag count
+                alignment: center
+            }
+            layout {
+                sequence: 30
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 161055308 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn TAG (
+                sequence: 1
+            )
+
+            displayColumn TAG_COUNT (
+                sequence: 2
+            )
+
+            sort (
+                column: TAG_COUNT
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    region content-type (
+        name: Content Type
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select s.session_type, count(*) totals
+                  from ks_sessions s
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by s.session_type
+                
+                ```
+        }
+        layout {
+            sequence: 50
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                i-h320
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column SESSION_TYPE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Session type
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+        column TOTALS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Totals
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            link {
+                target: {
+                    page: 2
+                    items: {
+                        IREQ_SESSION_TYPE: #SESSION_TYPE#
+                        IREQ_STATUS_CODE: Accepted
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                    request: &P10_IR_REQUEST.
+                }
+                linkText: #TOTALS#
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    region legend (
+        name: Legend
+        type: staticContent
+        source {
+            htmlCode: <span class="legend">* All counts are for the selected track only</span>
+        }
+        layout {
+            sequence: 70
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region status-counts (
+        name: Status Counts
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select st.display_seq
+                      , st.name status, s.status_code
+                      , '<a href="'
+                         || apex_page.get_url(
+                                p_request => :P10_IR_REQUEST
+                              , p_page => '2'
+                              , p_clear_cache => 'RIR'
+                              , p_items => 'IREQ_STATUS_CODE'
+                              , p_values => apex_escape.html(st.name)) || '">'
+                         || count(*)
+                         || '</a>' totals
+                  from ks_sessions s
+                     , ks_session_status st
+                 where s.status_code = st.code
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                 group by st.display_seq, st.name, s.status_code
+                union all
+                select 15 display_seq
+                     , 'Speakers' status, s.status_code
+                     , to_char(count(distinct s.presenter)) totals
+                  from ks_sessions s
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by s.status_code
+                order by 1
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                i-h320
+                t-Region--scrollBody
+            ]
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+        }
+        pagination {
+            type: showAll
+        }
+        performance {
+            maxRowsToProcess: 500
+        }
+        messages {
+            whenNoDataFound: No data found.
+        }
+        componentAdvanced {
+            stripHtml: true
+        }
+
+        column DISPLAY_SEQ (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column STATUS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Status
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column STATUS_CODE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+        column TOTALS (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Totals
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: end
+            }
+            sorting {
+                sortable: false
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+    )
+
+    pageItem P10_IR_REQUEST (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @status-counts
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    process load-data (
+        name: LOAD_DATA
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                with region as (
+                    select  region_id
+                    from    apex_application_page_regions
+                    where   application_id = :APP_ID
+                    and     page_id = 2
+                    and     static_id = 'sessionsIR'
+                )
+                ,report as (
+                    select apex_ir.get_last_viewed_report_id (
+                            p_page_id => 2
+                           ,p_region_id => r.region_id
+                        ) report_id
+                    from region r 
+                )
+                ,report_alias as (
+                    select  rpt.report_alias
+                    from    apex_application_page_ir_rpt rpt
+                    join    report r
+                    on      r.report_id = rpt.report_id
+                )
+                select 'IR[sessionsIR]' || nvl2 (ra.report_alias, '_' || ra.report_alias, '')
+                into   :P10_IR_REQUEST
+                from   report_alias ra;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47701745456787108786
+        }
+    )
+
+)
+

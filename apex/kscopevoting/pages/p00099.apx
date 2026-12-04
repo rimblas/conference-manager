@@ -1,0 +1,701 @@
+page 99 (
+    name: Change Preferences
+    title: Change Preferences
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+
+    region preferences (
+        name: Preferences
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @user-preferences
+            slot: subRegions
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--noIcon
+                t-Alert--warning
+            ]
+        }
+    )
+
+    region system-access (
+        name: System Access
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @user-preferences
+            slot: subRegions
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--noIcon
+                t-Alert--warning
+            ]
+        }
+    )
+
+    region user-preferences (
+        name: User Preferences
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P99_EMAIL (
+        type: textField
+        label {
+            label: Email
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 60
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 254
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EMAIL
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_FIRST_NAME (
+        type: textField
+        label {
+            label: First Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 40
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: FIRST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_HIDE_PRESENTER_IND (
+        type: switch
+        label {
+            label: Hide Presenter & Company?
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 4
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: functionBody
+            plsqlFunctionBody: return nvl(apex_util.get_preference('HIDE_PRESENTER'), 'N');
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression:
+                ```plsql
+                (not apex_authorization.is_authorized('BLIND_VOTING') and apex_authorization.is_authorized('PUBLIC_VOTER'))
+                or apex_authorization.is_authorized('COMITTEE_VOTER')
+                ```
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: If Yes, the Presenter, Company, and Co-Presenter will be hidden from the Summary and Detail views.
+        }
+    )
+
+    pageItem P99_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @user-preferences
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P99_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_LAST_NAME (
+        type: textField
+        label {
+            label: Last Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 50
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: LAST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_PASSWORD (
+        type: password
+        label {
+            label: New Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 20
+            region: @system-access
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_PASSWORD_ORIG (
+        type: password
+        label {
+            label: Current Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 10
+            region: @system-access
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_PASSWORD_VERIFY (
+        type: password
+        label {
+            label: Verify Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 30
+            region: @system-access
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_USERNAME (
+        type: displayOnly
+        label {
+            label: Username
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: USERNAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @user-preferences
+            slot: top
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 20
+            region: @user-preferences
+            slot: top
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P99_USERNAME
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction disable-new-password-field (
+        name: Disable New Password Field
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P99_PASSWORD_ORIG
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P99_PASSWORD_ORIG
+        }
+        serverSideCondition {
+            type: never
+        }
+
+        action native-clear (
+            action: clear
+            affectedElements {
+                selectionType: items
+                items: [
+                    P99_PASSWORD
+                    P99_PASSWORD_VERIFY
+                ]
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+                fireOnInit: false
+            }
+        )
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P99_PASSWORD
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P99_PASSWORD
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction disable-verify-password-field (
+        name: Disable Verify Password Field
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P99_PASSWORD
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P99_PASSWORD
+        }
+        serverSideCondition {
+            type: never
+        }
+
+        action native-clear (
+            action: clear
+            affectedElements {
+                selectionType: items
+                items: P99_PASSWORD_VERIFY
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+                fireOnInit: false
+            }
+        )
+
+        action native-disable (
+            action: disable
+            affectedElements {
+                selectionType: items
+                items: P99_PASSWORD_VERIFY
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-enable (
+            action: enable
+            affectedElements {
+                selectionType: items
+                items: P99_PASSWORD_VERIFY
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation verify-password (
+        name: Verify Password
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                if :P99_PASSWORD_ORIG is null then
+                  return true;
+                else
+                  return ks_sec.is_valid_user(:APP_USER, :P99_PASSWORD_ORIG);
+                end if;
+                ```
+        }
+        error {
+            errorMessage: Current password doesn't match.
+            associatedItem: @P99_PASSWORD_ORIG
+        }
+    )
+
+    validation verify-passwords-match (
+        name: Verify Passwords Match
+        execution {
+            sequence: 20
+        }
+        validation {
+            plsqlExpression: :P99_PASSWORD = nvl(:P99_PASSWORD_VERIFY, '~NA~')
+        }
+        error {
+            errorMessage: Passwords don't match.
+            associatedItem: @P99_PASSWORD
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+            type: itemIsNotNull
+            item: P99_PASSWORD
+        }
+    )
+
+    computation p99-username (
+        itemName: P99_USERNAME
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        computation {
+            type: item
+            itemName: APP_USER
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 50
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 196027310357065103
+        }
+    )
+
+    process fetch-row-from-ks-users (
+        name: Fetch Row from KS_USERS
+        type: autoRowFetch
+        source {
+            tableName: KS_USERS
+            pkColumn: USERNAME
+            pkItem: P99_USERNAME
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 194537486441226936
+        }
+    )
+
+    process process-row-of-ks-users (
+        name: Process Row of KS_USERS
+        type: autoRowProcessing
+        target {
+            tableName: KS_USERS
+            pkColumn: USERNAME
+            pkItem: P99_USERNAME
+            supportedOperations: update
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 196027116970065101
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 196027201322065102
+        }
+    )
+
+    process update-password (
+        name: Update Password
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                update ks_users
+                  set password = :P99_PASSWORD
+                where username = :APP_USER;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 194538881484226950
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P99_PASSWORD is not null and (:REQUEST = 'SAVE' or :REQUEST like 'P99_PASSWORD%')
+        }
+    )
+
+    process update-preferences (
+        name: Update Preferences
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                :G_HIDE_PRESENTER_IND := nvl(:P99_HIDE_PRESENTER_IND, 'N');
+                apex_util.set_preference('HIDE_PRESENTER', :G_HIDE_PRESENTER_IND);
+                
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 199021423900293302
+        }
+    )
+
+    branch (
+        name: Go To Page 99
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 99
+                clearCache: 99
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+)
+

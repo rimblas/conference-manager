@@ -1,0 +1,2114 @@
+page 1 (
+    name: Home
+    title: Vote Review App
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var shakeTimer;
+    }
+    css {
+        inline:
+            ```css
+            #P1_SELECT_REPORT_CONTAINER {margin-left: 0;}
+            #P1_SELECT_REPORT_CONTAINER .t-Form-labelContainer {
+             width: auto;
+            }
+            th#COMMUNITY_NAME {width: 235px;}
+            td[headers="TRACK_NAME"] {width: 268px;}
+            
+            .rowDetailsContainer .tracksDrillReport.t-Report-report tr .t-Report-cell {
+                background-color: #fcfcfc;
+            }
+            
+            
+            #eventStatsRegion {
+                position: relative;
+                left: 25%;
+            }
+            ```
+    }
+    security {
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region breadcrumbs (
+        name: Breadcrumbs
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        serverSideCondition {
+            type: never
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region by-community (
+        name: "{By Community}"
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with session_counts_records as (
+                 select  s.event_id
+                       , s.event_track_id
+                       , count(*) loaded_sessions
+                       , count(distinct s.presenter_user_id) speakers
+                       , sum(decode(s.status_code, 'ACCEPTED', 1, 0)) accepted_sessions
+                       , (select count(distinct ss.presenter_user_id) from ks_sessions ss where ss.event_track_id = s.event_track_id and ss.status_code = 'ACCEPTED') as accepted_speakers
+                       , sum(decode(s.status_code, null, 1, 0)) sessions_no_status 
+                       , (select sum(c.presenter_comp) from ks_events_comps_v c group by c.event_id, c.event_track_id having c.event_id = s.event_id and c.event_track_id = s.event_track_id) as comps_speakers
+                    from ks_sessions s
+                   where s.event_id = to_number (:P1_SELECT_EVENT_ID)
+                   group by s.event_id, s.event_track_id
+                 )
+                select  null as view_btn
+                      , '' hide_class
+                      , 'showTracks' link_class
+                      , ctv.event_community_id id
+                      , ctv.community_name
+                      , sum (ctv.max_sessions) max_sessions
+                      , sum (ctv.max_comps) max_comps
+                      , sum (scr.loaded_sessions) loaded_sessions
+                      , (select count(distinct ss.presenter_user_id) 
+                           from ks_sessions ss join ks_event_tracks t on (ss.event_id = t.event_id and t.id = ss.event_track_id) 
+                          where ss.event_id = to_number (:P1_SELECT_EVENT_ID)
+                            and ss.event_track_id in ( select t.track_id 
+                                                         from ks_event_community_tracks t
+                                                        where t.community_id = ctv.event_community_id)
+                            and t.active_ind = 'Y') speakers
+                      , sum (scr.accepted_sessions) accepted_sessions
+                      , (select count(distinct ss.presenter_user_id) 
+                           from ks_sessions ss join ks_event_tracks t on (ss.event_id = t.event_id and t.id = ss.event_track_id) 
+                          where ss.event_id = to_number (:P1_SELECT_EVENT_ID)
+                            and ss.event_track_id in ( select t.track_id 
+                                                         from ks_event_community_tracks t
+                                                        where t.community_id = ctv.event_community_id)
+                            and t.active_ind = 'Y'
+                            and ss.status_code = 'ACCEPTED') accepted_speakers
+                      
+                      , sum (scr.sessions_no_status) sessions_no_status
+                      , sum (scr.comps_speakers) comps
+                  from ks_events_communities_tracks_v ctv
+                  left outer join session_counts_records scr on (ctv.event_id = scr.event_id and ctv.track_id = scr.event_track_id )
+                 where ctv.event_id = to_number (:P1_SELECT_EVENT_ID)
+                   and ctv.track_active_ind = 'Y'
+                 group by ctv.event_community_id, ctv.community_name
+                 union all
+                  select null as view_btn
+                      , 'disabled hide' hide_class
+                      , 'redirectToSessions' link_class
+                      , t.id
+                      , nvl(t.alias, t.name) as community_name
+                      , t.max_sessions as max_sessions
+                      , t.max_comps as max_comps
+                      , scr.loaded_sessions loaded_sessions
+                      , scr.speakers speakers
+                      , scr.accepted_sessions accepted_sessions
+                      , scr.accepted_speakers accepted_speakers
+                      , scr.sessions_no_status sessions_no_status
+                      , scr.comps_speakers comps
+                  from session_counts_records scr right outer join ks_event_tracks t on (scr.event_id = t.event_id and t.id = scr.event_track_id) 
+                 where t.event_id = to_number(:P1_SELECT_EVENT_ID)
+                   and t.active_ind = 'Y'
+                   and not exists ( select 1 
+                                      from ks_event_community_tracks ct
+                                     where ct.track_id = t.id )
+                order by hide_class nulls first, community_name
+                ```
+            pageItemsToSubmit: P1_SELECT_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            parentRegion: @event-by-the-numbers
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: communityReport
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                  from ks_event_communities c
+                     , ks_event_community_tracks ct
+                 where c.id = ct.community_id
+                   and c.event_id = :P1_SELECT_EVENT_ID
+                ```
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--staticRowColors
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+        messages {
+            whenNoDataFound:
+                ```
+                No communities defined.<br>
+                Edit the event and define communities.
+                ```
+        }
+        breakFormatting {
+            reportSumLabel: " "
+        }
+
+        column ACCEPTED_SESSIONS (
+            reportColumnQueryId: 10
+            derivedColumn: N
+            heading {
+                heading: Accepted Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column ACCEPTED_SPEAKERS (
+            reportColumnQueryId: 11
+            derivedColumn: N
+            heading {
+                heading: Accepted Speakers
+                alignment: center
+            }
+            layout {
+                sequence: 12
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column COMMUNITY_NAME (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Community
+                alignment: center
+            }
+            layout {
+                sequence: 5
+            }
+            link {
+                target: {
+                    type: url
+                    url: javascript:void(0)
+                }
+                linkText: #COMMUNITY_NAME#
+                linkAttributes: class="#LINK_CLASS#" data-id=#ID#
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column COMPS (
+            reportColumnQueryId: 13
+            derivedColumn: N
+            heading {
+                heading: Comps
+                alignment: center
+            }
+            layout {
+                sequence: 11
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: &G_NUMBER_FORMAT_MASK.
+            }
+            sorting {
+                sortable: false
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column HIDE_CLASS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 4
+            }
+        )
+
+        column LINK_CLASS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 3
+            }
+        )
+
+        column LOADED_SESSIONS (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: Loaded Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 8
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column MAX_COMPS (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Max Comps
+                alignment: center
+            }
+            layout {
+                sequence: 7
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column MAX_SESSIONS (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Max Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 6
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SESSIONS_NO_STATUS (
+            reportColumnQueryId: 12
+            derivedColumn: N
+            heading {
+                heading: Sessions No Status
+                alignment: center
+            }
+            layout {
+                sequence: 13
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SPEAKERS (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            heading {
+                heading: Speakers
+                alignment: center
+            }
+            layout {
+                sequence: 9
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column VIEW_BTN (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: link
+            heading {
+                heading: <a href="#0" class="expand-collapse-all" data-state="closed" title="Expand All"><span aria-hidden="true" class="fa fa-plus-square"></span></a>
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: javascript:void(0);
+                }
+                linkText: <span class="fa fa-search-plus"></span><span class="ID" style="display:none">#ID#</span>
+                linkAttributes: class="showChildren#HIDE_CLASS#" title="View tracks"
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    region by-track (
+        name: "{By Track}"
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with session_counts as (
+                  select s.event_id
+                       , s.event_track_id
+                       , count(*) sessions_loaded
+                       , sum(decode(s.status_code, 'ACCEPTED', 1, 0)) sessions_accepted
+                       , sum(decode(s.status_code, null, 1, 0)) sessions_no_status 
+                       , (select sum(c.presenter_comp) from ks_events_comps_v c group by c.event_id, c.event_track_id having c.event_id = s.event_id and c.event_track_id = s.event_track_id) as comps
+                       , count(case when s.status_code = 'ACCEPTED' and s.minutes = 30 then 1 end) as ses30min_accepted
+                       , count(case when s.status_code = 'ACCEPTED' and s.minutes = 50 then 1 end) as ses50min_accepted
+                       , count(case when s.status_code = 'ACCEPTED' and s.minutes = 60 then 1 end) as ses60min_accepted
+                  from ks_sessions s
+                 where s.event_id = to_number(:P1_SELECT_EVENT_ID)
+                 group by s.event_id, s.event_track_id
+                )
+                select et.id
+                     , et.event_id
+                     , et.display_seq
+                     , nvl(et.alias, et.name) track_name
+                     , (select listagg(u.full_name, ', ') within group (order by u.full_name)
+                          from ks_user_event_track_roles uetr
+                             , ks_users_v u
+                      where u.username = uetr.username
+                        and uetr.selection_role_code = 'OWNER'
+                        and uetr.event_track_id = et.id
+                       ) owner
+                     , et.max_sessions
+                     , et.max_comps
+                     , s.sessions_loaded
+                     , (select count(distinct ss.presenter) from ks_sessions ss where ss.event_track_id = et.id) all_speakers
+                     , sessions_accepted
+                     , (select count(distinct ss.presenter) from ks_sessions ss where ss.event_track_id = et.id and ss.status_code = 'ACCEPTED') accepted_speakers
+                     , s.comps
+                     , sessions_no_status
+                     , et.max_30_sessions
+                     , et.max_50_sessions
+                     , et.max_60_sessions
+                     , s.ses30min_accepted
+                     , s.ses50min_accepted
+                     , s.ses60min_accepted
+                 from ks_event_tracks et
+                    , session_counts s
+                where et.event_id = s.event_id
+                  and et.id = s.event_track_id
+                  and et.event_id = to_number(:P1_SELECT_EVENT_ID) 
+                  and (
+                      (:G_ADMIN = 'YES')
+                   or exists (select 1
+                                from ks_user_event_track_roles ut
+                               where ut.event_track_id = et.id 
+                                 and ut.selection_role_code is not null
+                                 and ut.username = :APP_USER
+                                 and :P1_SELECT_EVENT_ID is not null
+                             )
+                   or exists (select 1
+                                from ks_event_admins a
+                               where a.username = :APP_USER
+                                 and :P1_SELECT_EVENT_ID is not null
+                             )
+                   )
+                  and et.active_ind = 'Y'
+                
+                ```
+            pageItemsToSubmit: P1_SELECT_EVENT_ID
+        }
+        layout {
+            sequence: 10
+            parentRegion: @event-by-the-numbers
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: event-by-track-rpt-id
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column ACCEPTED_SPEAKERS (
+            reportColumnQueryId: 11
+            derivedColumn: N
+            heading {
+                heading: Accepted Speakers
+                alignment: center
+            }
+            layout {
+                sequence: 136
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+        )
+
+        column ALL_SPEAKERS (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            heading {
+                heading: Speakers
+                alignment: center
+            }
+            layout {
+                sequence: 76
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+        )
+
+        column COMPS (
+            reportColumnQueryId: 12
+            derivedColumn: N
+            heading {
+                heading: Comps
+                alignment: center
+            }
+            layout {
+                sequence: 126
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: &G_NUMBER_FORMAT_MASK.
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column DISPLAY_SEQ (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Sort
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: end
+            }
+            sorting {
+                defaultSequence: 1
+            }
+        )
+
+        column EVENT_ID (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column MAX_30_SESSIONS (
+            reportColumnQueryId: 14
+            derivedColumn: N
+            heading {
+                heading: Max 30-min
+                alignment: end
+            }
+            layout {
+                sequence: 16
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column MAX_50_SESSIONS (
+            reportColumnQueryId: 15
+            derivedColumn: N
+            heading {
+                heading: Max 50-min
+                alignment: end
+            }
+            layout {
+                sequence: 26
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column MAX_60_SESSIONS (
+            reportColumnQueryId: 16
+            derivedColumn: N
+            heading {
+                heading: Max 60-min
+                alignment: end
+            }
+            layout {
+                sequence: 36
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column MAX_COMPS (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Max Comps
+                alignment: center
+            }
+            layout {
+                sequence: 46
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column MAX_SESSIONS (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Max Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 6
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column OWNER (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Owner
+                alignment: center
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column SES30MIN_ACCEPTED (
+            reportColumnQueryId: 17
+            derivedColumn: N
+            heading {
+                heading: Accepted 30-min
+                alignment: end
+            }
+            layout {
+                sequence: 96
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SES50MIN_ACCEPTED (
+            reportColumnQueryId: 18
+            derivedColumn: N
+            heading {
+                heading: Accepted 50-min
+                alignment: end
+            }
+            layout {
+                sequence: 106
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SES60MIN_ACCEPTED (
+            reportColumnQueryId: 19
+            derivedColumn: N
+            heading {
+                heading: Accepted 60-min
+                alignment: end
+            }
+            layout {
+                sequence: 116
+                columnAlignment: end
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SESSIONS_ACCEPTED (
+            reportColumnQueryId: 10
+            derivedColumn: N
+            heading {
+                heading: Accepted Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 86
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SESSIONS_LOADED (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: Loaded Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 66
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SESSIONS_NO_STATUS (
+            reportColumnQueryId: 13
+            derivedColumn: N
+            heading {
+                heading: Sessions No Status
+                alignment: center
+            }
+            layout {
+                sequence: 146
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+        )
+
+        column TRACK_NAME (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+            link {
+                target: {
+                    type: url
+                    url: "javascript:apex.submit({ request:\"P1_TRACK_ID_AND_GO\", set:{\"P1_SELECT_TRACK_ID\":#ID#}, showWait:true});"
+                }
+                linkText: #TRACK_NAME#
+            }
+        )
+
+    )
+
+    region event (
+        name: "{event}"
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with session_counts as (
+                  select s.event_id
+                       , count(*) sessions_loaded
+                       , count(distinct s.presenter) all_speakers
+                       , sum(decode(s.status_code, 'ACCEPTED', 1, 0)) sessions_accepted
+                       , (select sum(c.presenter_comp) from ks_events_comps_v c group by c.event_id having c.event_id = s.event_id) as comps
+                  from ks_sessions s
+                 where s.event_id = to_number(:P1_SELECT_EVENT_ID)
+                 group by s.event_id
+                )
+                select e.name event_name
+                     , s.sessions_loaded
+                     , s.all_speakers
+                     , s.sessions_accepted
+                     , s.comps
+                     , (select count(distinct ss.presenter) from ks_sessions ss where ss.event_id = e.id and ss.status_code = 'ACCEPTED') speakers_accepted
+                 from ks_events e
+                    , session_counts s
+                where e.id = s.event_id
+                  and e.id = to_number(:P1_SELECT_EVENT_ID) 
+                
+                ```
+            pageItemsToSubmit: P1_SELECT_EVENT_ID
+        }
+        layout {
+            sequence: 30
+            parentRegion: @event-by-the-numbers
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: eventStatsRegion
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column ALL_SPEAKERS (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: All speakers
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column COMPS (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Comps
+                alignment: center
+            }
+            layout {
+                sequence: 5
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: &G_NUMBER_FORMAT_MASK.
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column EVENT_NAME (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Event
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSIONS_ACCEPTED (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Accepted Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SESSIONS_LOADED (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Loaded Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column SPEAKERS_ACCEPTED (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Accepted Speakers
+                alignment: center
+            }
+            layout {
+                sequence: 6
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    region event-by-the-numbers (
+        name: Event by the numbers
+        type: staticContent
+        layout {
+            sequence: 25
+            slot: body
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                js-showMaximizeButton
+                t-Region--accent15
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region privacy-information-notice (
+        name: Privacy Information Notice
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                sys.htp.p(ks_util.get_param('REVIEW_PRIVACY_NOTICE'));
+                
+                ```
+        }
+        layout {
+            sequence: 5
+            slot: body
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--wizard
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: PRIVACY_ACCEPTED
+        }
+    )
+
+    region selected-event-track (
+        name: Selected Event & Track
+        type: staticContent
+        layout {
+            sequence: 15
+            slot: body
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--noIcon
+                t-Alert--warning
+                t-Form--xlarge
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region submissions-charts (
+        name: Submissions Charts
+        type: chart
+        layout {
+            sequence: 30
+            parentRegion: @by-track
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        serverSideCondition {
+            type: never
+        }
+        chart {
+            type: donut
+        }
+        performance {
+            lazyLoading: true
+        }
+        dataCursor {
+            dimOnHover: false
+        }
+        animation {
+            onDataChange: none
+        }
+        legend {
+            hideAndShowBehavior: none
+        }
+
+        series submissions (
+            name: Submissions
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    with session_counts as (
+                      select s.event_id
+                           , count(*) sessions_loaded
+                           , count(distinct s.presenter) all_speakers
+                           , sum(decode(s.status_code, 'ACCEPTED', 1, 0)) sessions_accepted
+                      from ks_sessions s
+                     where s.event_id = to_number(:P1_SELECT_EVENT_ID)
+                     group by s.event_id
+                    )
+                    select e.name event_name
+                         , s.sessions_loaded
+                         , s.all_speakers
+                         , s.sessions_accepted
+                         , (select count(distinct ss.presenter) from ks_sessions ss where ss.event_id = e.id and ss.status_code = 'ACCEPTED') speakers_accepted
+                     from ks_events e
+                        , session_counts s
+                    where e.id = s.event_id
+                      and e.id = to_number(:P1_SELECT_EVENT_ID) 
+                    
+                    ```
+            }
+            columnMapping {
+                seriesName: EVENT_NAME
+                label: EVENT_NAME
+                value: SESSIONS_ACCEPTED
+            }
+        )
+
+    )
+
+    pageItem P1_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @selected-event-track
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P1_SELECT_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        settings {
+            pageActionOnSelection: submitPage
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-allowed
+            displayExtraValues: false
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @selected-event-track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P1_SELECT_REPORT (
+        type: radioGroup
+        label {
+            label: Totals by
+            alignment: left
+        }
+        settings {
+            noOfCols: 10
+        }
+        lov {
+            type: sharedComponent
+            lov: @event-by-numbers-report-type
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @event-by-the-numbers
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+                margin-left-md
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+        security {
+            authorizationScheme: @event-admin
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P1_SELECT_TRACK_ID (
+        type: selectList
+        label {
+            label: Track
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select nvl(t.alias, t.name) d, t.id
+                from ks_event_tracks t
+                   , ks_events_allowed_v e
+                where e.id = t.event_id
+                  and t.event_id = to_number(:P1_SELECT_EVENT_ID)
+                  and ((:G_ADMIN = 'YES')
+                   or exists (select 1
+                                from ks_user_event_track_roles ut
+                               where ut.event_track_id = t.id 
+                                 and ut.selection_role_code is not null
+                                 and ut.username = :APP_USER)
+                    or exists (select 1 
+                                 from ks_event_admins a
+                                where a.username = :APP_USER
+                                  and event_id = :P1_SELECT_EVENT_ID)
+                   )
+                  and t.active_ind = 'Y'
+                order by t.display_seq
+                ```
+            displayExtraValues: false
+            nullDisplayValue: - All -
+        }
+        cascadingLov {
+            parentItems: P1_SELECT_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            region: @selected-event-track
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P1_TRACK_ID (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @selected-event-track
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button ok (
+        buttonName: OK
+        label: Ok
+        layout {
+            sequence: 10
+            region: @privacy-information-notice
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--simple
+            ]
+            icon: fa-check
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+        advanced {
+            customAttributes: title="Ok, I agree"
+        }
+    )
+
+    button view-sessions (
+        buttonName: VIEW_SESSIONS
+        label: Click to view sessions
+        layout {
+            sequence: 10
+            region: @selected-event-track
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--large
+                t-Button--iconRight
+                t-Button--stretch
+            ]
+            icon: fa-check-square-o
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-shake (
+        name: Cancel Shake
+        execution {
+            sequence: 90
+        }
+        when {
+            event: mouseenter
+            selectionType: button
+            button: @view-sessions
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VIEW_SESSION_BUTTON_USED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: clearTimeout(shakeTimer);
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction community-expand-tracks (
+        name: Community Expand Tracks
+        execution {
+            sequence: 140
+            eventScope: dynamic
+            staticContainer: #communityReport
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: a.showTracks
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $(this.triggeringElement).closest('tr').find('a.showChildren').trigger('click');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction community-nested-expand-collapse-all (
+        name: Community Nested Expand/Collapse All
+        execution {
+            sequence: 90
+            eventScope: dynamic
+            staticContainer: #communityReport
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .expand-collapse-all
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: cm.theme.expandCollapseAll(this.triggeringElement);
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction drill-to-tracks-from-community (
+        name: Drill to Tracks from Community
+        execution {
+            sequence: 120
+            eventScope: dynamic
+            staticContainer: #communityReport
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .showChildren
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $(this.triggeringElement).find("span.fa").toggleClass("fa-search-minus").toggleClass("fa-search-plus");
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action plugin-pretius-apex-nested-reports (
+            action: plugin/pretiusApexNestedReports
+            settings {
+                mode: customTemplateDefaultCallback
+                defaultCallbackOptions: [
+                    addAnimation
+                    loadingIndicator
+                ]
+                loadingIndicatorStyle: cellIconSpinner
+                backgroundColor: #CCCCCC
+                detailsQuery:
+                    ```sql
+                    with session_counts_records as (
+                     select  s.event_id
+                           , s.event_track_id
+                           , count(*) loaded_sessions
+                           , count(distinct s.presenter_user_id) speakers
+                           , sum(decode(s.status_code, 'ACCEPTED', 1, 0)) accepted_sessions
+                           , (select count(distinct ss.presenter_user_id) from ks_sessions ss where ss.event_track_id = s.event_track_id and ss.status_code = 'ACCEPTED') as accepted_speakers
+                           , (select sum(c.presenter_comp) from ks_events_comps_v c group by c.event_id, c.event_track_id having c.event_id = s.event_id and c.event_track_id = s.event_track_id) as comps_speakers
+                           , sum(decode(s.status_code, null, 1, 0)) sessions_no_status 
+                        from ks_sessions s  
+                       group by s.event_id, s.event_track_id
+                     )
+                    select  ctv.track_id
+                          , nvl(ctv.track_alias, ctv.track_name) track_name
+                          , ctv.max_sessions
+                          , ctv.max_comps
+                          , scr.loaded_sessions
+                          , scr.speakers
+                          , scr.accepted_sessions
+                          , scr.accepted_speakers
+                          , to_char(scr.comps_speakers, :G_NUMBER_FORMAT_MASK) comps
+                          , scr.sessions_no_status
+                      from ks_events_communities_tracks_v ctv
+                      left outer join session_counts_records scr on (ctv.track_id = scr.event_track_id)
+                     where ctv.event_id = to_number (:P1_SELECT_EVENT_ID)
+                       and ctv.event_community_id = #ID#
+                       and ctv.track_active_ind = 'Y'
+                    order by ctv.track_display_seq
+                    ```
+                whenNoDataFound:
+                    ```
+                    <table class="t-Report-report">
+                    <tr>
+                      <td class="t-Report-cell">There are no tracks defined.</td>
+                    </tr>
+                    </table>
+                    ```
+                customTemplate:
+                    ```
+                    <table class="tracksDrillReport t-Report-report pretius--strechReport">
+                    <thead>
+                    <tr>
+                      <th class="t-Report-colHead">Track</th>
+                      <th class="t-Report-colHead">Max Sessions</th>
+                      <th class="t-Report-colHead">Max Comps</th>
+                      <th class="t-Report-colHead">Loaded Sessions</th>
+                      <th class="t-Report-colHead">Speakers</th>
+                      <th class="t-Report-colHead">Accepted Sessions</th>
+                      <th class="t-Report-colHead">Comps</th>
+                      <th class="t-Report-colHead">Accepted Speakers</th>
+                      <th class="t-Report-colHead">Sessions No Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#data}}
+                    <tr>
+                      <td class="t-Report-cell" headers="TRACK_NAME">
+                        <a href='javascript:apex.submit({ request:"P1_TRACK_ID_AND_GO", set:{"P1_SELECT_TRACK_ID":{{TRACK_ID}}}, showWait:true});'>{{TRACK_NAME}}</a>
+                      </td>
+                      <td class="t-Report-cell u-tR" headers="MAX_SESSIONS">{{MAX_SESSIONS}}</td>
+                      <td class="t-Report-cell u-tR" headers="MAX_COMPS">{{MAX_COMPS}}</td>
+                      <td class="t-Report-cell u-tR" headers="LOADED_SESSIONS">{{LOADED_SESSIONS}}</td>
+                      <td class="t-Report-cell u-tR" headers="SPEAKERS">{{SPEAKERS}}</td>
+                      <td class="t-Report-cell u-tR" headers="ACCEPTED_SESSIONS">{{ACCEPTED_SESSIONS}}</td>
+                      <td class="t-Report-cell u-tR" headers="COMPS">{{COMPS}}</td>
+                      <td class="t-Report-cell u-tR" headers="ACCEPTED_SPEAKERS">{{ACCEPTED_SPEAKERS}}</td>
+                      <td class="t-Report-cell u-tR" headers="SESSIONS_NO_STATUS">{{SESSIONS_NO_STATUS}}</td>
+                    </tr>
+                    {{/data}}
+                    </tbody>
+                    </table>
+                    
+                    ```
+            }
+            affectedElements {
+                selectionType: region
+                region: @by-community
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction handle-new-event (
+        name: Handle New Event
+        execution {
+            sequence: 40
+        }
+        when {
+            event: custom
+            customEvent: eventSelected
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    apex_util.set_preference('DEFAULT_EVENT_ID', :P1_SELECT_EVENT_ID);
+                    apex_util.set_preference('DEFAULT_TRACK_ID', '');
+                    ```
+                itemsToSubmit: P1_SELECT_EVENT_ID
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+                waitForResult: false
+            }
+            comments {
+                comments: This call with not only set the pref, but save P1_EVENT_ID into session state
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @by-track
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @event
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-3 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @by-community
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-4 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @event-by-the-numbers
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction handle-new-track (
+        name: Handle New Track
+        execution {
+            sequence: 50
+        }
+        when {
+            event: custom
+            customEvent: trackSelected
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    apex_util.set_preference('DEFAULT_TRACK_ID', :P1_SELECT_TRACK_ID);
+                    
+                    -- SESSIONTAGFILTER_top_clear
+                    ks_tags_api.maintain_filter_coll(
+                        p_coll   => 'SESSIONTAGFILTER'
+                      , p_sub    => :P1_SELECT_TRACK_ID
+                      , p_id     => 'top'
+                      , p_status => 'NO');
+                    
+                    ```
+                itemsToSubmit: P1_SELECT_TRACK_ID
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            comments {
+                comments: This call with not only set the pref, but save P1_EVENT_ID into session state
+            }
+        )
+
+    )
+
+    dynamicAction hide-view-button (
+        name: Hide View Button
+        execution {
+            sequence: 60
+        }
+        when {
+            selectionType: items
+            items: P1_SELECT_TRACK_ID
+        }
+        clientSideCondition {
+            type: itemIsNull
+            item: P1_SELECT_TRACK_ID
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: button
+                button: @view-sessions
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "shakeTimer = setTimeout( function() { apex.event.trigger('body', 'shake-shake-button'); }, 3500);"
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+                fireOnInit: false
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: button
+                button: @view-sessions
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+    )
+
+    dynamicAction notify-for-track-change (
+        name: Notify for Track Change
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P1_SELECT_TRACK_ID
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.event.trigger('body', 'trackSelected');
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction redirect-to-sessions (
+        name: Redirect to Sessions
+        execution {
+            sequence: 130
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: a.redirectToSessions
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "apex.submit({ request:\"P1_TRACK_ID_AND_GO\", set:{\"P1_SELECT_TRACK_ID\":this.triggeringElement.dataset.id}, showWait:true});"
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction remove-privacy-notice (
+        name: Remove Privacy Notice
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @ok
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: apex_util.set_preference('PRIVACY_ACCEPTED', 'OK');
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "$(this.affectedElements[0]).slideUp();"
+            }
+            affectedElements {
+                selectionType: region
+                region: @privacy-information-notice
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction save-by-the-number-report-preference (
+        name: Save By the Number Report Preference
+        execution {
+            sequence: 110
+        }
+        when {
+            selectionType: items
+            items: P1_SELECT_REPORT
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: apex_util.set_preference('BY_THE_NUMBERS_REPORT', :P1_SELECT_REPORT);
+                itemsToSubmit: P1_SELECT_REPORT
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction shake-shake-view-session (
+        name: Shake Shake View Session
+        execution {
+            sequence: 70
+        }
+        when {
+            event: custom
+            customEvent: shake-shake-button
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action plugin-me-vmorneau-animapex (
+            action: plugin/animapex
+            settings {
+                animation: headshake
+                delay: 0
+                iterationCount: 2
+            }
+            affectedElements {
+                selectionType: button
+                button: @view-sessions
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction show-hide-report-by-track (
+        name: Show/Hide Report By Track
+        execution {
+            sequence: 100
+        }
+        when {
+            selectionType: items
+            items: P1_SELECT_REPORT
+        }
+        clientSideCondition {
+            type: item=value
+            item: P1_SELECT_REPORT
+            value: BY_TRACK
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: region
+                region: @by-track
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action native-hide-2 (
+            action: hide
+            affectedElements {
+                selectionType: region
+                region: @by-community
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: region
+                region: @by-track
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        action native-show-2 (
+            action: show
+            affectedElements {
+                selectionType: region
+                region: @by-community
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: false
+            }
+        )
+
+    )
+
+    dynamicAction start-shake-shake-timer (
+        name: Start Shake Shake Timer
+        execution {
+            sequence: 80
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: userPreference!=value
+            preference: VIEW_SESSION_BUTTON_USED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: "shakeTimer = setTimeout( function() { apex.event.trigger('body', 'shake-shake-button'); }, 3500);"
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    computation p1-select-event-id (
+        itemName: P1_SELECT_EVENT_ID
+        execution {
+            sequence: 10
+        }
+        computation {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+    )
+
+    computation p1-select-report (
+        itemName: P1_SELECT_REPORT
+        execution {
+            sequence: 30
+        }
+        computation {
+            type: expression
+            plsqlExpression: nvl(apex_util.get_preference('BY_THE_NUMBERS_REPORT'), 'BY_TRACK')
+        }
+    )
+
+    computation p1-select-track-id (
+        itemName: P1_SELECT_TRACK_ID
+        execution {
+            sequence: 20
+        }
+        computation {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_TRACK_ID')
+        }
+    )
+
+    process clear-tag-collection (
+        name: Clear TAG Collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                -- SESSIONTAGFILTER_top_clear
+                ks_tags_api.maintain_filter_coll(
+                    p_coll   => 'SESSIONTAGFILTER'
+                  , p_sub    => :P1_TRACK_ID
+                  , p_id     => 'top'
+                  , p_status => 'NO');
+                
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 87209888425578174007
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :REQUEST like 'P1_TRACK_ID%' or :REQUEST in ('VIEW_SESSIONS', 'P1_TRACK_ID_AND_GO', 'BRANCH_TO_PAGE_ACCEPT')
+        }
+    )
+
+    process validate-event-track (
+        name: Validate Event & Track
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                
+                -- validate the user has right to the track (don't allow hacks!)
+                if :P1_SELECT_TRACK_ID is not null then
+                    select :P1_SELECT_TRACK_ID
+                      into :P1_TRACK_ID
+                      from ks_user_event_track_roles r
+                         , ks_users u
+                     where u.username = r.username (+)
+                       and u.username = :APP_USER
+                       and (r.selection_role_code is not null 
+                            or u.admin_ind = 'Y'
+                            or exists (select 1
+                                    from ks_event_admins a
+                                   where a.username = :APP_USER
+                                     and a.event_id = :P1_SELECT_EVENT_ID
+                                 )
+                           )
+                       and r.event_track_id (+) = :P1_SELECT_TRACK_ID;
+                else
+                  apex_util.set_preference('DEFAULT_TRACK_ID', '');
+                end if;
+                
+                :P1_EVENT_ID := :P1_SELECT_EVENT_ID;
+                apex_util.set_preference('DEFAULT_EVENT_ID', :P1_SELECT_EVENT_ID);
+                
+                exception
+                  when NO_DATA_FOUND then
+                    raise_application_error(-20999, 'No track access');
+                end;
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        error {
+            errorMessage: You do not have access to that track
+        }
+        advanced {
+            executionMappingIdentifier: 47328505969631887089
+        }
+    )
+
+    branch (
+        name: Go to track
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 2
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :REQUEST like 'P1_TRACK_ID%' or :REQUEST in ('VIEW_SESSIONS', 'P1_TRACK_ID_AND_GO', 'BRANCH_TO_PAGE_ACCEPT')
+        }
+    )
+
+)
+

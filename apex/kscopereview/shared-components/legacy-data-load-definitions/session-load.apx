@@ -1,0 +1,12 @@
+legacyDataLoadDefinition session-load (
+    name: Session Load
+    target {
+        tableOwner: #OWNER#
+        tableName: KS_SESSION_LOAD
+    }
+    uniqueKeys {
+        uniqueColumn1: SESSION_NUM
+        uniqueColumn2: VOTER
+    }
+)
+

@@ -1,0 +1,4 @@
+event net_gobrechts_markdown_preview_refreshed (
+    name: Preview Refreshed
+)
+

@@ -1,0 +1,27 @@
+shortcut CLEAR_BUTTON (
+    source {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            return '
+            <a class="a-Button a-Button--popupLOV lov-clear" aria-label="' || apex_lang.lang('Clear') || '" title="' || apex_lang.lang('Clear') || '" href="javascript:$s(''#CURRENT_ITEM_NAME#'','''');">
+              <span class="fa fa-close"></span>
+            </a>';
+            ```
+    }
+)
+
+shortcut DELETE_CONFIRM_MSG (
+    source {
+        type: jsEscapeSingleQuotes
+        text: Would you like to perform this delete action?
+    }
+)
+
+shortcut OK_TO_GET_NEXT_PREV_PK_VALUE (
+    source {
+        type: jsEscapeSingleQuotes
+        text: Are you sure you want to leave this page without saving?
+    }
+)
+

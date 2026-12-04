@@ -1,0 +1,99 @@
+installScript "Add Email Package Body" (
+    execution {
+        sequence: 70
+    }
+    script {
+        contentFile: add-email-package-body.sql
+    }
+)
+
+installScript "Add Email Package Specs" (
+    execution {
+        sequence: 50
+    }
+    script {
+        contentFile: add-email-package-specs.sql
+    }
+)
+
+installScript "Add Email Table" (
+    execution {
+        sequence: 60
+    }
+    script {
+        contentFile: add-email-table.sql
+    }
+)
+
+installScript "EMAIL data" (
+    execution {
+        sequence: 100
+    }
+    script {
+        contentFile: email-data.sql
+    }
+)
+
+installScript "Error Tracking Table" (
+    execution {
+        sequence: 20
+    }
+    script {
+        contentFile: error-tracking-table.sql
+    }
+)
+
+installScript "Framework Package Body" (
+    execution {
+        sequence: 90
+    }
+    script {
+        contentFile: framework-package-body.sql
+    }
+)
+
+installScript "Framework Package Spec" (
+    execution {
+        sequence: 10
+    }
+    script {
+        contentFile: framework-package-spec.sql
+    }
+)
+
+installScript "Preference Table" (
+    execution {
+        sequence: 30
+    }
+    script {
+        contentFile: preference-table.sql
+    }
+)
+
+installScript "Seed User" (
+    execution {
+        sequence: 110
+    }
+    script {
+        contentFile: seed-user.sql
+    }
+)
+
+installScript "User Preference Table" (
+    execution {
+        sequence: 80
+    }
+    script {
+        contentFile: user-preference-table.sql
+    }
+)
+
+installScript "Users Table" (
+    execution {
+        sequence: 40
+    }
+    script {
+        contentFile: users-table.sql
+    }
+)
+

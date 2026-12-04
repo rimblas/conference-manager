@@ -1,0 +1,626 @@
+page 1010 (
+    name: General Voting Report
+    title: General Voting Report
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            #P1010_SELECT_EVENT_ID_CONTAINER .t-Form-labelContainer {
+                width: auto;
+            }
+            ```
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region general-voting-report (
+        name: General Voting Report
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region report (
+        name: Report
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select d.id session_vote_id
+                	 , c.id session_id
+                     , c.session_num
+                	 , a.name event
+                	 , b.name track
+                	 , u.full_name voter
+                	 , u.external_sys_ref
+                	 , c.sub_category
+                	 , c.session_type
+                	 , c.title
+                	 , c.presenter
+                	 , c.company
+                	 , c.co_presenter
+                	 , d.vote_type
+                	 , d.vote
+                     , d.decline_vote_flag
+                --     , d.comments
+                     , decode(d.decline_vote_flag, 'Y', apex_lang.message('DECLINED_VOTE') || d.comments, d.comments) comments
+                     , d.created_on vote_created_on
+                     , d.updated_on vote_updated_on
+                from ks_events_allowed_v e,
+                    ks_events a,
+                	ks_event_tracks b,
+                	ks_sessions c,
+                	ks_session_votes d,
+                	ks_users_v u
+                where e.id = a.id
+                    and a.id = b.event_id
+                	and a.id = c.event_id
+                	and b.id = c.event_track_id
+                	and c.id = d.session_id
+                	and b.active_ind = 'Y'
+                	and u.active_ind = 'Y'
+                    -- all lines and let the report filter
+                	-- and d.vote is not null
+                	and d.username = u.username
+                    and a.id = :P1010_SELECT_EVENT_ID
+                ```
+            pageItemsToSubmit: P1010_SELECT_EVENT_ID
+        }
+        layout {
+            sequence: 10
+            parentRegion: @general-voting-report
+            slot: subRegions
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        actionsMenu {
+            subscription: false
+        }
+        download {
+            sendAsEmail: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 194535290906226914
+        }
+
+        column COMMENTS (
+            type: plainText
+            heading {
+                heading: Comments
+                alignment: center
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co-Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column DECLINE_VOTE_FLAG (
+            type: plainText
+            heading {
+                heading: Decline to vote?
+                alignment: center
+            }
+            layout {
+                sequence: 150
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#DECLINE_VOTE_FLAG# cfa-1_5x" title="#DECLINE_VOTE_FLAG#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column EVENT (
+            type: plainText
+            heading {
+                heading: Event
+                alignment: center
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column EXTERNAL_SYS_REF (
+            type: plainText
+            heading {
+                heading: External sys ref
+                alignment: center
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column SESSION_ID (
+            type: plainText
+            heading {
+                heading: Session id
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: center
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column SESSION_VOTE_ID (
+            type: plainText
+            heading {
+                heading: Session vote id
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column SUB_CATEGORY (
+            type: plainText
+            heading {
+                heading: Sub Category
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column VOTE (
+            type: plainText
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 140
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column VOTER (
+            type: plainText
+            heading {
+                heading: Voter
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column VOTE_CREATED_ON (
+            type: plainText
+            heading {
+                heading: Vote created on
+                alignment: center
+            }
+            layout {
+                sequence: 180
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column VOTE_TYPE (
+            type: plainText
+            heading {
+                heading: Vote Type
+                alignment: center
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column VOTE_UPDATED_ON (
+            type: plainText
+            heading {
+                heading: Vote updated on
+                alignment: center
+            }
+            layout {
+                sequence: 190
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 1946164 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMMENTS (
+                sequence: 3
+            )
+
+            displayColumn COMPANY (
+                sequence: 13
+            )
+
+            displayColumn CO_PRESENTER (
+                sequence: 14
+            )
+
+            displayColumn DECLINE_VOTE_FLAG (
+                sequence: 4
+            )
+
+            displayColumn EVENT (
+                sequence: 8
+            )
+
+            displayColumn PRESENTER (
+                sequence: 12
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 10
+            )
+
+            displayColumn TITLE (
+                sequence: 11
+            )
+
+            displayColumn TRACK (
+                sequence: 9
+            )
+
+            displayColumn VOTE (
+                sequence: 2
+            )
+
+            displayColumn VOTER (
+                sequence: 1
+            )
+
+            displayColumn VOTE_CREATED_ON (
+                sequence: 5
+            )
+
+            displayColumn VOTE_TYPE (
+                sequence: 7
+            )
+
+            displayColumn VOTE_UPDATED_ON (
+                sequence: 6
+            )
+
+            filter ir-condition (
+                column: VOTE
+                operator: isNotNull
+            )
+
+            filter ir-condition-2 (
+                column: VOTE_TYPE
+                value: COMMITTEE
+            )
+
+        )
+
+    )
+
+    pageItem P1010_SELECT_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @general-voting-report
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P1010_SELECT_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @report
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

@@ -1,0 +1,564 @@
+page 5170 (
+    name: Comped User
+    title: Comped User
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        height: 380
+        chained: false
+        resizable: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var page_delete_message='Would you like to remove this user from Comped Users list?';
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region audit (
+        name: Audit
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5170_ID
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region comped-user (
+        name: Comped User
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    pageItem P5170_CREATED_BY (
+        type: displayOnly
+        label {
+            label: Created By
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CREATED_BY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5170_CREATED_ON (
+        type: displayOnly
+        label {
+            label: Created On
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            formatMask: &DATETIME_FORMAT_MASK.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CREATED_ON
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5170_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @all-events
+            displayExtraValues: false
+            nullDisplayValue: &LOV_NULL_TEXT.
+        }
+        layout {
+            sequence: 20
+            region: @comped-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_ID
+            used: always
+        }
+        readOnly {
+            type: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5170_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @comped-user
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5170_REASON (
+        type: textField
+        label {
+            label: Reason
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @comped-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 50
+        }
+        validation {
+            maxLength: 250
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: REASON
+            used: always
+        }
+        quickPicks {
+            type: static
+            label1: Board Member
+            value1: Board Member
+            label2: Conference Committee
+            value2: Conference Committee
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Optional short reason of why this member is excluded from global comp counts.
+        }
+    )
+
+    pageItem P5170_UPDATED_BY (
+        type: displayOnly
+        label {
+            label: Updated By
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: UPDATED_BY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5170_UPDATED_ON (
+        type: displayOnly
+        label {
+            label: Updated On
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATETIME_FORMAT_MASK.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: UPDATED_ON
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5170_USER_ID (
+        type: plugin/select2
+        label {
+            label: User
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select u.full_name_extended || nvl2(u.external_sys_ref, '', ' [Missing External Ref ID]') as d,
+                       u.id as r
+                  from ks_users_v u
+                where u.active_ind = 'Y'
+                  and u.id not in (select cu.user_id 
+                                   from ks_event_comp_users cu 
+                                  where cu.event_id = to_number(:P5170_EVENT_ID) )
+                union all
+                select u.full_name_extended || nvl2(u.external_sys_ref, '', ' [Missing External Ref ID]') as d,
+                       id as r
+                  from ks_users_v u
+                where u.id = to_number (:P5170_USER_ID)
+                order by 1
+                ```
+            displayExtraValues: false
+            nullDisplayValue: &LOV_NULL_TEXT.
+        }
+        layout {
+            sequence: 30
+            region: @comped-user
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: USER_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button add-multiple (
+        buttonName: ADD_MULTIPLE
+        label: Add and Add again
+        layout {
+            sequence: 50
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-users
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5170_ID
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5170_ID
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Remove
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(page_delete_message,'DELETE');
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5170_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5170_ID
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-close (
+            action: closeDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 47779048279229852770
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE, CREATE, DELETE
+        }
+    )
+
+    process fetch-row-from-ks-event-comp-users (
+        name: Fetch Row from KS_EVENT_COMP_USERS
+        type: autoRowFetch
+        source {
+            tableName: KS_EVENT_COMP_USERS
+            pkColumn: ID
+            pkItem: P5170_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47779047218226852769
+        }
+    )
+
+    process process-row-of-ks-event-comp-users (
+        name: Process Row of KS_EVENT_COMP_USERS
+        type: autoRowProcessing
+        target {
+            tableName: KS_EVENT_COMP_USERS
+            pkColumn: ID
+            pkItem: P5170_ID
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47779047516772852769
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 47779047866917852770
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    branch (
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 5170
+                items: {
+                    P5170_EVENT_ID: &P5170_EVENT_ID.
+                }
+                clearCache: 5170
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

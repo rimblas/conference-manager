@@ -1,0 +1,887 @@
+page 6 (
+    name: Move Session between Tracks
+    title: Move Session between Tracks
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: [
+            #DEFAULT#
+            ui-dialog--stretch
+        ]
+    }
+    dialog {
+        resizable: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region move-session-between-tracks (
+        name: Move Session between Tracks
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region new-details (
+        name: New Details
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @new-track-details
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region new-track-details (
+        name: New Track Details
+        type: staticContent
+        layout {
+            sequence: 30
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region session-details (
+        name: Session Details
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                t-Form--labelsAbove
+            ]
+        }
+        advanced {
+            htmlDomId: detailsRegion
+        }
+        readOnly {
+            type: functionBody
+            plsqlFunctionBody: RETURN NOT apex_authorization.is_authorized('EDIT');
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region warning (
+        name: Warning
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                • All existing votes will be removed from this track.<br>
+                • Tags will be kept, but most likely should be revised.
+                ```
+        }
+        layout {
+            sequence: 20
+            parentRegion: @new-track-details
+            slot: subRegions
+            startNewRow: false
+            column: 8
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--warning
+            ]
+        }
+    )
+
+    pageItem P6_COMPANY (
+        type: textField
+        label {
+            label: Company
+            alignment: left
+        }
+        layout {
+            sequence: 130
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMPANY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Presenter's company name.<br>
+                Edit this name to standardize company names. This will give you better stat counts.
+                ```
+        }
+    )
+
+    pageItem P6_CO_PRESENTER (
+        type: textField
+        label {
+            label: Co Presenter
+            alignment: left
+        }
+        layout {
+            sequence: 140
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 25
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CO_PRESENTER
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_CO_PRESENTER_COMPANY (
+        type: textField
+        label {
+            label: Company
+            alignment: left
+        }
+        layout {
+            sequence: 150
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 35
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CO_PRESENTER_COMPANY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @session-details
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_EVENT_TRACK_ID (
+        type: plugin/select2
+        label {
+            label: New Track
+            alignment: left
+        }
+        settings {
+            width: 300px
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select track_name d, event_track_id
+                from ks_events_tracks_v
+                where event_id = :P6_EVENT_ID
+                order by 1
+                ```
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @new-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_TRACK_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @move-session-between-tracks
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_NOTIFY_OWNERS_IND (
+        type: checkboxGroup
+        label {
+            label: Notify
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Track Owners;Y
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 180
+            region: @new-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                "Track Owners" means only people designated as <b>Owners</b> for a track will receive an email.<br>
+                "All Voters" means all those with roles like "<b>Abstract Reviewer</b>" and "<b>Public Voter</b>" roles will be notified.
+                ```
+        }
+    )
+
+    pageItem P6_NOTIFY_VOTERS_IND (
+        type: checkboxGroup
+        label {
+            label: &nbsp;
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:All Voters;Y
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 190
+            region: @new-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_OLD_EVENT_TRACK_ID (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @new-details
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_PRESENTER (
+        type: textField
+        label {
+            label: Presenter
+            alignment: left
+        }
+        layout {
+            sequence: 120
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            columnSpan: 4
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--postTextBlock
+            ]
+            width: 40
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PRESENTER
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_SESSION_NUM (
+        type: numberField
+        label {
+            label: Session Num
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 170
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 8
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_NUM
+            used: always
+        }
+        readOnly {
+            type: itemIsNotNull
+            item: P6_ID
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_SESSION_TYPE (
+        type: plugin/select2
+        label {
+            label: Session Type
+            alignment: left
+        }
+        settings {
+            width: 300px
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select distinct session_type d, session_type r
+                from ks_sessions
+                where event_id = :P6_EVENT_ID
+                  and event_track_id = :P6_EVENT_TRACK_ID
+                order by 1
+                ```
+            nullDisplayValue: - Choose -
+        }
+        cascadingLov {
+            parentItems: P6_EVENT_TRACK_ID
+            itemsToSubmit: P6_EVENT_ID
+            parentRequired: false
+        }
+        layout {
+            sequence: 30
+            region: @new-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SESSION_TYPE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_STATUS_CODE (
+        type: displayOnly
+        label {
+            label: Status
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @statuses
+        }
+        layout {
+            sequence: 60
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: STATUS_CODE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_SUB_CATEGORY (
+        type: plugin/select2
+        label {
+            label: Sub Category
+            alignment: left
+        }
+        settings {
+            width: 300px
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select distinct sub_category d, sub_category r
+                from ks_sessions
+                where event_id = :P6_EVENT_ID
+                  and event_track_id = :P6_EVENT_TRACK_ID
+                order by 1
+                ```
+            displayNullValue: false
+        }
+        cascadingLov {
+            parentItems: P6_EVENT_TRACK_ID
+            itemsToSubmit: P6_EVENT_ID
+            parentRequired: false
+        }
+        layout {
+            sequence: 20
+            region: @new-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: SUB_CATEGORY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P6_TAGS (
+        type: plugin/select2
+        label {
+            label: Tags
+            alignment: left
+        }
+        settings {
+            selectListType: taggingSupport
+            width: 400px
+            tokenSeparators: RETURN
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select tag d, tag r
+                  from ks_tag_type_sums
+                 where content_type = 'SESSION' || ':' || :P6_EVENT_TRACK_ID
+                 order by tag_count desc, tag
+                ```
+        }
+        layout {
+            sequence: 160
+            region: @session-details
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TAGS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Use Tags to classify abstracts.<br>
+                Start typing to search existing tags. If the tag doesn't exist, type the name, and hit enter. The tag will be automatically created when the record is saved.
+                <br>
+                <br>
+                <strong>Note:</strong> Tags are case sensitive and you'll want to avoid ":" as this is the internal tag delimiter.
+                ```
+        }
+    )
+
+    pageItem P6_TITLE (
+        type: textField
+        label {
+            label: Title
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @session-details
+            slot: regionBody
+            alignment: left
+            columnSpan: 5
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 70
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TITLE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Back
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 3
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P6_ID
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 47348830154208743592
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process fetch-row-from-ks-sessions (
+        name: Fetch Row from KS_SESSIONS
+        type: autoRowFetch
+        source {
+            tableName: KS_SESSIONS
+            pkColumn: ID
+            pkItem: P6_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47348829000790743589
+        }
+    )
+
+    process notify-owner-and-or-voters (
+        name: Notify Owner and/or Voters
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                 l_id  ks_sessions.id%type := to_number (:P6_ID);
+                 l_old_event_track_id ks_sessions.event_track_id%type := to_number (:P6_OLD_EVENT_TRACK_ID);
+                 l_event_track_id ks_sessions.event_track_id%type := to_number (:P6_EVENT_TRACK_ID);
+                begin
+                 ks_notification_api.notify_session_move(
+                       p_id                 => l_id
+                     , p_event_track_id     => l_event_track_id
+                     , p_old_event_track_id => l_old_event_track_id  
+                     , p_notify_owners_ind  => :P6_NOTIFY_OWNERS_IND
+                     , p_notify_voters_ind  => :P6_NOTIFY_VOTERS_IND );
+                end;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47777967086983297095
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+            type: expression
+            plsqlExpression: :P6_OLD_EVENT_TRACK_ID != :P6_EVENT_TRACK_ID and (:P6_NOTIFY_OWNERS_IND = 'Y' OR :P6_NOTIFY_VOTERS_IND = 'Y')
+        }
+    )
+
+    process process-row-of-ks-sessions (
+        name: Process Row of KS_SESSIONS
+        type: autoRowProcessing
+        target {
+            tableName: KS_SESSIONS
+            pkColumn: ID
+            pkItem: P6_ID
+            supportedOperations: update
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 47348829343789743590
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    process remove-previous-votes (
+        name: Remove Previous Votes
+        type: executeCode
+        source {
+            plsqlCode: delete ks_session_votes d where d.session_id = :P6_ID;
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47347813197097288617
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 47348829744960743590
+        }
+    )
+
+    process set-values-for-old-event-track-notifying-checkboxes (
+        name: Set values for old event track, notifying checkboxes
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                 l_event_id ks_events.id%type := to_number (:P6_EVENT_ID);
+                begin
+                 :P6_OLD_EVENT_TRACK_ID := :P6_EVENT_TRACK_ID;
+                 
+                 --By default, Track Owners chekboc is checked.
+                 :P6_NOTIFY_OWNERS_IND := 'Y';
+                 
+                 --If we are in the voting window, then All voters checkbox is also checked.
+                 begin
+                   select 'Y' into :P6_NOTIFY_VOTERS_IND
+                     from ks_events
+                    where id = l_event_id
+                      and trunc(committee_vote_begin_date) <= trunc(sysdate) 
+                      and trunc(sysdate) <= trunc (committee_vote_end_date);
+                 exception 
+                   when no_data_found then 
+                     :P6_NOTIFY_VOTERS_IND := null;     
+                 end;    
+                end; 
+                ```
+        }
+        execution {
+            sequence: 20
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47777967018395297094
+        }
+    )
+
+)
+

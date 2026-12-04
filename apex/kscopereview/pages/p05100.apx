@@ -1,0 +1,569 @@
+page 5100 (
+    name: Admin: Users
+    title: Admin: Users
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        authorizationScheme: @admin
+        pageAccessProtection: unrestricted
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region users (
+        name: Users
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select id, 
+                username,
+                external_sys_ref,
+                first_name,
+                last_name,
+                full_name,
+                email,
+                active_ind,
+                admin_ind,
+                expired_passwd_flag,
+                login_attempts,
+                last_login_date,
+                created_by,
+                created_on,
+                updated_by,
+                updated_on
+                from ks_users_v
+                  
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5105
+                items: {
+                    P5105_ID: #ID#
+                }
+                clearCache: 5105
+            }
+            linkIcon: &EDIT_BUTTON.
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 5930768705778662
+        }
+
+        column ACTIVE_IND (
+            type: plainText
+            heading {
+                heading: Active?
+                alignment: center
+            }
+            layout {
+                sequence: 62
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#ACTIVE_IND# cfa-1_5x" title="#ACTIVE_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+            help {
+                helpText: Indicates if the record is active or inactive.
+            }
+        )
+
+        column ADMIN_IND (
+            type: plainText
+            heading {
+                heading: Admin?
+                alignment: center
+            }
+            layout {
+                sequence: 72
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#ADMIN_IND# cfa-1_5x" title="#ADMIN_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+            security {
+                authorizationScheme: @admin
+            }
+        )
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: Created By
+                alignment: center
+            }
+            layout {
+                sequence: 82
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: Created On
+                alignment: center
+            }
+            layout {
+                sequence: 92
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+                alignment: center
+            }
+            layout {
+                sequence: 52
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column EXPIRED_PASSWD_FLAG (
+            type: plainText
+            heading {
+                heading: Expired Password?
+                alignment: center
+            }
+            layout {
+                sequence: 122
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#EXPIRED_PASSWD_FLAG# cfa-1_5x" title="#EXPIRED_PASSWD_FLAG#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column EXTERNAL_SYS_REF (
+            type: plainText
+            heading {
+                heading: Socious User ID
+                alignment: center
+            }
+            layout {
+                sequence: 12
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column FIRST_NAME (
+            type: plainText
+            heading {
+                heading: First Name
+                alignment: center
+            }
+            layout {
+                sequence: 32
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Name
+                alignment: center
+            }
+            layout {
+                sequence: 22
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: Id
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column LAST_LOGIN_DATE (
+            type: plainText
+            heading {
+                heading: Last Login
+                alignment: center
+            }
+            layout {
+                sequence: 142
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column LAST_NAME (
+            type: plainText
+            heading {
+                heading: Last Name
+                alignment: center
+            }
+            layout {
+                sequence: 42
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column LOGIN_ATTEMPTS (
+            type: plainText
+            heading {
+                heading: Login Attempts
+                alignment: center
+            }
+            layout {
+                sequence: 132
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column UPDATED_BY (
+            type: plainText
+            heading {
+                heading: Updated By
+                alignment: center
+            }
+            layout {
+                sequence: 102
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column UPDATED_ON (
+            type: plainText
+            heading {
+                heading: Updated On
+                alignment: center
+            }
+            layout {
+                sequence: 112
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column USERNAME (
+            type: plainText
+            heading {
+                heading: Username
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 59407 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVE_IND (
+                sequence: 5
+            )
+
+            displayColumn ADMIN_IND (
+                sequence: 6
+            )
+
+            displayColumn CREATED_BY (
+                sequence: 10
+            )
+
+            displayColumn CREATED_ON (
+                sequence: 11
+            )
+
+            displayColumn EMAIL (
+                sequence: 4
+            )
+
+            displayColumn EXPIRED_PASSWD_FLAG (
+                sequence: 7
+            )
+
+            displayColumn EXTERNAL_SYS_REF (
+                sequence: 3
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 1
+            )
+
+            displayColumn LAST_LOGIN_DATE (
+                sequence: 9
+            )
+
+            displayColumn LOGIN_ATTEMPTS (
+                sequence: 8
+            )
+
+            displayColumn UPDATED_BY (
+                sequence: 12
+            )
+
+            displayColumn UPDATED_ON (
+                sequence: 13
+            )
+
+            displayColumn USERNAME (
+                sequence: 2
+            )
+
+            sort (
+                column: ADMIN_IND
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: FIRST_NAME
+                sort {
+                    sequence: 2
+                }
+            )
+
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add New User
+        layout {
+            sequence: 30
+            region: @users
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5105
+                clearCache: 5105
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction create-button-dialog-closed (
+        name: Create Button - Dialog Closed
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @create
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @users
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @users
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @users
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

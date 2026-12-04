@@ -1,0 +1,180 @@
+page 5745 (
+    name: Public Schedule Session Detail URL
+    alias: KSCOPE-SCHEDULE-DETAIL-URL
+    title: Session URL
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 720
+        height: 200
+        chained: false
+        resizable: false
+    }
+    security {
+        authentication: public
+    }
+
+    region url (
+        name: URL
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P5745_AUTOSESSION (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @url
+            slot: regionBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5745_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @url
+            slot: regionBody
+        }
+    )
+
+    pageItem P5745_GRID_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @url
+            slot: regionBody
+        }
+    )
+
+    pageItem P5745_PERMALINK_URL (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @url
+            slot: regionBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        source {
+            type: expression
+            plsqlExpression:
+                ```plsql
+                apex_page.get_url(
+                   p_page=>5742
+                 , p_session=>null
+                 , p_items=>'P5742_EVENT_ID,P5742_GRID_ID,P5742_AUTOSESSION'
+                 , p_values=>:P5745_EVENT_ID||','||:P5745_GRID_ID||','||:P5745_AUTOSESSION
+                 , p_plain_url => true
+                 , p_absolute_url => true
+                )
+                ```
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5745_PERMALINK_URL_DISPLAY (
+        type: displayOnly
+        label {
+            label: Permalink URL
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 50
+            region: @url
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        source {
+            type: item
+            item: P5745_PERMALINK_URL
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    button copy (
+        buttonName: COPY
+        label: Copy permalink URL to clipboard
+        layout {
+            sequence: 60
+            region: @url
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-copy
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    dynamicAction do-copy (
+        name: Do Copy
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @copy
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    let str = apex.item("P5745_PERMALINK_URL").getValue();
+                    navigator.clipboard.writeText(str);
+                    apex.message.showPageSuccess('URL copied to clipboard.'); 
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

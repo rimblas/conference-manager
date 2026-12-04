@@ -1,0 +1,333 @@
+page 5140 (
+    name: Export Sessions
+    title: Export Sessions
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            #P5140_EVENT_ID_CONTAINER .t-Form-labelContainer {
+                width: auto;
+            }
+            
+            .t-Report-links a {font-size: 1.5 rem;}
+            ```
+    }
+    security {
+        authorizationScheme: @admin
+        pageAccessProtection: unrestricted
+    }
+
+    region about (
+        name: About
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                Instructions:<br>
+                <ul style="list-style-type:circle">
+                    <li>Select an Event from the list.</li>
+                    <li>Click on <b>"Export All Votes"</b> to download the report as a CSV file.</li>
+                </ul><br>
+                
+                Aditional Information:<br>
+                <ul style="list-style-type:circle">
+                    <li>ESID: corresponds to the Session ID.</li>
+                    <li>SESSION_NUM: Public number for the session.</li>
+                    <li>SESSION: name of the session.</li>
+                    <li>VOTER: name of the user who voted.</li>
+                    <li>UID: ID of the user who voted.</li>
+                    <li>VOTE_TYPE: type of the vote.</li>
+                    <li>VOTEVAL: value of the vote.</li>
+                    <li>COMMENT: comment added by the user who voted.</li>
+                </ul>
+                ```
+        }
+        layout {
+            sequence: 5
+            parentRegion: @votes-report
+            slot: subRegions
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region report (
+        name: Report
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select s.external_sys_ref
+                , s.session_num
+                , u.external_sys_ref "UID"
+                , u.full_name voter
+                , s.title
+                , v.vote_type
+                , v.vote
+                , v.decline_vote_flag
+                , v.comments
+                from ks_users_v u
+                , ks_session_votes v
+                , ks_sessions s
+                where u.username = v.username
+                and v.session_id = s.id
+                and (v.vote is not null or v.decline_vote_flag is not null)
+                and s.event_id = :P5140_EVENT_ID;
+                ```
+            pageItemsToSubmit: P5140_EVENT_ID
+        }
+        layout {
+            sequence: 10
+            parentRegion: @votes-report
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        download {
+            csvExportEnabled: true
+            linkText: Export All Votes
+            filename: votes_report_&P5140_EVENT_ID.
+        }
+
+        column COMMENTS (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            heading {
+                heading: COMMENT
+                alignment: center
+            }
+            layout {
+                sequence: 9
+            }
+        )
+
+        column DECLINE_VOTE_FLAG (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: SKIP_VOTE
+                alignment: center
+            }
+            layout {
+                sequence: 8
+            }
+        )
+
+        column EXTERNAL_SYS_REF (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: ESID
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+        )
+
+        column SESSION_NUM (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: SESSION_NUM
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+        column TITLE (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: SESSION
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column UID (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: UID
+                alignment: center
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: VOTEVAL
+                alignment: center
+            }
+            layout {
+                sequence: 7
+            }
+        )
+
+        column VOTER (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: VOTER
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column VOTE_TYPE (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: VOTE_TYPE
+                alignment: center
+            }
+            layout {
+                sequence: 6
+            }
+        )
+
+    )
+
+    region votes-report (
+        name: Votes Report
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P5140_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            displayExtraValues: false
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @report
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-report (
+        name: Refresh Report
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5140_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @report
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

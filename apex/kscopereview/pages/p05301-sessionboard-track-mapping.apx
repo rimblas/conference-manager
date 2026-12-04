@@ -1,0 +1,288 @@
+page 5301 (
+    name: Sessionboard Track Mapping
+    alias: SESSIONBOARD-TRACK-MAPPING
+    title: Sessionboard Track Mapping
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        authorizationScheme: @admin
+    }
+
+    region track-mapping (
+        name: Track Mapping
+        type: interactiveGrid
+        source {
+            location: localDatabase
+            tableName: KS_SBOARD_TRACKS
+            includeRowidColumn: true
+            whereClause: sb_eventid = :P5301_SB_EVENTID and ks_event_id = :P5301_KS_EVENT_ID
+            orderByClause: sb_track_name
+            pageItemsToSubmit: [
+                P5301_SB_EVENTID
+                P5301_KS_EVENT_ID
+            ]
+        }
+        layout {
+            sequence: 40
+            slot: contentBody
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+            addRowIfEmpty: false
+        }
+        toolbar {
+            controls: saveButton
+        }
+        download {
+            formats: [
+                csv
+                html
+                excel
+                pdf
+            ]
+        }
+        advanced {
+            savedReportMappingIdentifier: 107853770408146721406
+        }
+
+        savedReport 1078661105 (
+            visibility: primary
+            view {
+                default: grid
+            }
+            singleRowView {
+                displayedColumns: true
+            }
+
+            displayColumn (
+                column: @SB_EVENTID
+                layout {
+                    sequence: 1
+                }
+            )
+
+            displayColumn (
+                column: @SB_TRACK_NAME
+                layout {
+                    sequence: 2
+                }
+            )
+
+            displayColumn (
+                column: @KS_EVENT_ID
+                layout {
+                    sequence: 3
+                }
+            )
+
+            displayColumn (
+                column: @KS_EVENT_TRACK_ID
+                layout {
+                    sequence: 4
+                }
+            )
+
+            displayColumn (
+                column: @ROWID
+                layout {
+                    sequence: 5
+                }
+            )
+
+            displayColumn (
+                column: @APEX$ROW_ACTION
+                layout {
+                    sequence: 0
+                }
+            )
+
+        )
+
+        column APEX$ROW_ACTION (
+            type: actionsMenu
+            layout {
+                sequence: 20
+            }
+        )
+
+        column APEX$ROW_SELECTOR (
+            type: rowSelector
+            layout {
+                sequence: 10
+            }
+        )
+
+        column KS_EVENT_ID (
+            type: hidden
+            layout {
+                sequence: 50
+            }
+            source {
+                databaseColumn: KS_EVENT_ID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5301_KS_EVENT_ID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column KS_EVENT_TRACK_ID (
+            type: popupLov
+            heading {
+                heading: Kscope Track
+            }
+            lov {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select name d, id r
+                    from ks_event_tracks
+                    where event_id = :P5301_KS_EVENT_ID
+                    order by display_seq
+                    ```
+            }
+            layout {
+                sequence: 60
+            }
+            validation {
+                valueRequired: true
+            }
+            source {
+                databaseColumn: KS_EVENT_TRACK_ID
+                dataType: number
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+                lovType: useLov
+            }
+        )
+
+        column ROWID (
+            type: hidden
+            layout {
+                sequence: 70
+            }
+            source {
+                databaseColumn: ROWID
+                dataType: rowid
+                primaryKey: true
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column SB_EVENTID (
+            type: hidden
+            layout {
+                sequence: 30
+            }
+            source {
+                databaseColumn: SB_EVENTID
+                dataType: number
+            }
+            default {
+                type: item
+                item: P5301_SB_EVENTID
+                duplicateCopiesExistingValue: false
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+        )
+
+        column SB_TRACK_NAME (
+            type: textField
+            heading {
+                heading: Sessionboard Track Name
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                databaseColumn: SB_TRACK_NAME
+                dataType: varchar2
+            }
+            columnFilter {
+                performanceImpactingOperators: [
+                    contains
+                    startsWith
+                    caseInsensitive
+                    regexp
+                ]
+            }
+            exportPrinting {
+                includeInExportPrint: false
+            }
+            enableUsersTo {
+                sort: false
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+    )
+
+    pageItem P5301_KS_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5301_SB_EVENTID (
+        type: hidden
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    process track-mapping-save-interactive-grid-data (
+        name: Track Mapping - Save Interactive Grid Data
+        type: interactiveGridAutoRowProcessing
+        editableRegion: @track-mapping
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 107853771282182721414
+        }
+    )
+
+)
+

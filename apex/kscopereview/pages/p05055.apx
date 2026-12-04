@@ -1,0 +1,287 @@
+page 5055 (
+    name: Purge Event Sessions
+    title: Purge Event Sessions
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region purge-options (
+        name: Purge Options
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P5055_FORCE_PURGE (
+        type: switch
+        label {
+            label: Force Purge?
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: Y
+            onLabel: Yes
+            offValue: N
+            offLabel: No
+        }
+        layout {
+            sequence: 40
+            region: @purge-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: By default, if an event has votes, the purge will be aborted. If you wish to ignore this, select <b>Yes</b>.
+        }
+    )
+
+    pageItem P5055_SELECT_EVENT_ID (
+        type: displayOnly
+        label {
+            label: Event
+            alignment: left
+        }
+        settings {
+            basedOn: lov
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+        }
+        layout {
+            sequence: 10
+            region: @purge-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: item
+            item: P5040_EVENT_ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5055_SELECT_TRACK_ID (
+        type: selectList
+        label {
+            label: Track
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select nvl(t.alias, t.name) d, t.id
+                from ks_event_tracks t
+                where t.event_id = to_number(:P5055_SELECT_EVENT_ID)
+                  and t.active_ind = 'Y'
+                order by t.display_seq
+                ```
+            nullDisplayValue: - All Tracks -
+        }
+        layout {
+            sequence: 20
+            region: @purge-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Select an option if you wish to delete the information of a specific track. This is <i>optional</i>.
+        }
+    )
+
+    pageItem P5055_VOTES_ONLY (
+        type: switch
+        label {
+            label: Only Votes?
+            alignment: left
+        }
+        settings {
+            useDefaults: false
+            onValue: Y
+            onLabel: Yes
+            offValue: N
+            offLabel: No
+        }
+        layout {
+            sequence: 30
+            region: @purge-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Select <b>Yes</b> to delete only the votes. Select <b>No</b> to delete sessions, votes and tags.
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 20
+            region: @purge-options
+            slot: bottom
+            horizontalAlignment: left
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button confirm-purge (
+        buttonName: CONFIRM_PURGE
+        label: Confirm Purge
+        layout {
+            sequence: 10
+            region: @purge-options
+            slot: bottom
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    computation p5055-select-event-id (
+        itemName: P5055_SELECT_EVENT_ID
+        execution {
+            sequence: 10
+        }
+        computation {
+            type: item
+            itemName: P5040_EVENT_ID
+        }
+    )
+
+    process purge-data (
+        name: Purge Data
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ks_session_load_api.purge_event(
+                        p_event_id => :P5055_SELECT_EVENT_ID
+                      , p_track_id => :P5055_SELECT_TRACK_ID
+                      , p_votes_only_ind => :P5055_VOTES_ONLY
+                      , p_force_ind => :P5055_FORCE_PURGE);
+                
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Data Purged.
+        }
+        advanced {
+            executionMappingIdentifier: 47329009888207664823
+        }
+        serverSideCondition {
+            whenButtonPressed: @confirm-purge
+        }
+    )
+
+    branch (
+        name: Go to page 5040
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 5040
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

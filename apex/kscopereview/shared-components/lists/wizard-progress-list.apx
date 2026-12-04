@@ -1,0 +1,41 @@
+list wizard-progress-list (
+    name: Wizard Progress List
+
+    entry import-sessions (
+        label: Import Sessions
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5040
+            }
+        }
+    )
+
+    entry submission-results (
+        label: Submission Results
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 5042
+            }
+        }
+    )
+
+    entry validate-data (
+        label: Validate Data
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 5041
+            }
+        }
+    )
+
+)
+

@@ -1,0 +1,225 @@
+list desktop-navigation-bar (
+    name: Desktop Navigation Bar
+
+    entry a-nice-username (
+        label: &A_NICE_USERNAME.
+        icon {
+            imageIconCssClasses: fa-user
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+        userDefinedAttributes {
+            2: has-username
+        }
+    )
+
+    entry about (
+        label: About
+        icon {
+            imageIconCssClasses: fa-question-circle
+        }
+        layout {
+            sequence: 10
+        }
+        userDefinedAttributes {
+            2: icon-only
+        }
+        config {
+            buildOption: @help-functionality
+        }
+    )
+
+    entry about-this-application (
+        label: About This Application
+        icon {
+            imageIconCssClasses: fa-info-circle
+        }
+        layout {
+            sequence: 40
+            parentEntry: @about
+        }
+        link {
+            target: {
+                page: 20210
+                clearCache: 20210
+            }
+        }
+        config {
+            buildOption: @help-functionality
+        }
+    )
+
+    entry feedback (
+        label: Feedback
+        icon {
+            imageIconCssClasses: fa-comment-o
+        }
+        layout {
+            sequence: 5
+        }
+        link {
+            target: {
+                page: 20300
+                items: {
+                    P20300_APPLICATION_ID: &APP_ID.
+                    P20300_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20300
+            }
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                from apex_applications a
+                where a.application_id = :APP_ID
+                  and a.feedback = 'Enabled'
+                ```
+        }
+    )
+
+    entry list_item (
+        label: ---
+        layout {
+            sequence: 30
+            parentEntry: @about
+        }
+        link {
+            target: {
+                type: url
+                url: separator
+            }
+        }
+    )
+
+    entry list_item-2 (
+        label: ---
+        layout {
+            sequence: 80
+            parentEntry: @a-nice-username
+        }
+        link {
+            target: {
+                type: url
+                url: separator
+            }
+        }
+    )
+
+    entry page-help (
+        label: Page Help
+        icon {
+            imageIconCssClasses: fa-question-circle
+        }
+        layout {
+            sequence: 20
+            parentEntry: @about
+        }
+        link {
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+            }
+        }
+        userDefinedAttributes {
+            2: icon-only
+        }
+        config {
+            buildOption: @help-functionality
+        }
+    )
+
+    entry password-preferences (
+        label: Password & Preferences
+        icon {
+            imageIconCssClasses: fa-user
+        }
+        layout {
+            sequence: 60
+            parentEntry: @a-nice-username
+        }
+        isCurrent {
+            type: always
+        }
+        link {
+            target: {
+                page: 99
+                action: resetPagination
+            }
+        }
+        config {
+            buildOption: @user-profiles
+        }
+    )
+
+    entry preferences (
+        label: Preferences
+        icon {
+            imageIconCssClasses: fa-heart-o
+        }
+        layout {
+            sequence: 70
+            parentEntry: @a-nice-username
+        }
+        link {
+            target: {
+                page: 20400
+                clearCache: 20400
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: never
+        }
+    )
+
+    entry review-app (
+        label: Review App
+        icon {
+            imageIconCssClasses: fa-external-link
+        }
+        layout {
+            sequence: 45
+        }
+        link {
+            target: {
+            }
+        }
+        userDefinedAttributes {
+            2: "\" id=\"navAdminApp\""
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery: select 1 from ks_events_allowed_v where sysdate between begin_date-365 and begin_date+365
+        }
+    )
+
+    entry sign-out (
+        label: Sign Out
+        icon {
+            imageIconCssClasses: fa-sign-out
+        }
+        layout {
+            sequence: 90
+            parentEntry: @a-nice-username
+        }
+        link {
+            target: {
+                type: url
+                url: &LOGOUT_URL.
+            }
+        }
+    )
+
+)
+

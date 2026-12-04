@@ -1,0 +1,1748 @@
+page 6101 (
+    name: KS24 KBH SB session speaker reports
+    alias: KS24-SESSIONBOARD-REPORTS
+    title: KS24 Sessionboard Reports
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+    config {
+        buildOption: @commented-out
+    }
+
+    region collisions-and-short-room-changes (
+        name: Collisions and short room changes
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    case
+                        when minutes_before <= 0 or minutes_after <= 0 then 'Collision'
+                        when (minutes_before > 0 and minutes_before <= 30 and room != room_before)
+                          or (minutes_after > 0 and minutes_after <= 30 and room != room_after)
+                            then 'Short room change'
+                    end as issue
+                  , s1.*
+                from (
+                    select
+                        to_number(substr(s.friendly_id,6)) as session#
+                      , s.track_name
+                      , s.friendly_id, s.title as session_title
+                      , r.name as room
+                      , s.starts_at
+                      , s.ends_at
+                      , s.minutes
+                      , round((24*60)*(cast(s.starts_at as date) - cast(lag(s.ends_at) over (partition by sp.speakerid order by s.starts_at, to_number(substr(s.friendly_id,6))) as date))) as minutes_before
+                      , lag(r.name) over (partition by sp.speakerid order by s.starts_at, to_number(substr(s.friendly_id,6))) as room_before
+                      , round((24*60)*(cast(lead(s.starts_at) over (partition by sp.speakerid order by s.starts_at, to_number(substr(s.friendly_id,6))) as date) - cast(s.ends_at as date))) as minutes_after
+                      , lead(r.name) over (partition by sp.speakerid order by s.starts_at, to_number(substr(s.friendly_id,6))) as room_after
+                      , case
+                            when s.moderators is not null then
+                                case sp.speakerid
+                                    when json_value(s.moderators, '$[0]') then 'Moderator'
+                                    else 'Panelist'
+                                end
+                            else
+                                case sp.speakerid
+                                    when s.presenterid then 'Primary'
+                                    else 'Co-presenter'
+                                end
+                            end as role
+                      , sp.full_name, sp.company_name
+                    from ks24_sb_sessions s
+                    cross apply json_table(
+                        s.speakers, '$[*]' columns (spid path '$')
+                    ) j
+                    join ks24_sb_speakers sp
+                        on sp.eventid = s.eventid
+                        and sp.speakerid = j.spid
+                    join ks24_sb_rooms r
+                        on r.eventid = s.eventid
+                        and r.roomid = s.roomid
+                    where s.eventid = 4507
+                    and s.starts_at is not null
+                    and s.ends_at is not null
+                    and s.roomid is not null
+                ) s1
+                where (minutes_before <= 0 or minutes_after <= 0)
+                or (minutes_before > 0 and minutes_before <= 30 and room != room_before)
+                or (minutes_after > 0 and minutes_after <= 30 and room != room_after)
+                order by full_name, starts_at, session#
+                ```
+        }
+        layout {
+            sequence: 50
+            parentRegion: @selector
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 128340871781886084424
+        }
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column ENDS_AT (
+            type: plainText
+            heading {
+                heading: Ends At
+            }
+            layout {
+                sequence: 70
+            }
+            appearance {
+                formatMask: Dy YYYY-MM-DD HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column FRIENDLY_ID (
+            type: plainText
+            heading {
+                heading: Friendly Id
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column ISSUE (
+            type: plainText
+            heading {
+                heading: Issue
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column MINUTES_AFTER (
+            type: hidden
+            heading {
+                heading: Minutes After
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column MINUTES_BEFORE (
+            type: hidden
+            heading {
+                heading: Minutes Before
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column ROLE (
+            type: plainText
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column ROOM_AFTER (
+            type: hidden
+            heading {
+                heading: Room After
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column ROOM_BEFORE (
+            type: hidden
+            heading {
+                heading: Room Before
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column SESSION# (
+            type: plainText
+            heading {
+                heading: Session#
+                alignment: end
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column SESSION_TITLE (
+            type: plainText
+            heading {
+                heading: Session Title
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column STARTS_AT (
+            type: plainText
+            heading {
+                heading: Starts At
+            }
+            layout {
+                sequence: 60
+            }
+            appearance {
+                formatMask: Dy YYYY-MM-DD HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track Name
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Sessions with Files
+        }
+
+        savedReport 25430737 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY_NAME (
+                sequence: 12
+            )
+
+            displayColumn ENDS_AT (
+                sequence: 7
+            )
+
+            displayColumn FRIENDLY_ID (
+                sequence: 4
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 11
+            )
+
+            displayColumn ISSUE (
+                sequence: 1
+            )
+
+            displayColumn MINUTES (
+                sequence: 8
+            )
+
+            displayColumn ROLE (
+                sequence: 10
+            )
+
+            displayColumn ROOM (
+                sequence: 9
+            )
+
+            displayColumn SESSION# (
+                sequence: 2
+            )
+
+            displayColumn SESSION_TITLE (
+                sequence: 5
+            )
+
+            displayColumn STARTS_AT (
+                sequence: 6
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 3
+            )
+
+        )
+
+    )
+
+    region selector (
+        name: Selector
+        type: regionDisplaySelector
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @tabs-container
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                t-TabsRegion-mod--simple
+            ]
+        }
+    )
+
+    region sessions-with-files (
+        name: Sessions with Files
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    to_number(substr(s.friendly_id,6)) as session#
+                  , s.track_name
+                  , s.friendly_id, s.title as session_title
+                  , s.starts_at
+                  , s.minutes
+                  , sp.full_name as primary_presenter
+                  , sp.email as email
+                  , f.filename
+                  , nvl2(f.url, '<a href="'||f.url||'" target="blank_">link</a>', '') as filelink
+                  , apex_string_util.to_display_filesize(f.size_) as filesize
+                  , f.created_at
+                  , f.updated_at
+                  , 'curl -o ' || s.friendly_id||'_'||replace(f.filename,' ','_') || ' ' || f.url as curl_command
+                from ks24_sb_sessions s
+                join ks24_sb_speakers sp
+                    on sp.eventid = s.eventid
+                    and sp.speakerid = s.presenterid
+                left outer join ks24_sb_files f
+                    on f.eventid = s.eventid
+                    and f.sessionid = s.sessionid
+                where s.eventid = 4507
+                and s.starts_at is not null
+                and s.ends_at is not null
+                and s.roomid is not null
+                order by session#, f.updated_at
+                ```
+        }
+        layout {
+            sequence: 30
+            parentRegion: @selector
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            savePublicReport: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 122668510028059950933
+        }
+
+        column CREATED_AT (
+            type: plainText
+            heading {
+                heading: Created At
+            }
+            layout {
+                sequence: 120
+            }
+            appearance {
+                formatMask: YYYY-MM-DD HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column CURL_COMMAND (
+            type: plainText
+            heading {
+                heading: Curl Command
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column FILELINK (
+            type: richText
+            heading {
+                heading: Filelink
+                alignment: center
+            }
+            layout {
+                sequence: 110
+                columnAlignment: center
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column FILENAME (
+            type: plainText
+            heading {
+                heading: Filename
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column FILESIZE (
+            type: plainText
+            heading {
+                heading: Filesize
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column FRIENDLY_ID (
+            type: plainText
+            heading {
+                heading: Friendly Id
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column PRIMARY_PRESENTER (
+            type: plainText
+            heading {
+                heading: Primary Presenter
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column SESSION# (
+            type: plainText
+            heading {
+                heading: Session#
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column SESSION_TITLE (
+            type: plainText
+            heading {
+                heading: Session Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column STARTS_AT (
+            type: plainText
+            heading {
+                heading: Starts At
+            }
+            layout {
+                sequence: 50
+            }
+            appearance {
+                formatMask: Dy YYYY-MM-DD HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track Name
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column UPDATED_AT (
+            type: plainText
+            heading {
+                heading: Updated At
+            }
+            layout {
+                sequence: 130
+            }
+            appearance {
+                formatMask: YYYY-MM-DD HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Sessions with Files
+        }
+
+        savedReport 1283408769 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn CREATED_AT (
+                sequence: 12
+            )
+
+            displayColumn EMAIL (
+                sequence: 8
+            )
+
+            displayColumn FILELINK (
+                sequence: 11
+            )
+
+            displayColumn FILENAME (
+                sequence: 9
+            )
+
+            displayColumn FILESIZE (
+                sequence: 10
+            )
+
+            displayColumn FRIENDLY_ID (
+                sequence: 3
+            )
+
+            displayColumn MINUTES (
+                sequence: 6
+            )
+
+            displayColumn PRIMARY_PRESENTER (
+                sequence: 7
+            )
+
+            displayColumn SESSION# (
+                sequence: 1
+            )
+
+            displayColumn SESSION_TITLE (
+                sequence: 4
+            )
+
+            displayColumn STARTS_AT (
+                sequence: 5
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 2
+            )
+
+        )
+
+    )
+
+    region sessions-with-speaker-roles (
+        name: Sessions with Speaker Roles
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    to_number(substr(s.friendly_id,6)) as session#
+                  , s.track_name
+                  , s.friendly_id, s.title as session_title
+                  , r.name as room, s.starts_at, s.minutes
+                  , case
+                        when s.moderators is not null then
+                            case sp.speakerid
+                                when json_value(s.moderators, '$[0]') then 'Moderator'
+                                else 'Panelist'
+                            end
+                        else
+                            case sp.speakerid
+                                when s.presenterid then 'Primary'
+                                else 'Co-presenter'
+                            end
+                        end as role
+                  , substr(max(
+                        case sp.speakerid
+                            when s.presenterid then
+                                case
+                                    when cu.user_id is not null then '3-Comped ('||cu.reason||')'
+                                    when s.track_name = 'Partner' then '1-Partner'
+                                    else '2-Primary speaker'
+                                end
+                            else '0-No comp'
+                        end
+                    ) over (partition by sp.speakerid),3) as comp
+                  , sp.full_name, sp.title, sp.company_name, sp.country, sp.email, sp.able_to_present
+                  , s.created_at, s.updated_at
+                from ks24_sb_sessions s
+                cross apply json_table(
+                    s.speakers, '$[*]' columns (spid path '$')
+                ) j
+                join ks24_sb_speakers sp
+                    on sp.eventid = s.eventid
+                    and sp.speakerid = j.spid
+                left join ks_users u
+                    on upper(u.email) = upper(sp.email)
+                left join ks_event_comp_users cu
+                    on cu.event_id = (select id from ks_events where name = 'Kscope24')
+                    and cu.user_id = u.id
+                join ks24_sb_rooms r
+                    on r.eventid = s.eventid
+                    and r.roomid = s.roomid
+                where s.eventid = 4507
+                and s.starts_at is not null
+                and s.ends_at is not null
+                and s.roomid is not null
+                order by session#, case when sp.speakerid = s.presenterid then 1 else 2 end, sp.full_name
+                ```
+        }
+        layout {
+            sequence: 20
+            parentRegion: @selector
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 120965617400424879224
+        }
+
+        column ABLE_TO_PRESENT (
+            type: plainText
+            heading {
+                heading: Able To Present
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column COMP (
+            type: plainText
+            heading {
+                heading: Comp
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column COUNTRY (
+            type: plainText
+            heading {
+                heading: Country
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column CREATED_AT (
+            type: plainText
+            heading {
+                heading: Created At
+            }
+            layout {
+                sequence: 160
+            }
+            appearance {
+                formatMask: YYYY-MM-DD HH24:MI:SS
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column FRIENDLY_ID (
+            type: plainText
+            heading {
+                heading: Friendly Id
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column ROLE (
+            type: plainText
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column SESSION# (
+            type: plainText
+            heading {
+                heading: Session#
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column SESSION_TITLE (
+            type: plainText
+            heading {
+                heading: Session Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column STARTS_AT (
+            type: plainText
+            heading {
+                heading: Starts At
+            }
+            layout {
+                sequence: 60
+            }
+            appearance {
+                formatMask: Dy YYYY-MM-DD HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track Name
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column UPDATED_AT (
+            type: plainText
+            heading {
+                heading: Updated At
+            }
+            layout {
+                sequence: 170
+            }
+            appearance {
+                formatMask: YYYY-MM-DD HH24:MI:SS
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Sessions with Speaker Roles
+        }
+
+        savedReport 1209656324 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ABLE_TO_PRESENT (
+                sequence: 14
+            )
+
+            displayColumn COMP (
+                sequence: 15
+            )
+
+            displayColumn COMPANY_NAME (
+                sequence: 11
+            )
+
+            displayColumn COUNTRY (
+                sequence: 12
+            )
+
+            displayColumn CREATED_AT (
+                sequence: 16
+            )
+
+            displayColumn EMAIL (
+                sequence: 13
+            )
+
+            displayColumn FRIENDLY_ID (
+                sequence: 3
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 9
+            )
+
+            displayColumn MINUTES (
+                sequence: 6
+            )
+
+            displayColumn ROLE (
+                sequence: 8
+            )
+
+            displayColumn ROOM (
+                sequence: 7
+            )
+
+            displayColumn SESSION# (
+                sequence: 1
+            )
+
+            displayColumn SESSION_TITLE (
+                sequence: 4
+            )
+
+            displayColumn STARTS_AT (
+                sequence: 5
+            )
+
+            displayColumn TITLE (
+                sequence: 10
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 2
+            )
+
+            displayColumn UPDATED_AT (
+                sequence: 17
+            )
+
+            sort (
+                column: UPDATED_AT
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    region speakers-with-photos (
+        name: Speakers with Photos
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    sp.last_name, sp.first_name
+                  , s1.sessions
+                  , sp.title, sp.company_name, sp.country
+                  , sp.oracle_employee
+                  , sp.oracle_ace_program
+                  , sp.symposium42_member
+                  , sp.email
+                  , sp.photo_url
+                  , nvl2(sp.photo_url, '<a href="'||sp.photo_url||'" target="blank_">link</a>', '') as photolink
+                  , nvl2(sp.photo_url, '<img style="max-width: 40px; max-height: 40px;" src="'||sp.photo_url||'"/>', '') as thumb
+                from (
+                   select
+                       s.eventid
+                     , j.spid
+                     , listagg(
+                          s.friendly_id || '[' ||
+                          case
+                              when s.moderators is not null then
+                                  case j.spid
+                                      when json_value(s.moderators, '$[0]') then 'Moderator'
+                                      else 'Panelist'
+                                  end
+                              else
+                                  case j.spid
+                                      when s.presenterid then 'Primary'
+                                      else 'Co-presenter'
+                                  end
+                          end || ']'
+                        , ', '
+                       ) within group (
+                         order by to_number(substr(s.friendly_id,6))
+                       ) as sessions
+                   from ks24_sb_sessions s
+                   cross apply json_table(
+                       s.speakers, '$[*]' columns (spid path '$')
+                   ) j
+                   where s.eventid = 4507
+                   and s.starts_at is not null
+                   and s.ends_at is not null
+                   and s.roomid is not null
+                   group by s.eventid, j.spid
+                ) s1
+                join ks24_sb_speakers sp
+                    on sp.eventid = s1.eventid
+                    and sp.speakerid = s1.spid
+                order by
+                    trim(sp.last_name), trim(sp.first_name)
+                ```
+        }
+        layout {
+            sequence: 50
+            parentRegion: @selector
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 128340874285939084449
+        }
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column COUNTRY (
+            type: plainText
+            heading {
+                heading: Country
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column FIRST_NAME (
+            type: plainText
+            heading {
+                heading: First Name
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column LAST_NAME (
+            type: plainText
+            heading {
+                heading: Last Name
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column ORACLE_ACE_PROGRAM (
+            type: plainText
+            heading {
+                heading: Oracle Ace Program
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column ORACLE_EMPLOYEE (
+            type: plainText
+            heading {
+                heading: Oracle Employee
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column PHOTOLINK (
+            type: richText
+            heading {
+                heading: Photolink
+            }
+            layout {
+                sequence: 200
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column PHOTO_URL (
+            type: plainText
+            heading {
+                heading: Photo Url
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column SESSIONS (
+            type: plainText
+            heading {
+                heading: Sessions
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column SYMPOSIUM42_MEMBER (
+            type: plainText
+            heading {
+                heading: Symposium42 Member
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column THUMB (
+            type: richText
+            heading {
+                heading: Thumb
+            }
+            layout {
+                sequence: 210
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        pageHeader {
+            pageHeaderText: Sessions with Files
+        }
+
+        savedReport 54037980 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn COMPANY_NAME (
+                sequence: 5
+            )
+
+            displayColumn COUNTRY (
+                sequence: 6
+            )
+
+            displayColumn EMAIL (
+                sequence: 10
+            )
+
+            displayColumn FIRST_NAME (
+                sequence: 2
+            )
+
+            displayColumn LAST_NAME (
+                sequence: 1
+            )
+
+            displayColumn ORACLE_ACE_PROGRAM (
+                sequence: 8
+            )
+
+            displayColumn ORACLE_EMPLOYEE (
+                sequence: 7
+            )
+
+            displayColumn PHOTOLINK (
+                sequence: 12
+            )
+
+            displayColumn PHOTO_URL (
+                sequence: 11
+            )
+
+            displayColumn SESSIONS (
+                sequence: 3
+            )
+
+            displayColumn SYMPOSIUM42_MEMBER (
+                sequence: 9
+            )
+
+            displayColumn THUMB (
+                sequence: 13
+            )
+
+            displayColumn TITLE (
+                sequence: 4
+            )
+
+        )
+
+    )
+
+    pageItem P6101_LAST_REFRESH (
+        type: displayOnly
+        label {
+            label: Last Refresh of Sessionboard Data
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            slot: body
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: functionBody
+            plsqlFunctionBody:
+                ```plsql
+                begin
+                    return to_char(apex_automation.get_last_run_timestamp(p_static_id => 'ks-sboard-pck-refresh-all') at time zone 'America/Chicago', 'YYYY-MM-DD HH24:MI:SS tzr')
+                        || case when apex_automation.is_running(p_static_id => 'ks-sboard-pck-refresh-all') then ' (Currently running)' end;
+                end;
+                ```
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    button force-refresh (
+        buttonName: Force_Refresh
+        label: Force Refresh of Sessionboard Data
+        layout {
+            sequence: 20
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-refresh
+        }
+        behavior {
+            action: definedByDynamicAction
+            executeValidations: false
+        }
+    )
+
+    dynamicAction exec-force-refresh (
+        name: Exec_Force_Refresh
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @force-refresh
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    begin
+                        apex_automation.execute(p_static_id => 'ks-sboard-pck-refresh-all', p_run_in_background => true);
+                    end;
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action show-information (
+            name: Show information
+            action: alert
+            settings {
+                message: Refresh of Sessionboard data initiated
+                style: information
+                icon: fa-refresh
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

@@ -1,0 +1,62 @@
+page 20010 (
+    name: Profile Photo Download
+    alias: IMAGE
+    title: Profile Photo Download
+    appearance {
+        pageTemplate: @standard
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText: This page is not accessible directly through the UI. It is used to facilitate profile photo downloading.
+    }
+    config {
+        buildOption: @user-profiles
+    }
+
+    process fetch-image (
+        name: Fetch Image
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    for c1 in ( select photo_blob,
+                                 photo_name,
+                                 photo_mimetype,
+                                 dbms_lob.getlength(photo_blob) photo_length
+                               from KV_users
+                               where upper(username) = upper(:A_AJAX_ID)
+                            ) loop
+                        if c1.photo_length > 0 then
+                            sys.htp.init();
+                            sys.owa_util.mime_header(
+                                nvl(c1.photo_mimetype, 'application/octet'),
+                                false
+                            );
+                            sys.htp.p('Cache-Control: max-age=36000');
+                            sys.htp.p('Content-Length: ' || c1.photo_length);
+                            sys.htp.p('Content-Disposition: inline; filename="'
+                                ||apex_escape.html(c1.photo_name)||'"; filename*=UTF-8'''''||apex_escape.html(c1.photo_name));
+                            sys.owa_util.http_header_close();
+                            sys.wpg_docload.download_file(c1.photo_blob);
+                            apex_application.stop_apex_engine;
+                        else
+                            apex_util.redirect_url('#APP_IMAGES#no-photo.png');
+                        end if;
+                    end loop;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 28502467667259432125
+        }
+    )
+
+)
+

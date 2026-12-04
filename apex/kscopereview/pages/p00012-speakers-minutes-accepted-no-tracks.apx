@@ -1,0 +1,346 @@
+page 12 (
+    name: Speakers Minutes Accepted - No tracks
+    alias: SPEAKERS-MINUTES-ACCEPTED-NO-TRACKS
+    title: Speakers Minutes Accepted - No tracks
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region speaker-minutes-accepted (
+        name: Speaker Minutes Accepted
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    s.presenter, s.company
+                  , sum(s.minutes) over (partition by s.presenter) as presenter_minutes
+                  , s.session_num, s.minutes
+                  , s.session_type, s.title
+                 -- , et.name as track
+                from ks_sessions s
+                --join ks_event_tracks et
+                --    on et.id = s.event_track_id
+                where s.status_code in ('ACCEPTED')
+                and s.event_id = :P12_EVENT_ID
+                order by presenter_minutes nulls first, s.presenter, s.session_num;
+                ```
+            pageItemsToSubmit: P12_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 41578143212705369428
+        }
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column PRESENTER_MINUTES (
+            type: plainText
+            heading {
+                heading: Presenter Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY (
+                sequence: 2
+            )
+
+            displayColumn MINUTES (
+                sequence: 5
+            )
+
+            displayColumn PRESENTER (
+                sequence: 1
+            )
+
+            displayColumn PRESENTER_MINUTES (
+                sequence: 3
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 4
+            )
+
+            displayColumn SESSION_TYPE (
+                sequence: 6
+            )
+
+            displayColumn TITLE (
+                sequence: 7
+            )
+
+            sort (
+                column: PRESENTER_MINUTES
+                sort {
+                    nulls: first
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: PRESENTER
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: SESSION_NUM
+                sort {
+                    sequence: 3
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    pageItem P12_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P12_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @speaker-minutes-accepted
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

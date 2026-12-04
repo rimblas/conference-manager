@@ -1,0 +1,12 @@
+lov ks-sessions-sub-category (
+    name: KS_SESSIONS.SUB_CATEGORY
+    source {
+        tableName: KS_SESSIONS
+    }
+    columnMapping {
+        return: ID
+        display: SUB_CATEGORY
+        defaultSort: SUB_CATEGORY
+    }
+)
+

@@ -1,0 +1,773 @@
+page 6062 (
+    name: BACKUP 20240606 KS24 KBH Session Grid
+    alias: BACKUP-20240606-KS24-KBH-SESSION-GRID
+    title: BACKUP 20240606 KS24 KBH Session Grid
+    appearance {
+        pageTemplate: @ks24-kbh-minimal-for-grid
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            .ks_grid {
+                display: grid;
+                grid-template-columns: 115px repeat(15, 250px) 115px;
+                grid-template-rows: 40px repeat(5, 150px) 40px repeat(7, 150px) 40px repeat(7, 150px) 40px repeat(2, 150px) 40px repeat(4, 50px);
+                justify-items: center;
+                align-items: center;
+                gap: 3px;
+            }
+            .ks_grid_item {
+                height: 100%;
+                width: 100%;
+                background-color: lightgrey;
+            }
+            .ks_sess {
+                height: 100%;
+                width: 100%;
+                text-align: center;
+                color: white;
+            }
+            
+            ```
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region banner (
+        name: Banner
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: fullWidthContent
+            rowCssClasses: [
+                u-flex
+                u-justify-content-center
+                u-align-items-center
+            ]
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+            ]
+        }
+    )
+
+    region grid (
+        name: Grid
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    htp.p('<div class="ks_grid">');
+                    
+                    for i in (
+                with types (seq, session_type, color, icon) as (
+                    select 1, 'Deep Dive', 12, 'fa-user-graduate' from dual union all
+                    select 2, 'Hands On Lab (HOL)', 15, 'fa-user-wrench' from dual union all
+                    select 3, 'Panel', 11, 'fa-users-chat' from dual union all
+                    select 4, 'Session', 5, 'fa-user' from dual union all
+                    select 5, 'Zero to Sixty', 1, 'fa-user-play' from dual union all
+                    select 6, 'Partner', 3, 'fa-user-chart' from dual
+                ), audiences (seq, target_audience, color, modifier) as (
+                    select 1, 'Introductory', 15, 'fam-75-percent' from dual union all
+                    select 2, 'Suitable for all', 0, 'fam-50-percent' from dual union all
+                    select 3, 'Advanced', 30, 'fam-25-percent' from dual
+                ), rooms (seq, room_name, room) as (
+                   select 1,'Hermitage A Th 140', 'Hermitage A' from dual union all
+                   select 2,'Hermitage B Th 140', 'Hermitage B' from dual union all
+                   select 3,'Hermitage C Th 330', 'Hermitage C' from dual union all
+                   select 4,'Hermitage D Th 270', 'Hermitage D' from dual union all
+                   select 5,'Hermitage E Th 108', 'Hermitage E' from dual union all
+                   select 6,'Cheekwood F Th 105', 'Cheekwood F' from dual union all
+                   select 7,'Cheekwood GH Th 180', 'Cheekwood GH' from dual union all
+                   select 8,'Cheekwood C Th 66', 'Cheekwood C' from dual union all
+                   select 9,'Cheekwood B Th 112', 'Cheekwood B' from dual union all
+                   select 10,'Cheekwood A Th 66', 'Cheekwood A' from dual union all
+                   select 11,'Magnolia Boardroom B Th 80', 'Magnolia Boardroom B' from dual union all
+                   select 12,'Belle Meade AB Th 74', 'Belle Meade AB' from dual union all
+                   select 13,'Belle Meade CD Th 57', 'Belle Meade CD' from dual union all
+                   select 14,'Davidson A Cr 57 HOL', 'Davidson A' from dual union all
+                   select 15,'Magnolia Ballroom', 'Magnolia Ballroom' from dual
+                ), sx (starts_at, slot_begin, slot_end, slot_type, slot_name) as (
+                   select '2024-07-15T15:30:00.000Z', to_date('2024-07-15 10:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-15 11:20:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 1' from dual union all
+                   select '2024-07-15T16:30:00.000Z', to_date('2024-07-15 11:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-15 12:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 2' from dual union all
+                   select '2024-07-15T18:00:00.000Z', to_date('2024-07-15 13:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-15 14:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 3' from dual union all
+                   select '2024-07-15T19:10:00.000Z', to_date('2024-07-15 14:10:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-15 15:10:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 4' from dual union all
+                   select '2024-07-15T21:00:00.000Z', to_date('2024-07-15 16:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-15 17:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 5' from dual union all
+                   select '2024-07-16T13:00:00.000Z', to_date('2024-07-16 08:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 08:50:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 6' from dual union all
+                   select '2024-07-16T14:00:00.000Z', to_date('2024-07-16 09:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 09:50:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 7' from dual union all
+                   select '2024-07-16T15:30:00.000Z', to_date('2024-07-16 10:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 11:20:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 8' from dual union all
+                   select '2024-07-16T16:30:00.000Z', to_date('2024-07-16 11:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 12:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 9' from dual union all
+                   select '2024-07-16T19:10:00.000Z', to_date('2024-07-16 14:10:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 15:10:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 10' from dual union all
+                   select '2024-07-16T21:00:00.000Z', to_date('2024-07-16 16:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 17:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 11' from dual union all
+                   select '2024-07-17T13:00:00.000Z', to_date('2024-07-17 08:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 08:50:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 12' from dual union all
+                   select '2024-07-17T14:00:00.000Z', to_date('2024-07-17 09:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 09:50:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 13' from dual union all
+                   select '2024-07-17T15:30:00.000Z', to_date('2024-07-17 10:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 11:20:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 14' from dual union all
+                   select '2024-07-17T16:30:00.000Z', to_date('2024-07-17 11:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 12:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 15' from dual union all
+                   select '2024-07-17T18:30:00.000Z', to_date('2024-07-17 13:30:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 14:30:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 16' from dual union all
+                   select '2024-07-17T19:40:00.000Z', to_date('2024-07-17 14:40:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 15:40:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 17' from dual union all
+                   select '2024-07-17T20:50:00.000Z', to_date('2024-07-17 15:50:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-17 16:50:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 18' from dual union all
+                   select '2024-07-18T14:00:00.000Z', to_date('2024-07-18 09:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-18 10:30:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 19' from dual union all
+                   select '2024-07-18T15:45:00.000Z', to_date('2024-07-18 10:45:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-18 12:15:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Session 20' from dual union all
+                   select '2024-07-16T18:00:00.000Z', to_date('2024-07-16 13:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('2024-07-16 14:00:00','YYYY-MM-DD HH24:MI:SS'), 'slot', 'Partner Session' from dual union all
+                   select '', to_date('2024-07-16 00:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('','YYYY-MM-DD HH24:MI:SS'), 'header', null from dual union all
+                   select '', to_date('2024-07-15 00:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('','YYYY-MM-DD HH24:MI:SS'), 'header', null from dual union all
+                   select '', to_date('2024-07-18 00:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('','YYYY-MM-DD HH24:MI:SS'), 'header', null from dual union all
+                   select '', to_date('2024-07-17 00:00:00','YYYY-MM-DD HH24:MI:SS'), to_date('','YYYY-MM-DD HH24:MI:SS'), 'header', null from dual
+                ), slots as (
+                    select
+                        row_number() over (order by slot_begin) as seq
+                      , sx.*
+                    from sx
+                    /*(
+                        select distinct
+                            sb.starts_at
+                          , cast(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago' as date) as slot_begin
+                          , cast(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago' as date) as slot_end
+                          , 'slot' as slot_type
+                        from ks24_sb_sessions_raw sb
+                        where sb.status = 'accepted'
+                        and sb.track_id is not null
+                        and sb.starts_at is not null
+                      UNION ALL
+                        select distinct
+                            null as starts_at
+                          , trunc(cast(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago' as date)) as slot_begin
+                          , null as slot_end
+                          , 'header' as slot_type
+                        from ks24_sb_sessions_raw sb
+                        where sb.status = 'accepted'
+                        and sb.track_id is not null
+                        and sb.starts_at is not null
+                    ) sx*/
+                ), sb_modified as (
+                    select
+                       sb.id, sb.friendly_id, sb.starts_at, sb.ends_at
+                     , sb.format_name, sb.level_name, sb.room_name
+                     , sb.title, sb.tags, sb.description
+                
+                     , case when sb.moderator1_id is not null then  sb.moderator1_id else sb.speaker1_id end as speaker1_id
+                     , case when sb.moderator1_id is not null then  sb.moderator1_oracle_employee else sb.speaker1_oracle_employee end as speaker1_oracle_employee
+                     , case when sb.moderator1_id is not null then  sb.moderator1_oracle_ace else sb.speaker1_oracle_ace end as speaker1_oracle_ace
+                     , case when sb.moderator1_id is not null then  sb.moderator1_symposium42 else sb.speaker1_symposium42 end as speaker1_symposium42
+                     , case when sb.moderator1_id is not null then  sb.moderator1_full_name else sb.speaker1_full_name end as speaker1_full_name
+                     , case when sb.moderator1_id is not null then  sb.moderator1_title else sb.speaker1_title end as speaker1_title
+                     , case when sb.moderator1_id is not null then  sb.moderator1_company_name else sb.speaker1_company_name end as speaker1_company_name
+                     , case when sb.moderator1_id is not null then  sb.moderator1_about else sb.speaker1_about end as speaker1_about
+                     , case when sb.moderator1_id is not null then  sb.moderator1_photo_url else sb.speaker1_photo_url end as speaker1_photo_url
+                
+                     , case when sb.moderator1_id is null then sb.speaker2_id end as speaker2_id
+                     , case when sb.moderator1_id is null then sb.speaker2_oracle_employee end as speaker2_oracle_employee
+                     , case when sb.moderator1_id is null then sb.speaker2_oracle_ace end as speaker2_oracle_ace
+                     , case when sb.moderator1_id is null then sb.speaker2_symposium42 end as speaker2_symposium42
+                     , case when sb.moderator1_id is null then sb.speaker2_full_name end as speaker2_full_name
+                     , case when sb.moderator1_id is null then sb.speaker2_title end as speaker2_title
+                     , case when sb.moderator1_id is null then sb.speaker2_company_name end as speaker2_company_name
+                     , case when sb.moderator1_id is null then sb.speaker2_about end as speaker2_about
+                     , case when sb.moderator1_id is null then sb.speaker2_photo_url end as speaker2_photo_url
+                
+                     , sb.moderator1_id
+                    from ks24_sb_sessions_raw sb
+                    where sb.status = 'accepted'
+                    and sb.starts_at is not null
+                
+                ), s as (
+                    select
+                        sb.room_name
+                      , sb.starts_at
+                        --
+                      , sb.id
+                      , 'u-color-' || (t.color + a.color)||'-bg' as css_class
+                      , t.icon, a.modifier
+                      , sb.title
+                --     , t.session_type, t.color as type_color
+                --      , a.target_audience, a.color as aud_color
+                --      , cast(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago' as date) as starts_at
+                --      , cast(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago' as date) as ends_at
+                      , sb.speaker1_full_name
+                      , sb.speaker1_company_name
+                      , case sb.speaker1_oracle_employee when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconoracle.png" title="Oracle Corporation"/>' end ||
+                        case sb.speaker1_oracle_ace
+                           when 'ACE Director'  then '<img style="max-height: 17px;" src="#APP_FILES#img/iconaced.png" title="Oracle ACE Director"/>'
+                           when 'ACE Pro'       then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacep.png" title="Oracle ACE Pro"/>'
+                           when 'ACE Associate' then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacea.png" title="Oracle ACE Associate"/>'
+                        end ||
+                        case sb.speaker1_symposium42 when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconsym42.png" title="Symposium 42 Member"/>' end
+                            as speaker1_icons
+                      /*, sb.speaker2_full_name
+                      , sb.speaker2_company_name
+                      , substr(
+                            case sb.speaker2_oracle_employee when 'Yes' then ':oracle.png' end ||
+                            case sb.speaker2_symposium42 when 'Yes' then ':sym42.png' end ||
+                            case sb.speaker2_oracle_ace when 'ACE Director' then ':aced.png' when 'ACE Pro' then ':acep.png' when 'ACE Associate' then ':acea.png' end
+                          , 2
+                        ) as speaker2_icons*/
+                      , case
+                            when :P6062_TAG_FILTER is null then 1
+                            when :P6062_FILTER_TYPE = 'ANY' then
+                                case
+                                    when (
+                                            select count(*)
+                                            from apex_string.split(
+                                                :P6062_TAG_FILTER, ':'
+                                            ) t
+                                            join json_table(
+                                                sb.tags, '$[*]'
+                                                columns (name)
+                                            ) j
+                                                on j.name = t.column_value
+                                            where rownum = 1
+                                         ) = 1 then 1
+                                    else 0
+                                end
+                            when :P6062_FILTER_TYPE = 'ALL' then
+                                case
+                                    when (
+                                            select
+                                                case when count(*) = count(j.name) then 1 else 0 end
+                                            from apex_string.split(
+                                                :P6062_TAG_FILTER, ':'
+                                            ) t
+                                            left outer join json_table(
+                                                sb.tags, '$[*]'
+                                                columns (name)
+                                            ) j
+                                                on j.name = t.column_value
+                                         ) = 1 then 1
+                                    else 0
+                                end
+                            else 0
+                        end as shown
+                    from sb_modified /*ks24_sb_sessions_raw*/ sb
+                    join types t
+                        on t.session_type = sb.format_name
+                    join audiences a
+                        on a.target_audience = sb.level_name
+                ), g as (
+                    select
+                        r.seq + 1 as gridx
+                      , s.seq as gridy
+                      , r.room_name
+                      , s.starts_at
+                    from rooms r
+                    cross join (
+                        select *
+                        from slots
+                        where slot_type = 'slot'
+                    ) s
+                ), gs as (
+                    select *
+                    from g
+                    left outer join s
+                        on s.room_name = g.room_name
+                        and s.starts_at = g.starts_at
+                ), grid (gridx, gridy, css_class, content, shown) as (
+                    select
+                        r.seq + 1 as gridx
+                      , s.seq as gridy
+                      , 'u-color-45-bg' as css_class
+                      , '<p><b>'||r.room||'</b></p>' as content
+                      , 1 as shown
+                    from rooms r
+                    cross join (
+                        select *
+                        from slots
+                        where slot_type = 'header'
+                    ) s
+                  UNION ALL
+                    select
+                        1 as gridx
+                      , s.seq as gridy
+                      , case s.slot_type
+                            when 'header' then 'u-color-45-bg'
+                                          else 'u-color-15-bg'
+                        end as css_class
+                      , case s.slot_type
+                            when 'header' then
+                                to_char(s.slot_begin, 'FM"<p><b>"Day"<br/>"Month DD"</b></p>"')
+                            else
+                --                to_char(s.slot_begin, 'FM"<p><b>"Day"<br/>"Month DD"<br/><br/>&nbsp;"HH:FMMIam"<br/>"-')||to_char(s.slot_end, 'FMHH:FMMIam"</b>"') ||
+                                '<p>' || s.slot_name || '<br/>' ||
+                                to_char(s.slot_begin, 'FM"<b><br/>&nbsp;"HH:FMMIam"<br/>"-')||to_char(s.slot_end, 'FMHH:FMMIam"</b>"') ||
+                                '<br/><br/><i>'||to_char(round((s.slot_end-s.slot_begin)*(24*60)))||' minutes</i></p>'
+                        end as content
+                      , 1 as shown
+                    from slots s
+                -->>
+                  UNION ALL
+                    select
+                        17 as gridx
+                      , s.seq as gridy
+                      , case s.slot_type
+                            when 'header' then 'u-color-45-bg'
+                                          else 'u-color-15-bg'
+                        end as css_class
+                      , case s.slot_type
+                            when 'header' then
+                                to_char(s.slot_begin, 'FM"<p><b>"Day"<br/>"Month DD"</b></p>"')
+                            else
+                --                to_char(s.slot_begin, 'FM"<p><b>"Day"<br/>"Month DD"<br/><br/>&nbsp;"HH:FMMIam"<br/>"-')||to_char(s.slot_end, 'FMHH:FMMIam"</b>"') ||
+                                '<p>' || s.slot_name || '<br/>' ||
+                                to_char(s.slot_begin, 'FM"<b><br/>&nbsp;"HH:FMMIam"<br/>"-')||to_char(s.slot_end, 'FMHH:FMMIam"</b>"') ||
+                                '<br/><br/><i>'||to_char(round((s.slot_end-s.slot_begin)*(24*60)))||' minutes</i></p>'
+                        end as content
+                      , 1 as shown
+                    from slots s
+                --<<
+                  UNION ALL
+                    select
+                        gs.gridx
+                      , gs.gridy
+                      , gs.css_class
+                      , '<div style="height: 58%; overflow: hidden; text-overflow: ellipsis; cursor: pointer;"'||
+                             case when gs.id is not null then ' onclick="'||apex_page.get_url(p_page=>6043,p_items=>'P6043_ID',p_values=>gs.id)||'"' end||
+                             '>'||nvl(gs.title,'&nbsp;')||'</div>'||
+                        '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||gs.icon||' fa-flip-horizontal '||gs.modifier||' fam-is-disabled"></span></div>'||
+                        --'<hr style="border: 1px dashed lightgrey;" /></div>'||
+                        '<div style="height: 17%; overflow: hidden; text-overflow: ellipsis; font-size: 112%;">'||gs.speaker1_icons||nvl2(gs.speaker1_icons,'&nbsp;','')||'<b>'||gs.speaker1_full_name||'</b></div>'||
+                        '<div style="height: 21%; overflow: hidden; text-overflow: ellipsis;"><i>'||gs.speaker1_company_name||'</i></div>'
+                            as content
+                      , gs.shown
+                    from gs
+                  UNION ALL
+                    select
+                        col.gridx
+                      , (select max(seq) from slots) + 1 as gridy
+                      , 'u-color-45-bg' as css_class
+                      , '&nbsp;' as content
+                      , 1 as shown
+                    from (
+                        select 1 as gridx
+                        from dual
+                        union all
+                        select r.seq as gridx
+                        from rooms r
+                        -->>
+                        union all
+                        select 17 as gridx
+                        from dual
+                        --<<
+                    ) col
+                  UNION ALL
+                    select
+                        c.gridx
+                      , (select max(seq) from slots) + 1 + r.yoffset as gridy
+                      , case
+                            when c.session_type is not null and r.target_audience is not null
+                            then 'u-color-' || (c.color + r.color)||'-bg'
+                            else ''
+                        end as css_class
+                      , case
+                            when c.session_type is not null and r.target_audience is not null
+                            then
+                                '<div style="height: 48%; text-align: center;"><b>'||c.session_type||'</b></div>'||
+                                '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||c.icon||' fa-flip-horizontal '||r.modifier||' fam-is-disabled"></span></div>'||
+                                '<div style="height: 48%; text-align: center;"><i>'||r.target_audience||'</i></div>'
+                            /*when c.session_type is null and r.target_audience is not null
+                                then '<div style="height: 100%; color: black; background-color: #f5f5f5; text-align: right;"><br/>'||r.target_audience||'</span></div>'
+                            when c.session_type is not null and r.target_audience is null
+                                then '<div style="height: 100%; color: black; background-color: #f5f5f5; text-align: center;"><br/>'||c.session_type||'</span></div>'*/
+                            else
+                                '<div style="height: 100%; background-color: #f5f5f5;">&nbsp;</div>'
+                        end as content
+                      , 1 as shown
+                    from (
+                        select
+                            r.seq + 1 as gridx
+                          , t.session_type, t.color, t.icon
+                        from rooms r
+                        left outer join types t
+                            on t.seq = r.seq
+                        union all
+                        select
+                            1 as gridx
+                          , null as session_type, null as color, null as icon
+                        from dual
+                        -->>
+                        union all
+                        select
+                            17 as gridx
+                          , null as session_type, null as color, null as icon
+                        from dual
+                        --<<
+                    ) c
+                    cross join (
+                        select
+                            a.seq + 1 as yoffset
+                          , a.target_audience, a.color, a.modifier
+                        from audiences a
+                        union all
+                        select
+                            1 as yoffset
+                          , null as target_audience, null as color, null as modifier
+                        from dual
+                    ) r
+                )
+                select *
+                from grid
+                order by gridy, gridx
+                    ) loop
+                        htp.p('
+                <div class="ks_grid_item">
+                    <div class="ks_sess '||i.css_class||'" style="grid-column: '||i.gridx||' / '||i.gridx||'; grid-row: '||i.gridy||' / '||i.gridy||'; opacity: '||case i.shown when 1 then '1' else '0.20' end||';">
+                    '||i.content||'
+                    </div>
+                </div>');
+                    end loop;
+                    
+                    htp.p('</div>');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region header (
+        name: Header
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: fullWidthContent
+            rowCssClasses: [
+                u-flex
+                u-justify-content-center
+                u-align-items-center
+            ]
+            columnCssClasses: [
+                u-flex
+                u-justify-content-center
+                u-align-items-center
+            ]
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-sm
+                margin-bottom-sm
+            ]
+        }
+    )
+
+    pageItem P6062_AGENDA (
+        type: displayOnly
+        label {
+            label: Agenda
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 50
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 2
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: <center>Overall agenda including breaks and activities:<br/><a href="https://kscope24.odtug.com/page/kscope24-agenda" target="_blank">Kscope24 agenda page</a>.</center>
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6062_BANNER (
+        type: displayOnly
+        label {
+            label: Kscope24 Logo
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @banner
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: <a href="https://kscope24.odtug.com/" target="_blank"><img style="width: 100%;" src="#APP_FILES#img/Kscope24SAGHeader.jpg" alt="ODTUG Kscope24, Nashville, TN, July 14 - 18" title="ODTUG Kscope24, Nashville, TN, July 14 - 18"></a>
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6062_DISCLAIMER (
+        type: displayOnly
+        label {
+            label: Disclaimer
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 40
+            region: @header
+            slot: regionBody
+            alignment: left
+            columnSpan: 2
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue:
+                ```
+                <center>
+                Schedule is subject to revision at any time.
+                <br/><br/>
+                <span style="color: red;"><em>Legend below the grid.</em></span>
+                </center>
+                ```
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6062_FILTER_TYPE (
+        type: radioGroup
+        label {
+            label: Show with
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:ANY tag;ANY,ALL tags;ALL
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 90
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: static
+            staticValue: ANY
+        }
+    )
+
+    pageItem P6062_LOGO (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @banner
+            slot: regionBody
+        }
+        source {
+            type: staticValue
+            staticValue: <a href="https://kscope24.odtug.com/" target="_blank"><img style="max-height: 100px;" src="#APP_FILES#img/odtugkscope24nashville.png" alt="ODTUG Kscope24, Nashville, TN, July 14 - 18" title="ODTUG Kscope24, Nashville, TN, July 14 - 18"></a>
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6062_TAG_FILTER (
+        type: popupLov
+        label {
+            label: Tag Filter
+            alignment: left
+        }
+        settings {
+            initialFetch: autoCurrentValue
+            fetchOnSearch: true
+            title: Tags
+            popupHeight: 600
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select /*+ RESULT_CACHE */ distinct
+                    j.name
+                from ks24_sb_sessions_raw sb
+                cross apply json_table(
+                    sb.tags, '$[*]'
+                    columns (name)
+                ) j
+                where sb.status = 'accepted'
+                and sb.starts_at is not null
+                order by j.name
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        multipleValues {
+            type: delimitedList
+        }
+        layout {
+            sequence: 60
+            region: @header
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                t-Form-fieldContainer--xlarge
+            ]
+            width: 40
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    button clear-filter (
+        buttonName: Clear_Filter
+        label: Clear filter
+        layout {
+            sequence: 80
+            region: @header
+            slot: regionBody
+            startNewRow: false
+            newColumn: false
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+                t-Button--gapTop
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button filter (
+        buttonName: Filter
+        label: Filter
+        layout {
+            sequence: 70
+            region: @header
+            slot: regionBody
+            startNewRow: false
+            columnSpan: 2
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction clear-tag-filter (
+        name: Clear Tag Filter
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @clear-filter
+        }
+
+        action native-set-value (
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P6062_TAG_FILTER
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-submit-page (
+            action: submitPage
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

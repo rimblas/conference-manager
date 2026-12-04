@@ -1,0 +1,928 @@
+restDataSource sessionboard_search_sessions (
+    name: Sessionboard Search Sessions
+    source {
+        type: http
+        remoteServer: @Sessionboard_Public_API
+        urlPathPrefix: "/event/{eventId}/sessions"
+    }
+    settings {
+        paginationType: pageSizeAndPageNo
+        pageSizeUrlParam: pageSize
+        pageSizeMax: 100
+        pageNoUrlParam: page
+        totalRowsSelector: pagination.totalResults
+    }
+    authentication {
+        credentials: @sessionboard_api_credential_ks24
+    }
+
+    operation post (
+        label: POST
+        operation {
+            urlPattern: .
+            httpMethod: post
+            databaseOperation: fetchRows
+        }
+        requestBody {
+            versionNumber: 1
+        }
+    )
+
+    parameter eventid (
+        name: eventId
+        value {
+            static: true
+            defaultValueType: staticValue
+            staticValue: 4507
+        }
+    )
+
+    dataProfile {
+        name: Sessionboard Search Sessions Profile
+        rowSelector: results
+    }
+
+    dataProfileColumn abstract (
+        columnName: ABSTRACT
+        source {
+            sequence: 190
+            dataType: clob
+        }
+        parsing {
+            pathExpression: "custom_fields[*]?(@.internal_name == \"abstract\").value"
+        }
+    )
+
+    dataProfileColumn ceu-credits (
+        columnName: CEU_CREDITS
+        source {
+            sequence: 180
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: ceu_credits
+        }
+    )
+
+    dataProfileColumn client-session-id (
+        columnName: CLIENT_SESSION_ID
+        source {
+            sequence: 90
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: client_session_id
+        }
+    )
+
+    dataProfileColumn created-at (
+        columnName: CREATED_AT
+        source {
+            sequence: 100
+            dataType: timestampWithTimeZone
+        }
+        parsing {
+            pathExpression: created_at
+            formatMask: YYYY"-"MM"-"DD"T"HH24":"MI:SS.FF9TZR
+        }
+    )
+
+    dataProfileColumn demo-included (
+        columnName: DEMO_INCLUDED
+        source {
+            sequence: 200
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "custom_fields[*]?(@.internal_name == \"demo_included\").value"
+        }
+    )
+
+    dataProfileColumn description (
+        columnName: DESCRIPTION
+        source {
+            sequence: 40
+            dataType: clob
+        }
+        parsing {
+            pathExpression: description
+        }
+    )
+
+    dataProfileColumn elevator-talk (
+        columnName: ELEVATOR_TALK
+        source {
+            sequence: 210
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "custom_fields[*]?(@.internal_name == \"elevator_talk_video_link\").value"
+        }
+    )
+
+    dataProfileColumn ends-at (
+        columnName: ENDS_AT
+        source {
+            sequence: 70
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: ends_at
+        }
+    )
+
+    dataProfileColumn external-url (
+        columnName: EXTERNAL_URL
+        source {
+            sequence: 80
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: external_url
+        }
+    )
+
+    dataProfileColumn format-id (
+        columnName: FORMAT_ID
+        source {
+            sequence: 160
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: format.id
+        }
+    )
+
+    dataProfileColumn format-name (
+        columnName: FORMAT_NAME
+        source {
+            sequence: 170
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: format.name
+        }
+    )
+
+    dataProfileColumn friendly-id (
+        columnName: FRIENDLY_ID
+        source {
+            sequence: 20
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: friendly_id
+        }
+    )
+
+    dataProfileColumn id (
+        columnName: ID
+        source {
+            sequence: 10
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: id
+        }
+    )
+
+    dataProfileColumn length (
+        columnName: LENGTH
+        source {
+            sequence: 220
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "custom_fields[*]?(@.internal_name == \"length\").value"
+        }
+    )
+
+    dataProfileColumn level-id (
+        columnName: LEVEL_ID
+        source {
+            sequence: 120
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: level.id
+        }
+    )
+
+    dataProfileColumn level-name (
+        columnName: LEVEL_NAME
+        source {
+            sequence: 130
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: level.name
+        }
+    )
+
+    dataProfileColumn material (
+        columnName: MATERIAL
+        source {
+            sequence: 230
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "custom_fields[*]?(@.internal_name == \"material\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-about (
+        columnName: MODERATOR1_ABOUT
+        source {
+            sequence: 720
+            dataType: clob
+        }
+        parsing {
+            pathExpression: "moderators[0].about"
+        }
+    )
+
+    dataProfileColumn moderator1-company-name (
+        columnName: MODERATOR1_COMPANY_NAME
+        source {
+            sequence: 700
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].company_name"
+        }
+    )
+
+    dataProfileColumn moderator1-country-code (
+        columnName: MODERATOR1_COUNTRY_CODE
+        source {
+            sequence: 740
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].address_country"
+        }
+    )
+
+    dataProfileColumn moderator1-email (
+        columnName: MODERATOR1_EMAIL
+        source {
+            sequence: 680
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].email"
+        }
+    )
+
+    dataProfileColumn moderator1-experience (
+        columnName: MODERATOR1_EXPERIENCE
+        source {
+            sequence: 790
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].custom_fields[*]?(@.internal_name == \"speaker_experience\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-first-name (
+        columnName: MODERATOR1_FIRST_NAME
+        source {
+            sequence: 660
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].first_name"
+        }
+    )
+
+    dataProfileColumn moderator1-full-name (
+        columnName: MODERATOR1_FULL_NAME
+        source {
+            sequence: 650
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].full_name"
+        }
+    )
+
+    dataProfileColumn moderator1-id (
+        columnName: MODERATOR1_ID
+        source {
+            sequence: 640
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].id"
+        }
+    )
+
+    dataProfileColumn moderator1-last-name (
+        columnName: MODERATOR1_LAST_NAME
+        source {
+            sequence: 670
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].last_name"
+        }
+    )
+
+    dataProfileColumn moderator1-mash-help (
+        columnName: MODERATOR1_MASH_HELP
+        source {
+            sequence: 750
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].custom_fields[*]?(@.internal_name == \"mash_help_desired\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-new-speaker (
+        columnName: MODERATOR1_NEW_SPEAKER
+        source {
+            sequence: 760
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].custom_fields[*]?(@.internal_name == \"new_speaker\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-oracle-ace (
+        columnName: MODERATOR1_ORACLE_ACE
+        source {
+            sequence: 770
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].custom_fields[*]?(@.internal_name == \"oracle_ace_program\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-oracle-employee (
+        columnName: MODERATOR1_ORACLE_EMPLOYEE
+        source {
+            sequence: 780
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].custom_fields[*]?(@.internal_name == \"oracle_employee\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-phone-mobile (
+        columnName: MODERATOR1_PHONE_MOBILE
+        source {
+            sequence: 730
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].phone_mobile"
+        }
+    )
+
+    dataProfileColumn moderator1-photo-url (
+        columnName: MODERATOR1_PHOTO_URL
+        source {
+            sequence: 690
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].photo_url"
+        }
+    )
+
+    dataProfileColumn moderator1-symposium (
+        columnName: MODERATOR1_SYMPOSIUM42
+        source {
+            sequence: 800
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].custom_fields[*]?(@.internal_name == \"symposium42_member\").value"
+        }
+    )
+
+    dataProfileColumn moderator1-title (
+        columnName: MODERATOR1_TITLE
+        source {
+            sequence: 710
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "moderators[0].title"
+        }
+    )
+
+    dataProfileColumn moderators-json (
+        columnName: MODERATORS_JSON
+        source {
+            sequence: 630
+            dataType: jsonDocument
+        }
+        parsing {
+            pathExpression: moderators
+        }
+    )
+
+    dataProfileColumn presented-where (
+        columnName: PRESENTED_WHERE
+        source {
+            sequence: 240
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "custom_fields[*]?(@.internal_name == \"presented_where\").value"
+        }
+    )
+
+    dataProfileColumn room-id (
+        columnName: ROOM_ID
+        source {
+            sequence: 460
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: room.id
+        }
+    )
+
+    dataProfileColumn room-name (
+        columnName: ROOM_NAME
+        source {
+            sequence: 470
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: room.name
+        }
+    )
+
+    dataProfileColumn speaker1-about (
+        columnName: SPEAKER1_ABOUT
+        source {
+            sequence: 340
+            dataType: clob
+        }
+        parsing {
+            pathExpression: "speakers[0].about"
+        }
+    )
+
+    dataProfileColumn speaker1-company-name (
+        columnName: SPEAKER1_COMPANY_NAME
+        source {
+            sequence: 320
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].company_name"
+        }
+    )
+
+    dataProfileColumn speaker1-country-code (
+        columnName: SPEAKER1_COUNTRY_CODE
+        source {
+            sequence: 360
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].address_country"
+        }
+    )
+
+    dataProfileColumn speaker1-email (
+        columnName: SPEAKER1_EMAIL
+        source {
+            sequence: 300
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].email"
+        }
+    )
+
+    dataProfileColumn speaker1-experience (
+        columnName: SPEAKER1_EXPERIENCE
+        source {
+            sequence: 420
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].custom_fields[*]?(@.internal_name == \"speaker_experience\").value"
+        }
+    )
+
+    dataProfileColumn speaker1-first-name (
+        columnName: SPEAKER1_FIRST_NAME
+        source {
+            sequence: 280
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].first_name"
+        }
+    )
+
+    dataProfileColumn speaker1-full-name (
+        columnName: SPEAKER1_FULL_NAME
+        source {
+            sequence: 270
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].full_name"
+        }
+    )
+
+    dataProfileColumn speaker1-id (
+        columnName: SPEAKER1_ID
+        source {
+            sequence: 260
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].id"
+        }
+    )
+
+    dataProfileColumn speaker1-last-name (
+        columnName: SPEAKER1_LAST_NAME
+        source {
+            sequence: 290
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].last_name"
+        }
+    )
+
+    dataProfileColumn speaker1-mash-help (
+        columnName: SPEAKER1_MASH_HELP
+        source {
+            sequence: 370
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].custom_fields[*]?(@.internal_name == \"mash_help_desired\").value"
+        }
+    )
+
+    dataProfileColumn speaker1-new-speaker (
+        columnName: SPEAKER1_NEW_SPEAKER
+        source {
+            sequence: 380
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].custom_fields[*]?(@.internal_name == \"new_speaker\").value"
+        }
+    )
+
+    dataProfileColumn speaker1-oracle-ace (
+        columnName: SPEAKER1_ORACLE_ACE
+        source {
+            sequence: 390
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].custom_fields[*]?(@.internal_name == \"oracle_ace_program\").value"
+        }
+    )
+
+    dataProfileColumn speaker1-oracle-employee (
+        columnName: SPEAKER1_ORACLE_EMPLOYEE
+        source {
+            sequence: 400
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].custom_fields[*]?(@.internal_name == \"oracle_employee\").value"
+        }
+    )
+
+    dataProfileColumn speaker1-phone-mobile (
+        columnName: SPEAKER1_PHONE_MOBILE
+        source {
+            sequence: 350
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].phone_mobile"
+        }
+    )
+
+    dataProfileColumn speaker1-photo-url (
+        columnName: SPEAKER1_PHOTO_URL
+        source {
+            sequence: 310
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].photo_url"
+        }
+    )
+
+    dataProfileColumn speaker1-symposium (
+        columnName: SPEAKER1_SYMPOSIUM42
+        source {
+            sequence: 450
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].custom_fields[*]?(@.internal_name == \"symposium42_member\").value"
+        }
+    )
+
+    dataProfileColumn speaker1-title (
+        columnName: SPEAKER1_TITLE
+        source {
+            sequence: 330
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[0].title"
+        }
+    )
+
+    dataProfileColumn speaker2-about (
+        columnName: SPEAKER2_ABOUT
+        source {
+            sequence: 560
+            dataType: clob
+        }
+        parsing {
+            pathExpression: "speakers[1].about"
+        }
+    )
+
+    dataProfileColumn speaker2-company-name (
+        columnName: SPEAKER2_COMPANY_NAME
+        source {
+            sequence: 540
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].company_name"
+        }
+    )
+
+    dataProfileColumn speaker2-country-code (
+        columnName: SPEAKER2_COUNTRY_CODE
+        source {
+            sequence: 580
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].address_country"
+        }
+    )
+
+    dataProfileColumn speaker2-email (
+        columnName: SPEAKER2_EMAIL
+        source {
+            sequence: 520
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].email"
+        }
+    )
+
+    dataProfileColumn speaker2-experience (
+        columnName: SPEAKER2_EXPERIENCE
+        source {
+            sequence: 430
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].custom_fields[*]?(@.internal_name == \"speaker_experience\").value"
+        }
+    )
+
+    dataProfileColumn speaker2-first-name (
+        columnName: SPEAKER2_FIRST_NAME
+        source {
+            sequence: 500
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].first_name"
+        }
+    )
+
+    dataProfileColumn speaker2-full-name (
+        columnName: SPEAKER2_FULL_NAME
+        source {
+            sequence: 490
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].full_name"
+        }
+    )
+
+    dataProfileColumn speaker2-id (
+        columnName: SPEAKER2_ID
+        source {
+            sequence: 480
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].id"
+        }
+    )
+
+    dataProfileColumn speaker2-last-name (
+        columnName: SPEAKER2_LAST_NAME
+        source {
+            sequence: 510
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].last_name"
+        }
+    )
+
+    dataProfileColumn speaker2-mash-help (
+        columnName: SPEAKER2_MASH_HELP
+        source {
+            sequence: 590
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].custom_fields[*]?(@.internal_name == \"mash_help_desired\").value"
+        }
+    )
+
+    dataProfileColumn speaker2-new-speaker (
+        columnName: SPEAKER2_NEW_SPEAKER
+        source {
+            sequence: 600
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].custom_fields[*]?(@.internal_name == \"new_speaker\").value"
+        }
+    )
+
+    dataProfileColumn speaker2-oracle-ace (
+        columnName: SPEAKER2_ORACLE_ACE
+        source {
+            sequence: 610
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].custom_fields[*]?(@.internal_name == \"oracle_ace_program\").value"
+        }
+    )
+
+    dataProfileColumn speaker2-oracle-employee (
+        columnName: SPEAKER2_ORACLE_EMPLOYEE
+        source {
+            sequence: 410
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].custom_fields[*]?(@.internal_name == \"oracle_employee\").value"
+        }
+    )
+
+    dataProfileColumn speaker2-phone-mobile (
+        columnName: SPEAKER2_PHONE_MOBILE
+        source {
+            sequence: 570
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].phone_mobile"
+        }
+    )
+
+    dataProfileColumn speaker2-photo-url (
+        columnName: SPEAKER2_PHOTO_URL
+        source {
+            sequence: 530
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].photo_url"
+        }
+    )
+
+    dataProfileColumn speaker2-symposium (
+        columnName: SPEAKER2_SYMPOSIUM42
+        source {
+            sequence: 440
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].custom_fields[*]?(@.internal_name == \"symposium42_member\").value"
+        }
+    )
+
+    dataProfileColumn speaker2-title (
+        columnName: SPEAKER2_TITLE
+        source {
+            sequence: 550
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: "speakers[1].title"
+        }
+    )
+
+    dataProfileColumn speakers-json (
+        columnName: SPEAKERS_JSON
+        source {
+            sequence: 620
+            dataType: jsonDocument
+        }
+        parsing {
+            pathExpression: speakers
+        }
+    )
+
+    dataProfileColumn starts-at (
+        columnName: STARTS_AT
+        source {
+            sequence: 60
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: starts_at
+        }
+    )
+
+    dataProfileColumn status (
+        columnName: STATUS
+        source {
+            sequence: 50
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: status
+        }
+    )
+
+    dataProfileColumn tags (
+        columnName: TAGS
+        source {
+            sequence: 250
+            dataType: jsonDocument
+        }
+        parsing {
+            pathExpression: tags
+        }
+    )
+
+    dataProfileColumn title (
+        columnName: TITLE
+        source {
+            sequence: 30
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: title
+        }
+    )
+
+    dataProfileColumn track-id (
+        columnName: TRACK_ID
+        source {
+            sequence: 140
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: track.id
+        }
+    )
+
+    dataProfileColumn track-name (
+        columnName: TRACK_NAME
+        source {
+            sequence: 150
+            dataType: varchar2
+        }
+        parsing {
+            pathExpression: track.name
+        }
+    )
+
+    dataProfileColumn updated-at (
+        columnName: UPDATED_AT
+        source {
+            sequence: 110
+            dataType: timestampWithTimeZone
+        }
+        parsing {
+            pathExpression: updated_at
+            formatMask: YYYY"-"MM"-"DD"T"HH24":"MI:SS.FF9TZR
+        }
+    )
+
+)
+

@@ -1,0 +1,517 @@
+page 5040 (
+    name: Import Sessions
+    title: Import Sessions
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @load-sessions
+            slot: wizardSubRegions
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: [
+                #DEFAULT#
+                t-ButtonRegion--noPadding
+                t-ButtonRegion--noUI
+            ]
+        }
+    )
+
+    region import-sessions (
+        name: Import Sessions
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @load-sessions
+            slot: wizardSubRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region instructions (
+        name: Instructions
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                Please upload an excel file (ending in .xlsx) containing the new sessions to be added to the system. <br />
+                If your file ends in .csv, simply save it as .xlsx using microsoft excel.
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            parentRegion: @load-sessions
+            slot: wizardSubRegions
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region load-sessions (
+        name: Load Sessions
+        type: list
+        source {
+            list: @wizard-progress-list
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @wizard-container
+            templateOptions: [
+                #DEFAULT#
+                t-Wizard--hideStepsXSmall
+            ]
+        }
+        componentAppearance {
+            listTemplate: @wizard-progress
+        }
+    )
+
+    region warning (
+        name: Warning
+        type: staticContent
+        source {
+            htmlCode: This event already has sessions in it. Loading a new file will append to the existing sessions. If the file contains a session id or session number that already exists, then the file will not be accepted.
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--danger
+            ]
+        }
+        advanced {
+            htmlDomId: warn_pre_populated
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5040_EVENT_ID
+        }
+    )
+
+    pageItem P5040_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            displayExtraValues: false
+            nullDisplayValue: - Select Event -
+        }
+        layout {
+            sequence: 10
+            region: @import-sessions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: expression
+            plsqlExpression: null
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: Choose which event will contain your sessions.
+        }
+    )
+
+    pageItem P5040_FILE_NAME (
+        type: fileUpload
+        label {
+            label: File Name
+            alignment: left
+        }
+        display {
+            displayAs: nativeFileBrowse
+        }
+        storage {
+            type: appTempFiles
+        }
+        layout {
+            sequence: 20
+            region: @import-sessions
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            valueRequired: true
+        }
+        help {
+            helpText: Select an XLSX Excel file to import new sessions.
+        }
+    )
+
+    pageItem P5040_POPULATED_WARNING (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @warning
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @load-sessions
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5040
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button manage-load-mapping (
+        buttonName: MANAGE_LOAD_MAPPING
+        label: Mapping...
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--primary
+                t-Button--simple
+                t-Button--iconRight
+            ]
+            icon: fa-gear
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5045
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button next (
+        buttonName: NEXT
+        label: Next
+        layout {
+            sequence: 30
+            region: @load-sessions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-chevron-right
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button purge (
+        buttonName: PURGE
+        label: Purge...
+        layout {
+            sequence: 10
+            region: @warning
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5055
+                clearCache: 5055
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction hide-warning-to-start (
+        name: Hide Warning to Start
+        execution {
+            sequence: 5
+        }
+        when {
+            event: ready
+        }
+
+        action native-hide (
+            action: hide
+            affectedElements {
+                selectionType: region
+                region: @warning
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction on-change-of-p5040-event (
+        name: On Change of P5040_EVENT
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5040_EVENT_ID
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    declare
+                        l_exists number := 0;
+                    begin
+                        select 1
+                          into l_exists
+                          from dual
+                         where exists (
+                           select 1
+                             from ks_sessions
+                             where event_id = to_number(:P5040_EVENT_ID)
+                         );
+                    
+                        if l_exists > 0 then
+                           :P5040_POPULATED_WARNING := 1;
+                        end if;
+                    
+                    exception
+                      when NO_DATA_FOUND then
+                         :P5040_POPULATED_WARNING := 0;    
+                    
+                    end;
+                    
+                    
+                    ```
+                itemsToSubmit: P5040_EVENT_ID
+                itemsToReturn: P5040_POPULATED_WARNING
+                showProcessing: true
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var warnPrePopulated = apex.item('P5040_POPULATED_WARNING').getValue();
+                    console.log('warnPrePopulated: ' + warnPrePopulated)
+                    if(warnPrePopulated && parseInt(warnPrePopulated) == 1 ) {
+                       $('#warn_pre_populated').show();
+                    } else {
+                       $('#warn_pre_populated').hide();
+                    }
+                    ```
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+    )
+
+    validation validate-file-type (
+        name: Validate File Type
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    l_filename apex_application_temp_files.filename%type;
+                    l_filetype varchar2(4000);
+                begin
+                    if :P5040_FILE_NAME is null
+                    then
+                        return true; --The user is already going to get a "Filename must have some value" error
+                                     --  so giving them an "incorrect filename" error is redundant
+                    end if;
+                    
+                    select filename
+                      into l_filename
+                      from apex_application_temp_files
+                     where name = :P5040_FILE_NAME;
+                     
+                    --Get the file type based on the file name
+                    --This is "better" than mimetype since excel files can have multiple mimetypes
+                    --(as described here https://stackoverflow.com/questions/974079/setting-mime-type-for-excel-document)
+                    l_filetype := trim(lower(regexp_substr(l_filename, '\w+$')));
+                    if l_filetype not in ('xlsx')
+                    then
+                        return false;
+                    end if;
+                    return true;
+                end;
+                ```
+        }
+        error {
+            errorMessage: Incorrect filetype. Submit as an XLSX Excel file.
+        }
+    )
+
+    process populate-ks-full-session-load (
+        name: Populate ks_full_session_load
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_blob apex_application_temp_files.blob_content%type;
+                begin
+                
+                    select blob_content
+                      into l_blob
+                      from apex_application_temp_files
+                     where name = :P5040_FILE_NAME;
+                
+                
+                    ks_session_load_api.load_xlsx_data(p_xlsx => l_blob);
+                   
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47326590073886494287
+        }
+        serverSideCondition {
+            whenButtonPressed: @next
+        }
+    )
+
+    branch (
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 5041
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @next
+        }
+    )
+
+)
+

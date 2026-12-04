@@ -1,0 +1,26 @@
+lov session-minutes (
+    name: SESSION_MINUTES
+    source {
+        location: staticValues
+    }
+
+    entry lov_data (
+        sequence: 1
+        display: 30 minutes
+        return: 30
+    )
+
+    entry lov_data-2 (
+        sequence: 2
+        display: 50 minutes
+        return: 50
+    )
+
+    entry lov_data-3 (
+        sequence: 3
+        display: 60 minutes
+        return: 60
+    )
+
+)
+

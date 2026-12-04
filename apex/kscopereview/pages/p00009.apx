@@ -1,0 +1,183 @@
+page 9 (
+    name: Comp Details
+    title: Comp Details
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+
+    region comp-speakers (
+        name: Comp Speakers
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select c.event_id
+                       , c.event_track_id
+                       , c.presenter_user_id
+                       , (  select distinct s.presenter 
+                               from ks_sessions s
+                              where s.event_id = c.event_id
+                                and s.event_track_id = c.event_track_id
+                                and s.presenter_user_id = c.presenter_user_id
+                                fetch first 1 row only
+                         ) as presenter
+                       , c.presenter_comp
+                       , case
+                             when c.presenter_comp = 0 then
+                               (select nvl(cu.reason, '- N/A -' )
+                                  from ks_event_comp_users cu 
+                                   join ks_users u on (u.id = cu.user_id) 
+                                  where cu.event_id = c.event_id 
+                                    and u.external_sys_ref = c.presenter_user_id)
+                             when c.presenter_comp = 1 then
+                               '- Accepted -'
+                             when c.presenter_comp < 1 then   
+                               '- Multiple -' 
+                             else
+                               null
+                       end as reason
+                  from ks_events_comps_v c
+                 where c.event_id = to_number(:P9_EVENT_ID)
+                   and c.event_track_id = to_number (:P9_EVENT_TRACK_ID);
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        messages {
+            whenNoDataFound: There are no sessions accepted for this track.
+        }
+
+        column EVENT_ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column EVENT_TRACK_ID (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+        column PRESENTER (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column PRESENTER_COMP (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Comp
+                alignment: center
+            }
+            layout {
+                sequence: 5
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990D00
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column PRESENTER_USER_ID (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 3
+            }
+        )
+
+        column REASON (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Reason
+                alignment: center
+            }
+            layout {
+                sequence: 6
+            }
+        )
+
+    )
+
+    pageItem P9_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @comp-speakers
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredUserLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P9_EVENT_TRACK_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @comp-speakers
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredUserLevel
+            encryptSessionState: false
+        }
+    )
+
+)
+

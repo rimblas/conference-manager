@@ -1,0 +1,35 @@
+page 4201 (
+    name: Kscope24 Session Schedule
+    alias: KSCOPE24-SESSION-SCHEDULE
+    title: Kscope24 Session Schedule
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+
+    region kscope24-session-schedule (
+        name: Kscope24 Session Schedule
+        type: cards
+        source {
+            location: localDatabase
+            tableName: KS24_GRID_MASTERVIEW
+        }
+        orderBy {
+            type: staticValue
+            orderByClause: slot_id, roomcol
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @cards-container
+            templateOptions: #DEFAULT#
+        }
+        body {
+            column: PRESENTER
+        }
+    )
+
+)
+

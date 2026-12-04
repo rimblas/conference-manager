@@ -1,0 +1,124 @@
+list desktop-navigation-bar (
+    name: Desktop Navigation Bar
+
+    entry a-nice-username (
+        label: &A_NICE_USERNAME.
+        icon {
+            imageIconCssClasses: fa-user
+        }
+        layout {
+            sequence: 5
+        }
+        link {
+            target: {
+                page: 99
+            }
+        }
+    )
+
+    entry feedback (
+        label: Feedback
+        icon {
+            imageIconCssClasses: fa-comment-o
+        }
+        layout {
+            sequence: 3
+        }
+        link {
+            target: {
+                page: 20300
+                items: {
+                    P20300_APPLICATION_ID: &APP_ID.
+                    P20300_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20300
+            }
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                from apex_applications a
+                where a.application_id = :APP_ID
+                  and a.feedback = 'Enabled'
+                ```
+        }
+    )
+
+    entry log-out (
+        label: Log Out
+        icon {
+            imageIconCssClasses: fa-sign-out
+        }
+        layout {
+            sequence: 20
+            parentEntry: @a-nice-username
+        }
+        link {
+            target: {
+                type: url
+                url: &LOGOUT_URL.
+            }
+        }
+    )
+
+    entry password-preferences (
+        label: Password & Preferences
+        icon {
+            imageIconCssClasses: fa-gear
+            attributes: title="Change password"
+            altAttribute: alt="Change password"
+        }
+        layout {
+            sequence: 10
+            parentEntry: @a-nice-username
+        }
+        link {
+            target: {
+                page: 99
+            }
+        }
+        serverSideCondition {
+            type: userIsAuthenticated
+        }
+    )
+
+    entry quick-switch (
+        label: Quick Switch
+        icon {
+            imageIconCssClasses: fa-exchange
+        }
+        layout {
+            sequence: 2
+        }
+        link {
+            target: {
+                type: url
+                url: #0
+            }
+        }
+        userDefinedAttributes {
+            2: " id="navBarSpotlight" title="Switch Between tracks. Use / or CMD/CTRL+k
+        }
+    )
+
+    entry voting-app (
+        label: Voting App
+        icon {
+            imageIconCssClasses: fa-external-link
+        }
+        layout {
+            sequence: 4
+        }
+        link {
+            target: {
+            }
+        }
+        userDefinedAttributes {
+            2: " id="navVotingApp" title="Launch Voting App
+        }
+    )
+
+)
+

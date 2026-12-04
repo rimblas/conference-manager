@@ -1,0 +1,676 @@
+page 5020 (
+    name: Events
+    title: Events
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region events (
+        name: Events
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select e.id
+                     , e.name
+                     , e.alias
+                     , et.name event_type
+                     , e.location
+                     , e.begin_date
+                     , e.end_date
+                     , case when sysdate between e.blind_vote_begin_date
+                                             and nvl(e.blind_vote_end_date, trunc(sysdate))+.99999 then 'Y' else 'N' end blind_voting_current_ind
+                     , case when sysdate between e.committee_vote_begin_date
+                                             and nvl(e.committee_vote_end_date, trunc(sysdate))+.99999 then 'Y' else 'N' end committee_voting_current_ind
+                     , e.blind_vote_begin_date
+                     , e.blind_vote_end_date
+                     , e.committee_vote_begin_date
+                     , e.committee_vote_end_date
+                     , (select count(*) from ks_event_tracks et where et.event_id = e.id) tracks
+                     , (select count(*) from ks_sessions s where s.event_id = e.id) sessions
+                     , e.active_ind
+                     , e.blind_vote_flag
+                     , e.created_by
+                     , e.created_on
+                     , e.updated_by
+                     , e.updated_on
+                from ks_events_sec_v e
+                   , ks_event_types et
+                where e.event_type = et.code
+                
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: eventsRegion
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5025
+                items: {
+                    P5025_ID: #ID#
+                }
+            }
+            linkIcon: &EDIT_BUTTON.
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 5730270493473231
+        }
+
+        column ACTIVE_IND (
+            type: plainText
+            heading {
+                heading: Active?
+                alignment: center
+            }
+            layout {
+                sequence: 151
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#ACTIVE_IND# cfa-1_5x" title="#ACTIVE_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column ALIAS (
+            type: plainText
+            heading {
+                heading: Alias
+                alignment: center
+            }
+            layout {
+                sequence: 31
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column BEGIN_DATE (
+            type: plainText
+            heading {
+                heading: Begin Date
+                alignment: center
+            }
+            layout {
+                sequence: 51
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column BLIND_VOTE_BEGIN_DATE (
+            type: plainText
+            heading {
+                heading: Public Vote Begin
+                alignment: center
+            }
+            layout {
+                sequence: 91
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column BLIND_VOTE_END_DATE (
+            type: plainText
+            heading {
+                heading: Public Vote End
+                alignment: center
+            }
+            layout {
+                sequence: 101
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column BLIND_VOTE_FLAG (
+            type: plainText
+            heading {
+                heading: Blind Vote?
+                alignment: center
+            }
+            layout {
+                sequence: 201
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#BLIND_VOTE_FLAG# cfa-1_5x" title="#BLIND_VOTE_FLAG#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column BLIND_VOTING_CURRENT_IND (
+            type: plainText
+            heading {
+                heading: Public Voting <br>Open?
+                alignment: center
+            }
+            layout {
+                sequence: 71
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-open_#BLIND_VOTING_CURRENT_IND# cfa-1_5x" title="#BLIND_VOTING_CURRENT_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column COMMITTEE_VOTE_BEGIN_DATE (
+            type: plainText
+            heading {
+                heading: Committee Vote Begin Date
+                alignment: center
+            }
+            layout {
+                sequence: 111
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column COMMITTEE_VOTE_END_DATE (
+            type: plainText
+            heading {
+                heading: Committee Vote End Date
+                alignment: center
+            }
+            layout {
+                sequence: 121
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column COMMITTEE_VOTING_CURRENT_IND (
+            type: plainText
+            heading {
+                heading: Committee Voting <br>Open?
+                alignment: center
+            }
+            layout {
+                sequence: 81
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-open_#COMMITTEE_VOTING_CURRENT_IND# cfa-1_5x" title="#COMMITTEE_VOTING_CURRENT_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column CREATED_BY (
+            type: plainText
+            heading {
+                heading: Created By
+                alignment: center
+            }
+            layout {
+                sequence: 161
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column CREATED_ON (
+            type: plainText
+            heading {
+                heading: Created On
+                alignment: center
+            }
+            layout {
+                sequence: 171
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column END_DATE (
+            type: plainText
+            heading {
+                heading: End Date
+                alignment: center
+            }
+            layout {
+                sequence: 61
+                columnAlignment: center
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column EVENT_TYPE (
+            type: plainText
+            heading {
+                heading: Type
+                alignment: center
+            }
+            layout {
+                sequence: 11
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column ID (
+            type: plainText
+            heading {
+                heading: ID
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column LOCATION (
+            type: plainText
+            heading {
+                heading: Location
+                alignment: center
+            }
+            layout {
+                sequence: 41
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column NAME (
+            type: link
+            heading {
+                heading: Name
+                alignment: center
+            }
+            layout {
+                sequence: 21
+            }
+            link {
+                target: {
+                    page: 5025
+                    items: {
+                        P5025_ID: #ID#
+                    }
+                    clearCache: 5025
+                    action: resetPagination
+                }
+                linkText: #NAME#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column SESSIONS (
+            type: plainText
+            heading {
+                heading: Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 141
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column TRACKS (
+            type: plainText
+            heading {
+                heading: Tracks
+                alignment: center
+            }
+            layout {
+                sequence: 131
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column UPDATED_BY (
+            type: plainText
+            heading {
+                heading: Updated By
+                alignment: center
+            }
+            layout {
+                sequence: 181
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column UPDATED_ON (
+            type: plainText
+            heading {
+                heading: Updated On
+                alignment: center
+            }
+            layout {
+                sequence: 191
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 57406 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVE_IND (
+                sequence: 12
+            )
+
+            displayColumn ALIAS (
+                sequence: 3
+            )
+
+            displayColumn BEGIN_DATE (
+                sequence: 5
+            )
+
+            displayColumn BLIND_VOTE_FLAG (
+                sequence: 7
+            )
+
+            displayColumn BLIND_VOTING_CURRENT_IND (
+                sequence: 8
+            )
+
+            displayColumn COMMITTEE_VOTING_CURRENT_IND (
+                sequence: 9
+            )
+
+            displayColumn END_DATE (
+                sequence: 6
+            )
+
+            displayColumn EVENT_TYPE (
+                sequence: 1
+            )
+
+            displayColumn LOCATION (
+                sequence: 4
+            )
+
+            displayColumn NAME (
+                sequence: 2
+            )
+
+            displayColumn SESSIONS (
+                sequence: 11
+            )
+
+            displayColumn TRACKS (
+                sequence: 10
+            )
+
+            sort (
+                column: BEGIN_DATE
+                sort {
+                    direction: desc
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add New Event
+        layout {
+            sequence: 30
+            region: @events
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5025
+                clearCache: 5025
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    dynamicAction create-button-dialog-closed (
+        name: Create Button - Dialog Closed
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @create
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @events
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @events
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @events
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

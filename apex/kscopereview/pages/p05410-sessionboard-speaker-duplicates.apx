@@ -1,0 +1,436 @@
+page 5410 (
+    name: Sessionboard Speaker Duplicates
+    alias: SESSIONBOARD-SPEAKER-DUPLICATES
+    title: Sessionboard Speaker Duplicates
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region speaker-duplicates (
+        name: Speaker Duplicates
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    ds.speakerid, ds.email, ds.full_name, ds.title, ds.company_name
+                  , s.friendly_id as session_num, ks.status_code, s.title as session_title, s.track_name
+                  , case ds.speakerid
+                        when s.presenterid then 'Primary' else 'Co-presenter'
+                    end as role
+                from (
+                    select
+                        e.ks_event_id, sp.sb_eventid, sp.speakerid, sp.email, sp.full_name, sp.title, sp.company_name
+                      , count(*) over (partition by sp.full_name) as duplicate
+                    from ks_sboard_events e
+                    join ks_sboard_speakers sp
+                        on sp.sb_eventid = e.sb_eventid
+                    where e.ks_event_id = :P5410_EVENT_ID
+                    and exists(
+                        select null
+                        from ks_sboard_sessions s
+                        join ks_sessions ks
+                            on ks.event_id = e.ks_event_id
+                            and ks.external_sys_ref = s.sessionid
+                        where s.sb_eventid = sp.sb_eventid
+                        and (s.presenterid = sp.speakerid or s.copresenterid = sp.speakerid)
+                    )
+                ) ds
+                join ks_sboard_sessions s
+                    on s.sb_eventid = ds.sb_eventid
+                    and (s.presenterid = ds.speakerid or s.copresenterid = ds.speakerid)
+                join ks_sessions ks
+                    on ks.event_id = ds.ks_event_id
+                    and ks.external_sys_ref = s.sessionid
+                where ds.duplicate > 1
+                order by ds.full_name, ds.email;
+                
+                ```
+            pageItemsToSubmit: P5410_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 13591779928901835551
+        }
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column ROLE (
+            type: plainText
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column SESSION_TITLE (
+            type: plainText
+            heading {
+                heading: Session Title
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column SPEAKERID (
+            type: plainText
+            heading {
+                heading: Speakerid
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: S
+            }
+        )
+
+        column STATUS_CODE (
+            type: plainText
+            heading {
+                heading: Status Code
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column TRACK_NAME (
+            type: plainText
+            heading {
+                heading: Track Name
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY_NAME (
+                sequence: 5
+            )
+
+            displayColumn EMAIL (
+                sequence: 3
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 2
+            )
+
+            displayColumn ROLE (
+                sequence: 6
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 7
+            )
+
+            displayColumn SESSION_TITLE (
+                sequence: 9
+            )
+
+            displayColumn SPEAKERID (
+                sequence: 1
+            )
+
+            displayColumn STATUS_CODE (
+                sequence: 8
+            )
+
+            displayColumn TITLE (
+                sequence: 4
+            )
+
+            displayColumn TRACK_NAME (
+                sequence: 10
+            )
+
+            sort (
+                column: DISPLAY_SEQ
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: MINUTES
+                sort {
+                    sequence: 2
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    pageItem P5410_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5410_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @speaker-duplicates
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

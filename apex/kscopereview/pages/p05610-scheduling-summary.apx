@@ -1,0 +1,530 @@
+page 5610 (
+    name: Scheduling Summary
+    alias: SCHEDULING-SUMMARY
+    title: Scheduling Summary
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region counts-by-track (
+        name: Counts by Track
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    min(et.display_seq) as display_seq
+                  , min(et.name) as track
+                  , nvl(to_char(s.minutes), '??') as minutes
+                  , case s.minutes
+                        when 30 then min(et.max_30_sessions)
+                        when 50 then min(et.max_50_sessions)
+                        when 60 then min(et.max_60_sessions)
+                    end as max_sessions
+                  , count(accept_session_id) as accepted
+                  , count(sched_session_id) as scheduled
+                  , count(case when accept_session_id is not null and sched_session_id is null then 1 end) as accepted_but_not_scheduled
+                  , count(case when accept_session_id is not null and sched_session_id is not null then 1 end) as accepted_and_scheduled
+                  , count(case when accept_session_id is null and sched_session_id is not null then 1 end) as scheduled_but_not_accepted
+                  , count(case when sched_session_id is null and sched_track_id is not null then 1 end) as allocated_but_no_session
+                from (
+                    select
+                        nvl(accept.event_track_id, sched.event_track_id) as event_track_id
+                      , nvl(accept.minutes, sched.minutes) as minutes
+                      , accept.session_id as accept_session_id
+                      , sched.session_id as sched_session_id
+                      , sched.event_track_id as sched_track_id
+                    from (
+                          select s.event_track_id
+                               , s.minutes
+                               , s.id as session_id
+                          from ks_sessions s
+                         where s.event_id = :P5610_EVENT_ID
+                           and s.status_code = 'ACCEPTED'
+                    ) accept
+                    full outer join (
+                        select gc.event_track_id
+                             , ts.minutes
+                             , gc.session_id
+                          from ks_sched_gridcells gc
+                          join ks_sched_timeslots ts
+                                on ts.id = gc.timeslot_id
+                         where gc.event_id = :P5610_EVENT_ID
+                         and (gc.session_id is not null or gc.event_track_id is not null)
+                    ) sched
+                        on accept.event_track_id = sched.event_track_id
+                        and accept.minutes = sched.minutes
+                        and accept.session_id = sched.session_id
+                ) s
+                 join ks_event_tracks et
+                    on et.event_id = :P5610_EVENT_ID
+                    and et.id = s.event_track_id
+                group by s.event_track_id, s.minutes
+                order by
+                    min(et.display_seq)
+                  , s.minutes
+                ;
+                
+                ```
+            pageItemsToSubmit: P5610_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            searchField: false
+            reportsSelectList: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 1477427490135950548
+        }
+
+        column ACCEPTED (
+            type: plainText
+            heading {
+                heading: Accepted
+                alignment: end
+            }
+            layout {
+                sequence: 50
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column ACCEPTED_AND_SCHEDULED (
+            type: plainText
+            heading {
+                heading: Accepted And Scheduled
+                alignment: end
+            }
+            layout {
+                sequence: 80
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column ACCEPTED_BUT_NOT_SCHEDULED (
+            type: plainText
+            heading {
+                heading: Accepted But Not Scheduled
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column ALLOCATED_BUT_NO_SESSION (
+            type: plainText
+            heading {
+                heading: Allocated But No Session
+                alignment: end
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: plainText
+            heading {
+                heading: Display Seq
+                alignment: end
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: P
+            }
+        )
+
+        column MAX_SESSIONS (
+            type: plainText
+            heading {
+                heading: Max Sessions
+                alignment: end
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column MINUTES (
+            type: plainText
+            heading {
+                heading: Minutes
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column SCHEDULED (
+            type: plainText
+            heading {
+                heading: Scheduled
+                alignment: end
+            }
+            layout {
+                sequence: 60
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column SCHEDULED_BUT_NOT_ACCEPTED (
+            type: plainText
+            heading {
+                heading: Scheduled But Not Accepted
+                alignment: end
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACCEPTED (
+                sequence: 5
+            )
+
+            displayColumn ACCEPTED_AND_SCHEDULED (
+                sequence: 7
+            )
+
+            displayColumn ACCEPTED_BUT_NOT_SCHEDULED (
+                sequence: 6
+            )
+
+            displayColumn ALLOCATED_BUT_NO_SESSION (
+                sequence: 4
+            )
+
+            displayColumn MAX_SESSIONS (
+                sequence: 3
+            )
+
+            displayColumn MINUTES (
+                sequence: 2
+            )
+
+            displayColumn SCHEDULED (
+                sequence: 9
+            )
+
+            displayColumn SCHEDULED_BUT_NOT_ACCEPTED (
+                sequence: 8
+            )
+
+            displayColumn TRACK (
+                sequence: 1
+            )
+
+            sort (
+                column: DISPLAY_SEQ
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: MINUTES
+                sort {
+                    sequence: 2
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+            controlBreak (
+                column: TRACK
+                layout {
+                    sequence: 1
+                }
+            )
+
+            highlight ir-condition (
+                name: Accepted But Not Scheduled
+                condition {
+                    column: ACCEPTED_BUT_NOT_SCHEDULED
+                    operator: >
+                    value: 0
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #fe9999
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+            highlight ir-condition-2 (
+                name: Minutes Not Set
+                condition {
+                    column: MINUTES
+                    value: ??
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #f12727
+                    text: #ffffff
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+            highlight ir-condition-3 (
+                name: Scheduled But Not Accepted
+                condition {
+                    column: SCHEDULED_BUT_NOT_ACCEPTED
+                    operator: >
+                    value: 0
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #fe9999
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P5610_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5610_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @counts-by-track
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

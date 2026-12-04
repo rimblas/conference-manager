@@ -1,0 +1,164 @@
+theme universal-theme (
+    name: Universal Theme
+    themeNumber: 42
+    version: 21.2
+    style {
+        currentThemeStyle: @review-app-v
+    }
+    javaScript {
+        fileUrls: [
+            #IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#
+            #THEME_IMAGES#js/theme42#MIN#.js?v=#APEX_VERSION#
+        ]
+    }
+    css {
+        fileUrls: #THEME_IMAGES#css/Core#MIN#.css?v=#APEX_VERSION#
+    }
+    componentDefaults {
+        page: @standard
+        navigationBarList: @navigation-bar
+        navigationMenuListPosition: side
+        navigationMenuListTop: @top-navigation-menu
+        navigationMenuListSide: @side-navigation-menu
+        loginPage: @login
+        errorPage: @login
+        printerFriendlyPage: @standard
+        breadcrumb: @breadcrumb
+        button: @text-with-icon
+        defaultLabel: @optional
+        optionalLabel: @optional
+        requiredLabel: @required
+        list: @links-list
+        region: @standard
+        classicReport: @standard
+    }
+    regionDefaults {
+        breadcrumbs: @title-bar
+        charts: @standard
+        forms: @standard
+        lists: @standard
+        reports: @standard
+        wizards: @standard
+        interactiveReports: @interactive-report
+    }
+    dialogDefaults {
+        dialogContentRegion: @blank-with-attributes
+        dialogButtonRegion: @buttons-container
+        dialogPage: @modal-dialog
+    }
+    icons {
+        library: fontApex
+    }
+    advanced {
+        filePrefix: #IMAGE_PREFIX#themes/theme_42/21.2/
+        identifier: UNIVERSAL_THEME
+    }
+    subscription {
+        master: @/8842/universal-theme
+    }
+
+    style redwood-light (
+        name: Redwood Light
+        css {
+            fileUrls: [
+                #IMAGE_PREFIX#libraries/oracle-fonts/oraclesans-apex#MIN#.css?v=#APEX_VERSION#
+                #THEME_IMAGES#css/Redwood#MIN#.css?v=#APEX_VERSION#
+            ]
+        }
+        themeRollerAttributes {
+            readOnly: true
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Redwood-Theme.less
+            outputCssFileUrl: #THEME_IMAGES#css/Redwood-Theme#MIN#.css?v=#APEX_VERSION#
+        }
+        advanced {
+            endUserCanPick: true
+        }
+        subscription {
+            master: @redwood-light
+        }
+    )
+
+    style review-app-slate (
+        name: Review-App - Slate
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Slate.less
+            outputCssFileUrl: #THEME_DB_IMAGES#130808365422021429482.css
+            jsonConfig: "{\"customCSS\":\"/*\\n Font Awesome Customizations - START\\n */\\n\\n.fa-edit:before, .fa-pencil-square-o:before {\\n  color: #4B66A7;\\n}\\n.cfa-1_5x {\\n  font-size: 1.5em;\\n}\\n.cfa-check_N:before {\\n  content: \\\"\\\\f00d\\\";\\n  color: red;\\n}\\n.cfa-check_Y:before {\\n  content: \\\"\\\\f00c\\\";\\n  color: green;\\n}\\n.cfa-check2_Y:before {\\n  content: \\\"\\\\f00c\\\";\\n  color: green;\\n}\\n.cfa-edit_N:before {\\n  content: \\\"\\\\f023\\\";\\n  color: #444444;\\n}\\n.cfa-edit_Y:before {\\n  content: \\\"\\\\f09c\\\";\\n  color: green;\\n}\\n.cfa-warning_Y:before {\\n  content: \\\"\\\\f071\\\";\\n  color: #CC8024;\\n}\\n.cfa-other_Y:before {\\n  content: \\\"\\\\f111\\\";\\n  color: #cc9633;\\n}\\n\\n/*\\n Font Awesome Customizations - END\\n*/\\n\\n/* jQuery Tooltip */\\n.ksjqTooltip {padding: 0; font: normal 13px/16px \\\"Helvetica Neue\\\",Helvetica,Arial,sans-serif; box-shadow: 5px 5px 10px #AAA;}\\n.ksjqTooltip {min-width: 350px;}\\n.ksjqTooltip .ui-dialog-content {background: #F2F2F2!important;overflow:auto;}\\n.ksjqTooltip h1 {font-weight: bold;font-size: 1.2em;margin-top: 6px;}\\n.ksjqTooltip .legend {\\nposition: absolute;\\nbottom: 2px;\\nleft: 4px;\\n}\\n.legend {\\nfont-size: .8em;\\ncolor: #767676;\\n}\",\"vars\":{\"@g_Accent-BG\":\"#505f6d\",\"@g_Accent-OG\":\"#ececec\",\"@g_Body-Title-BG\":\"#dee1e4\",\"@l_Link-Base\":\"#337ac0\",\"@g_Body-BG\":\"#f5f5f5\"}}"
+        }
+    )
+
+    style review-app-v (
+        name: Review App v2
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Slate.less
+            outputCssFileUrl: #THEME_DB_FILES#23136026711903032487.css
+            jsonConfig: "{\"classes\":[],\"vars\":{\"@g_Accent-BG\":\"#505f6d\",\"@g_Accent-OG\":\"#ececec\",\"@g_Body-Title-BG\":\"#dee1e4\",\"@l_Link-Base\":\"#337ac0\",\"@g_Body-BG\":\"#f5f5f5\"},\"customCSS\":\"\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+        }
+    )
+
+    style vita (
+        name: Vita
+        themeRollerAttributes {
+            readOnly: true
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita.less
+            outputCssFileUrl: #THEME_IMAGES#css/Vita#MIN#.css?v=#APEX_VERSION#
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+        subscription {
+            master: @vita
+        }
+    )
+
+    style vita-dark (
+        name: Vita - Dark
+        themeRollerAttributes {
+            readOnly: true
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Dark.less
+            outputCssFileUrl: #THEME_IMAGES#css/Vita-Dark#MIN#.css?v=#APEX_VERSION#
+        }
+        advanced {
+            endUserCanPick: true
+        }
+        subscription {
+            master: @vita-dark
+        }
+    )
+
+    style vita-red (
+        name: Vita - Red
+        themeRollerAttributes {
+            readOnly: true
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Red.less
+            outputCssFileUrl: #THEME_IMAGES#css/Vita-Red#MIN#.css?v=#APEX_VERSION#
+        }
+        advanced {
+            endUserCanPick: true
+        }
+        subscription {
+            master: @vita-red
+        }
+    )
+
+    style vita-slate (
+        name: Vita - Slate
+        themeRollerAttributes {
+            readOnly: true
+            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Slate.less
+            outputCssFileUrl: #THEME_IMAGES#css/Vita-Slate#MIN#.css?v=#APEX_VERSION#
+        }
+        advanced {
+            endUserCanPick: true
+        }
+        subscription {
+            master: @vita-slate
+        }
+    )
+
+)
+

@@ -1,0 +1,256 @@
+page 10700 (
+    name: Application Settings
+    alias: SETTINGS
+    title: Application Settings
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    security {
+        authorizationScheme: @administration-rights
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText:
+            ```html
+            <p>Enter the application name and short description for the application.</p>
+            <p>The application name is displayed on home page. The short description is displayed below the application name.</p>
+            ```
+    }
+    config {
+        buildOption: @application-settings
+    }
+
+    region buttons-region (
+        name: Buttons Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region form-items-region (
+        name: Form Items Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P10700_APPLICATION_SUBTITLE (
+        type: textField
+        label {
+            label: Short Description
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select preference_value
+                from KV_preferences
+                where preference_name = 'APPLICATION_SUBTITLE'
+                ```
+        }
+        security {
+            encryptSessionState: false
+            restrictedChars: webSafe
+        }
+        help {
+            helpText: The text entered here is displayed under the application name on the home page of the application.
+        }
+    )
+
+    pageItem P10700_APPLICATION_TITLE (
+        type: textField
+        label {
+            label: Application Name
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: staticValue
+            staticValue: &A_APPLICATION_TITLE.
+        }
+        default {
+            type: static
+            staticValue: &APP_NAME.
+        }
+        security {
+            encryptSessionState: false
+            restrictedChars: webSafe
+        }
+        help {
+            helpText: The text entered here is used throughout the application, most notably, in the upper left-hand corner of every page. The change will take effect immediately for the administrator making the change, but other users will only see the change when they get a new session (e.g. at next login).
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 20
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 30
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 10
+            region: @buttons-region
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process save-preferences (
+        name: Save Preferences
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                :A_APPLICATION_TITLE := :P10700_APPLICATION_TITLE;
+                KV_fw.set_preference_value( 'APPLICATION_TITLE',    :P10700_APPLICATION_TITLE );
+                KV_fw.set_preference_value( 'APPLICATION_SUBTITLE', :P10700_APPLICATION_SUBTITLE );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: Application settings updated.
+        }
+        advanced {
+            executionMappingIdentifier: 28502352783032431970
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+    branch (
+        name: Go To Admininstration Page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 10000
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+        }
+    )
+
+)
+

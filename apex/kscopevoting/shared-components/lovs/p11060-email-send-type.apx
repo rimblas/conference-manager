@@ -1,0 +1,26 @@
+lov p11060-email-send-type (
+    name: P11060_EMAIL_SEND_TYPE
+    source {
+        location: staticValues
+    }
+
+    entry b (
+        sequence: 3
+        display: Both
+        return: B
+    )
+
+    entry e (
+        sequence: 1
+        display: Email Addresses
+        return: E
+    )
+
+    entry u (
+        sequence: 2
+        display: Users by Role
+        return: U
+    )
+
+)
+

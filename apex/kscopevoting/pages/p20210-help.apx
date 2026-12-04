@@ -1,0 +1,177 @@
+page 20210 (
+    name: About
+    alias: HELP
+    title: About
+    pageGroup: @administration
+    appearance {
+        pageTemplate: @standard
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    css {
+        inline: "#logoRegion.t-HeroRegion--hideIcon .t-HeroRegion-col--left {display: block;}"
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+    help {
+        helpText: All application help text can be accessed from this page. The links in the "Documentation" region give a much more in-depth explanation of the application's features and functionality.
+    }
+    config {
+        buildOption: @help-functionality
+    }
+
+    region a-application-title (
+        name: &A_APPLICATION_TITLE.
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select version app_version,
+                       to_char(pages,'999G999G990') pages
+                from apex_applications
+                where application_id = :APP_ID
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+            startNewRow: false
+            columnSpan: 4
+        }
+        appearance {
+            template: @hero
+            templateOptions: [
+                #DEFAULT#
+                t-HeroRegion--featured t-HeroRegion--centered
+                t-HeroRegion--hideIcon
+            ]
+            icon: t-Login-logo app-logo
+        }
+        advanced {
+            htmlDomId: logoRegion
+        }
+        componentAppearance {
+            template: @value-attribute-pairs-column
+            templateOptions: [
+                #DEFAULT#
+                t-AVPList--leftAligned
+            ]
+        }
+        pagination {
+            type: showAll
+        }
+        performance {
+            maxRowsToProcess: 500
+        }
+        messages {
+            whenNoDataFound: no data found
+        }
+
+        column APP_VERSION (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: App Version
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column PAGES (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Pages
+            }
+            layout {
+                sequence: 2
+            }
+            sorting {
+                sortable: false
+            }
+            security {
+                authorizationScheme: @admin
+            }
+        )
+
+    )
+
+    region about-this-application (
+        name: About This Application
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                Welcome to the ODTUG APEX application! This application is used to select content for the ODTUG Kscope conference.<br>
+                <br>
+                There are two types of selection teams: the Core Content Voting Team and the Public Voting Team. Each team has a limited time to mark their votes on the abstracts in their assigned track. <br>
+                The information recorded by this application is protected by the non-disclosure agreement that each voter signs. Please keep all voting information confidential.<br>
+                <br>
+                For help or information, contact your Track Lead.
+                ```
+        }
+        layout {
+            sequence: 20
+            parentRegion: @content-container
+            slot: subRegions
+        }
+        appearance {
+            template: @content-block
+            templateOptions: [
+                #DEFAULT#
+                t-ContentBlock--padded
+                t-ContentBlock--h1
+                t-ContentBlock--lightBG
+            ]
+        }
+    )
+
+    region content-container (
+        name: Content Container
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    dynamicAction display-odtug-logo (
+        name: Display ODTUG Logo
+        execution {
+            sequence: 10
+        }
+        when {
+            event: ready
+        }
+
+        action native-remove-class (
+            action: removeClass
+            settings {
+                class: t-HeroRegion-icon
+            }
+            affectedElements {
+                selectionType: jquerySelector
+                jquerySelector: #logoRegion .t-HeroRegion-icon
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+)
+

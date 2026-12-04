@@ -1,0 +1,69 @@
+list admin-security (
+    name: ADMIN_SECURITY
+
+    entry assign-users (
+        label: Assign Users
+        icon {
+            imageIconCssClasses: fa-user-plus
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 5110
+                clearCache: 5110
+            }
+        }
+        userDefinedAttributes {
+            1: Assign event, track and roles to users
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry system-parameters (
+        label: System Parameters
+        icon {
+            imageIconCssClasses: fa-cogs
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 5060
+            }
+        }
+        userDefinedAttributes {
+            1: Settings that have a global effect in the whole application
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    entry users (
+        label: Users
+        icon {
+            imageIconCssClasses: fa-users
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5100
+            }
+        }
+        userDefinedAttributes {
+            1: Maintain users and access
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+)
+

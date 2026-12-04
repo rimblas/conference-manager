@@ -1,0 +1,888 @@
+page 6047 (
+    name: KS24 KBH Session Day Grid
+    alias: KSCOPE24DAYSCHED
+    title: ODTUG Kscope24 Day Schedule
+    appearance {
+        pageTemplate: @ks24-kbh-minimal-for-grid
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        executeWhenPageLoads:
+            ```javascript-browser
+            //alert(window.innerWidth);
+            //alert(14*250+2*50);
+            //alert(window.innerWidth/(14*250+2*50+2*25));
+            
+                apex.item('P6047_GRIDZOOM').setValue(window.innerWidth/(14*250+2*115+15*3+2*30));
+            //    document.getElementById('PageContainer').style.width = "3775px";
+                document.getElementById('PageContainer').style.transform = "scale("+$v("P6047_GRIDZOOM")+")";
+            
+            //function resizePageContainer {
+            //    apex.item('P6047_GRIDZOOM').setValue(window.innerWidth/(14*250+2*115+2*45));
+            //    document.getElementById('PageContainer').style.width = "3775px";
+            //    document.getElementById('PageContainer').style.transform = "scale("+$v("P6047_GRIDZOOM")+")";
+            //    document.getElementById('PageContainer').style.transform-origin = "top left";
+            //}
+            
+            //resizePageContainer();
+            
+            /*
+            document.documentElement.style.setProperty('--vw-scale', `${vw}`);
+            
+            window.addEventListener('resize', () => {
+              document.documentElement.style.setProperty('--vw-scale', `${Math.min(1, range * window.innerWidth)}`);
+            });
+            */
+            
+            window.addEventListener('resize', () => {
+                apex.item('P6047_GRIDZOOM').setValue(window.innerWidth/(14*250+2*115+15*3+2*30));
+            //    document.getElementById('PageContainer').style.width = "3775px";
+                document.getElementById('PageContainer').style.transform = "scale("+$v("P6047_GRIDZOOM")+")";
+            });
+            
+            ```
+    }
+    css {
+        inline:
+            ```css
+            body {
+              overflow: hidden; /* Hide scrollbars */
+            }
+            .standardLook {
+                font-size: 26px; font-style: bold;
+            }
+            .standardLook td {
+                padding: 5px;
+            }
+            .ks_grid {
+                display: grid;
+                grid-template-columns: 115px repeat(14, 250px) 115px;
+                grid-template-rows: 40px repeat(5, 150px) 40px repeat(7, 150px) 40px repeat(7, 150px) 40px repeat(2, 150px)
+                justify-items: center;
+                align-items: center;
+                gap: 3px;
+            }
+            .ks_legend_grid {
+                transform: scale(var(--vw-scale));
+                transform-origin: left top;
+                display: grid;
+                grid-template-columns: repeat(3, 250px);
+                grid-template-rows: repeat(6, 50px);
+                justify-items: center;
+                align-items: center;
+                gap: 3px;
+            }
+            .ks_grid_item {
+                height: 100%;
+                width: 100%;
+                background-color: lightgrey;
+            }
+            .ks_sess {
+                max-height: 150px;
+                height: 100%;
+                width: 100%;
+                text-align: center;
+                color: white;
+            }
+            .ks_filter {
+                background-color: #f5f5f5;
+            }
+            ```
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region banner (
+        name: Banner
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @pagecontainer
+            slot: subRegions
+            column: 1
+            columnSpan: 12
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+            ]
+        }
+        advanced {
+            htmlDomId: Banner
+        }
+    )
+
+    region daily-events (
+        name: Daily Events
+        type: staticContent
+        layout {
+            sequence: 60
+            parentRegion: @pagecontainer
+            slot: subRegions
+            startNewRow: false
+            column: 4
+            columnSpan: 1
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region day-events (
+        name: Day Events
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                *
+                from (
+                    select
+                        row_number() over (partition by col order by rn) as rw
+                      , s1.*
+                    from (
+                        select
+                            to_char(e.starts_at, 'HH:MI am -') as starts_at
+                          , case to_char(e.ends_at,'HH24:MI')
+                                when '00:00' then 'Midnight'
+                                else to_char(e.ends_at, 'HH:MI am')
+                            end as ends_at
+                          , text as event
+                          --, ntile(2) over (order by starts_at) as col
+                          , case when to_char(e.starts_at,'HH24') >= '12' then 2 else 1 end as col
+                          , row_number() over (order by starts_at) as rn
+                        from ks24_day_events e
+                        where e.starts_at >= to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR')
+                        and e.starts_at < to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR') + interval '1' day
+                    ) s1
+                )
+                pivot(
+                    any_value(starts_at) as starts_at
+                  , any_value(ends_at) as ends_at
+                  , any_value(event) as event
+                  , min(rn) as rn
+                    for (col) in (
+                        1, 2--, 3
+                    )
+                )
+                order by rw
+                ```
+            pageItemsToSubmit: P6047_DAY
+        }
+        layout {
+            sequence: 70
+            parentRegion: @pagecontainer
+            slot: subRegions
+            startNewRow: false
+            column: 5
+            columnSpan: 6
+        }
+        reportLayout {
+            numberOfRows: 50
+        }
+        componentAppearance {
+            templateType: predefined
+        }
+        pagination {
+            type: showAll
+            partialPageRefresh: false
+        }
+        heading {
+            type: none
+        }
+
+        column 1_ENDS_AT (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Ends At
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column 1_EVENT (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Event
+            }
+            layout {
+                sequence: 30
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column 1_RN (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 90
+            }
+        )
+
+        column 1_STARTS_AT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Starts At
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column 2_ENDS_AT (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Ends At
+                alignment: center
+            }
+            layout {
+                sequence: 60
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column 2_EVENT (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: Event
+            }
+            layout {
+                sequence: 70
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column 2_RN (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 100
+            }
+        )
+
+        column 2_STARTS_AT (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Starts At
+                alignment: center
+            }
+            layout {
+                sequence: 50
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column DERIVED$01 (
+            reportColumnQueryId: 10
+            derivedColumn: Y
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 40
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column RW (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 80
+            }
+        )
+
+    )
+
+    region grid (
+        name: Grid
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    htp.p('<div class="ks_grid">');
+                    
+                    for i in (
+                with s as (
+                    select
+                        sb.roomid
+                      , sb.starts_at
+                        --
+                      , sb.sessionid as id
+                      , 'u-color-' || (t.color + a.color)||'-bg' as css_class
+                      , t.icon, a.modifier
+                      , sb.title
+                      , sp.full_name as speaker1_full_name
+                      , sp.company_name as speaker1_company_name
+                      , replace(sp.icon_html,'#'||'APP_FILES'||'#','#APP_FILES#') as speaker1_icons  --< Hack to execute string substitution
+                    from ks24_sb_sessions sb
+                    join ks24_sb_sessiontypes t
+                        on t.eventid = sb.eventid
+                        and t.formatid = sb.formatid
+                    join ks24_sb_audiences a
+                        on a.eventid = sb.eventid
+                        and a.levelid = sb.levelid
+                    join ks24_sb_speakers sp
+                        on sp.eventid = sb.eventid
+                        and sp.speakerid = sb.presenterid
+                    where sb.eventid = 4507
+                    and  sb.starts_at is not null
+                    and sb.roomid is not null
+                    and sb.roomid != (select r.roomid from ks24_sb_rooms r where r.eventid = 4507 and r.name = 'Tennessee Ballroom A/B')
+                    and sb.starts_at >= to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR')
+                    and sb.starts_at < to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR') + interval '1' day
+                ), g as (
+                    select
+                        r.seq + 1 as gridx
+                      , s.seq as gridy
+                      , r.roomid
+                      , s.starts_at
+                    from ks24_sb_rooms r
+                    cross join ks24_sb_gridslots s
+                    where r.eventid = 4507
+                    and r.name != 'Tennessee Ballroom A/B'
+                    and s.eventid = 4507
+                    and s.slot_type = 'slot'
+                    and s.starts_at >= to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR')
+                    and s.starts_at < to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR') + interval '1' day
+                ), gs as (
+                    select *
+                    from g
+                    left outer join s
+                        on s.roomid = g.roomid
+                        and s.starts_at = g.starts_at
+                ), grid (gridx, gridy, css_class, content) as (
+                    select
+                        r.seq + 1 as gridx
+                      , s.seq as gridy
+                      , s.color as css_class
+                      , '<p><b>'||r.name||'</b></p>' as content
+                    from ks24_sb_rooms r
+                    cross join (
+                        select *
+                        from ks24_sb_gridslots
+                        where eventid = 4507
+                        and slot_type = 'header'
+                        and starts_at >= to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR')
+                        and starts_at < to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR') + interval '1' day
+                    ) s
+                    where r.eventid = 4507
+                    and r.name != 'Tennessee Ballroom A/B'
+                  UNION ALL
+                    select
+                        leftright.gridx
+                      , s.seq as gridy
+                      , s.color as css_class
+                      , case s.slot_type
+                            when 'header' then
+                                to_char(s.starts_at, 'FM"<p><b>"Day"<br/>"Month DD"</b></p>"')
+                            else
+                                '<p>' || s.slot_name || '<br/>' ||
+                                to_char(s.starts_at, 'FM"<b><br/>&nbsp;"HH:FMMIam"<br/>"-')||to_char(s.ends_at, 'FMHH:FMMIam"</b>"') ||
+                                '<br/><br/><i>'||to_char(s.minutes)||' minutes</i></p>'
+                        end as content
+                    from ks24_sb_gridslots s
+                    cross join (
+                        select 1 as gridx from dual
+                        union all
+                        select 16 as gridx from dual
+                    ) leftright
+                    where s.eventid = 4507
+                    and s.starts_at >= to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR')
+                    and s.starts_at < to_timestamp_tz(:P6047_DAY || ' AMERICA/CHICAGO','YYYY-MM-DD TZR') + interval '1' day
+                  UNION ALL
+                    select
+                        gs.gridx
+                      , gs.gridy
+                      , gs.css_class
+                      , '<div style="height: 58%; overflow: hidden; text-overflow: ellipsis; cursor: pointer;"'||
+                             case when gs.id is not null then ' onclick="'||apex_page.get_url(p_page=>6043,p_items=>'P6043_ID',p_values=>gs.id)||'"' end||
+                             '>'||nvl(gs.title,'&nbsp;')||'</div>'||
+                        '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||gs.icon||' fa-flip-horizontal '||gs.modifier||' fam-is-disabled"></span></div>'||
+                        --'<hr style="border: 1px dashed lightgrey;" /></div>'||
+                        '<div style="height: 17%; overflow: hidden; text-overflow: ellipsis; font-size: 112%;">'||gs.speaker1_icons||nvl2(gs.speaker1_icons,'&nbsp;','')||'<b>'||gs.speaker1_full_name||'</b></div>'||
+                        '<div style="height: 21%; overflow: hidden; text-overflow: ellipsis;"><i>'||gs.speaker1_company_name||'</i></div>'
+                            as content
+                    from gs
+                )
+                select *
+                from grid
+                order by gridy, gridx
+                    ) loop
+                        htp.p('
+                <div class="ks_grid_item">
+                    <div class="ks_sess '||i.css_class||'" style="grid-column: '||i.gridx||' / '||i.gridx||'; grid-row: '||i.gridy||' / '||i.gridy||'; opacity: 1;">
+                    '||i.content||'
+                    </div>
+                </div>');
+                    end loop;
+                    
+                    htp.p('</div>');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            parentRegion: @pagecontainer
+            slot: subRegions
+            column: 1
+            columnSpan: 12
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: [
+                #DEFAULT#
+                margin-bottom-none
+            ]
+        }
+        advanced {
+            htmlDomId: SessionGrid
+        }
+    )
+
+    region legend-grid (
+        name: Legend Grid
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    htp.p('<div class="ks_legend_grid">');
+                    
+                    for i in (
+                        select
+                            c.gridx
+                          , r.gridy
+                          , 'u-color-' || (c.color + r.color)||'-bg' as css_class
+                          
+                          , '<div style="height: 48%; text-align: center;"><b>'||c.session_type||'</b></div>'||
+                            '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||c.icon||' fa-flip-horizontal '||r.modifier||' fam-is-disabled"></span></div>'||
+                            '<div style="height: 48%; text-align: center;"><i>'||r.target_audience||'</i></div>'
+                                as content
+                        from (
+                            select
+                                t.seq as gridx
+                              , t.session_type, t.color, t.icon
+                            from ks24_sb_sessiontypes t
+                            where t.eventid = 4507
+                        ) c
+                        cross join (
+                            select
+                                a.seq as gridy
+                              , a.target_audience, a.color, a.modifier
+                            from ks24_sb_audiences a
+                            where a.eventid = 4507
+                        ) r
+                        order by gridx, gridy
+                    ) loop
+                        htp.p('
+                <div class="ks_grid_item">
+                    <div class="ks_sess '||i.css_class||'" style="grid-column: '||i.gridy||' / '||i.gridy||'; grid-row: '||i.gridx||' / '||i.gridx||'; opacity: 1;">
+                    '||i.content||'
+                    </div>
+                </div>');
+                    end loop;
+                    
+                    htp.p('</div>');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 50
+            parentRegion: @pagecontainer
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: [
+                #DEFAULT#
+                margin-top-lg
+            ]
+        }
+        advanced {
+            htmlDomId: LegendGrid
+        }
+    )
+
+    region mobileappandroid (
+        name: MobileAppAndroid
+        type: staticContent
+        layout {
+            sequence: 90
+            parentRegion: @pagecontainer
+            slot: subRegions
+            startNewRow: false
+            column: 12
+            columnSpan: 1
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-lg
+            ]
+        }
+    )
+
+    region mobileappapple (
+        name: MobileAppApple
+        type: staticContent
+        layout {
+            sequence: 80
+            parentRegion: @pagecontainer
+            slot: subRegions
+            startNewRow: false
+            column: 11
+            columnSpan: 1
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-lg
+            ]
+        }
+    )
+
+    region pagecontainer (
+        name: PageContainer
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--noPadding
+                margin-top-none
+                margin-bottom-none
+                margin-left-none
+                margin-right-none
+            ]
+        }
+        advanced {
+            htmlDomId: PageContainer
+            customAttributes: style="width: 3775px; transform: scale(&P6047_GRIDZOOM.); transform-origin: top left;"
+        }
+    )
+
+    pageItem P6047_APPLE_QR (
+        type: displayImage
+        label {
+            label: New
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 30
+            region: @mobileappapple
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+                margin-left-lg
+                margin-right-lg
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: #APP_FILES#img/qrcode_kscope24_apple.png
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6047_APPLE_STORE (
+        type: displayImage
+        label {
+            label: New
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 10
+            region: @mobileappapple
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+                margin-left-lg
+                margin-right-lg
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: #APP_FILES#img/appstore.png
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6047_BANNER (
+        type: displayImage
+        label {
+            label: New
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 10
+            region: @banner
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                margin-bottom-lg
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: #APP_FILES#img/Kscope24DaySched&P6047_DAY..png
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6047_DAY (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @pagecontainer
+            slot: regionBody
+        }
+        appearance {
+            formatMask: YYYY-MM-DD
+        }
+        default {
+            type: static
+            staticValue: 2024-07-15
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6047_DAY_TEXT (
+        type: displayOnly
+        label {
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @daily-events
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                t-Form-fieldContainer--xlarge
+                margin-top-lg
+            ]
+        }
+        source {
+            type: expression
+            plsqlExpression: '<h1 style="text-align: center;"><b>Agenda<br/><br/>'||to_char(to_date(:P6047_DAY, 'YYYY-MM-DD'), 'Day"<br/>"Month DD"<br/>"YYYY')||'</b></h1>'
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P6047_GOOGLE_PLAY (
+        type: displayImage
+        label {
+            label: New
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 10
+            region: @mobileappandroid
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+                margin-left-lg
+                margin-right-lg
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: #APP_FILES#img/googleplay.png
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6047_GOOGLE_QR (
+        type: displayImage
+        label {
+            label: New
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 20
+            region: @mobileappandroid
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+                margin-left-lg
+                margin-right-lg
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: #APP_FILES#img/qrcode_kscope24_googleplay.png
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P6047_GRIDZOOM (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 30
+            region: @pagecontainer
+            slot: regionBody
+        }
+        default {
+            type: static
+            staticValue: 0.25
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+)
+

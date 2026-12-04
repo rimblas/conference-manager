@@ -1,0 +1,2889 @@
+page 2 (
+    name: Event Sessions
+    title: Sessions
+    appearance {
+        pageTemplate: @left-and-right-side-columns
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    javaScript {
+        fileUrls: [
+            #APP_IMAGES#js/cm#MIN#.js
+            #APP_IMAGES#js/p&APP_PAGE_ID.#MIN#.js
+            //cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js
+        ]
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+            function confetti_time() {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+            ```
+        executeWhenPageLoads: cm.theme.init();
+    }
+    css {
+        inline:
+            ```css
+            /* Gray out the links on "Rejected" sessions */
+            .statusRejected,
+            .statusRejected a,
+            .rule_64975354767613986098 td a {
+                color: #D9C1D9 !important;
+            }
+            
+            #P2_TRACK_NAME {
+                color: #526d7a;
+                font-size: 1.6em;
+            }
+            
+            .t-Body-side .side-body {
+                background-color: #f5f5f5;
+                border-color: #00000013;
+                border-right-color: #f5f5f5;
+            }
+            
+            .t-Body-title .side-body {
+                background-color: #f5f5f5;
+                border-color: #00000013;
+                border-left-color: #f5f5f5;
+            }
+            
+            td[headers~="STATUS_CODE"] {white-space: nowrap;}
+            
+            #collapseTags {
+             position: absolute;
+             right: 0;
+             top: -20px;
+              z-index: 1;
+            }
+            
+            #expandTags {
+              display: none;
+              left: 0;
+            }
+            
+            .aceBadge {
+                width: 20px;
+            }
+            
+            #sessionsIR {position: relative;}
+            #searchFilters {position: relative;}
+            #searchFilters .t-LinksList-link { padding-block-start: 0.05rem;}
+            #searchFilters span.title {font-size: 1.5em; margin-left: 2px;}
+            #searchFilters .t-LinksList {margin-top: 20px;}
+            #searchFilters .t-LinksList-list {display: block;}
+            #searchFilters ul.t-LinksList-list {margin: 2px 0 0 0;}
+            #searchFilters span.t-LinksList-label label {padding-left: 4px;}
+            #searchFilters .t-LinksList--showBadge.t-LinksList--showArrow .t-LinksList-badge {right:10px;}
+            #searchFilters .t-LinksList--showBadge .t-LinksList-badge {top: -7px;}
+            
+            #searchFilters .t-LinksList-list .t-LinksList-link {margin-inline-start: 0;}
+            
+            .selectAll {
+              font-size: 10px;
+              position: absolute;
+              right: 65px;
+              top: 0px;    
+            }
+            .selectAll.clearopt {right:30px;}
+            .selectAll:before {content: "(";}
+            .selectAll:after {content: ")";}
+            
+            
+            
+            #goalsRegion .t-Region-headerItems--title {
+               padding: 1.6rem 0 0px 1.2rem; 
+            }
+            
+            .otherTracks {cursor: pointer;}
+            
+            
+            #P2_MAX_SESSIONS_CONTAINER,
+            #P2_MAX_COMPS_CONTAINER {
+              width: 50%;
+              display: inline-block;
+            }
+            #P2_MAX_SESSIONS,
+            #P2_MAX_COMPS {
+              display: block;
+              text-align: center;
+              width: 100%;
+            }
+            #P2_MAX_SESSIONS_LABEL,
+            #P2_MAX_COMPS_LABEL {
+              display: block;
+              text-align: center;    
+            }
+            
+            /* Used to limit the visible text on a column (TD) */
+            .showmore {
+              text-overflow: ellipsis;
+              overflow: hidden;
+              white-space: nowrap;
+              cursor: e-resize;
+            }
+            .showmore.expand {
+              white-space: normal;
+              overflow: visible;
+              cursor: default;
+            }
+            
+            td[headers~="SESSION_SUMMARY"] div.showmore,
+            td[headers~="SESSION_ABSTRACT"] div.showmore {
+                --ks-line-clap-lines: 4;
+                white-space: normal;
+            }
+            
+            .line-clamp {
+              display: -webkit-box;
+              -webkit-line-clamp: var(--ks-line-clap-lines);
+              -webkit-box-orient: vertical;  
+              overflow: hidden;
+            }
+            .line-clamp.expand {display: block;}
+            
+            td[headers~="SESSION_SUMMARY"],
+            td[headers~="SESSION_ABSTRACT"] { max-width: 260px;}
+            td[headers~="SESSION_SUMMARY"],
+            td[headers~="SESSION_ABSTRACT"] { min-width: 260px;}
+            
+            td[headers~="SESSION_SUMMARY"],
+            td[headers~="SESSION_ABSTRACT"] .line-clamp  {
+                white-space: normal;
+            }
+            
+            td[headers~="SESSION_SUMMARY"],
+            td[headers~="SESSION_ABSTRACT"] .showmore.expand {
+                white-space: pre-line;
+            }
+            
+            
+            ```
+    }
+    security {
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region breadcrumbs (
+        name: Breadcrumbs
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 20
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        serverSideCondition {
+            type: never
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region committee-members (
+        name: Committee Members
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.name || 's' name, count(*) members
+                from ks_user_event_track_roles tr
+                   , ks_roles r
+                where tr.voting_role_code = r.code
+                  and tr.event_track_id = :P1_TRACK_ID
+                group by r.name
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: rightColumn
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: voting-members
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--staticRowColors
+                t-Report--rowHighlightOff
+                t-Report--noBorders
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: externalPaginationButtons
+        }
+        heading {
+            type: none
+        }
+
+        column MEMBERS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Members
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column NAME (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Name
+                alignment: center
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    region expandsidebar (
+        name: "{expandSideBar}"
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                <button class="t-Body-actionsToggle side-body" type="button" id="expandTags" title="Expand"> <span class="t-Icon fa fa-chevron-right" aria-hidden="true"></span></button>
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region filters (
+        name: Filters
+        type: list
+        source {
+            list: @session-tag-filter
+        }
+        layout {
+            sequence: 20
+            slot: leftColumn
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: searchFilters
+            regionDisplaySelector: true
+        }
+        headerAndFooter {
+            headerText:
+                ```html
+                <button class="t-Body-actionsToggle side-body" type="button" id="collapseTags" title="Collapse"> <span class="t-Icon fa fa-chevron-left" aria-hidden="true"></span></button>
+                
+                
+                ```
+        }
+        componentAppearance {
+            listTemplate: @links-list
+            templateOptions: [
+                t-LinksList--showBadge
+                t-LinksList--actions
+            ]
+        }
+    )
+
+    region sessions (
+        name: Sessions
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with collection as (select count(*) as tag_count from apex_collections where collection_name = 'SESSIONTAGFILTER')
+                select
+                    s.id
+                  , s.session_num
+                  , s.sub_category
+                  , s.session_type
+                  , s.preferred_format
+                  , s.title
+                  , s.session_summary
+                  , s.session_abstract
+                  , s.session_summary session_summary_icon
+                  , s.session_abstract session_abstract_icon
+                  , s.presenter
+                  , s.company
+                  , s.co_presenter
+                  , s.co_presenter_company
+                  , decode(s.co_presenter, null, '', 'Y') co_presenter_flag
+                  , decode(s.notes, null, '', 'Y') notes_flag
+                  , s.notes
+                  , s.room_size_code
+                  , s.target_audience
+                  , s.presented_before_ind
+                  , s.presented_before_where
+                  , s.ace_level
+                  , case s.ace_level
+                      when 'Oracle ACE Director' then 'ACED.png'
+                      when 'Oracle ACE' then 'ACER.png'
+                      when 'Oracle ACE Associate' then 'ACEA.png'
+                      -->
+                      when 'ACE Director' then 'ACED.png'
+                      when 'ACE Pro' then 'ACER.png'
+                      when 'ACE Associate' then 'ACEA.png'
+                      --<
+                      when 'Groundbreaker Ambassador' then 'groundbreaker-ambassador.png'
+                      else 'blank.gif'
+                    end ace_logo
+                  , (select sum(d.vote) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'COMMITTEE') total
+                  , (select round(avg(d.vote),2) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'COMMITTEE') Average
+                  , (select sum(d.vote) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'BLIND') total_blind
+                  , (select round(avg(d.vote),2) from ks_session_votes d where d.session_id=s.id and d.vote_type = 'BLIND') average_blind
+                  , decode((select count(*)
+                              from ks_event_tracks t_sub
+                                 , ks_sessions s_sub
+                             where t_sub.id = s_sub.event_track_id
+                               and t_sub.id <> s.event_track_id
+                               and s_sub.event_id = s.event_id
+                               and s_sub.presenter_user_id = s.presenter_user_id
+                             ), 0, '', 'Y') other_tracks_flag
+                  , (select count(*)
+                       from ks_event_tracks t_sub
+                          , ks_sessions s_sub
+                      where t_sub.id = s_sub.event_track_id
+                        and t_sub.id <> s.event_track_id
+                        and s_sub.event_id = s.event_id
+                        and s_sub.presenter_user_id = s.presenter_user_id
+                      ) other_tracks
+                  , s.tags
+                  , s.session_length
+                  , s.minutes
+                  , s.status_code
+                  , s.video_link
+                  , s.first_video_link
+                  , decode(s.first_video_link, null, '', 'fa-file-video-o') video_icon
+                  , s.submission_date
+                  , s.presented_anything_ind
+                  , s.presented_anything_where
+                  , s.technology_product
+                  , s.presenter_user_id
+                  , s.ranking
+                 from ks_sessions_v s
+                    , collection
+                where s.event_id = to_number(:P1_EVENT_ID)
+                  and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                  and
+                (
+                   (collection.tag_count = 0)
+                    or 
+                    s.session_num in
+                      (select t.content_id
+                         from ks_tags t
+                            , apex_collections tcoll
+                        where t.content_type = 'SESSION' || ':' || :P1_TRACK_ID
+                          and t.content_id = s.session_num
+                          and t.tag = tcoll.c001
+                          and tcoll.collection_name = 'SESSIONTAGFILTER'
+                          and collection.tag_count =
+                               (select count(*)
+                                from ks_tags t
+                                   , apex_collections tcoll
+                                  where t.content_type = 'SESSION' || ':' || :P1_TRACK_ID
+                                    and t.content_id = s.session_num
+                                    and t.tag = tcoll.c001
+                                    and tcoll.collection_name = 'SESSIONTAGFILTER') 
+                      )
+                )
+                
+                ```
+            pageItemsToSubmit: [
+                P1_EVENT_ID
+                P1_TRACK_ID
+            ]
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: sessionsIR
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 3
+                items: {
+                    P3_ID: #ID#
+                }
+                clearCache: 3
+                action: resetPagination
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+            linkAttributes: class="editSession"
+            conditionType: never
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 10000
+        }
+        messages {
+            whenNoDataFound: No data found.
+            whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            savePublicReport: true
+            savePublicReportAuthorization: @event-admin
+            subscription: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 15810290869853685486
+        }
+
+        column ACE_LEVEL (
+            type: plainText
+            heading {
+                heading: ACE
+                alignment: center
+            }
+            layout {
+                sequence: 200
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <img class="aceBadge" title="#ACE_LEVEL#" src="#APP_IMAGES#img/#ACE_LOGO#">
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AJ
+            }
+        )
+
+        column ACE_LOGO (
+            type: hidden
+            heading {
+                heading: Ace logo
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AK
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column AVERAGE (
+            type: plainText
+            heading {
+                heading: Avg
+                alignment: center
+            }
+            layout {
+                sequence: 230
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D00
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: K
+            }
+            help {
+                helpText: Average of all committee votes
+            }
+        )
+
+        column AVERAGE_BLIND (
+            type: plainText
+            heading {
+                heading: Avg (Public)
+                alignment: center
+            }
+            layout {
+                sequence: 250
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G990D00
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: Y
+            }
+            help {
+                helpText: Average of all public votes
+            }
+        )
+
+        column COMPANY (
+            type: link
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 110
+            }
+            link {
+                target: {
+                    page: 2
+                    items: {
+                        IREQ_COMPANY: #COMPANY#
+                    }
+                    clearCache: RIR
+                    action: resetPagination
+                }
+                linkText: #COMPANY#
+                linkAttributes: class="status#STATUS_CODE#"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Q
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column CO_PRESENTER_COMPANY (
+            type: plainText
+            heading {
+                heading: Co-presenter Company
+                alignment: center
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column CO_PRESENTER_FLAG (
+            type: plainText
+            heading {
+                heading: Co?
+                alignment: center
+            }
+            layout {
+                sequence: 140
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#CO_PRESENTER_FLAG# cfa-1_5x" title="#CO_PRESENTER#, #CO_PRESENTER_COMPANY#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column FIRST_VIDEO_LINK (
+            type: plainText
+            heading {
+                heading: First video link
+                alignment: center
+            }
+            layout {
+                sequence: 380
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AO
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: P
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column MINUTES (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Minutes
+                alignment: end
+            }
+            lov {
+                lov: @session-minutes
+            }
+            layout {
+                sequence: 410
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AT
+            }
+        )
+
+        column NOTES (
+            type: plainText
+            heading {
+                heading: Notes
+                alignment: center
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column NOTES_FLAG (
+            type: plainText
+            heading {
+                heading: Note?
+                alignment: center
+            }
+            layout {
+                sequence: 260
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-note_#NOTES_FLAG#" title="#NOTES#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        column OTHER_TRACKS (
+            type: plainText
+            heading {
+                heading: OT
+                alignment: center
+            }
+            layout {
+                sequence: 310
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: U
+            }
+        )
+
+        column OTHER_TRACKS_FLAG (
+            type: plainText
+            heading {
+                heading: OT?
+                alignment: center
+            }
+            layout {
+                sequence: 320
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="otherTracks fa cfa-other_#OTHER_TRACKS_FLAG#" title="#OTHER_TRACKS# session(s) in other tracks" data-presenter="#PRESENTER#" data-presenterUserID="#PRESENTER_USER_ID#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column PREFERRED_FORMAT (
+            type: plainText
+            heading {
+                heading: Preferred Format
+            }
+            layout {
+                sequence: 420
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AU
+            }
+        )
+
+        column PRESENTED_ANYTHING_IND (
+            type: plainText
+            heading {
+                heading: Presented Anything Before?
+                alignment: center
+            }
+            layout {
+                sequence: 180
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#PRESENTED_ANYTHING_IND# cfa-1_5x" title="#PRESENTED_ANYTHING_WHERE#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AM
+            }
+        )
+
+        column PRESENTED_ANYTHING_WHERE (
+            type: plainText
+            heading {
+                heading: Presented Anything at
+                alignment: center
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AN
+            }
+        )
+
+        column PRESENTED_BEFORE_IND (
+            type: plainText
+            heading {
+                heading: Presented before?
+                alignment: center
+            }
+            layout {
+                sequence: 160
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#PRESENTED_BEFORE_IND# cfa-1_5x" title="#PRESENTED_BEFORE_IND#: #PRESENTED_BEFORE_WHERE#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column PRESENTED_BEFORE_WHERE (
+            type: plainText
+            heading {
+                heading: Presented Before
+                alignment: center
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column PRESENTER (
+            type: link
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 100
+            }
+            link {
+                target: {
+                    page: 2
+                    items: {
+                        IREQ_PRESENTER: #PRESENTER#
+                    }
+                    clearCache: RIR
+                }
+                linkText: #PRESENTER#
+                linkAttributes: title="#COMPANY#" class="presenter status#STATUS_CODE#"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column PRESENTER_USER_ID (
+            type: hidden
+            heading {
+                heading: Presenter user id
+            }
+            layout {
+                sequence: 400
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AQ
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column RANKING (
+            type: plainText
+            heading {
+                heading: Ranking
+                alignment: center
+            }
+            layout {
+                sequence: 370
+                columnAlignment: center
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AR
+            }
+        )
+
+        column ROOM_SIZE_CODE (
+            type: plainText
+            heading {
+                heading: Room
+                alignment: center
+            }
+            layout {
+                sequence: 360
+                columnAlignment: center
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AL
+            }
+        )
+
+        column SESSION_ABSTRACT (
+            type: plainText
+            heading {
+                heading: Abstract
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            columnFormatting {
+                htmlExpression: <div class="showmore line-clamp">#SESSION_ABSTRACT#</div>
+            }
+            source {
+                dataType: clob
+            }
+            advanced {
+                htmlDomId: SESSION_ABSTRACT
+                endUserAlias: W
+            }
+        )
+
+        column SESSION_ABSTRACT_ICON (
+            type: plainText
+            heading {
+                heading: Abstract?
+                alignment: center
+            }
+            layout {
+                sequence: 90
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa fa-comment cfa-1_5x" title="#SESSION_ABSTRACT#"></i>
+            }
+            source {
+                dataType: clob
+            }
+            columnFilter {
+                type: none
+            }
+            advanced {
+                endUserAlias: AF
+            }
+            enableUsersTo {
+                sort: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_LENGTH (
+            type: plainText
+            heading {
+                heading: Session Length
+                alignment: center
+            }
+            layout {
+                sequence: 290
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AS
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column SESSION_SUMMARY (
+            type: plainText
+            heading {
+                heading: Summary
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            columnFormatting {
+                htmlExpression: <div class="showmore line-clamp">#SESSION_SUMMARY#</div>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                htmlDomId: SESSION_SUMMARY
+                endUserAlias: V
+            }
+        )
+
+        column SESSION_SUMMARY_ICON (
+            type: plainText
+            heading {
+                heading: Summary?
+                alignment: center
+            }
+            layout {
+                sequence: 70
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa fa-comment cfa-1_5x" title="#SESSION_SUMMARY#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+            enableUsersTo {
+                sort: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column STATUS_CODE (
+            type: plainTextBasedOnLov
+            heading {
+                heading: Status
+                alignment: center
+            }
+            lov {
+                lov: @statuses
+            }
+            layout {
+                sequence: 300
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                htmlDomId: STATUS_CODE
+                endUserAlias: O
+            }
+        )
+
+        column SUBMISSION_DATE (
+            type: plainText
+            heading {
+                heading: Submission Date
+                alignment: center
+            }
+            layout {
+                sequence: 350
+                columnAlignment: center
+            }
+            appearance {
+                formatMask: DD-MON-YYYY HH:MIPM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column SUB_CATEGORY (
+            type: plainText
+            heading {
+                heading: Session Approval
+                alignment: center
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column TAGS (
+            type: plainText
+            heading {
+                heading: Tags
+                alignment: center
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            type: plainText
+            heading {
+                heading: Target audience
+                alignment: center
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column TECHNOLOGY_PRODUCT (
+            type: plainText
+            heading {
+                heading: Technologies
+                alignment: center
+            }
+            layout {
+                sequence: 390
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AP
+            }
+        )
+
+        column TITLE (
+            type: link
+            heading {
+                heading: Title
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            link {
+                target: {
+                    page: 3
+                    items: {
+                        P3_ID: #ID#
+                    }
+                    clearCache: 3
+                    action: resetPagination
+                    request: RP
+                }
+                linkText: #TITLE#
+                linkAttributes: class="editSession status#STATUS_CODE#"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column TOTAL (
+            type: plainText
+            heading {
+                heading: Total
+                alignment: center
+            }
+            layout {
+                sequence: 220
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: G
+            }
+            help {
+                helpText: No help available for this page item.
+            }
+        )
+
+        column TOTAL_BLIND (
+            type: plainText
+            heading {
+                heading: Total (Public)
+                alignment: center
+            }
+            layout {
+                sequence: 240
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column VIDEO_ICON (
+            type: link
+            heading {
+                heading: Vid
+                alignment: center
+            }
+            layout {
+                sequence: 340
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #FIRST_VIDEO_LINK#
+                }
+                linkText: " <span aria-hidden=\"true\" class=\"fa #VIDEO_ICON#\"></span>"
+                linkAttributes: title="Video" target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column VIDEO_LINK (
+            type: link
+            heading {
+                heading: Video Link
+                alignment: center
+            }
+            layout {
+                sequence: 330
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #VIDEO_LINK#
+                }
+                linkText: #VIDEO_LINK#
+                linkAttributes: title="Video" target="_blank"
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 158103468 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn AVERAGE (
+                sequence: 8
+            )
+
+            displayColumn AVERAGE_BLIND (
+                sequence: 10
+            )
+
+            displayColumn COMPANY (
+                sequence: 4
+            )
+
+            displayColumn CO_PRESENTER_FLAG (
+                sequence: 5
+            )
+
+            displayColumn NOTES_FLAG (
+                sequence: 7
+            )
+
+            displayColumn OTHER_TRACKS_FLAG (
+                sequence: 2
+            )
+
+            displayColumn PRESENTER (
+                sequence: 3
+            )
+
+            displayColumn STATUS_CODE (
+                sequence: 11
+            )
+
+            displayColumn TITLE (
+                sequence: 1
+            )
+
+            displayColumn TOTAL (
+                sequence: 9
+            )
+
+            displayColumn VIDEO_ICON (
+                sequence: 6
+            )
+
+            sort (
+                column: AVERAGE
+                sort {
+                    direction: desc
+                    nulls: last
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: TOTAL
+                sort {
+                    direction: desc
+                    sequence: 2
+                }
+            )
+
+            highlight ir-condition (
+                name: Accepted
+                condition {
+                    column: STATUS_CODE
+                    value: Accepted
+                }
+                colors {
+                    background: #99FF99
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+            highlight ir-condition-2 (
+                name: Rejected
+                condition {
+                    column: STATUS_CODE
+                    value: Rejected
+                }
+                colors {
+                    text: #D9C1D9
+                }
+                execution {
+                    sequence: 5
+                }
+            )
+
+        )
+
+    )
+
+    region tag-actions (
+        name: Tag Actions
+        type: staticContent
+        layout {
+            sequence: 30
+            slot: leftColumn
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-sm
+                margin-bottom-md
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    region totals (
+        name: Totals
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with report_alias as (
+                    select  rpt.report_alias
+                      from  apex_application_page_ir_rpt rpt
+                    where   application_id = :APP_ID
+                      and   page_id = 2
+                      and   report_type = 'PRIMARY_DEFAULT'
+                )
+                -->
+                select -100+nvl(s.minutes,0) as display_seq
+                     , nvl2(s.minutes,s.minutes||'-mins','{? mins}') as status, s.status_code
+                     , to_char(count(*)) as totals
+                  from ks_sessions s
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by s.minutes, s.status_code
+                union all
+                --<
+                select st.display_seq
+                      , st.name status, s.status_code
+                      , '<a href="'
+                         || apex_page.get_url (
+                                p_request => 'IR[sessionsIR]' || nvl2 (ra.report_alias, '_' || ra.report_alias, '')
+                              , p_clear_cache => 'RIR'
+                              , p_items => 'IREQ_STATUS_CODE'
+                              , p_values => apex_escape.html(st.name)) || '">'
+                         || count(*)
+                         || '</a>' totals
+                  from ks_sessions s
+                     , ks_session_status st
+                     , report_alias ra
+                 where s.status_code = st.code
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                 group by st.display_seq, st.name, s.status_code, ra.report_alias
+                union all
+                select 15 display_seq
+                     , 'Speakers' status, s.status_code
+                     , to_char(count(distinct s.presenter)) totals
+                  from ks_sessions s
+                 where s.status_code = 'ACCEPTED'
+                   and s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                group by s.status_code
+                union all
+                select 20 display_seq
+                     , 'Comps' status
+                     , '-NULL-' status_code
+                     , '<a href="'
+                         || apex_util.prepare_url (
+                                p_url => 'f?p=' || :APP_ID || ':9:' || :APP_SESSION || '::' || :DEBUG || '::P9_EVENT_ID,P9_EVENT_TRACK_ID:' || c.event_id || ',' || c.event_track_id
+                              , p_url_charset => 'UTF-8'
+                              , p_checksum_type => 'SESSION')|| '">'
+                         || to_char(sum(c.presenter_comp)) 
+                         || '</a>'
+                     totals
+                  from ks_events_comps_v c
+                 where c.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or c.event_track_id = to_number(:P1_TRACK_ID))
+                 group by c.event_id, c.event_track_id     
+                union all
+                select 998 display_seq
+                     , '- Pending -' status, '-NULL-' status_code
+                     , '<a href="'
+                        || apex_page.get_url(
+                               p_clear_cache => 'RIR'
+                             , p_items => 'IRN_STATUS_CODE'
+                             , p_values => '') || '">'
+                        || count(*)
+                        || '</a>' totals
+                  from ks_sessions s
+                 where s.event_id = to_number(:P1_EVENT_ID)
+                   and s.status_code is null
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                union all
+                select 999 display_seq
+                     , '- All Sessions -' status, '-ALL-' status_code
+                     , to_char(count(*)) totals
+                  from ks_sessions s
+                 where s.event_id = to_number(:P1_EVENT_ID)
+                   and (:P1_TRACK_ID is null or s.event_track_id = to_number(:P1_TRACK_ID))
+                order by 1
+                
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: rightColumn
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        comments {
+            comments:
+                ```
+                KC for ODTUG 11/30/22; set DEV_ONLY til we can improve this ugly query
+                 3-tier WITH replaced w single-tier. will fail iff multi report per user
+                 old withs:
+                with region as (
+                    select  region_id
+                    from    apex_application_page_regions
+                    where   application_id = :APP_ID
+                    and     page_id = :APP_PAGE_ID
+                    and     static_id = 'sessionsIR'
+                )
+                ,report as (
+                    select apex_ir.get_last_viewed_report_id (
+                            p_page_id => :APP_PAGE_ID
+                           ,p_region_id => r.region_id
+                        ) report_id
+                    from region r 
+                )
+                ,report_alias as (
+                    select  rpt.report_alias
+                    from    apex_application_page_ir_rpt rpt
+                    join    report r
+                    on      r.report_id = rpt.report_id
+                )
+                ```
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--staticRowColors
+                t-Report--rowHighlight
+                t-Report--horizontalBorders
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column DISPLAY_SEQ (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column STATUS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Status
+                alignment: center
+            }
+            layout {
+                sequence: 3
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column STATUS_CODE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 2
+            }
+        )
+
+        column TOTALS (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Totals
+                alignment: end
+            }
+            layout {
+                sequence: 4
+                columnAlignment: end
+            }
+            sorting {
+                sortable: false
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+    )
+
+    region track-goals-counts (
+        name: Track Goals & Counts
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: rightColumn
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--noUI
+                t-Region--scrollBody
+                t-Form--labelsAbove
+            ]
+        }
+        advanced {
+            htmlDomId: goalsRegion
+            regionDisplaySelector: true
+        }
+    )
+
+    region track-name (
+        name: Track Name
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: rightColumn
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                t-Form--xlarge
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P2_BODY_SIDE_STATE (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @filters
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_C (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 20
+            region: @filters
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_DIALOG_TITLE (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 20
+            region: @sessions
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 30
+            region: @filters
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_MAX_30_SESSIONS (
+        type: displayOnly
+        label {
+            label: 30-mins
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 30
+            region: @track-goals-counts
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_MAX_50_SESSIONS (
+        type: displayOnly
+        label {
+            label: 50-mins
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 40
+            region: @track-goals-counts
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_MAX_60_SESSIONS (
+        type: displayOnly
+        label {
+            label: 60-mins
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 50
+            region: @track-goals-counts
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_MAX_COMPS (
+        type: displayOnly
+        label {
+            label: Comps
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 20
+            region: @track-goals-counts
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_MAX_SESSIONS (
+        type: displayOnly
+        label {
+            label: Sessions
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @track-goals-counts
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_S (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 40
+            region: @filters
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P2_TRACK_NAME (
+        type: displayOnly
+        label {
+            label: Track Name
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @track-name
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add Session
+        layout {
+            sequence: 20
+            region: @sessions
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 3
+                items: {
+                    P3_EVENT_ID: &P1_EVENT_ID.
+                    P3_EVENT_TRACK_ID: &P1_TRACK_ID.
+                }
+                clearCache: 3
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            customAttributes: title="Are you sure?"
+        }
+        security {
+            authorizationScheme: @admin
+        }
+    )
+
+    button edit-goals (
+        buttonName: EDIT_GOALS
+        label: &EDIT_BUTTON.
+        layout {
+            sequence: 10
+            region: @track-goals-counts
+            slot: rightOfTitle
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 4
+                items: {
+                    P4_ID: &P1_TRACK_ID.
+                }
+                clearCache: 4
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            customAttributes: title="Define your track goals"
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    button maintain-tags (
+        buttonName: MAINTAIN_TAGS
+        label: Maintain Tags
+        layout {
+            sequence: 10
+            region: @tag-actions
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+                t-Button--gapLeft
+                t-Button--gapTop
+            ]
+            icon: fa-tags
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 7
+                clearCache: 7
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        security {
+            authorizationScheme: @edit
+        }
+    )
+
+    button more-stats (
+        buttonName: MORE_STATS
+        label: More stats
+        layout {
+            sequence: 20
+            region: @totals
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+                t-Button--iconRight
+            ]
+            icon: fa-search
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 10
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button view-members (
+        buttonName: VIEW_MEMBERS
+        label: View Members
+        layout {
+            sequence: 10
+            region: @committee-members
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+                t-Button--iconRight
+            ]
+            icon: fa-users
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 8
+                items: {
+                    P8_EVENT_TRACK_ID: &P1_TRACK_ID.
+                }
+                action: resetPagination
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            customAttributes: title="Define your track goals"
+        }
+    )
+
+    dynamicAction collapse-tags (
+        name: Collapse Tags
+        execution {
+            sequence: 90
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: #collapseTags
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: toggleBodySide("close");
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-goals-closed (
+        name: Edit Goals Closed
+        execution {
+            sequence: 60
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @edit-goals
+        }
+        security {
+            authorizationScheme: @edit
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ( this.data.successMessage ) {
+                        // use new API to show the success message if any that came from the dialog
+                        apex.message.showPageSuccess(this.data.successMessage.text);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select max_sessions
+                         , max_comps
+                         , nvl(alias, name)
+                         , max_30_sessions
+                         , max_50_sessions
+                         , max_60_sessions
+                    from ks_event_tracks
+                    where id = to_number(:P1_TRACK_ID);
+                    ```
+                itemsToSubmit: P1_TRACK_ID
+            }
+            affectedElements {
+                selectionType: items
+                items: [
+                    P2_MAX_SESSIONS
+                    P2_MAX_COMPS
+                    P2_TRACK_NAME
+                    P2_MAX_30_SESSIONS
+                    P2_MAX_50_SESSIONS
+                    P2_MAX_60_SESSIONS
+                ]
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction expand-show-more (
+        name: Expand "Show More"
+        execution {
+            sequence: 120
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .showmore
+        }
+
+        action native-add-class (
+            action: addClass
+            settings {
+                class: expand
+            }
+            affectedElements {
+                selectionType: triggeringElement
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction expand-tags (
+        name: Expand Tags
+        execution {
+            sequence: 100
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: #expandTags
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: toggleBodySide("open");
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction presenter-other-tracks-tooltip (
+        name: Presenter Other Tracks Tooltip
+        execution {
+            sequence: 80
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .otherTracks
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var el=this.triggeringElement,
+                        legend="<spand class=\"legend\">Hit ESC to close</span>",
+                        eventID = &P1_EVENT_ID.,
+                        presenterUserID=this.triggeringElement.dataset.presenteruserid,
+                        presenter=this.triggeringElement.dataset.presenter;
+                    
+                    
+                    apex.server.process ( "PRESENTER_TRACKS_JSON", 
+                      {x01:eventID, x02:presenterUserID},
+                      {
+                       success: function( pData ) 
+                       {
+                        var lDialog$ = apex.jQuery( "#ksTracks" );
+                        if ( lDialog$.length === 0 ) {
+                    
+                            // add a new div to the page
+                            apex.jQuery( "#wwvFlowForm" ).after( '<div id="ksTracks" tabindex="0">' + pData[0].trackList + legend + '</div>' );
+                            lDialog$ = apex.jQuery("#ksTracks");
+                    
+                            // open created div as a dialog
+                            lDialog$
+                                .dialog({
+                                dialogClass: "ksjqTooltip",
+                                title:     presenter,
+                                autoResize:    true,
+                                maxWidth:      500,
+                                maxHeight:     350,
+                                position: { my: "left", at: "right center", of: el } }
+                                )
+                                .on('keydown', function(evt) {
+                                    if (evt.keyCode === $.ui.keyCode.ESCAPE) {
+                                        lDialog$.dialog('close');
+                                    }                
+                                    evt.stopPropagation();
+                                });
+                        } else {
+                            // replace the existing dialog and open it again
+                            lDialog$
+                                .html( pData[0].trackList + legend )
+                                .dialog( "option", "title", presenter)
+                                .dialog({position: { my: "left", at: "right center", of: el } })
+                                .dialog( "open" );
+                        }
+                        lDialog$.focus();
+                       }
+                      }
+                    );
+                    
+                    this.browserEvent.preventDefault ? this.browserEvent.preventDefault() : (this.browserEvent.returnValue = false);
+                    
+                    ```
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction process-filter-click (
+        name: Process Filter Click
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: "input[name='f01']"
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    ks_tags_api.maintain_filter_coll(
+                        p_coll   => :P2_C
+                      , p_sub    => :P1_TRACK_ID
+                      , p_id     => :P2_ID
+                      , p_status => :P2_S);
+                    
+                    ```
+                itemsToSubmit: [
+                    P2_C
+                    P2_ID
+                    P2_S
+                ]
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sessions
+            }
+            execution {
+                sequence: 60
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: "this.triggeringElement.getAttribute(\"id\").split(\"_\")[0]"
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_C
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value-2 (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: "this.triggeringElement.getAttribute(\"id\").split(\"_\")[1]"
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_ID
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value-3 (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: (this.triggeringElement.checked)?"YES":"NO"
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_S
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refresh (
+        name: Refresh
+        execution {
+            sequence: 10
+            eventScope: dynamic
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @sessions
+        }
+
+        action celebrate-with-confetti (
+            name: Celebrate with Confetti
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if (this.data.P3_CELEBRATION_FLAG == 'Y') {
+                      confetti_time();
+                    }
+                    ```
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+            clientSideCondition {
+                type: jsExpression
+                javaScriptExpression: !apex.theme.mq("(prefers-reduced-motion)")
+            }
+            serverSideCondition {
+                type: expression
+                plsqlExpression: nvl(apex_util.get_preference('DISABLE_CONFETTI'), 'N') = 'N'
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    if ( this.data.successMessage ) {
+                        // use new API to show the success message if any that came from the dialog
+                        apex.message.showPageSuccess(this.data.successMessage.text);
+                    }
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sessions
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @totals
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh-3 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @filters
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction restore-refresh (
+        name: Restore Refresh
+        execution {
+            sequence: 50
+            eventScope: dynamic
+        }
+        when {
+            event: apexafterrefresh
+            selectionType: region
+            region: @sessions
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    $(window).scrollTop(scrollsave);
+                    
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @totals
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction save-scroll-pos (
+        name: Save Scroll Pos
+        execution {
+            sequence: 40
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .editSession
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    scrollsave = $(window).scrollTop();
+                    // Remove the previous success message
+                    $("#customSuccessMessage").remove();
+                    
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction save-the-latest-preference (
+        name: Save the latest preference
+        execution {
+            sequence: 110
+        }
+        when {
+            selectionType: items
+            items: P2_BODY_SIDE_STATE
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: apex_util.set_preference('BODY_SIDE_STATE', :P2_BODY_SIDE_STATE);
+                itemsToSubmit: P2_BODY_SIDE_STATE
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+                waitForResult: false
+            }
+        )
+
+    )
+
+    dynamicAction sections-check-all (
+        name: Sections "Check All"
+        execution {
+            sequence: 30
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .selectAll
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    ks_tags_api.maintain_filter_coll(
+                        p_coll   => :P2_C
+                      , p_sub    => :P1_TRACK_ID
+                      , p_id     => :P2_ID
+                      , p_status => :P2_S);
+                    
+                    ```
+                itemsToSubmit: [
+                    P2_C
+                    P2_ID
+                    P2_S
+                    P1_TRACK_ID
+                ]
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var l_clear = $(this.triggeringElement).hasClass("clearopt");
+                    var l_node = $x_UpTill(this.triggeringElement,'LI');
+                    var $section = $(l_node);
+                    // check all the inputs
+                    $section.find('ul').find('input').prop('checked', l_clear?false:true);
+                    
+                    // open if we're closed
+                    if (! $section.hasClass('open')) {
+                    	$section.addClass('open').find('.expand').slideDown();
+                    }
+                    
+                    ```
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            comments {
+                comments: Check or uncheck the option and open the section if it's not open already.
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sessions
+            }
+            execution {
+                sequence: 60
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: "this.triggeringElement.getAttribute(\"id\").split(\"_\")[0]"
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_C
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value-2 (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: "this.triggeringElement.getAttribute(\"id\").split(\"_\")[1]"
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_ID
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value-3 (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: "this.triggeringElement.getAttribute(\"id\").split(\"_\")[2]==\"clear\"?\"NO\":\"YES\""
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_S
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-dialog-title (
+        name: Set Dialog Title
+        execution {
+            sequence: 70
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .editSession
+        }
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.innerText
+            }
+            affectedElements {
+                selectionType: items
+                items: P2_DIALOG_TITLE
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    computation p2-track-name (
+        itemName: P2_TRACK_NAME
+        execution {
+            sequence: 10
+        }
+        computation {
+            sqlQuery:
+                ```sql
+                select track_alias
+                  from ks_events_tracks_v
+                 where event_track_id = :P1_TRACK_ID
+                ```
+        }
+    )
+
+    process init (
+        name: Init
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                -- If we made it here, the user hopefully found the "view session" botton on the home page
+                apex_util.set_preference('VIEW_SESSION_BUTTON_USED', 'YES');
+                
+                -- Default the left sidebar to open or the latest user preference
+                :P2_BODY_SIDE_STATE := nvl(apex_util.get_preference('BODY_SIDE_STATE'), 'open');
+                
+                
+                select max_sessions
+                     , max_comps
+                     , max_30_sessions
+                     , max_50_sessions
+                     , max_60_sessions
+                  into :P2_MAX_SESSIONS
+                     , :P2_MAX_COMPS
+                     , :P2_MAX_30_SESSIONS
+                     , :P2_MAX_50_SESSIONS
+                     , :P2_MAX_60_SESSIONS
+                from ks_event_tracks
+                where id = to_number(:P1_TRACK_ID);
+                
+                -- Refresh MV in case it's out of sync
+                dbms_mview.refresh('KS_SESSION_VOTES_MV');
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 181696923365204614356
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P1_TRACK_ID
+        }
+    )
+
+    process presenter-tracks-json (
+        name: PRESENTER_TRACKS_JSON
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ks_session_api.presenter_tracks_json(
+                  p_event_id  => apex_application.g_x01,
+                  p_presenter_user_id => apex_application.g_x02
+                );
+                ```
+        }
+        execution {
+            sequence: 20
+            point: ajaxCallback
+        }
+        advanced {
+            executionMappingIdentifier: 92844544970504691900
+        }
+    )
+
+)
+

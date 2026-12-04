@@ -1,0 +1,685 @@
+page 20030 (
+    name: User Profile
+    alias: USER_PROFILE
+    title: User Profile
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+    }
+    help {
+        helpText:
+            ```html
+            <p>This form allows you to update your personal details and upload a photo or avatar.</p>
+            <p>To upload an image, click <strong>Browse</strong> or drag and drop the image over the button.<br>
+            Please upload a photo with a square aspect ratio otherwise it may be distorted. The preferred image size is 250x250 pixels.</p>
+            <p>Click <strong>Delete Photo</strong> to remove the image.</p>
+            
+            ```
+    }
+    config {
+        buildOption: @user-profiles
+    }
+
+    region buttons-region (
+        name: Buttons Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region form-items-region (
+        name: Form Items Region
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--stretchInputs
+            ]
+        }
+    )
+
+    pageItem P20030_ADDRESS (
+        type: textarea
+        label {
+            label: Address
+            alignment: left
+        }
+        layout {
+            sequence: 150
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 60
+            height: 2
+        }
+        validation {
+            maxLength: 500
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ADDRESS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_EMAIL_ADDRESS (
+        type: textField
+        label {
+            label: Email
+            alignment: left
+        }
+        settings {
+            subtype: email
+        }
+        layout {
+            sequence: 70
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 60
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EMAIL_ADDRESS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_FIRST_NAME (
+        type: textField
+        label {
+            label: First Name
+            alignment: left
+        }
+        layout {
+            sequence: 100
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 30
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: FIRST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @form-items-region
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_LAST_NAME (
+        type: textField
+        label {
+            label: Last Name
+            alignment: left
+        }
+        layout {
+            sequence: 110
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            width: 30
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: LAST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_MOBILE_PHONE (
+        type: textField
+        label {
+            label: Mobile Phone
+            alignment: left
+        }
+        settings {
+            subtype: phone
+        }
+        layout {
+            sequence: 130
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            width: 30
+        }
+        validation {
+            maxLength: 30
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MOBILE_PHONE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_NOTE (
+        type: textarea
+        label {
+            label: Note
+            alignment: left
+        }
+        layout {
+            sequence: 160
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 60
+            height: 2
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: NOTE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_PHOTO_BLOB (
+        type: fileUpload
+        label {
+            label: Photo Upload
+            alignment: left
+        }
+        layout {
+            sequence: 170
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PHOTO_BLOB
+            used: always
+        }
+        help {
+            helpText: Please upload a photo with a square aspect ratio otherwise it may be distorted. The preferred image size is 250x250 pixels.
+        }
+    )
+
+    pageItem P20030_PHOTO_CHARSET (
+        type: hidden
+        layout {
+            sequence: 210
+            region: @form-items-region
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PHOTO_CHARSET
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_PHOTO_DISPLAY (
+        type: displayImage
+        label {
+            label: Photo
+            alignment: left
+        }
+        settings {
+            filenameColumn: PHOTO_NAME
+            blobLastUpdatedColumn: PHOTO_LASTUPD
+        }
+        layout {
+            sequence: 180
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+        }
+        advanced {
+            customAttributes: style="max-width: 200px; max-height: 200px;"
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PHOTO_BLOB
+            used: always
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery: select null from KV_USERS where id = :P20030_ID and dbms_lob.getlength(photo_blob) > 0
+        }
+    )
+
+    pageItem P20030_PHOTO_LASTUPD (
+        type: hidden
+        layout {
+            sequence: 220
+            region: @form-items-region
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PHOTO_LASTUPD
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_PHOTO_MIMETYPE (
+        type: hidden
+        layout {
+            sequence: 200
+            region: @form-items-region
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PHOTO_MIMETYPE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_PHOTO_NAME (
+        type: displayOnly
+        label {
+            label: Photo Name
+            alignment: left
+        }
+        layout {
+            sequence: 190
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: PHOTO_NAME
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P20030_PHOTO_BLOB
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_TITLE (
+        type: textField
+        label {
+            label: Title
+            alignment: left
+        }
+        layout {
+            sequence: 140
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 60
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: TITLE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_USERNAME (
+        type: displayOnly
+        label {
+            label: Username
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: USERNAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20030_WORK_PHONE (
+        type: textField
+        label {
+            label: Work phone
+            alignment: left
+        }
+        settings {
+            subtype: phone
+        }
+        layout {
+            sequence: 120
+            region: @form-items-region
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            width: 30
+        }
+        validation {
+            maxLength: 30
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: WORK_PHONE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 20
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button delete-photo (
+        buttonName: DELETE_PHOTO
+        label: Delete Photo
+        layout {
+            sequence: 230
+            region: @form-items-region
+            slot: regionBody
+            column: 3
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--simple
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: rowsReturned
+            sqlQuery: select 1 from KV_users where id = :P20030_ID and dbms_lob.getlength(photo_blob) > 0
+        }
+    )
+
+    button help (
+        buttonName: HELP
+        label: Help
+        layout {
+            sequence: 40
+            region: @buttons-region
+            slot: previous
+        }
+        appearance {
+            buttonTemplate: @icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--noUI
+            ]
+            icon: fa-question-circle
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 20200
+                items: {
+                    P20200_PAGE_ID: &APP_PAGE_ID.
+                }
+                clearCache: 20200
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 10
+            region: @buttons-region
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P20030_ID
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process fetch-row (
+        name: Fetch Row
+        type: autoRowFetch
+        source {
+            tableName: KV_USERS
+            pkColumn: ID
+            pkItem: P20030_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 28502465676048432124
+        }
+    )
+
+    process process-row (
+        name: Process Row
+        type: autoRowProcessing
+        target {
+            tableName: KV_USERS
+            pkColumn: ID
+            pkItem: P20030_ID
+            supportedOperations: [
+                update
+                delete
+            ]
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 28502466089093432124
+        }
+    )
+
+    process remove-photo (
+        name: Remove Photo
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                update KV_users
+                set photo_blob = null,
+                    photo_mimetype = null,
+                    photo_name = null,
+                    photo_lastupd = null,
+                    photo_charset = null
+                where id = :P20030_ID;
+                commit;
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Photo deleted.
+        }
+        advanced {
+            executionMappingIdentifier: 28502466456106432124
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete-photo
+        }
+    )
+
+    branch (
+        name: Redirect to Profile Page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 20000
+            }
+        }
+    )
+
+)
+

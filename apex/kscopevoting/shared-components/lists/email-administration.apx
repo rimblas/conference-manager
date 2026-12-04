@@ -1,0 +1,81 @@
+list email-administration (
+    name: Email Administration
+
+    entry email-log (
+        label: Email Log
+        icon {
+            imageIconCssClasses: fa-envelope-search
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 11010
+                clearCache: 11010
+            }
+        }
+        userDefinedAttributes {
+            1: View log of emails sent by this application
+        }
+    )
+
+    entry email-settings (
+        label: Email Settings
+        icon {
+            imageIconCssClasses: fa-envelope-o
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 11030
+                clearCache: 11030
+            }
+        }
+        userDefinedAttributes {
+            1: Set if email should be sent and if so, who reply to should be
+        }
+    )
+
+    entry email-templates (
+        label: Email Templates
+        icon {
+            imageIconCssClasses: fa-envelope-edit
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 11000
+                clearCache: 11000
+            }
+        }
+        userDefinedAttributes {
+            1: Manage email template HTML and CSS used by this application
+        }
+    )
+
+    entry send-email (
+        label: Send Email
+        icon {
+            imageIconCssClasses: fa-envelope-edit
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 11060
+                clearCache: 11060
+            }
+        }
+        userDefinedAttributes {
+            1: Send template based email from this application
+        }
+    )
+
+)
+

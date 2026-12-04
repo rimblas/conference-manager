@@ -1,0 +1,107 @@
+list sessionboard-reports (
+    name: Sessionboard Reports
+
+    entry sessionboard-session-and-speaker-data (
+        label: Sessionboard Session And Speaker Data
+        icon {
+            imageIconCssClasses: fa-users-chat
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 5425
+            }
+        }
+        userDefinedAttributes {
+            1: List of accepted sessions with one row per speaker, detailing Sessionboard data of sessions and speakers, scheduling, and what role each speaker has in each session.
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-session-data (
+        label: Sessionboard Session Data
+        icon {
+            imageIconCssClasses: fa-bullhorn
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 5420
+            }
+        }
+        userDefinedAttributes {
+            1: Data from Sessionboard as well as APEX app and scheduling about all accepted sessions.
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-speaker-data (
+        label: Sessionboard Speaker Data
+        icon {
+            imageIconCssClasses: fa-user-headset
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 5415
+            }
+        }
+        userDefinedAttributes {
+            1: All known data from Sessionboard about the speakers, plus how many sessions they have per status code
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-speaker-duplicates (
+        label: Sessionboard Speaker Duplicates
+        icon {
+            imageIconCssClasses: fa-users
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 5410
+            }
+        }
+        userDefinedAttributes {
+            1: Speakers where full name is duplicated over more than one email address in Sessionboard
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+    entry sessionboard-versus-apex-diffs (
+        label: Sessionboard versus APEX Diffs
+        icon {
+            imageIconCssClasses: fa-window-x
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 5430
+            }
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+    )
+
+)
+

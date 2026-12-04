@@ -1,0 +1,145 @@
+page 100 (
+    name: Spotlight Redirect Page
+    title: Spotlight Redirect Page
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+
+    region no-access (
+        name: No Access
+        type: staticContent
+        source {
+            htmlCode: Access Denied.
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--danger
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P100_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @no-access
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P100_TRACK_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @no-access
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    process clear-tag-collection (
+        name: Clear TAG Collection
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                -- SESSIONTAGFILTER_top_clear
+                ks_tags_api.maintain_filter_coll(
+                    p_coll   => 'SESSIONTAGFILTER'
+                  , p_sub    => :P1_TRACK_ID
+                  , p_id     => 'top'
+                  , p_status => 'NO');
+                
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 47702531826828254536
+        }
+    )
+
+    process validate-event-track (
+        name: Validate Event & Track
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                :P1_EVENT_ID := :P100_EVENT_ID;
+                
+                -- validate the user has right to the track (don't allow hacks!)
+                select :P100_TRACK_ID
+                  into :P1_TRACK_ID
+                  from ks_user_event_track_roles r
+                     , ks_users u
+                 where u.username = r.username (+)
+                   and u.username = :APP_USER
+                   and (r.selection_role_code is not null 
+                        or u.admin_ind = 'Y'
+                        or exists (select 1
+                                from ks_event_admins a
+                               where a.username = :APP_USER
+                                 and a.event_id = :P100_EVENT_ID
+                             )
+                       )
+                   and r.event_track_id (+) = :P100_TRACK_ID;
+                   
+                  -- save the new preferences now that they are validated
+                  apex_util.set_preference('DEFAULT_EVENT_ID', :P100_EVENT_ID);
+                  apex_util.set_preference('DEFAULT_TRACK_ID', :P100_TRACK_ID);
+                  
+                exception
+                  when NO_DATA_FOUND then
+                    raise_application_error(-20999, 'No track access');
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        error {
+            errorMessage: You do not have access to that track
+        }
+        advanced {
+            executionMappingIdentifier: 47702528969347208968
+        }
+    )
+
+    branch (
+        name: Go to track
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 2
+                clearCache: 2
+                action: resetPagination
+            }
+        }
+    )
+
+)
+

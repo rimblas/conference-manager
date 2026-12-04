@@ -1,0 +1,272 @@
+page 102 (
+    name: Reset Password
+    alias: RESET
+    title: Reset Password
+    appearance {
+        pageTemplate: @login
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: firstItemOnPage
+        warnOnUnsavedChanges: false
+    }
+    css {
+        inline: "#P102_USERNAME_DISPLAY {text-transform: uppercase;}"
+    }
+    security {
+        authentication: public
+    }
+
+    region password-reset (
+        name: Password Reset
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @login
+            templateOptions: #DEFAULT#
+            icon: fa-key
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P102_PASSWORD (
+        type: password
+        label {
+            label: New Password
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @password-reset
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            cssClasses: icon-login-password
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 100
+        }
+        advanced {
+            postText: <span class="t-Login-iconValidation a-Icon icon-check"></span>
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            inlineHelpText: <i>10 character minimum. Multi-word phrases are more <a href="https://xkcd.com/936/" target="_blank">secure</a></i>
+        }
+    )
+
+    pageItem P102_PASSWORD_VERIFY (
+        type: password
+        label {
+            label: Verify Password
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @password-reset
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            cssClasses: icon-login-password
+            width: 30
+        }
+        validation {
+            valueRequired: true
+            maxLength: 100
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                <ul>
+                <li>Passwords must be at least 10 characters long.</li>
+                <li>Cannot use simple words or strings like: welcome,password,qwerty,etc. </li>
+                <li>Cannot repeat a character 3 times or more</li>
+                <li>We recommend you use a multi-word phrase</li>
+                </ul>
+                ```
+        }
+    )
+
+    pageItem P102_USERNAME (
+        type: displayOnly
+        label {
+            label: Username
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @password-reset
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @hidden
+            templateOptions: #DEFAULT#
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button reset-password (
+        buttonName: RESET_PASSWORD
+        label: Reset Password
+        layout {
+            sequence: 10
+            region: @password-reset
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    validation verify-passwords-match (
+        name: Verify Passwords Match
+        execution {
+            sequence: 10
+        }
+        validation {
+            plsqlExpression: :P102_PASSWORD = nvl(:P102_PASSWORD_VERIFY, '~NA~')
+        }
+        error {
+            errorMessage: Passwords don't match.
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P102_PASSWORD
+        }
+    )
+
+    process clear-page-s-cache (
+        name: Clear Page(s) Cache
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 47704230596750580087
+        }
+    )
+
+    process login (
+        name: Login
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                apex_authentication.login(
+                    p_username => :P102_USERNAME,
+                    p_password => :P102_PASSWORD );
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 47704230326728578927
+        }
+        serverSideCondition {
+            whenButtonPressed: @reset-password
+        }
+    )
+
+    process set-username-cookie (
+        name: Set Username Cookie
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                apex_authentication.send_login_username_cookie (
+                    p_username => lower(:P102_USERNAME) );
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 47704229955988577005
+        }
+        serverSideCondition {
+            whenButtonPressed: @reset-password
+        }
+    )
+
+    process update-password (
+        name: Update Password
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare 
+                  l_error_msg varchar2(4000);
+                begin   
+                  ks_sec.reset_password (
+                     p_username => :P102_USERNAME
+                    ,p_new_password => :P102_PASSWORD
+                    ,p_new_password_2 => :P102_PASSWORD_VERIFY
+                    ,p_error_msg => l_error_msg
+                  );
+                  
+                  if l_error_msg is not null then
+                      raise_application_error( -20001, l_error_msg);
+                  end if;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47704231780883598370
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P102_PASSWORD is not null and (:REQUEST = 'RESET_PASSWORD' or :REQUEST like 'P102_PASSWORD%')
+        }
+    )
+
+    branch (
+        name: No Empty User
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        behavior {
+            target: {
+                page: 101
+                clearCache: 101
+                action: resetPagination
+            }
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P102_USERNAME
+        }
+    )
+
+)
+

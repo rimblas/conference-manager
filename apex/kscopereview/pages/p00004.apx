@@ -1,0 +1,674 @@
+page 4 (
+    name: Edit Track Goals
+    title: Edit Track Goals
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1024px
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        authorizationScheme: @edit
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region counts-per-length (
+        name: Counts per Length
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @edit-track-goals
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region default-instructions-for-committee (
+        name: Default Instructions for Committee
+        type: plSqlDynamicContent
+        source {
+            plsqlCode: sys.htp.p(ks_util.get_param('DEFAULT_COMMITTEE_VOTING_HELP'));
+        }
+        layout {
+            sequence: 10
+            parentRegion: @voter-instructions-help
+            slot: subRegions
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-expanded
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region default-instructions-for-public-voting (
+        name: Default Instructions for Public Voting
+        type: plSqlDynamicContent
+        source {
+            plsqlCode: sys.htp.p(ks_util.get_param('DEFAULT_BLIND_VOTING_HELP'));
+        }
+        layout {
+            sequence: 20
+            parentRegion: @voter-instructions-help
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-expanded
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region edit-track-goals (
+        name: Edit Track Goals
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--large
+            ]
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region session-counts (
+        name: Session Counts
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @edit-track-goals
+            slot: subRegions
+            startNewRow: false
+            columnSpan: 3
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region track (
+        name: Track
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @edit-track-goals
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region voter-instructions-help (
+        name: Voter Instructions/Help
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    pageItem P4_ALIAS (
+        type: textField
+        label {
+            label: Alias
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+        validation {
+            maxLength: 32
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ALIAS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: An optional alternate name you want to use for this track. (i.e. BI for Business Intelligence or APEX for Oracle Application Express)
+        }
+    )
+
+    pageItem P4_BLIND_VOTE_HELP (
+        type: textarea
+        label {
+            label: Override Public Voting Help
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @voter-instructions-help
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            width: 30
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_HELP
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                If set, this field overrides the default system message shown to public voters while voting on this track. <br>
+                Leave blank to use the default system message instructions.
+                
+                ```
+        }
+    )
+
+    pageItem P4_COMMITTEE_VOTE_HELP (
+        type: textarea
+        label {
+            label: Override Committee Help
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @voter-instructions-help
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+            width: 30
+            height: 5
+        }
+        validation {
+            maxLength: 4000
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMMITTEE_VOTE_HELP
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                If set, this field overrides the default system message shown to committee members while voting on this track. <br>
+                Leave blank to use the default system message instructions.
+                
+                ```
+        }
+    )
+
+    pageItem P4_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @edit-track-goals
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P4_MAX_30_SESSIONS (
+        type: numberField
+        label {
+            label: Max 30-minute Sessions
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+        }
+        layout {
+            sequence: 10
+            region: @counts-per-length
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 6
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 6
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_30_SESSIONS
+            used: always
+        }
+        help {
+            helpText:
+                ```html
+                Number of <b>30-minute</b> sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P4_MAX_50_SESSIONS (
+        type: numberField
+        label {
+            label: Max 50-minute Sessions
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+        }
+        layout {
+            sequence: 20
+            region: @counts-per-length
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 6
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 6
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_50_SESSIONS
+            used: always
+        }
+        help {
+            helpText:
+                ```html
+                Number of <b>50-minute</b> sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P4_MAX_60_SESSIONS (
+        type: numberField
+        label {
+            label: Max 60-minute Sessions
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+        }
+        layout {
+            sequence: 30
+            region: @counts-per-length
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 6
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 6
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_60_SESSIONS
+            used: always
+        }
+        help {
+            helpText:
+                ```html
+                Number of <b>60-minute</b> sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P4_MAX_COMPS (
+        type: numberField
+        label {
+            label: Max Comps
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 20
+            region: @session-counts
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 6
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 6
+        }
+        validation {
+            maxLength: 255
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_COMPS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of event comps (speakers) this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P4_MAX_SESSIONS (
+        type: numberField
+        label {
+            label: Max Sessions
+            alignment: left
+        }
+        settings {
+            numberAlignment: end
+            virtualKeyboard: text
+        }
+        layout {
+            sequence: 10
+            region: @session-counts
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 6
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 6
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: MAX_SESSIONS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                Number of sessions this track can accept.<br>
+                The value is ONLY informational and will not stop the track owner from selecting different numbers.
+                ```
+        }
+    )
+
+    pageItem P4_NAME (
+        type: displayOnly
+        label {
+            label: Track
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @track
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P4_ID
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction set-dialog-title (
+        name: Set Dialog Title
+        execution {
+            sequence: 20
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery(".ui-dialog-content").dialog("option", "title", $v("P4_NAME"))
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 60
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 181706307032081344070
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process fetch-row-from-ks-event-tracks (
+        name: Fetch Row from KS_EVENT_TRACKS
+        type: autoRowFetch
+        source {
+            tableName: KS_EVENT_TRACKS
+            pkColumn: ID
+            pkItem: P4_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 181706305854304344069
+        }
+    )
+
+    process process-row-of-ks-event-tracks (
+        name: Process Row of KS_EVENT_TRACKS
+        type: autoRowProcessing
+        target {
+            tableName: KS_EVENT_TRACKS
+            pkColumn: ID
+            pkItem: P4_ID
+            supportedOperations: update
+        }
+        execution {
+            sequence: 30
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 181706306250330344069
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 181706306644091344069
+        }
+    )
+
+)
+

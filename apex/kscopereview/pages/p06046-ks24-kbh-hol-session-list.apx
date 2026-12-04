@@ -1,0 +1,245 @@
+page 6046 (
+    name: KS24 KBH HOL Session List
+    alias: KS24-KBH-HOL-SESSION-LIST
+    title: ODTUG Kscope24 Hands On Labs
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1000
+        chained: false
+        resizable: false
+    }
+    readOnly {
+        type: always
+    }
+    security {
+        authentication: public
+    }
+
+    region hol-sessions (
+        name: HOL Sessions
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    to_clob('<div style="width: 100%;">')
+                        ||'<table>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4"><div class="u-color-8-bg" style="color: white; min-height: 50px; max-height: 150px; width: 100%; text-align: center;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: center; line-height: 1.33; font-size: 175%; padding: 4px; overflow: hidden; text-overflow: ellipsis; " ><b><center>Hands On Labs</center></b></div>'||
+                            '</div></td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4">'||'&nbsp;'||'</td>'
+                            ||'</tr>'
+                        ||'</table>'
+                    ||'</div>' as row_div
+                from dual
+                UNION ALL
+                select
+                    to_clob('<div style="width: 100%;">')
+                        ||'<table>'
+                            ||'<tr>'
+                                ||'<td style="width: 240px;">'||sess_div||'</td>'
+                                ||'<td style="width: 240px;">'||date_div||'</td>'
+                                ||'<td style="width: 240px;">'||type_div||'</td>'
+                                ||'<td style="width: 240px;">'||room_div||'</td>'
+                --                ||'<td style="width: 200px; vertical-align: top;" rowspan="4"><div style="color: darkgrey; height: 200px; width: 200px; vertical-align: top; text-align: left;"><img style="max-width: 200px; max-height: 180px;" src="'||speaker1_photo_url||'"/></div></td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4">'||title_div||'</td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 480px;" colspan="2">'||s1_speaker_div||'</td>'
+                                ||'<td style="width: 480px;" colspan="2">'||s1_company_div||'</td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4">'||tags_div||'</td>'
+                            ||'</tr>'
+                            ||'<tr>'
+                                ||'<td style="width: 960px;" colspan="4">'||desc_div||'</td>'
+                            ||'</tr>'
+                        ||'</table>'
+                    ||'</div>' as row_div
+                from (
+                    select sb.sessionid as ID,
+                
+                            '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 50px; width: 100%; text-align: center; cursor: pointer;" onclick="'||apex_page.get_url(p_page=>6043,p_items=>'P6043_ID',p_values=>sb.sessionid)||'">'||
+                                '<div style="height: 50%; text-align: center;"><b>'||case sb.part_cnt when 1 then sb.friendly_id else sb.all_friendly_id end||'</b></div>'||
+                                '<div style="height: 50%; text-align: center;"><i>'||case sb.part_cnt when 1 then to_char(sl.minutes) else sb.all_minutes end||' minutes</i></div>'||
+                            '</div>' as sess_div,
+                
+                            '<div class="u-color-15-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                                '<div style="height: 50%; text-align: center;"><b>'||to_char(case sb.part_cnt when 1 then sb.starts_at else sb.min_starts_at end, 'Day Month DD')||'</b></div>'||
+                                '<div style="height: 50%; text-align: center;"><b>'||to_char(case sb.part_cnt when 1 then sb.starts_at else sb.min_starts_at end, 'HH:MI am - ')||to_char(case sb.part_cnt when 1 then sb.ends_at else sb.max_ends_at end, 'HH:MI am')||'</b></div>'||
+                            '</div>' as date_div,
+                
+                            '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                                '<div style="height: 48%; text-align: center;"><b>'||t.session_type||'</b></div>'||
+                                '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||t.icon||' fa-flip-horizontal '||a.modifier||' fam-is-disabled"></span></div>'||
+                                '<div style="height: 48%; text-align: center;"><i>'||a.target_audience||'</i></div>'||
+                            '</div>' as type_div,
+                
+                            '<div class="u-color-45-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                                '<div style="height: 50%; text-align: center;">Room:</div>'||
+                                '<div style="height: 50%; text-align: center;"><b>'||r.name||'</b></div>'||
+                            '</div>' as room_div,
+                
+                            
+                            '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; min-height: 50px; max-height: 150px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px; overflow: hidden; text-overflow: ellipsis; cursor: pointer;" onclick="'||apex_page.get_url(p_page=>6043,p_items=>'P6043_ID',p_values=>sb.sessionid)||'"><b>'||case sb.part_cnt when 1 then sb.title else sb.all_title end||'</b></div>'||
+                            '</div>' as title_div,
+                
+                            '<div style="color: darkgrey; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; font-size: 88%;"><b>Tags:</b>&nbsp;<i>'||(
+                                select listagg(t.name, ', ') within group (order by t.name)
+                                from json_table(
+                                    sb.tags, '$[*]'
+                                    columns (tagid path '$')
+                                ) j
+                                join ks24_sb_tags t
+                                    on t.eventid = sb.eventid
+                                    and t.tagid = j.tagid
+                            )||'</i></div>'||
+                            '</div>' as tags_div,
+                     
+                            '<div style="color: black; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;">'||sb.description||'</div>'||
+                            '</div>' as desc_div,
+                
+                            '<div class="u-color-4-bg" style="color: white; height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                                replace(sp1.icon_html,'#'||'APP_FILES'||'#','#APP_FILES#')||  --< Hack to execute string substitution
+                                '&nbsp;<b>'||sp1.full_name||'</b></div>'||
+                            '</div>' as s1_speaker_div,
+                
+                            '<div class="u-color-19-bg" style="color: white; height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||sp1.title||case when sp1.title is not null then ', ' end||sp1.company_name||'</i></div>'||
+                            '</div>' as s1_company_div,
+                /*
+                            '<div style="color: black; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;">'||sp1.about||'</div>'||
+                            '</div>' as s1_about_div,
+                
+                
+                            '<div class="u-color-4-bg" style="color: white; min-height: 50px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                                replace(sp2.icon_html,'#'||'APP_FILES'||'#','#APP_FILES#')||  --< Hack to execute string substitution
+                                '&nbsp;<b>'||sp2.full_name||'</b></div>'||
+                            '</div>' as s2_speaker_div,
+                
+                            '<div class="u-color-19-bg" style="color: white; min-height: 30px; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||sp2.title||case when sp2.title is not null then ', ' end||sp2.company_name||'</i></div>'||
+                            '</div>' as s2_company_div,
+                
+                            '<div style="color: black; width: 100%; text-align: left;">'||
+                                '<div style="height: 100%; text-align: left; padding: 4px;">'||sp2.about||'</div>'||
+                            '</div>' as s2_about_div,
+                */
+                           sp1.photo_url as SPEAKER1_PHOTO_URL
+                
+                    from (
+                        select
+                            row_number() over (partition by h1.base_title order by h1.starts_at) as part_rn
+                          , count(*) over (partition by h1.base_title) as part_cnt
+                          , min(h1.starts_at) over (partition by h1.base_title) as min_starts_at
+                          , max(h1.ends_at) over (partition by h1.base_title) as max_ends_at
+                          , listagg(h1.minutes, ' + ') within group (order by h1.starts_at) over (partition by h1.base_title) as all_minutes
+                          , 'SESS-'||listagg(substr(h1.friendly_id,6), '/') within group (order by h1.starts_at) over (partition by h1.base_title) as all_friendly_id
+                          , h1.base_title || ' - Part 1 to '||count(*) over (partition by h1.base_title) as all_title
+                          , h1.*
+                        from (
+                            select
+                                regexp_replace(hol.title, ' - Part \d') as base_title
+                              , hol.*
+                            from ks24_sb_sessions hol
+                            where hol.eventid = 4507
+                            and hol.starts_at is not null
+                            and hol.roomid is not null
+                            and hol.formatid = (
+                                select formatid
+                                from ks24_sb_sessiontypes ht
+                                where ht.eventid = 4507
+                                and ht.session_type = 'Hands On Lab (HOL)'
+                            )
+                        ) h1
+                    ) sb
+                    join ks24_sb_speakers sp1
+                        on sp1.eventid = sb.eventid
+                        and sp1.speakerid = sb.presenterid
+                    left outer join ks24_sb_speakers sp2
+                        on sp2.eventid = sb.eventid
+                        and sp2.speakerid = sb.copresenterid
+                    join ks24_sb_sessiontypes t
+                        on t.eventid = sb.eventid
+                        and t.formatid = sb.formatid
+                    join ks24_sb_audiences a
+                        on a.eventid = sb.eventid
+                        and a.levelid = sb.levelid
+                    join ks24_sb_rooms r
+                        on r.eventid = sb.eventid
+                        and r.roomid = sb.roomid
+                    join ks24_sb_slots sl
+                        on sl.eventid = sb.eventid
+                        and sl.starts_at = sb.starts_at
+                    where sb.part_rn = 1
+                
+                    order by sb.starts_at, r.seq
+                )
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: [
+                #DEFAULT#
+                t-Form--standardPadding
+                margin-top-lg
+                margin-bottom-lg
+            ]
+        }
+        reportLayout {
+            numberOfRows: 1000
+        }
+        componentAppearance {
+            templateType: predefined
+        }
+        pagination {
+            type: showAll
+        }
+        heading {
+            type: none
+        }
+
+        column ROW_DIV (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: center
+            }
+            sorting {
+                sortable: false
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+    )
+
+)
+

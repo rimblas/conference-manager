@@ -1,0 +1,1072 @@
+page 6063 (
+    name: BACKUP 20240606 KS24 KBH Session Detail
+    alias: BACKUP-20240606-KS24-KBH-SESSION-DETAIL
+    title: BACKUP 20240606 KS24 KBH Session Detail
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1000
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    css {
+        inline:
+            ```css
+            .apex-item-display-only {
+                font-weight: normal;
+                width: 100%;
+                height: 100%;
+            }
+            .t-Form-itemWrapper {
+                width: 100%;
+                height: 100%;
+            }
+            :root {
+                --ut-field-padding-x: 2px;
+                --ut-field-padding-y: 2px;
+            }
+            
+            ```
+    }
+    readOnly {
+        type: always
+    }
+    security {
+        authentication: public
+    }
+
+    region co-presenter (
+        name: Co Presenter
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @presenters
+            slot: tabs
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P6063_SPEAKER2_ID
+        }
+    )
+
+    region ks24-kbh-session-detail (
+        name: KS24 KBH Session Detail
+        type: form
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with types (seq, session_type, color, icon) as (
+                    select 1, 'Deep Dive', 12, 'fa-user-graduate' from dual union all
+                    select 2, 'Hands On Lab (HOL)', 15, 'fa-user-wrench' from dual union all
+                    select 3, 'Panel', 11, 'fa-users-chat' from dual union all
+                    select 4, 'Session', 5, 'fa-user' from dual union all
+                    select 5, 'Zero to Sixty', 1, 'fa-user-play' from dual union all
+                    select 6, 'Partner', 3, 'fa-user-chart' from dual
+                ), audiences (seq, target_audience, color, modifier) as (
+                    select 1, 'Introductory', 15, 'fam-75-percent' from dual union all
+                    select 2, 'Suitable for all', 0, 'fam-50-percent' from dual union all
+                    select 3, 'Advanced', 30, 'fam-25-percent' from dual
+                ), rooms (seq, room_name, room) as (
+                   select 1,'Hermitage A Th 140', 'Hermitage A' from dual union all
+                   select 2,'Hermitage B Th 140', 'Hermitage B' from dual union all
+                   select 3,'Hermitage C Th 330', 'Hermitage C' from dual union all
+                   select 4,'Hermitage D Th 270', 'Hermitage D' from dual union all
+                   select 5,'Hermitage E Th 108', 'Hermitage E' from dual union all
+                   select 6,'Cheekwood F Th 105', 'Cheekwood F' from dual union all
+                   select 7,'Cheekwood GH Th 180', 'Cheekwood GH' from dual union all
+                   select 8,'Cheekwood C Th 66', 'Cheekwood C' from dual union all
+                   select 9,'Cheekwood B Th 112', 'Cheekwood B' from dual union all
+                   select 10,'Cheekwood A Th 66', 'Cheekwood A' from dual union all
+                   select 11,'Magnolia Boardroom B Th 80', 'Magnolia Boardroom B' from dual union all
+                   select 12,'Belle Meade AB Th 74', 'Belle Meade AB' from dual union all
+                   select 13,'Belle Meade CD Th 57', 'Belle Meade CD' from dual union all
+                   select 14,'Davidson A Cr 57 HOL', 'Davidson A' from dual union all
+                   select 15,'Magnolia Ballroom', 'Magnolia Ballroom' from dual
+                ), sb_modified as (
+                    select
+                       sb.id, sb.friendly_id, sb.starts_at, sb.ends_at
+                     , sb.format_name, sb.level_name, sb.room_name
+                     , sb.title, sb.tags, sb.description
+                
+                     , case when sb.moderator1_id is not null then  sb.moderator1_id else sb.speaker1_id end as speaker1_id
+                     , case when sb.moderator1_id is not null then  sb.moderator1_oracle_employee else sb.speaker1_oracle_employee end as speaker1_oracle_employee
+                     , case when sb.moderator1_id is not null then  sb.moderator1_oracle_ace else sb.speaker1_oracle_ace end as speaker1_oracle_ace
+                     , case when sb.moderator1_id is not null then  sb.moderator1_symposium42 else sb.speaker1_symposium42 end as speaker1_symposium42
+                     , case when sb.moderator1_id is not null then  sb.moderator1_full_name else sb.speaker1_full_name end as speaker1_full_name
+                     , case when sb.moderator1_id is not null then  sb.moderator1_title else sb.speaker1_title end as speaker1_title
+                     , case when sb.moderator1_id is not null then  sb.moderator1_company_name else sb.speaker1_company_name end as speaker1_company_name
+                     , case when sb.moderator1_id is not null then  sb.moderator1_about else sb.speaker1_about end as speaker1_about
+                     , case when sb.moderator1_id is not null then  sb.moderator1_photo_url else sb.speaker1_photo_url end as speaker1_photo_url
+                
+                     , case when sb.moderator1_id is null then sb.speaker2_id end as speaker2_id
+                     , case when sb.moderator1_id is null then sb.speaker2_oracle_employee end as speaker2_oracle_employee
+                     , case when sb.moderator1_id is null then sb.speaker2_oracle_ace end as speaker2_oracle_ace
+                     , case when sb.moderator1_id is null then sb.speaker2_symposium42 end as speaker2_symposium42
+                     , case when sb.moderator1_id is null then sb.speaker2_full_name end as speaker2_full_name
+                     , case when sb.moderator1_id is null then sb.speaker2_title end as speaker2_title
+                     , case when sb.moderator1_id is null then sb.speaker2_company_name end as speaker2_company_name
+                     , case when sb.moderator1_id is null then sb.speaker2_about end as speaker2_about
+                     , case when sb.moderator1_id is null then sb.speaker2_photo_url end as speaker2_photo_url
+                
+                     , sb.moderator1_id
+                
+                     , case when sb.moderator1_id is not null then (
+                         select -- listagg(
+                
+                   apex_string.join_clob(
+                      cast(
+                         collect(
+                
+                        '<div style="padding: 2px;"><div class="u-color-4-bg" style="color: white; min-height: 50px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                            case oracle_employee when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconoracle.png" title="Oracle Corporation"/>' end ||
+                            case oracle_ace
+                               when 'ACE Director'  then '<img style="max-height: 17px;" src="#APP_FILES#img/iconaced.png" title="Oracle ACE Director"/>'
+                               when 'ACE Pro'       then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacep.png" title="Oracle ACE Pro"/>'
+                               when 'ACE Associate' then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacea.png" title="Oracle ACE Associate"/>'
+                            end ||
+                            case symposium42 when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconsym42.png" title="Symposium 42 Member"/>' end
+                                ||'&nbsp;<b>'||full_name||'</b>'||
+                        '</div></div></div>'||
+                
+                        '<div style="padding: 2px;"><div class="u-color-19-bg" style="color: white; min-height: 30px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||title||case when sb.title is not null then ', ' end||company_name||'</i></div>'||
+                        '</div></div>'
+                
+                        --) within group (order by j.full_name)
+                            order by j.last_name, j.first_name
+                         )
+                         as apex_t_varchar2
+                      )
+                    , ''
+                    , 12 /* dbms_lob.call */
+                   )
+                        from json_table(
+                            sb.speakers_json, '$[*]'
+                            columns (
+                                oracle_employee path '$.custom_fields[*]?(@.internal_name == "oracle_employee").value'
+                              , oracle_ace      path '$.custom_fields[*]?(@.internal_name == "oracle_ace_program").value'
+                              , symposium42     path '$.custom_fields[*]?(@.internal_name == "symposium42_member").value'
+                              , full_name
+                              , last_name
+                              , first_name
+                              , title
+                              , company_name
+                            )
+                        ) j
+                     ) end as panel_div
+                    from ks24_sb_sessions_raw sb
+                )
+                select ID,
+                       --sb.FRIENDLY_ID,
+                /*
+                       sb.TITLE,
+                       sb.DESCRIPTION,
+                       (
+                            select listagg(j.name, ', ') within group (order by j.name)
+                            from json_table(
+                                sb.tags, '$[*]'
+                                columns (name)
+                            ) j
+                        ) as TAGS,
+                */
+                       --sb.LEVEL_NAME,
+                       --sb.FORMAT_NAME,
+                       --cast(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago' as date) as starts_at,
+                       --cast(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago' as date) as ends_at,
+                       --r.room as ROOM_NAME,
+                
+                /*
+                        '<div class="u-color-45-bg" style="color: white; height: 100%; width: 100%; text-align: center;">'||
+                            '<div style="height: 33%; text-align: center;">Room:</div>'||
+                            '<div style="height: 33%; text-align: center;">&nbsp;</div>'||
+                            '<div style="height: 33%; text-align: center;"><b>'||r.room||'</b></div>'||
+                        '</div>' as room_div,
+                
+                        '<div class="u-color-15-bg" style="color: white; height: 100%; width: 100%; text-align: center;">'||
+                            '<div style="height: 33%; text-align: center;"><b>'||to_char(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago', 'Day Month DD')||'</b></div>'||
+                            '<div style="height: 33%; text-align: center;"><b>'||to_char(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago', 'HH:MI am - ')||to_char(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago', 'HH:MI am')||'</b></div>'||
+                            '<div style="height: 33%; text-align: center;"><i>'||to_char(round((cast(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago' as date)-cast(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago' as date))*(24*60)))||' minutes</i></div>'||
+                        '</div>' as date_div,
+                
+                        '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 100%; width: 100%; text-align: center;">'||
+                            '<div style="height: 48%; text-align: center;"><b>'||t.session_type||'</b></div>'||
+                            '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||t.icon||' fa-flip-horizontal '||a.modifier||' fam-is-disabled"></span></div>'||
+                            '<div style="height: 48%; text-align: center;"><i>'||a.target_audience||'</i></div>'||
+                        '</div>' as type_div,
+                
+                        '<div class="u-color-45-bg" style="color: white; height: 100%; width: 100%; text-align: center;">'||
+                            '<div style="height: 33%; text-align: center;">&nbsp;</div>'||
+                            '<div style="height: 33%; text-align: center;"><b>'||sb.friendly_id||'</b></div>'||
+                            '<div style="height: 33%; text-align: center;">&nbsp;</div>'||
+                        '</div>' as sess_div,
+                 */
+                
+                        '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                            '<div style="height: 50%; text-align: center;"><b>'||sb.friendly_id||'</b></div>'||
+                            '<div style="height: 50%; text-align: center;"><i>'||to_char(round((cast(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago' as date)-cast(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago' as date))*(24*60)))||' minutes</i></div>'||
+                        '</div>' as sess_div,
+                
+                        '<div class="u-color-15-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                            '<div style="height: 50%; text-align: center;"><b>'||to_char(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago', 'Day Month DD')||'</b></div>'||
+                            '<div style="height: 50%; text-align: center;"><b>'||to_char(to_utc_timestamp_tz(sb.starts_at) at time zone 'America/Chicago', 'HH:MI am - ')||to_char(to_utc_timestamp_tz(sb.ends_at) at time zone 'America/Chicago', 'HH:MI am')||'</b></div>'||
+                        '</div>' as date_div,
+                
+                        '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                            '<div style="height: 48%; text-align: center;"><b>'||t.session_type||'</b></div>'||
+                            '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||t.icon||' fa-flip-horizontal '||a.modifier||' fam-is-disabled"></span></div>'||
+                            '<div style="height: 48%; text-align: center;"><i>'||a.target_audience||'</i></div>'||
+                        '</div>' as type_div,
+                
+                        '<div class="u-color-45-bg" style="color: white; height: 50px; width: 100%; text-align: center;">'||
+                            '<div style="height: 50%; text-align: center;">Room:</div>'||
+                            '<div style="height: 50%; text-align: center;"><b>'||r.room||'</b></div>'||
+                        '</div>' as room_div,
+                
+                        
+                        '<div class="u-color-' || (t.color + a.color)||'-bg" style="color: white; min-height: 50px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;"><b>'||sb.title||'</b></div>'||
+                        '</div>' as title_div,
+                
+                        '<div style="color: darkgrey; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; font-size: 88%;"><b>Tags:</b>&nbsp;<i>'||(
+                            select listagg(j.name, ', ') within group (order by j.name)
+                            from json_table(
+                                sb.tags, '$[*]'
+                                columns (name)
+                            ) j
+                        )||'</i></div>'||
+                        '</div>' as tags_div,
+                 
+                        '<div style="color: black; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; padding: 4px;">'||sb.description||'</div>'||
+                        '</div>' as desc_div,
+                
+                
+                        '<div class="u-color-4-bg" style="color: white; min-height: 50px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                        case sb.speaker1_oracle_employee when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconoracle.png" title="Oracle Corporation"/>' end ||
+                        case sb.speaker1_oracle_ace
+                           when 'ACE Director'  then '<img style="max-height: 17px;" src="#APP_FILES#img/iconaced.png" title="Oracle ACE Director"/>'
+                           when 'ACE Pro'       then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacep.png" title="Oracle ACE Pro"/>'
+                           when 'ACE Associate' then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacea.png" title="Oracle ACE Associate"/>'
+                        end ||
+                        case sb.speaker1_symposium42 when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconsym42.png" title="Symposium 42 Member"/>' end
+                            ||'&nbsp;<b>'||sb.speaker1_full_name||'</b></div>'||
+                        '</div>' as s1_speaker_div,
+                
+                        '<div class="u-color-19-bg" style="color: white; min-height: 30px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||sb.speaker1_title||case when sb.speaker1_title is not null then ', ' end||sb.speaker1_company_name||'</i></div>'||
+                        '</div>' as s1_company_div,
+                
+                        '<div style="color: black; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; padding: 4px;">'||sb.speaker1_about||'</div>'||
+                        '</div>' as s1_about_div,
+                
+                
+                        '<div class="u-color-4-bg" style="color: white; min-height: 50px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; display: inline-block; vertical-align: middle; text-align: left; line-height: 1.33; font-size: 133%; padding: 4px;">'||
+                        case sb.speaker2_oracle_employee when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconoracle.png" title="Oracle Corporation"/>' end ||
+                        case sb.speaker2_oracle_ace
+                           when 'ACE Director'  then '<img style="max-height: 17px;" src="#APP_FILES#img/iconaced.png" title="Oracle ACE Director"/>'
+                           when 'ACE Pro'       then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacep.png" title="Oracle ACE Pro"/>'
+                           when 'ACE Associate' then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacea.png" title="Oracle ACE Associate"/>'
+                        end ||
+                        case sb.speaker2_symposium42 when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconsym42.png" title="Symposium 42 Member"/>' end
+                            ||'&nbsp;<b>'||sb.speaker2_full_name||'</b></div>'||
+                        '</div>' as s2_speaker_div,
+                
+                        '<div class="u-color-19-bg" style="color: white; min-height: 30px; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; padding: 4px;"><i>'||sb.speaker2_title||case when sb.speaker2_title is not null then ', ' end||sb.speaker2_company_name||'</i></div>'||
+                        '</div>' as s2_company_div,
+                
+                        '<div style="color: black; width: 100%; text-align: left;">'||
+                            '<div style="height: 100%; text-align: left; padding: 4px;">'||sb.speaker2_about||'</div>'||
+                        '</div>' as s2_about_div,
+                
+                       sb.SPEAKER1_PHOTO_URL,
+                       sb.SPEAKER2_PHOTO_URL,
+                
+                       sb.speaker1_id,
+                       sb.speaker2_id,
+                
+                       case when sb.moderator1_id is null then 'Presenter' else 'Moderator' end as tab1_title,
+                
+                       case when sb.moderator1_id is not null then
+                        sb.panel_div
+                       end as panel_div
+                
+                       /*
+                       sb.SPEAKER1_FULL_NAME,
+                       sb.SPEAKER1_COMPANY_NAME,
+                       sb.SPEAKER1_TITLE,
+                       sb.SPEAKER1_ABOUT,
+                
+                        case sb.speaker1_oracle_employee when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconoracle.png" title="Oracle Corporation"/>' end ||
+                        case sb.speaker1_oracle_ace
+                           when 'ACE Director'  then '<img style="max-height: 17px;" src="#APP_FILES#img/iconaced.png" title="Oracle ACE Director"/>'
+                           when 'ACE Pro'       then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacep.png" title="Oracle ACE Pro"/>'
+                           when 'ACE Associate' then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacea.png" title="Oracle ACE Associate"/>'
+                        end ||
+                        case sb.speaker1_symposium42 when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconsym42.png" title="Symposium 42 Member"/>' end
+                            as speaker1_icons,
+                
+                       sb.SPEAKER2_FULL_NAME,
+                       sb.SPEAKER2_COMPANY_NAME,
+                       sb.SPEAKER2_TITLE,
+                       sb.SPEAKER2_ABOUT,
+                
+                        case sb.speaker2_oracle_employee when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconoracle.png" title="Oracle Corporation"/>' end ||
+                        case sb.speaker2_oracle_ace
+                           when 'ACE Director'  then '<img style="max-height: 17px;" src="#APP_FILES#img/iconaced.png" title="Oracle ACE Director"/>'
+                           when 'ACE Pro'       then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacep.png" title="Oracle ACE Pro"/>'
+                           when 'ACE Associate' then '<img style="max-height: 17px;" src="#APP_FILES#img/iconacea.png" title="Oracle ACE Associate"/>'
+                        end ||
+                        case sb.speaker2_symposium42 when 'Yes' then '<img style="max-height: 15px;" src="#APP_FILES#img/iconsym42.png" title="Symposium 42 Member"/>' end
+                            as speaker2_icons
+                */
+                
+                from sb_modified sb
+                join types t
+                    on t.session_type = sb.format_name
+                join audiences a
+                    on a.target_audience = sb.level_name
+                join rooms r
+                    on r.room_name = sb.room_name
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        readOnly {
+            type: always
+        }
+    )
+
+    region left (
+        name: Left 1
+        type: staticContent
+        layout {
+            sequence: 90
+            parentRegion: @p6063-tab1-title
+            slot: regionBody
+        }
+    )
+
+    region left-2 (
+        name: Left 2
+        type: staticContent
+        layout {
+            sequence: 90
+            parentRegion: @co-presenter
+            slot: regionBody
+        }
+    )
+
+    region left-3 (
+        name: Left 3
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @panel
+            slot: regionBody
+        }
+    )
+
+    region p6063-tab1-title (
+        name: &P6063_TAB1_TITLE.
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @presenters
+            slot: tabs
+        }
+    )
+
+    region panel (
+        name: Panel
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @presenters
+            slot: tabs
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P6063_PANEL_DIV
+        }
+    )
+
+    region presenters (
+        name: Presenters
+        type: regionDisplaySelector
+        layout {
+            sequence: 240
+            parentRegion: @ks24-kbh-session-detail
+            slot: regionBody
+        }
+        appearance {
+            template: @tabs-container
+            templateOptions: [
+                #DEFAULT#
+                t-TabsRegion-mod--simple
+                t-TabsRegion-mod--large
+            ]
+        }
+    )
+
+    region right (
+        name: Right 1
+        type: staticContent
+        layout {
+            sequence: 100
+            parentRegion: @p6063-tab1-title
+            slot: regionBody
+            startNewRow: false
+            column: 9
+        }
+    )
+
+    region right-2 (
+        name: Right 2
+        type: staticContent
+        layout {
+            sequence: 110
+            parentRegion: @co-presenter
+            slot: regionBody
+            startNewRow: false
+            column: 9
+        }
+    )
+
+    region right-3 (
+        name: Right 3
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @panel
+            slot: regionBody
+            startNewRow: false
+            column: 9
+        }
+    )
+
+    region session (
+        name: Session
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @ks24-kbh-session-detail
+            slot: regionBody
+            columnCssClasses: [
+                padding-none
+                padding-top-none
+            ]
+        }
+    )
+
+    pageItem P6063_DATE_DIV (
+        type: displayOnly
+        label {
+            label: Date Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 20
+            region: @session
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: DATE_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_DESC_DIV (
+        type: displayOnly
+        label {
+            label: Desc Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 80
+            region: @session
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: DESC_DIV
+            dataType: clob
+        }
+        sessionState {
+            dataType: clob
+        }
+    )
+
+    pageItem P6063_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @ks24-kbh-session-detail
+            slot: regionBody
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: ID
+            dataType: varchar2
+            primaryKey: true
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P6063_PANEL_DIV (
+        type: displayOnly
+        label {
+            label: Panel Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @left-3
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: PANEL_DIV
+            dataType: clob
+        }
+    )
+
+    pageItem P6063_ROOM_DIV (
+        type: displayOnly
+        label {
+            label: Room Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 50
+            region: @session
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: ROOM_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_S1_ABOUT_DIV (
+        type: displayOnly
+        label {
+            label: S1 About Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 30
+            region: @left
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: S1_ABOUT_DIV
+            dataType: clob
+        }
+        sessionState {
+            dataType: clob
+        }
+    )
+
+    pageItem P6063_S1_COMPANY_DIV (
+        type: displayOnly
+        label {
+            label: S1 Company Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 20
+            region: @left
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: S1_COMPANY_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_S1_SPEAKER_DIV (
+        type: displayOnly
+        label {
+            label: S1 Speaker Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @left
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: S1_SPEAKER_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_S2_ABOUT_DIV (
+        type: displayOnly
+        label {
+            label: S2 About Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 30
+            region: @left-2
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: S2_ABOUT_DIV
+            dataType: clob
+        }
+        sessionState {
+            dataType: clob
+        }
+    )
+
+    pageItem P6063_S2_COMPANY_DIV (
+        type: displayOnly
+        label {
+            label: S2 Company Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 20
+            region: @left-2
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: S2_COMPANY_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_S2_SPEAKER_DIV (
+        type: displayOnly
+        label {
+            label: S2 Speaker Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @left-2
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: S2_SPEAKER_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_SESS_DIV (
+        type: displayOnly
+        label {
+            label: Sess Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @session
+            slot: regionBody
+            alignment: left
+            columnSpan: 3
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SESS_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_SPEAKER1_ID (
+        type: hidden
+        layout {
+            sequence: 250
+            region: @ks24-kbh-session-detail
+            slot: regionBody
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SPEAKER1_ID
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_SPEAKER1_PHOTO (
+        type: displayImage
+        label {
+            label: Speaker1 Photo
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 20
+            region: @right
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SPEAKER1_PHOTO_URL
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_SPEAKER1_PHOTO_URL (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @right
+            slot: regionBody
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SPEAKER1_PHOTO_URL
+            dataType: varchar2
+        }
+        sessionState {
+            storage: session
+        }
+    )
+
+    pageItem P6063_SPEAKER2_ID (
+        type: hidden
+        layout {
+            sequence: 260
+            region: @ks24-kbh-session-detail
+            slot: regionBody
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SPEAKER2_ID
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_SPEAKER2_PHOTO (
+        type: displayImage
+        label {
+            label: Speaker1 Photo
+            alignment: left
+        }
+        settings {
+            basedOn: url
+        }
+        layout {
+            sequence: 10
+            region: @right-2
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SPEAKER2_PHOTO_URL
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_SPEAKER2_PHOTO_URL (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @right-2
+            slot: regionBody
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: SPEAKER2_PHOTO_URL
+            dataType: varchar2
+            queryOnly: true
+        }
+    )
+
+    pageItem P6063_TAB1_TITLE (
+        type: hidden
+        layout {
+            sequence: 270
+            region: @ks24-kbh-session-detail
+            slot: regionBody
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: TAB1_TITLE
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_TAGS_DIV (
+        type: displayOnly
+        label {
+            label: Tags Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 70
+            region: @session
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: TAGS_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_TITLE_DIV (
+        type: displayOnly
+        label {
+            label: Title Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 60
+            region: @session
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: TITLE_DIV
+            dataType: varchar2
+        }
+    )
+
+    pageItem P6063_TYPE_DIV (
+        type: displayOnly
+        label {
+            label: Type Div
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 30
+            region: @session
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 3
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            formRegion: @ks24-kbh-session-detail
+            column: TYPE_DIV
+            dataType: varchar2
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 123270781551901044895
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE,SAVE,DELETE
+        }
+    )
+
+    process initialize-form-ks24-kbh-session-detail (
+        name: Initialize form KS24 KBH Session Detail
+        type: formInitialization
+        formRegion: @ks24-kbh-session-detail
+        execution {
+            sequence: 60
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 123270765758391044878
+        }
+    )
+
+)
+

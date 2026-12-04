@@ -1,0 +1,763 @@
+page 5615 (
+    name: Scheduling Collisions By Speaker
+    alias: SCHEDULING-COLLISIONS-BY-SPEAKER
+    title: Scheduling Collisions By Speaker
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region collisions-by-speaker (
+        name: Collisions By Speaker
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    s.*
+                --  , round((start_at - prev_start_at) * (24*60) + case start_at when prev_start_at then 0 else prev_minutes end) as minutes_from_prev
+                  , case start_at when prev_start_at then -1 else round((start_at - prev_start_at) * (24*60)) - prev_minutes end as minutes_from_prev
+                  , case when prev_room is null then null else case room when prev_room then 'Same' else 'Different' end end as same_room_prev
+                --  , round((next_start_at - start_at) * (24*60) + case start_at when next_start_at then 0 else slot_minutes end) as minutes_to_next
+                  , case start_at when next_start_at then -1 else round((next_start_at - start_at) * (24*60)) - slot_minutes end as minutes_to_next
+                  , case when next_room is null then null else case room when next_room then 'Same' else 'Different' end end as same_room_next
+                from (
+                    select
+                        et.name as track
+                      , s.session_num
+                      , s.title
+                      , g.name as grid
+                      , r.name as room
+                      , t.name as slot
+                      , cast(t.start_at as date) as start_at
+                      , t.minutes as slot_minutes
+                      , case
+                            when sbs.moderators is not null then
+                                case sp.speakerid
+                                    when json_value(sbs.moderators, '$[0]') then 'Moderator'
+                                    else 'Panelist'
+                                end
+                            else
+                                case sp.speakerid
+                                    when sbs.presenterid then 'Primary'
+                                    else 'Co-presenter'
+                                end
+                            end as role
+                      , sp.full_name
+                      , sp.company_name
+                      , count(*) over (partition by sp.speakerid) as speaker_appearances
+                      , lag(cast(t.start_at as date)) over (partition by sp.speakerid order by t.start_at, s.session_num) as prev_start_at
+                      , lag(t.minutes) over (partition by sp.speakerid order by t.start_at, s.session_num) as prev_minutes
+                      , lag(r.name) over (partition by sp.speakerid order by t.start_at, s.session_num) as prev_room
+                      , lead(cast(t.start_at as date)) over (partition by sp.speakerid order by t.start_at, s.session_num) as next_start_at
+                      , lead(t.minutes) over (partition by sp.speakerid order by t.start_at, s.session_num) as next_minutes
+                      , lead(r.name) over (partition by sp.speakerid order by t.start_at, s.session_num) as next_room
+                    from ks_sessions s
+                    join ks_event_tracks et
+                        on et.id = s.event_track_id
+                    join ks_sched_gridcells gc
+                        on gc.event_id = s.event_id
+                        and gc.session_id = s.id
+                    join ks_sched_grids g
+                        on g.event_id = gc.event_id
+                        and g.id = gc.grid_id
+                    join ks_sched_rooms r
+                        on r.event_id = gc.event_id
+                        and r.id = gc.room_id
+                    join ks_sched_timeslots t
+                        on t.event_id = gc.event_id
+                        and t.id = gc.timeslot_id
+                    join ks_sboard_events e
+                        on e.ks_event_id = s.event_id
+                    join ks_sboard_sessions sbs
+                        on sbs.sb_eventid = e.sb_eventid
+                        and sbs.sessionid = s.external_sys_ref
+                    cross apply json_table(
+                        sbs.speakers, '$[*]' columns (spid path '$')
+                    ) j
+                    join ks_sboard_speakers sp
+                        on sp.sb_eventid = sbs.sb_eventid
+                        and sp.speakerid = j.spid
+                    where s.status_code in ('ACCEPTED')
+                    and s.event_id = :P5615_EVENT_ID
+                    --to_number(181)
+                ) s
+                where s.speaker_appearances > 1
+                order by
+                    least(nvl(minutes_from_prev,99999999), nvl(minutes_to_next,99999999))
+                  , full_name
+                  , start_at
+                  , session_num
+                ;
+                
+                ```
+            pageItemsToSubmit: P5615_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 40396670318472936097
+        }
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 330
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BE
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 320
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BD
+            }
+        )
+
+        column GRID (
+            type: plainText
+            heading {
+                heading: Grid
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AX
+            }
+        )
+
+        column MINUTES_FROM_PREV (
+            type: plainText
+            heading {
+                heading: Minutes From Prev
+                alignment: end
+            }
+            layout {
+                sequence: 410
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BM
+            }
+        )
+
+        column MINUTES_TO_NEXT (
+            type: plainText
+            heading {
+                heading: Minutes To Next
+                alignment: end
+            }
+            layout {
+                sequence: 430
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BO
+            }
+        )
+
+        column NEXT_MINUTES (
+            type: plainText
+            heading {
+                heading: Next Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 390
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BK
+            }
+        )
+
+        column NEXT_ROOM (
+            type: plainText
+            heading {
+                heading: Next Room
+            }
+            layout {
+                sequence: 400
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BL
+            }
+        )
+
+        column NEXT_START_AT (
+            type: plainText
+            heading {
+                heading: Next Start At
+            }
+            layout {
+                sequence: 380
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BJ
+            }
+        )
+
+        column PREV_MINUTES (
+            type: plainText
+            heading {
+                heading: Prev Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 360
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BH
+            }
+        )
+
+        column PREV_ROOM (
+            type: plainText
+            heading {
+                heading: Prev Room
+            }
+            layout {
+                sequence: 370
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BI
+            }
+        )
+
+        column PREV_START_AT (
+            type: plainText
+            heading {
+                heading: Prev Start At
+            }
+            layout {
+                sequence: 350
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BG
+            }
+        )
+
+        column ROLE (
+            type: plainText
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 310
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BC
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AY
+            }
+        )
+
+        column SAME_ROOM_NEXT (
+            type: plainText
+            heading {
+                heading: Same Room Next
+            }
+            layout {
+                sequence: 440
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BP
+            }
+        )
+
+        column SAME_ROOM_PREV (
+            type: plainText
+            heading {
+                heading: Same Room Prev
+            }
+            layout {
+                sequence: 420
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BN
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column SLOT (
+            type: plainText
+            heading {
+                heading: Slot
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AZ
+            }
+        )
+
+        column SLOT_MINUTES (
+            type: plainText
+            heading {
+                heading: Slot Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 300
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BB
+            }
+        )
+
+        column SPEAKER_APPEARANCES (
+            type: plainText
+            heading {
+                heading: Speaker Appearances
+                alignment: end
+            }
+            layout {
+                sequence: 340
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BF
+            }
+        )
+
+        column START_AT (
+            type: plainText
+            heading {
+                heading: Start At
+            }
+            layout {
+                sequence: 290
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BA
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY_NAME (
+                sequence: 2
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 1
+            )
+
+            displayColumn GRID (
+                sequence: 16
+            )
+
+            displayColumn MINUTES_FROM_PREV (
+                sequence: 4
+            )
+
+            displayColumn MINUTES_TO_NEXT (
+                sequence: 6
+            )
+
+            displayColumn NEXT_MINUTES (
+                sequence: 21
+            )
+
+            displayColumn NEXT_ROOM (
+                sequence: 22
+            )
+
+            displayColumn NEXT_START_AT (
+                sequence: 20
+            )
+
+            displayColumn PREV_MINUTES (
+                sequence: 18
+            )
+
+            displayColumn PREV_ROOM (
+                sequence: 19
+            )
+
+            displayColumn PREV_START_AT (
+                sequence: 17
+            )
+
+            displayColumn ROLE (
+                sequence: 11
+            )
+
+            displayColumn ROOM (
+                sequence: 15
+            )
+
+            displayColumn SAME_ROOM_NEXT (
+                sequence: 7
+            )
+
+            displayColumn SAME_ROOM_PREV (
+                sequence: 5
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 8
+            )
+
+            displayColumn SLOT (
+                sequence: 12
+            )
+
+            displayColumn SLOT_MINUTES (
+                sequence: 14
+            )
+
+            displayColumn SPEAKER_APPEARANCES (
+                sequence: 3
+            )
+
+            displayColumn START_AT (
+                sequence: 13
+            )
+
+            displayColumn TITLE (
+                sequence: 10
+            )
+
+            displayColumn TRACK (
+                sequence: 9
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+            highlight ir-condition (
+                condition {
+                    column: MINUTES_FROM_PREV
+                    operator: <
+                    value: 30
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #fd9898
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+            highlight ir-condition-2 (
+                condition {
+                    column: MINUTES_TO_NEXT
+                    operator: <
+                    value: 30
+                }
+                highlight {
+                    type: cell
+                }
+                colors {
+                    background: #fd9898
+                }
+                execution {
+                    sequence: 10
+                }
+            )
+
+        )
+
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P5615_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5615_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @collisions-by-speaker
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

@@ -1,0 +1,3121 @@
+page 5025 (
+    name: Maintain Event
+    title: Maintain Event
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        width: 1024px
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+    }
+    security {
+        authorizationScheme: @event-admin
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region audit (
+        name: Audit
+        type: staticContent
+        layout {
+            sequence: 60
+            parentRegion: @maintain-event
+            slot: subRegions
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                is-collapsed
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: dialogFooter
+        }
+        appearance {
+            template: @buttons-container
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region col (
+        name: "{col1}"
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @maintain-event
+            slot: subRegions
+            column: 2
+            columnSpan: 6
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region col-2 (
+        name: "{col2}"
+        type: staticContent
+        layout {
+            sequence: 20
+            parentRegion: @maintain-event
+            slot: subRegions
+            startNewRow: false
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region communities (
+        name: Communities
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select  cv.event_id
+                      , cv.event_community_id
+                      , cv.community_name
+                      , nvl(cv.track_list, 'Add Track(s)') as tracks
+                  from ks_events_communities_v cv
+                 where cv.event_id = to_number(:P5025_ID);
+                ```
+        }
+        layout {
+            sequence: 20
+            parentRegion: @tracks-communities-and-comped-users
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: communities-ir
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5160
+                items: {
+                    P5160_ID: #EVENT_COMMUNITY_ID#
+                }
+                clearCache: 5160
+                action: resetPagination
+            }
+            linkIcon: &EDIT_BUTTON.
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 642709288446986604
+        }
+
+        column COMMUNITY_NAME (
+            type: plainText
+            heading {
+                heading: Community
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column EVENT_COMMUNITY_ID (
+            type: hidden
+            heading {
+                heading: Event community id
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: Q
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            heading {
+                heading: Event id
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column TRACKS (
+            type: link
+            heading {
+                heading: Tracks
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            link {
+                target: {
+                    page: 5165
+                    items: {
+                        P5165_COMMUNITY_ID: #EVENT_COMMUNITY_ID#
+                        P5165_EVENT_ID: #EVENT_ID#
+                    }
+                    clearCache: 5165
+                    action: resetPagination
+                }
+                linkText: #TRACKS#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 6427222 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMMUNITY_NAME (
+                sequence: 3
+            )
+
+            displayColumn EVENT_COMMUNITY_ID (
+                sequence: 2
+            )
+
+            displayColumn EVENT_ID (
+                sequence: 1
+            )
+
+            displayColumn TRACKS (
+                sequence: 4
+            )
+
+            sort (
+                column: COMMUNITY_NAME
+                sort {
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    region comped-users (
+        name: Comped Users
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select  cu.id
+                      , cu.event_id
+                      , cu.user_id
+                      , u.full_name_extended user_full_name
+                      , cu.reason
+                      , decode(u.external_sys_ref, null, 'show', 'hide') warning_class
+                  from ks_event_comp_users cu
+                     , ks_users_v u
+                 where cu.user_id = u.id
+                   and cu.event_id = to_number(:P5025_ID);
+                ```
+        }
+        layout {
+            sequence: 30
+            parentRegion: @tracks-communities-and-comped-users
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: compted-users-ir
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5170
+                items: {
+                    P5170_ID: #ID#
+                }
+                clearCache: 5170
+                action: resetPagination
+            }
+            linkIcon: &EDIT_BUTTON.
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 643886407759771109
+        }
+
+        column EVENT_ID (
+            type: hidden
+            heading {
+                heading: Event id
+            }
+            layout {
+                sequence: 20
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: D
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column REASON (
+            type: plainText
+            heading {
+                heading: Reason
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column USER_FULL_NAME (
+            type: plainText
+            heading {
+                heading: User
+                alignment: center
+            }
+            layout {
+                sequence: 40
+            }
+            columnFormatting {
+                htmlExpression: #USER_FULL_NAME# <span class="#WARNING_CLASS# fa cfa-warning_Y" title="Missing External Sys Ref!"></span>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column USER_ID (
+            type: hidden
+            heading {
+                heading: User ID
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column WARNING_CLASS (
+            type: hidden
+            heading {
+                heading: Warning Class
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 6439626 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn REASON (
+                sequence: 2
+            )
+
+            displayColumn USER_FULL_NAME (
+                sequence: 1
+            )
+
+            sort (
+                column: USER_ID
+                sort {
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    region dates-other (
+        name: "{Dates & Other}"
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @maintain-event
+            slot: subRegions
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-md
+            ]
+        }
+    )
+
+    region event-admins (
+        name: Event Admins
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select a.id, u.full_name || ' (' || u.username || ')' username
+                  from ks_users_v u
+                     , ks_event_admins a
+                 where a.username = u.username
+                   and a.event_id = :P5025_ID
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @col-2
+            slot: subRegions
+        }
+        appearance {
+            template: @content-block
+            templateOptions: [
+                #DEFAULT#
+                t-ContentBlock--h3
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                t-Report--stretch
+                t-Report--staticRowColors
+                t-Report--rowHighlightOff
+                t-Report--noBorders
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+        messages {
+            whenNoDataFound: No event admins
+        }
+        heading {
+            type: none
+        }
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: link
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            link {
+                target: {
+                    type: url
+                    url: #0
+                }
+                linkText: <span class="fa fa-times" aria-hidden="true"></span>
+                linkAttributes: class="removeAdmin delete-btn" data-id="#ID#" title="Remove"
+            }
+        )
+
+        column USERNAME (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Username
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+    )
+
+    region maintain-event (
+        name: Maintain Event
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    region new-event-admin (
+        name: New Event Admin
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: contentBody
+        }
+        appearance {
+            template: @inline-dialog
+            templateOptions: [
+                #DEFAULT#
+                js-dialog-size480x320
+            ]
+        }
+        advanced {
+            htmlDomId: eventAdmin
+            regionDisplaySelector: true
+        }
+    )
+
+    region new-event-creation-options (
+        name: New Event Creation Options
+        type: staticContent
+        layout {
+            sequence: 70
+            parentRegion: @maintain-event
+            slot: subRegions
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--noIcon
+                t-Alert--warning
+            ]
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5025_ID
+        }
+    )
+
+    region tracks (
+        name: Tracks
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select et.id
+                     , et.event_id
+                     , et.display_seq
+                     , et.name
+                     , et.alias
+                     , (select u.full_name
+                            from ks_users_v u
+                        where u.username = (select uetr.username
+                                                from ks_user_event_track_roles uetr
+                                            where uetr.selection_role_code = 'OWNER'
+                                                and uetr.event_track_id = et.id
+                                            fetch first 1 rows only)) owner
+                     , decode(et.blind_vote_begin_date, null, '', 'Y') blind_voting_exception_ind
+                     , decode(et.committee_vote_begin_date, null, '', 'Y') committee_voting_exception_ind
+                     , nvl2(et.blind_vote_end_date
+                          , to_char(et.blind_vote_begin_date, :DATE_FORMAT_MASK) || ' to ' || to_char(et.blind_vote_end_date, :DATE_FORMAT_MASK)
+                          , to_char(et.blind_vote_begin_date, :DATE_FORMAT_MASK)
+                           )  blind_voting
+                     , nvl2(et.committee_vote_end_date
+                          , to_char(et.committee_vote_begin_date, :DATE_FORMAT_MASK) || ' to ' || to_char(et.committee_vote_end_date, :DATE_FORMAT_MASK)
+                          , to_char(et.committee_vote_begin_date, :DATE_FORMAT_MASK)
+                           )  committee_voting
+                     , etd.blind_voting_current_ind
+                     , etd.committee_voting_current_ind
+                     , et.max_sessions
+                     , et.max_comps
+                     , et.max_30_sessions
+                     , et.max_50_sessions
+                     , et.max_60_sessions
+                     , (select count(*) from ks_sessions s where s.event_track_id = et.id) sessions_loaded
+                     , et.active_ind
+                 from ks_event_tracks et
+                    , ks_events_tracks_v etd
+                where et.event_id = to_number(:P5025_ID) 
+                  and et.id = etd.event_track_id
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @tracks-communities-and-comped-users
+            slot: tabs
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+        link {
+            linkColumn: customTarget
+            target: {
+                page: 5026
+                items: {
+                    P5026_ID: #ID#
+                }
+                clearCache: 5026
+                action: resetPagination
+            }
+            linkIcon: <span role="img" aria-label="Edit" class="fa fa-edit" title="Edit"></span>
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        advanced {
+            savedReportMappingIdentifier: 193131135534785623
+        }
+
+        column ACTIVE_IND (
+            type: plainText
+            heading {
+                heading: Active?
+                alignment: center
+            }
+            layout {
+                sequence: 150
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#ACTIVE_IND# cfa-1_5x" title="#ACTIVE_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column ALIAS (
+            type: plainText
+            heading {
+                heading: Alias
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column BLIND_VOTING (
+            type: plainText
+            heading {
+                heading: Public Voting Dates
+                alignment: center
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: R
+            }
+        )
+
+        column BLIND_VOTING_CURRENT_IND (
+            type: plainText
+            heading {
+                heading: Public Voting Open?
+                alignment: center
+            }
+            layout {
+                sequence: 200
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-open_#BLIND_VOTING_CURRENT_IND# cfa-1_5x" title="#BLIND_VOTING_CURRENT_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: X
+            }
+        )
+
+        column BLIND_VOTING_EXCEPTION_IND (
+            type: plainText
+            heading {
+                heading: Public Voting <br> Exception?
+                alignment: center
+            }
+            layout {
+                sequence: 160
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#BLIND_VOTING_EXCEPTION_IND# cfa-1_5x" title="#BLIND_VOTING#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: T
+            }
+        )
+
+        column COMMITTEE_VOTING (
+            type: plainText
+            heading {
+                heading: Committee Voting Dates
+                alignment: center
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: W
+            }
+        )
+
+        column COMMITTEE_VOTING_CURRENT_IND (
+            type: plainText
+            heading {
+                heading: Committee Voting Open?
+                alignment: center
+            }
+            layout {
+                sequence: 210
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-open_#COMMITTEE_VOTING_CURRENT_IND# cfa-1_5x" title="#COMMITTEE_VOTING_CURRENT_IND#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: Y
+            }
+        )
+
+        column COMMITTEE_VOTING_EXCEPTION_IND (
+            type: plainText
+            heading {
+                heading: Committee Voting <br> Exception?
+                alignment: center
+            }
+            layout {
+                sequence: 180
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check2_#COMMITTEE_VOTING_EXCEPTION_IND# cfa-1_5x" title="#COMMITTEE_VOTING#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column DISPLAY_SEQ (
+            type: plainText
+            heading {
+                heading: Seq
+                alignment: center
+            }
+            layout {
+                sequence: 40
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: C
+            }
+        )
+
+        column EVENT_ID (
+            type: hidden
+            heading {
+                heading: Event id
+            }
+            layout {
+                sequence: 30
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column ID (
+            type: hidden
+            heading {
+                heading: ID
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column MAX_30_SESSIONS (
+            type: plainText
+            heading {
+                heading: Max 30-mins
+                alignment: end
+            }
+            layout {
+                sequence: 110
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: Z
+            }
+        )
+
+        column MAX_50_SESSIONS (
+            type: plainText
+            heading {
+                heading: Max 50-mins
+                alignment: end
+            }
+            layout {
+                sequence: 120
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AA
+            }
+        )
+
+        column MAX_60_SESSIONS (
+            type: plainText
+            heading {
+                heading: Max 60-mins
+                alignment: end
+            }
+            layout {
+                sequence: 130
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AB
+            }
+        )
+
+        column MAX_COMPS (
+            type: plainText
+            heading {
+                heading: Max Comps
+                alignment: center
+            }
+            layout {
+                sequence: 100
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column MAX_SESSIONS (
+            type: plainText
+            heading {
+                heading: Max Sessions
+                alignment: center
+            }
+            layout {
+                sequence: 90
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column NAME (
+            type: plainText
+            heading {
+                heading: Track
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: D
+            }
+        )
+
+        column OWNER (
+            type: plainText
+            heading {
+                heading: Owner
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column SESSIONS_LOADED (
+            type: plainText
+            heading {
+                heading: Sessions Loaded
+                alignment: center
+            }
+            layout {
+                sequence: 140
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 1931867 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ACTIVE_IND (
+                sequence: 13
+            )
+
+            displayColumn ALIAS (
+                sequence: 3
+            )
+
+            displayColumn COMMITTEE_VOTING_CURRENT_IND (
+                sequence: 5
+            )
+
+            displayColumn COMMITTEE_VOTING_EXCEPTION_IND (
+                sequence: 6
+            )
+
+            displayColumn DISPLAY_SEQ (
+                sequence: 1
+            )
+
+            displayColumn MAX_30_SESSIONS (
+                sequence: 10
+            )
+
+            displayColumn MAX_50_SESSIONS (
+                sequence: 11
+            )
+
+            displayColumn MAX_60_SESSIONS (
+                sequence: 12
+            )
+
+            displayColumn MAX_COMPS (
+                sequence: 9
+            )
+
+            displayColumn MAX_SESSIONS (
+                sequence: 8
+            )
+
+            displayColumn NAME (
+                sequence: 2
+            )
+
+            displayColumn OWNER (
+                sequence: 4
+            )
+
+            displayColumn SESSIONS_LOADED (
+                sequence: 7
+            )
+
+            sort (
+                column: DISPLAY_SEQ
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: NAME
+                sort {
+                    sequence: 2
+                }
+            )
+
+        )
+
+    )
+
+    region tracks-communities-and-comped-users (
+        name: "{Tracks, Communities, and Comped Users}"
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @maintain-event
+            slot: subRegions
+        }
+        appearance {
+            template: @tabs-container
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                t-TabsRegion-mod--simple
+            ]
+        }
+    )
+
+    pageItem P5025_ACTIVE_IND (
+        type: plugin/simpleCheckbox
+        label {
+            label: Active?
+            alignment: left
+        }
+        settings {
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 90
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            column: 2
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ACTIVE_IND
+            used: always
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_ADMIN_TO_DELETE_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @event-admins
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_ALIAS (
+        type: textField
+        label {
+            label: Alias
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 40
+            region: @col
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 32
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ALIAS
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: If define, the Alias will be used when the name is presented. Use when there's a short colloquial name to use for the event.
+        }
+    )
+
+    pageItem P5025_BEGIN_DATE (
+        type: datePickerJquery
+        label {
+            label: Event Date
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 10
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            column: 1
+            columnSpan: 6
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        validation {
+            valueRequired: true
+            maxLength: 255
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5025_BEGIN_DATE','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BEGIN_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_BLIND_VOTE_BEGIN_DATE (
+        type: datePickerJquery
+        label {
+            label: Public Voting
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 50
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            columnSpan: 6
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        validation {
+            maxLength: 255
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5025_BLIND_VOTE_BEGIN_DATE','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_BEGIN_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_BLIND_VOTE_END_DATE (
+        type: datePickerJquery
+        label {
+            label: to
+            alignment: left
+        }
+        settings {
+            show: both
+            showOtherMonths: true
+        }
+        layout {
+            sequence: 60
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        validation {
+            maxLength: 255
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5025_BLIND_VOTE_END_DATE','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_END_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_BLIND_VOTE_FLAG (
+        type: checkboxGroup
+        label {
+            label: Blind Vote?
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC:;Y
+            displayExtraValues: false
+        }
+        layout {
+            sequence: 70
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            column: 2
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: BLIND_VOTE_FLAG
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: If set, the "Public Voting" will be <i>blind</i> which means they will not see the Presenter or Company. Additionally, the Summary and Abstract will be de-identified of references to the Presenter, Co-presenter, and Company.
+        }
+    )
+
+    pageItem P5025_COMMITTEE_VOTE_BEGIN_DT (
+        type: datePickerJquery
+        label {
+            label: Committee Voting
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 30
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            columnSpan: 6
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5025_COMMITTEE_VOTE_BEGIN_DT','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMMITTEE_VOTE_BEGIN_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_COMMITTEE_VOTE_END_DT (
+        type: datePickerJquery
+        label {
+            label: to
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 40
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5025_COMMITTEE_VOTE_END_DT','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: COMMITTEE_VOTE_END_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_COPY_COMMUNITIES (
+        type: plugin/simpleCheckbox
+        label {
+            label: Copy last year communities
+            alignment: left
+        }
+        settings {
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 20
+            region: @new-event-creation-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <span class="legend">&nbsp;Recommended</span>
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: This option will copy known communities from the last event. If there's a community you don't want or need you'll be able to remove it. You will need to assign tracks to the community.
+        }
+    )
+
+    pageItem P5025_COPY_TAGS (
+        type: plugin/simpleCheckbox
+        label {
+            label: Copy last year tags
+            alignment: left
+        }
+        settings {
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 30
+            region: @new-event-creation-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText:
+                ```html
+                If you have tags that were created last year, this option will bring them forward to the new track.<br>
+                
+                ```
+        }
+        config {
+            buildOption: @dev-only
+        }
+    )
+
+    pageItem P5025_CREATED_BY (
+        type: displayOnly
+        label {
+            label: Created By
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CREATED_BY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_CREATED_ON (
+        type: displayOnly
+        label {
+            label: Created On
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            formatMask: &DATETIME_FORMAT_MASK.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: CREATED_ON
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_END_DATE (
+        type: datePickerJquery
+        label {
+            label: to
+            alignment: left
+        }
+        settings {
+            show: both
+        }
+        layout {
+            sequence: 20
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            labelColumnSpan: 1
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATE_FORMAT_MASK.
+            width: 12
+        }
+        validation {
+            maxLength: 255
+        }
+        advanced {
+            customAttributes: readonly
+            postText:
+                ```html
+                <a class="a-Button a-Button--popupLOV lov-clear" aria-label="Clear" title="Clear" href="javascript:$s('P5025_END_DATE','');">
+                  Clear
+                </a>
+                ```
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: END_DATE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_EVENT_TYPE (
+        type: selectList
+        label {
+            label: Type
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select name as d
+                     , code as r
+                  from ks_event_types
+                 where active_ind = 'Y'
+                ```
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 30
+            region: @col
+            slot: regionBody
+            alignment: left
+            column: 2
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        validation {
+            valueRequired: true
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EVENT_TYPE
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @col
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_LOCATION (
+        type: textField
+        label {
+            label: Location
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 50
+            region: @col
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: LOCATION
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_NAME (
+        type: textField
+        label {
+            label: Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 20
+            region: @col
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @required
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            valueRequired: true
+            maxLength: 100
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_NEW_ADMIN_ID (
+        type: plugin/select2
+        label {
+            label: User
+            alignment: left
+        }
+        settings {
+            width: 100%
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select full_name || ' (' || username || ')' d, username r 
+                from ks_users_v 
+                where username not in (
+                  select a.username from ks_event_admins a where a.event_id = :P5025_ID
+                )
+                order by 1
+                ```
+            displayExtraValues: false
+            nullDisplayValue: - Choose -
+        }
+        cascadingLov {
+            parentItems: P5025_SELECT2_REFRESH
+            parentRequired: false
+        }
+        layout {
+            sequence: 10
+            region: @new-event-admin
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+            ]
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_SEED_TRACKS (
+        type: plugin/simpleCheckbox
+        label {
+            label: Seed tracks
+            alignment: left
+        }
+        settings {
+            uncheckedValue: N
+        }
+        layout {
+            sequence: 10
+            region: @new-event-creation-options
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <span class="legend">&nbsp;Recommended</span>
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            encryptSessionState: false
+        }
+        help {
+            helpText: This option will create the known tracks under the event.  If there's a track you don't want or need you'll be able to remove it.
+        }
+    )
+
+    pageItem P5025_SELECT2_REFRESH (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 30
+            region: @new-event-admin
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_SESSION_BOARD_SYNC_IND (
+        type: displayOnly
+        label {
+            label: Session Board Sync
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @dates-other
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery: select replication_active from ks_sboard_events where ks_event_id = :P5025_ID
+            used: always
+        }
+        default {
+            type: static
+            staticValue: N/A
+        }
+        help {
+            helpText: Indicates is Session Board is enabled or Configured
+        }
+    )
+
+    pageItem P5025_UPDATED_BY (
+        type: displayOnly
+        label {
+            label: Updated By
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: UPDATED_BY
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5025_UPDATED_ON (
+        type: displayOnly
+        label {
+            label: Updated On
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @audit
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            formatMask: &DATETIME_FORMAT_MASK.
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: UPDATED_ON
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    button add (
+        buttonName: ADD
+        label: Add Admin
+        layout {
+            sequence: 10
+            region: @new-event-admin
+            slot: create
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button add-comped-user (
+        buttonName: ADD_COMPED_USER
+        label: Add New User
+        layout {
+            sequence: 10
+            region: @comped-users
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5170
+                items: {
+                    P5170_EVENT_ID: &P5025_ID.
+                }
+                clearCache: 5170
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button add-event-admin (
+        buttonName: ADD_EVENT_ADMIN
+        label: Add
+        layout {
+            sequence: 10
+            region: @event-admins
+            slot: rightOfTitle
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--small
+                t-Button--iconRight
+                t-Button--gapLeft
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: close
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button create (
+        buttonName: CREATE
+        label: Add New Event
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: insert
+        }
+        serverSideCondition {
+            type: itemIsNull
+            item: P5025_ID
+        }
+    )
+
+    button create-community (
+        buttonName: CREATE_COMMUNITY
+        label: New Community
+        layout {
+            sequence: 10
+            region: @communities
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5160
+                items: {
+                    P5160_EVENT_ID: &P5025_ID.
+                }
+                clearCache: 5160
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button create-track (
+        buttonName: CREATE_TRACK
+        label: New Track
+        layout {
+            sequence: 10
+            region: @tracks
+            slot: rightOfInteractiveReportSearchBar
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-plus
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5026
+                items: {
+                    P5026_EVENT_ID: &P5025_ID.
+                }
+                clearCache: 5026
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: delete
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--iconRight
+            ]
+            icon: fa-trash
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: delete
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: next
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+            icon: fa-check
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P5025_ID
+        }
+    )
+
+    dynamicAction add-comped-user (
+        name: Add Comped User
+        execution {
+            sequence: 150
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @add-comped-user
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @comped-users
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction add-event-admin-and-close-dialog (
+        name: Add Event Admin and Close Dialog
+        execution {
+            sequence: 110
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @add
+        }
+        clientSideCondition {
+            type: itemIsNotNull
+            item: P5025_NEW_ADMIN_ID
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    insert into ks_event_admins 
+                      (event_id, username) 
+                    values 
+                      (:P5025_ID,:P5025_NEW_ADMIN_ID);
+                    ```
+                itemsToSubmit: P5025_NEW_ADMIN_ID
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    $('#P5025_SELECT2_REFRESH').trigger('change');
+                    closeModal("eventAdmin")
+                    ```
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @event-admins
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction add-track-s-dialog-closed (
+        name: Add Track(s) - Dialog Closed
+        execution {
+            sequence: 50
+            eventScope: dynamic
+            staticContainer: #communities-ir
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: jQuerySelector
+            jquerySelector: #communities-ir
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $('#communities-ir').trigger('apexrefresh');
+            }
+            affectedElements {
+                selectionType: region
+                region: @communities
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction create-button-dialog-closed (
+        name: Create Button - Dialog Closed
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @create-track
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction create-community-dialog-closed (
+        name: Create Community - Dialog Closed
+        execution {
+            sequence: 30
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @create-community
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @communities
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction delete-event-admin-when-clicked (
+        name: Delete Event Admin when Clicked
+        execution {
+            sequence: 120
+            eventScope: dynamic
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .removeAdmin
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: delete from ks_event_admins where id = :P5025_ADMIN_TO_DELETE_ID;
+                itemsToSubmit: P5025_ADMIN_TO_DELETE_ID
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: $('#P5025_SELECT2_REFRESH').trigger('change');
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+            comments {
+                comments: Force a Refresh of the Select2
+            }
+        )
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @event-admins
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+        action native-set-value (
+            action: setValue
+            settings {
+                type: jsExpression
+                jsExpression: this.triggeringElement.dataset.id
+            }
+            affectedElements {
+                selectionType: items
+                items: P5025_ADMIN_TO_DELETE_ID
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+                stopExecutionOnError: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-comped-user (
+        name: Edit Comped User
+        execution {
+            sequence: 160
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @comped-users
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @comped-users
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction edit-report-dialog-closed (
+        name: Edit Report - Dialog Closed
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @tracks
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tracks
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction open-event-admin-dialog (
+        name: Open Event Admin Dialog
+        execution {
+            sequence: 100
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @add-event-admin
+        }
+
+        action native-show (
+            action: show
+            affectedElements {
+                selectionType: javaScriptExpression
+                javaScriptExpression: openModal('eventAdmin')
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction refresh-calling-event-report (
+        name: Refresh "Calling" Event Report
+        execution {
+            sequence: 60
+        }
+        when {
+            event: ready
+        }
+        serverSideCondition {
+            type: request=Value
+            value: CREATED
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: apex.util.getTopApex().jQuery("#eventsRegion").trigger("apexrefresh");
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction refresh-communities (
+        name: Refresh Communities
+        execution {
+            sequence: 130
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: region
+            region: @communities
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @communities
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction when-begin-date-changes-set-end-date (
+        name: When Begin Date Changes Set End Date
+        execution {
+            sequence: 70
+        }
+        when {
+            selectionType: items
+            items: P5025_BEGIN_DATE
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var d = $v(this.triggeringElement);
+                    $(this.affectedElements).datepicker("option","minDate", d )
+                    .next('button').addClass('a-Button a-Button--calendar');
+                    ```
+            }
+            affectedElements {
+                selectionType: items
+                items: P5025_END_DATE
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction when-begin-date-changes-set-end-date-blind-vote (
+        name: When Begin Date Changes Set End Date (Blind Vote)
+        execution {
+            sequence: 90
+        }
+        when {
+            selectionType: items
+            items: P5025_BLIND_VOTE_BEGIN_DATE
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var d = $v(this.triggeringElement);
+                    $(this.affectedElements).datepicker("option","minDate", d )
+                    .next('button').addClass('a-Button a-Button--calendar');
+                    ```
+            }
+            affectedElements {
+                selectionType: items
+                items: P5025_BLIND_VOTE_END_DATE
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction when-begin-date-changes-set-end-date-committee-vote (
+        name: When Begin Date Changes Set End Date (Committee Vote)
+        execution {
+            sequence: 80
+        }
+        when {
+            selectionType: items
+            items: P5025_COMMITTEE_VOTE_BEGIN_DT
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    var d = $v(this.triggeringElement);
+                    $(this.affectedElements).datepicker("option","minDate", d )
+                    .next('button').addClass('a-Button a-Button--calendar');
+                    ```
+            }
+            affectedElements {
+                selectionType: items
+                items: P5025_COMMITTEE_VOTE_END_DT
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    validation cannot-delete-with-sessions-present (
+        name: Cannot Delete with sessions present
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1
+                from ks_sessions
+                where event_id = to_number(:P5025_ID)
+                ```
+        }
+        error {
+            errorMessage: Cannot delete event because sessions have been loaded into tracks.
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    validation end-dates-before-dates (
+        name: End Dates >= Before Dates
+        execution {
+            sequence: 30
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                begin
+                    if    
+                         (to_date(:P5025_END_DATE, :DATE_FORMAT_MASK)               >= to_date(:P5025_BEGIN_DATE, :DATE_FORMAT_MASK)
+                       or :P5025_END_DATE is null
+                         )
+                      and (to_date(:P5025_BLIND_VOTE_END_DATE, :DATE_FORMAT_MASK)    >= to_date(:P5025_BLIND_VOTE_BEGIN_DATE, :DATE_FORMAT_MASK)
+                       or (:P5025_BLIND_VOTE_END_DATE is null or  :P5025_BLIND_VOTE_BEGIN_DATE is null)
+                          )
+                      and (to_date(:P5025_COMMITTEE_VOTE_END_DT, :DATE_FORMAT_MASK)   >= to_date(:P5025_COMMITTEE_VOTE_BEGIN_DT, :DATE_FORMAT_MASK)
+                       or (:P5025_COMMITTEE_VOTE_END_DT is null or :P5025_COMMITTEE_VOTE_BEGIN_DT is null)
+                          )
+                    then
+                        return true;
+                    else
+                        return false;
+                    end if;
+                
+                end;
+                ```
+        }
+        error {
+            errorMessage: No end date can occur before its begin date
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE, SAVE
+        }
+    )
+
+    validation scheduled-dates-of-same-type-can-t-overlap (
+        name: Scheduled Dates (of same type) Can't Overlap
+        execution {
+            sequence: 40
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                declare
+                    l_is_between boolean;
+                    l_begin_date  date;
+                    l_end_date    date;
+                begin
+                    --Check to ensure that the blind vote dates do not already overlap with existing dates
+                    l_begin_date := to_date(:P5025_BEGIN_DATE, :DATE_FORMAT_MASK);
+                    l_end_date   := to_date(:P5025_END_DATE,   :DATE_FORMAT_MASK);
+                
+                    if l_begin_date is null and l_end_date is null
+                    then
+                        return true;
+                    elsif l_end_date is null
+                    then
+                        l_end_date := l_begin_date;
+                    end if;
+                
+                    for row in (select e.begin_date begin_date,
+                                       e.end_date   end_date
+                                  from ks_events e
+                                 where 1=1
+                                   and active_ind = 'Y'
+                                   and (:P5025_ID is null or (:P5025_ID is not null and :P5025_ID != e.id))
+                                   and e.event_type = :P5025_EVENT_TYPE
+                                   
+                               )
+                   loop
+                       if row.end_date is null
+                       then
+                           row.end_date := row.begin_date;
+                       end if;
+                       
+                
+                       --Note that the function "between" is inclusive
+                       l_is_between := (l_begin_date               between row.begin_date   and   row.end_date)
+                                    or (l_end_date                 between row.begin_date   and   row.end_date)
+                                    or (row.begin_date             between l_begin_date     and   l_end_date)
+                                    or (row.end_date               between l_begin_date     and   l_end_date);
+                
+                       if l_is_between
+                       then
+                           return false;
+                       end if;
+                   
+                   end loop;
+                
+                    return true;
+                
+                end;
+                ```
+        }
+        error {
+            errorMessage: The start/end event dates cannot overlap with other events of the same type
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: CREATE, SAVE
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 90
+        }
+        advanced {
+            executionMappingIdentifier: 223629638408897249973
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE,DELETE
+        }
+    )
+
+    process delete-communities (
+        name: Delete Communities
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete 
+                  from ks_event_communities
+                 where event_id = to_number(:P5025_ID);
+                ```
+        }
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 47777777713307361709
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process delete-community-tracks (
+        name: Delete Community Tracks
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete from ks_event_community_tracks
+                where track_id in (
+                    select id
+                      from ks_event_tracks
+                     where event_id = to_number(:P5025_ID)
+                );
+                ```
+        }
+        execution {
+            sequence: 20
+        }
+        advanced {
+            executionMappingIdentifier: 47777777803389361710
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process delete-comped-users (
+        name: Delete Comped Users
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete 
+                  from ks_event_comp_users
+                 where event_id = to_number(:P5025_ID);
+                ```
+        }
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 47778953754370146203
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process delete-track-user-roles (
+        name: Delete Track User Roles
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete from ks_user_event_track_roles
+                where event_track_id in (
+                    select id
+                      from ks_event_tracks
+                     where event_id = to_number(:P5025_ID)
+                );
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 47328971919801031432
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process delete-tracks (
+        name: Delete Tracks
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                delete from ks_event_tracks
+                where event_id = to_number(:P5025_ID);
+                ```
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 223630196955665966219
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    process fetch-row-from-ks-events (
+        name: Fetch Row from KS_EVENTS
+        type: autoRowFetch
+        source {
+            tableName: KS_EVENTS
+            pkColumn: ID
+            pkItem: P5025_ID
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 223629637176523249971
+        }
+    )
+
+    process post-event-creation (
+        name: Post Event Creation
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                 l_current_event_id   ks_events.id%type := to_number(:P5025_ID);
+                 l_current_event_type ks_events.event_type%type := :P5025_EVENT_TYPE;
+                begin
+                 if :P5025_SEED_TRACKS = 'Y' then
+                   insert into ks_event_tracks (event_id, display_seq, name, alias, active_ind)
+                     select l_current_event_id, t.display_seq, t.name, t.alias, t.active_ind
+                       from ks_tracks t
+                      where t.active_ind = 'Y';
+                 end if;
+                 
+                 if :P5025_COPY_COMMUNITIES = 'Y' then
+                  insert into ks_event_communities (event_id, name)
+                   select l_current_event_id event_id, c.name name
+                     from ks_events e join ks_event_communities c on (e.id = c.event_id)
+                    where e.begin_date = (select max(ee.begin_date) 
+                                            from ks_events ee 
+                                           where ee.id not in (l_current_event_id)
+                                             and ee.event_type in (l_current_event_type));
+                 end if;
+                 
+                 if :P5025_COPY_TAGS = 'Y' then
+                  -- need to implement
+                  null;
+                 end if;
+                end; 
+                ```
+        }
+        execution {
+            sequence: 70
+        }
+        successMessage {
+            successMessage: You may now <a href="f?p=&APP_ID.:5110:&SESSION.:::5110:P5110_EVENT_ID:&P5025_ID.">assign owners</a> to the tracks.
+        }
+        advanced {
+            executionMappingIdentifier: 223630196662777966216
+        }
+        serverSideCondition {
+            whenButtonPressed: @create
+        }
+    )
+
+    process process-row-of-ks-events (
+        name: Process Row of KS_EVENTS
+        type: autoRowProcessing
+        target {
+            tableName: KS_EVENTS
+            pkColumn: ID
+            pkItem: P5025_ID
+            returnKeyIntoItem: P5025_ID
+        }
+        execution {
+            sequence: 60
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 223629637565582249972
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 80
+        }
+        advanced {
+            executionMappingIdentifier: 223629637966689249972
+        }
+        serverSideCondition {
+            whenButtonPressed: @delete
+        }
+    )
+
+    branch (
+        name: Stay on page
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 5025
+                items: {
+                    P5025_ID: &P5025_ID.
+                }
+                clearCache: 5025
+                action: resetPagination
+                request: CREATED
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @create
+        }
+    )
+
+)
+

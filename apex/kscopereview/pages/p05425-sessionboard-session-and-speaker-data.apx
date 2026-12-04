@@ -1,0 +1,914 @@
+page 5425 (
+    name: Sessionboard Session And Speaker Data
+    alias: SESSIONBOARD-SESSION-AND-SPEAKER-DATA
+    title: Sessionboard Session And Speaker Data
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region session-and-speaker-data (
+        name: Session And Speaker Data
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    sbs.sessionid, et.name as track
+                  , s.session_num, s.title as session_title, s.tags
+                  , s.session_type, s.target_audience
+                  , s.session_summary as summary, s.session_abstract as abstract
+                  , s.minutes as accepted_minutes
+                  , g.name as grid
+                  , r.name as room
+                  , t.name as slot
+                  , cast(t.start_at as date) as start_at
+                  , t.minutes as slot_minutes
+                
+                  , case
+                        when sbs.moderators is not null then
+                            case sp.speakerid
+                                when json_value(sbs.moderators, '$[0]') then 'Moderator'
+                                else 'Panelist'
+                            end
+                        else
+                            case sp.speakerid
+                                when sbs.presenterid then 'Primary'
+                                else 'Co-presenter'
+                            end
+                        end as role
+                
+                  , substr(max(
+                        case sp.speakerid
+                            when sbs.presenterid then
+                                case
+                                    when cu.user_id is not null then '3-Comped ('||cu.reason||')'
+                                    when et.name = 'Partner' then '1-Partner'
+                                    else '2-Primary speaker'
+                                end
+                            else '0-No comp'
+                        end
+                    ) over (partition by sp.speakerid),3) as comp
+                
+                  , sum(
+                        case sp.speakerid
+                            when sbs.presenterid then
+                                case
+                                    when et.name = 'Partner' then 0 -- Purchased slot
+                                    else s.minutes -- Primary speaker
+                                end
+                        end
+                    ) over (partition by sp.speakerid) as total_primary_minutes
+                
+                  , sp.full_name, sp.title as speaker_title, sp.company_name, sp.country, sp.email
+                
+                  , sp.oracle_employee
+                  , sp.oracle_ace_program
+                  , sp.symposium42_member
+                  , sp.new_speaker
+                  , sp.mash_help_desired
+                  , sp.about
+                  , sp.speaker_experience
+                from ks_sessions s
+                join ks_event_tracks et
+                    on et.id = s.event_track_id
+                left join ks_sched_gridcells gc
+                    on gc.event_id = s.event_id
+                    and gc.session_id = s.id
+                left join ks_sched_grids g
+                    on g.event_id = gc.event_id
+                    and g.id = gc.grid_id
+                left join ks_sched_rooms r
+                    on r.event_id = gc.event_id
+                    and r.id = gc.room_id
+                left join ks_sched_timeslots t
+                    on t.event_id = gc.event_id
+                    and t.id = gc.timeslot_id
+                join ks_sboard_events e
+                    on e.ks_event_id = s.event_id
+                join ks_sboard_sessions sbs
+                    on sbs.sb_eventid = e.sb_eventid
+                    and sbs.sessionid = s.external_sys_ref
+                cross apply json_table(
+                    sbs.speakers, '$[*]' columns (spid path '$')
+                ) j
+                join ks_sboard_speakers sp
+                    on sp.sb_eventid = sbs.sb_eventid
+                    and sp.speakerid = j.spid
+                left join ks_users u
+                    on upper(u.email) = upper(sp.email)
+                left join ks_event_comp_users cu
+                    on cu.event_id = e.ks_event_id
+                    and cu.user_id = u.id
+                where s.status_code in ('ACCEPTED')
+                and s.event_id = :P5425_EVENT_ID
+                ;
+                
+                ```
+            pageItemsToSubmit: P5425_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 39958422599770370903
+        }
+
+        column ABOUT (
+            type: richText
+            heading {
+                heading: About
+            }
+            layout {
+                sequence: 460
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: clob
+            }
+            advanced {
+                endUserAlias: BQ
+            }
+        )
+
+        column ABSTRACT (
+            type: richText
+            heading {
+                heading: Abstract
+            }
+            layout {
+                sequence: 100
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: clob
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column ACCEPTED_MINUTES (
+            type: plainText
+            heading {
+                heading: Accepted Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 250
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AW
+            }
+        )
+
+        column COMP (
+            type: plainText
+            heading {
+                heading: Comp
+            }
+            layout {
+                sequence: 330
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BE
+            }
+        )
+
+        column COMPANY_NAME (
+            type: plainText
+            heading {
+                heading: Company Name
+            }
+            layout {
+                sequence: 370
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BI
+            }
+        )
+
+        column COUNTRY (
+            type: plainText
+            heading {
+                heading: Country
+            }
+            layout {
+                sequence: 380
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BJ
+            }
+        )
+
+        column EMAIL (
+            type: plainText
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 390
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BK
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Full Name
+            }
+            layout {
+                sequence: 350
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BG
+            }
+        )
+
+        column GRID (
+            type: plainText
+            heading {
+                heading: Grid
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AX
+            }
+        )
+
+        column MASH_HELP_DESIRED (
+            type: plainText
+            heading {
+                heading: Mash Help Desired
+            }
+            layout {
+                sequence: 450
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BP
+            }
+        )
+
+        column NEW_SPEAKER (
+            type: plainText
+            heading {
+                heading: New Speaker
+            }
+            layout {
+                sequence: 440
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BO
+            }
+        )
+
+        column ORACLE_ACE_PROGRAM (
+            type: plainText
+            heading {
+                heading: Oracle Ace Program
+            }
+            layout {
+                sequence: 410
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BM
+            }
+        )
+
+        column ORACLE_EMPLOYEE (
+            type: plainText
+            heading {
+                heading: Oracle Employee
+            }
+            layout {
+                sequence: 400
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BL
+            }
+        )
+
+        column ROLE (
+            type: plainText
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 320
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BD
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AY
+            }
+        )
+
+        column SESSIONID (
+            type: plainText
+            heading {
+                heading: Sessionid
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column SESSION_TITLE (
+            type: plainText
+            heading {
+                heading: Session Title
+            }
+            layout {
+                sequence: 310
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BC
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AQ
+            }
+        )
+
+        column SLOT (
+            type: plainText
+            heading {
+                heading: Slot
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AZ
+            }
+        )
+
+        column SLOT_MINUTES (
+            type: plainText
+            heading {
+                heading: Slot Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 300
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BB
+            }
+        )
+
+        column SPEAKER_EXPERIENCE (
+            type: plainText
+            heading {
+                heading: Speaker Experience
+            }
+            layout {
+                sequence: 470
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BR
+            }
+        )
+
+        column SPEAKER_TITLE (
+            type: plainText
+            heading {
+                heading: Speaker Title
+            }
+            layout {
+                sequence: 360
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BH
+            }
+        )
+
+        column START_AT (
+            type: plainText
+            heading {
+                heading: Start At
+            }
+            layout {
+                sequence: 290
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BA
+            }
+        )
+
+        column SUMMARY (
+            type: richText
+            heading {
+                heading: Summary
+            }
+            layout {
+                sequence: 90
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column SYMPOSIUM42_MEMBER (
+            type: plainText
+            heading {
+                heading: Symposium42 Member
+            }
+            layout {
+                sequence: 420
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BN
+            }
+        )
+
+        column TAGS (
+            type: plainText
+            heading {
+                heading: Tags
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            type: plainText
+            heading {
+                heading: Target Audience
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AR
+            }
+        )
+
+        column TOTAL_PRIMARY_MINUTES (
+            type: plainText
+            heading {
+                heading: Total Primary Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 340
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BF
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn ABOUT (
+                sequence: 24
+            )
+
+            displayColumn ABSTRACT (
+                sequence: 7
+            )
+
+            displayColumn ACCEPTED_MINUTES (
+                sequence: 10
+            )
+
+            displayColumn COMP (
+                sequence: 17
+            )
+
+            displayColumn COMPANY_NAME (
+                sequence: 21
+            )
+
+            displayColumn COUNTRY (
+                sequence: 22
+            )
+
+            displayColumn EMAIL (
+                sequence: 23
+            )
+
+            displayColumn FULL_NAME (
+                sequence: 19
+            )
+
+            displayColumn GRID (
+                sequence: 11
+            )
+
+            displayColumn MASH_HELP_DESIRED (
+                sequence: 30
+            )
+
+            displayColumn NEW_SPEAKER (
+                sequence: 29
+            )
+
+            displayColumn ORACLE_ACE_PROGRAM (
+                sequence: 27
+            )
+
+            displayColumn ORACLE_EMPLOYEE (
+                sequence: 26
+            )
+
+            displayColumn ROLE (
+                sequence: 16
+            )
+
+            displayColumn ROOM (
+                sequence: 12
+            )
+
+            displayColumn SESSIONID (
+                sequence: 1
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 2
+            )
+
+            displayColumn SESSION_TITLE (
+                sequence: 3
+            )
+
+            displayColumn SESSION_TYPE (
+                sequence: 8
+            )
+
+            displayColumn SLOT (
+                sequence: 13
+            )
+
+            displayColumn SLOT_MINUTES (
+                sequence: 15
+            )
+
+            displayColumn SPEAKER_EXPERIENCE (
+                sequence: 25
+            )
+
+            displayColumn SPEAKER_TITLE (
+                sequence: 20
+            )
+
+            displayColumn START_AT (
+                sequence: 14
+            )
+
+            displayColumn SUMMARY (
+                sequence: 6
+            )
+
+            displayColumn SYMPOSIUM42_MEMBER (
+                sequence: 28
+            )
+
+            displayColumn TAGS (
+                sequence: 5
+            )
+
+            displayColumn TARGET_AUDIENCE (
+                sequence: 9
+            )
+
+            displayColumn TOTAL_PRIMARY_MINUTES (
+                sequence: 18
+            )
+
+            displayColumn TRACK (
+                sequence: 4
+            )
+
+            sort (
+                column: SESSION_NUM
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: ROLE
+                sort {
+                    sequence: 2
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+        )
+
+    )
+
+    pageItem P5425_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5425_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @session-and-speaker-data
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

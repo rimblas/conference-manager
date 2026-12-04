@@ -1,0 +1,523 @@
+customAttribute attribute_01 (
+    apexlangName: searchPlaceholderText
+    attribute: 1
+    name: Search Placeholder Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 10
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: Search
+    }
+    help {
+        helpText: <p>Text that is displayed in the spotlight search input field as an placeholder</p>
+    }
+)
+
+customAttribute attribute_01 (
+    apexlangName: enableKeyboardShortcuts
+    attribute: 1
+    name: Enable Keyboard Shortcuts
+    type: yesNo
+    appearance {
+        sequence: 10
+    }
+    help {
+        helpText: <p>Enables you to add custom keyboard shortcuts to open spotlight search</p>
+    }
+)
+
+customAttribute attribute_02 (
+    apexlangName: moreCharactersText
+    attribute: 2
+    name: More Characters Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 20
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: Please enter at least two letters to search
+    }
+    help {
+        helpText: <p>Text that is displayed when not enough characters are entered to activate search feature</p>
+    }
+)
+
+customAttribute attribute_02 (
+    apexlangName: keyboardShortcuts
+    attribute: 2
+    name: Keyboard Shortcuts
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 20
+    }
+    default {
+        value: ctrl+k,command+k
+    }
+    dependingOn {
+        attribute: @attribute_01/component
+        conditionType: =
+        value: Y
+    }
+    help {
+        helpText:
+            ```
+            <p>You can specify multiple keyboard shortcuts, just separate the different shortcuts by a comma!</p>
+            <p>In the background a JavaScript library called "Mousetrap" is handling all keyboard shortcut things, if you will learn more about possible shortcuts or want to read some docs, just visit their site: https://craig.is/killing/mice</p>
+            ```
+    }
+)
+
+customAttribute attribute_03 (
+    apexlangName: noMatchFoundText
+    attribute: 3
+    name: No Match Found Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 30
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: No match found
+    }
+    help {
+        helpText: <p>Text that is displayed when no search result was found</p>
+    }
+)
+
+customAttribute attribute_03 (
+    apexlangName: dataSourceSql
+    attribute: 3
+    name: Data Source SQL
+    type: sqlQuery
+    validation {
+        required: true
+        minColumns: 4
+        maxColumns: 5
+    }
+    appearance {
+        sequence: 30
+    }
+    help {
+        helpText:
+            ```
+            <p>SQL Query which returns the data which can be searched through spotlight search</p>
+            <p>
+            <strong>Column 1:</strong> Title<br>
+            <strong>Column 2:</strong> Description<br>
+            <strong>Column 3:</strong> Link / URL<br>
+            <strong>Column 4:</strong> Icon<br>
+            <strong>Column 5:</strong> Icon Background Color (optional)
+            </p>
+            ```
+    }
+    examples {
+        examples:
+            ```
+            <pre>
+            SELECT 'My Homepage' AS title
+                  ,'This is my awesome homepage' AS description
+                  ,'https://danielhochleitner.de' AS link
+                  ,'fa-home' AS icon
+              FROM dual
+            </pre>
+            <pre>
+            SELECT aap.page_title AS title
+                  ,'Go to page > ' || aap.page_title AS description
+                  ,apex_page.get_url(p_page => aap.page_id) AS link
+                  ,'fa-arrow-right' AS icon
+              FROM apex_application_pages aap
+             WHERE aap.application_id = :app_id
+               AND aap.page_mode = 'Normal'
+               AND aap.page_requires_authentication = 'Yes'
+               AND aap.page_id != 0
+             ORDER BY aap.page_id
+            </pre>
+            <strong>Set Item with search term using substitution string "~SEARCH_VALUE~" in your link</strong>
+            <pre>
+            SELECT aap.page_title AS title
+                  ,'Set item with search keyword' AS description
+                  ,apex_page.get_url(p_page   => aap.page_id
+                                    ,p_items  => 'P1_ITEM'
+                                    ,p_values => '~SEARCH_VALUE~') AS link
+                  ,'fa-home' AS icon
+                  ,'#479d9d' AS icon_color
+              FROM apex_application_pages aap
+             WHERE aap.application_id = :app_id
+               AND aap.page_id = 1
+            </pre>
+            <pre>
+            SELECT 'Set a item' AS title
+                  ,'Set item with search keyword on client side' AS description
+                  ,'javascript:$s(''P1_ITEM'',''~SEARCH_VALUE~'');' AS link
+                  ,'fa-home' AS icon
+                  ,'#479d9d' AS icon_color
+              FROM dual
+            </pre>
+            ```
+    }
+)
+
+customAttribute attribute_04 (
+    apexlangName: 1MatchFoundText
+    attribute: 4
+    name: 1 Match Found Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 40
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: 1 match found
+    }
+    help {
+        helpText: <p>Text that is displayed when 1 search result was found</p>
+    }
+)
+
+customAttribute attribute_04 (
+    apexlangName: pageItemsToSubmit
+    attribute: 4
+    name: Page Items to Submit
+    type: pageItems
+    appearance {
+        sequence: 40
+    }
+    help {
+        helpText: <p>Enter page or application items to be set into session state when the SQL query is executed via an AJAX request</p>
+    }
+)
+
+customAttribute attribute_05 (
+    apexlangName: multipleMatchesFoundText
+    attribute: 5
+    name: Multiple Matches Found Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 50
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: matches found
+    }
+    help {
+        helpText: <p>Text that is displayed when multiple search results were found</p>
+    }
+)
+
+customAttribute attribute_05 (
+    apexlangName: enableInPageSearch
+    attribute: 5
+    name: Enable In-Page Search
+    type: yesNo
+    appearance {
+        sequence: 50
+    }
+    default {
+        value: true
+    }
+    help {
+        helpText: <p>Enable in-page search to highlight found results on the current page depending on the search keyword</p>
+    }
+)
+
+customAttribute attribute_06 (
+    apexlangName: inPageSearchText
+    attribute: 6
+    name: In-Page Search Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 60
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: Search on current Page
+    }
+    help {
+        helpText: <p>Text that is displayed in the spotlight search list for in-page search feature</p>
+    }
+)
+
+customAttribute attribute_06 (
+    apexlangName: maxSearchDisplayResults
+    attribute: 6
+    name: Max. Search Display Results
+    type: number
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 60
+    }
+    default {
+        value: 50
+    }
+    help {
+        helpText: <p>The maximum allowed search results displayed at once</p>
+    }
+)
+
+customAttribute attribute_07 (
+    apexlangName: searchHistoryDeleteText
+    attribute: 7
+    name: Search History Delete Text
+    scope: app
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 70
+    }
+    builder {
+        translatable: true
+    }
+    default {
+        value: Clear Search History
+    }
+    help {
+        helpText: <p>Text that is displayed in the spotlight search history list to delete local search history. Only valid when you enabled search history feature.</p>
+    }
+)
+
+customAttribute attribute_07 (
+    apexlangName: width
+    attribute: 7
+    name: Width
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 70
+    }
+    default {
+        value: 650
+    }
+    help {
+        helpText: <p>Width of the Spotlight search dialog. Enter either numbers for pixel values or percentage values</p>
+    }
+    examples {
+        examples:
+            ```
+            <p>Pixels:<br>
+            650
+            400
+            800
+            </p>
+            <p>Percentage:<br>
+            100%
+            50%
+            80%
+            </p>
+            ```
+    }
+)
+
+customAttribute attribute_08 (
+    apexlangName: enableLocalDataCache
+    attribute: 8
+    name: Enable Local Data Cache
+    type: yesNo
+    appearance {
+        sequence: 48
+    }
+    help {
+        helpText:
+            ```
+            <p>Enable data cache to save the complete server response (from Data Source AJAX call) in session storage of browser. This helps to reduce calls from browser to server side.</p>
+            <p>The storage is valid until the APEX session ends or a user closes the active browser window</p>
+            ```
+    }
+)
+
+customAttribute attribute_09 (
+    apexlangName: theme
+    attribute: 9
+    name: Theme
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 90
+    }
+    default {
+        value: STANDARD
+    }
+    help {
+        helpText:
+            ```
+            <p>Choose the Spotlight Search theme which best matches your current UI</p>
+            <p>Possible options:<br>
+            - Standard: Should be used in most cases, fits very well to Vita theme of UT<br>
+            - Orange: Orange list entries with white font and grey icons<br>
+            - Red: Red list entries with white font and light grey icons, fits well to Vita Red theme of UT<br></p>
+            - Dark: Dark grey list entries with white font and light grey icons, fits well to Vita Dark theme of UT</p>
+            ```
+    }
+    examples {
+        examples:
+            ```
+            <p>If you would like to use you own CSS for Spotlight Search, have a look at the included CSS file "apexspotlight.css" and override the classes e.g. with Theme Roller.<br>
+            Example:</p>
+            <pre>
+            /* APEX Spotlight Search Orange Theme */
+            .apx-Spotlight-result-orange.is-active .apx-Spotlight-link {
+              background-color: #f59e33;
+              color: #fff;
+            }
+            
+            .apx-Spotlight-icon-orange {
+              background-color: #79787e;
+              color: #fff;
+            }
+            </pre>
+            ```
+    }
+
+    entry dark (
+        sequence: 40
+        display: Dark
+        return: DARK
+    )
+
+    entry orange (
+        sequence: 20
+        display: Orange
+        return: ORANGE
+    )
+
+    entry red (
+        sequence: 30
+        display: Red
+        return: RED
+    )
+
+    entry standard (
+        sequence: 10
+        display: Standard
+        return: STANDARD
+    )
+
+)
+
+customAttribute attribute_10 (
+    apexlangName: enablePrefillSelectedText
+    attribute: 10
+    name: Enable Prefill Selected Text
+    type: yesNo
+    appearance {
+        sequence: 55
+    }
+    help {
+        helpText: <p>Enable prefill selected text to automatically set the spotlight search input to your selected / marked text when it opens</p>
+    }
+)
+
+customAttribute attribute_11 (
+    apexlangName: showProcessing
+    attribute: 11
+    name: Show Processing
+    type: yesNo
+    appearance {
+        sequence: 44
+    }
+    help {
+        helpText:
+            ```
+            <p>Specify whether a waiting / processing indicator is displayed or not. This will replace the default search icon with an spinner as long as data is fetched from database.</p>
+            <p>Additionally a waiting spinner is displayed when a user selects a search result and get redirected to a APEX target page.</p>
+            ```
+    }
+)
+
+customAttribute attribute_12 (
+    apexlangName: searchPlaceholderText2
+    attribute: 12
+    name: Search Placeholder Text
+    appearance {
+        sequence: 120
+    }
+    help {
+        helpText: <p>Text that is displayed in the spotlight search input field as an placeholder. Overrides application wide plugin setting.</p>
+    }
+)
+
+customAttribute attribute_13 (
+    apexlangName: searchPlaceholderIcon
+    attribute: 13
+    name: Search Placeholder Icon
+    appearance {
+        sequence: 130
+    }
+    help {
+        helpText: <p>Icon that is displayed in the spotlight search input field as an placeholder</p>
+    }
+)
+
+customAttribute attribute_14 (
+    apexlangName: escapeSpecialCharacters
+    attribute: 14
+    name: Escape Special Characters
+    type: yesNo
+    appearance {
+        sequence: 140
+    }
+    default {
+        value: true
+    }
+    help {
+        helpText: <p>To prevent Cross-Site Scripting (XSS) attacks, always set this attribute to <strong>Yes</strong>. If you need to render HTML tags stored in the page item or in the entries of a list of values, you can set this flag to No. In such cases, you should take additional precautions to ensure any user input to such fields are properly escaped when entered and before saving.</p>
+    }
+)
+
+customAttribute attribute_15 (
+    apexlangName: enableSearchHistory
+    attribute: 15
+    name: Enable Search History
+    type: yesNo
+    appearance {
+        sequence: 135
+    }
+    help {
+        helpText:
+            ```
+            <p>Enable search history to show a popover (on mouse hover of main search icon next to spotlight input field) which contains the last 20 search terms of the user.</p>
+            <p>It uses browsers local storage to store the entered search terms.</p>
+            ```
+    }
+)
+

@@ -1,0 +1,53 @@
+automation ks24-sb-pck-refresh-all (
+    name: ks24_sb_pck_refresh_all
+    execution {
+        scheduleExpression: FREQ=HOURLY;INTERVAL=1;BYMINUTE=59
+        actionsInitiatedOn: always
+    }
+
+    action ks24-sb-pck-refresh-all-action (
+        name: ks24_sb_pck_refresh_all_action
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                   ks24_sb_pck.get_and_merge_all(ks24_sb_pck.c_eventid_kscope24);
+                   ks24_sb_pck.postmerge_all(ks24_sb_pck.c_eventid_kscope24);
+                   commit;
+                exception
+                    when others then
+                        declare
+                          l_to      varchar2(200) := 'kim@odtug.com';
+                          l_from    varchar2(200) := 'kim@odtug.com';
+                          l_subject varchar2(200);
+                          l_body    clob;
+                        begin
+                            rollback;
+                
+                            l_subject   := 'Error '||sqlcode||' raised in automation ks24_sb_pck_refresh_all_action';
+                            l_body      := 'Error '||sqlcode||utl_tcp.crlf
+                                        || 'Errm. '||sqlerrm||utl_tcp.crlf;
+                
+                            apex_mail.send(
+                                p_to   => l_to
+                              , p_from => l_from
+                              , p_subj => l_subject
+                              , p_body => l_body
+                            );
+                            
+                            commit;
+                            
+                            raise;
+                        end;
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+    )
+
+)
+

@@ -1,0 +1,12 @@
+lov ks-sched-grids-name (
+    name: KS_SCHED_GRIDS.NAME
+    source {
+        tableName: KS_SCHED_GRIDS
+    }
+    columnMapping {
+        return: ID
+        display: NAME
+        defaultSort: NAME
+    }
+)
+

@@ -1,0 +1,124 @@
+app KSCOPEREVIEW (
+    name: ODTUG Abstract Review
+    version: release 6.0.0
+    logo {
+        type: text
+        text: ODTUG Abstract Review
+    }
+    navigation {
+        homeUrl: {
+            page: 1
+        }
+        loginUrl: {
+            page: LOGIN_DESKTOP
+        }
+    }
+    navigationMenu {
+        listTemplate: @side-navigation-menu
+        templateOptions: [
+            #DEFAULT#
+            js-defaultCollapsed
+            js-navCollapsed--hidden
+            t-TreeNav--classic
+        ]
+        list: @desktop-navigation-menu
+    }
+    navigationBar {
+        list: @desktop-navigation-bar
+        listTemplate: @navigation-bar
+        templateOptions: #DEFAULT#
+    }
+    userInterface {
+        currentTheme: @universal-theme
+        globalPage: 0
+        addBuiltWithApexToFooter: false
+        autoDismissSuccessMessages: true
+    }
+    javaScript {
+        fileUrls: #APP_IMAGES#js/cm#MIN#.js
+    }
+    css {
+        fileUrls: #APP_IMAGES#css/app.css?version=#APP_VERSION#
+    }
+    authentication {
+        scheme: @odtug-security
+        publicUser: APEX_PUBLIC_USER
+    }
+    authorization {
+        scheme: @application-access
+        sourceForRoleOrGroupSchemes: authenticationScheme
+    }
+    security {
+        referrerPolicy: strictOriginWhenCrossOrigin
+        allowBotAccess: true
+    }
+    sessionStateProtection {
+        acceptPre202UrlChecksums: false
+    }
+    sessionManagement {
+        sessionStateCommits: immediate
+        maxSessionLength: 43200
+        maxSessionIdleTime: 0
+    }
+    globalization {
+        documentDirection: leftToRight
+    }
+    progressiveWebApp {
+        enable: false
+    }
+    rowSearch {
+        tokenize: false
+    }
+    reportPrinting {
+        type: useInstanceSettings
+    }
+    errorHandling {
+        errorHandlingFunctionName: ks_error_handler.error_handler_logging
+    }
+    runtime {
+        compatibilityMode: 21.2
+        accessibleReadOnlyItems: false
+    }
+    advanced {
+        passEcid: false
+        modernizeApp: true
+    }
+
+    substitution EDIT_BUTTON (
+        value {
+            staticValue: <i class="fa fa-pencil-square-o cfa-1_5x"></i>
+        }
+    )
+
+    substitution VIEW_BUTTON (
+        value {
+            staticValue: <i class="fa fa-search fa-lg"></i>
+        }
+    )
+
+    substitution DATETIME_FORMAT_MASK (
+        value {
+            staticValue: DD-MON-YYYY HH:MIPM
+        }
+    )
+
+    substitution DATE_FORMAT_MASK (
+        value {
+            staticValue: DD-MON-YYYY
+        }
+    )
+
+    substitution LOV_NULL_TEXT (
+        value {
+            staticValue: - Choose -
+        }
+    )
+
+    substitution G_NUMBER_FORMAT_MASK (
+        value {
+            staticValue: 999G999G999G999G999G999G990D00
+        }
+    )
+
+)
+

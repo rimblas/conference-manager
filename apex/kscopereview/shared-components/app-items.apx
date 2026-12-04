@@ -1,0 +1,31 @@
+appItem A_NICE_USERNAME (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_ADMIN (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+    comments {
+        comments: YES/NO for Admin Users. Set after login.
+    }
+)
+
+appItem G_ADMIN_APP_ID (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_VOTING_APP_ID (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+)
+

@@ -1,0 +1,165 @@
+page 1041 (
+    name: Submission Trends: Day Drilldown
+    title: Week Zoom
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    security {
+        authorizationScheme: @event-admin
+        pageAccessProtection: unrestricted
+    }
+
+    region week-zoom (
+        name: Week Zoom
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select  trunc(submission_date) submission_date
+                      , count(*) sessions
+                from ks_sessions
+                where event_id = :P1041_EVENT_ID
+                  and to_char(submission_date, 'YYYY') = :P1041_YEAR
+                  and to_char(submission_date, 'IW') = :P1041_WEEK
+                group by trunc(submission_date)
+                ```
+            pageItemsToSubmit: [
+                P1041_EVENT_ID
+                P1041_YEAR
+                P1041_WEEK
+            ]
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+        }
+        pagination {
+            type: externalPaginationButtons
+        }
+        performance {
+            maxRowsToProcess: 500
+        }
+        messages {
+            whenNoDataFound: No data found.
+        }
+        componentAdvanced {
+            stripHtml: true
+        }
+
+        column SESSIONS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Sessions
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            advanced {
+                computeSum: true
+            }
+        )
+
+        column SUBMISSION_DATE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Submission Date
+            }
+            layout {
+                sequence: 1
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    pageItem P1041_EVENT_ID (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @week-zoom
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P1041_WEEK (
+        type: displayOnly
+        label {
+            label: Week
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @week-zoom
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P1041_YEAR (
+        type: displayOnly
+        label {
+            label: Year
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @week-zoom
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--large
+            ]
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+)
+

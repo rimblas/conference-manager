@@ -1,0 +1,13 @@
+lov p11060-email-templates (
+    name: P11060_EMAIL_TEMPLATES
+    source {
+        type: legacySqlQuery
+        sqlQuery:
+            ```sql
+            select template_name d, id
+              from KV_email_templates
+             order by template_name
+            ```
+    }
+)
+

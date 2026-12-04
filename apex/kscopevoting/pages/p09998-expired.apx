@@ -1,0 +1,103 @@
+page 9998 (
+    name: Expired Session/Error Page
+    alias: EXPIRED
+    title: Expired Session/Error Page
+    appearance {
+        pageTemplate: @minimal-no-navigation
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region ooops-ndash-expired-session (
+        name: Ooops &ndash; Expired Session
+        type: staticContent
+        source {
+            htmlCode: Your session is expired or something went terribly wrong. <br> Redirecting to <a href="f?p=&APP_ID.:">login...</a>
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--colorBG
+                t-Alert--wizard
+                t-Alert--defaultIcons
+                t-Alert--danger
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+    )
+
+    button ok (
+        buttonName: OK
+        label: Ok
+        layout {
+            sequence: 10
+            region: @ooops-ndash-expired-session
+            slot: belowBox
+        }
+        appearance {
+            buttonTemplate: @text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconRight
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+        advanced {
+            htmlDomId: OK_LOGOUT
+        }
+    )
+
+    dynamicAction login-redirect (
+        name: Login Redirect
+        execution {
+            sequence: 10
+        }
+        when {
+            event: ready
+        }
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    setTimeout(function(){
+                        $("#OK_LOGOUT").click();
+                    }, 3500);
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    process logout (
+        name: Logout
+        type: executeCode
+        source {
+            plsqlCode: apex_authentication.logout(:SESSION, :APP_ID);
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 564264157155552643
+        }
+    )
+
+)
+

@@ -1,0 +1,75 @@
+appItem A_AJAX_ID (
+    security {
+        sessionStateProtection: checksumRequiredSessionLevel
+        escapeSpecialChars: false
+    }
+    comments {
+        comments: This is a generic item used to fetch things via ajax.
+    }
+)
+
+appItem A_APPLICATION_TITLE (
+    security {
+        sessionStateProtection: checksumRequiredSessionLevel
+        escapeSpecialChars: false
+    }
+)
+
+appItem A_CURRENT_USER_ID (
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem A_NICE_USERNAME (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_ADMIN (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+    comments {
+        comments: Identifies Admin users
+    }
+)
+
+appItem G_ADMIN_APP_ID (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_EVENT_TRACK_ID (
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_HIDE_PRESENTER_IND (
+    security {
+        escapeSpecialChars: false
+    }
+    comments {
+        comments: Used for committee voters that wish to hide the presenter and company information.
+    }
+)
+
+appItem G_VOTER_TYPE (
+    security {
+        escapeSpecialChars: false
+    }
+)
+
+appItem G_VOTING_APP_ID (
+    scope: global
+    security {
+        escapeSpecialChars: false
+    }
+)
+

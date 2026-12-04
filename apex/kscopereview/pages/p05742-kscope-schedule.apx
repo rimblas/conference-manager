@@ -1,0 +1,2233 @@
+page 5742 (
+    name: Public Schedule Session Grid
+    alias: KSCOPE-SCHEDULE
+    title: &P5742_EVENT_NAME. Schedule
+    appearance {
+        pageTemplate: @ks24-kbh-minimal-for-grid
+        templateOptions: #DEFAULT#
+    }
+    css {
+        inline:
+            ```css
+            #grid-tabs {
+                --a-cv-header-padding-y: .5em;
+            }
+            #left-links {
+                --a-cv-header-padding-x: .1em;
+                --a-cv-header-padding-y: .1em;
+                --a-cv-title-font-size: .7em;
+            }
+            ```
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    region banner (
+        name: Banner
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: fullWidthContent
+            rowCssClasses: [
+                u-flex
+                u-justify-content-center
+                u-align-items-center
+            ]
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+            ]
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @search-and-highlight-sessions-of-interest
+            slot: regionBody
+            startNewRow: false
+            column: 11
+            columnSpan: 2
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                t-Form--stretchInputs
+                margin-top-none
+                margin-bottom-none
+                margin-right-none
+            ]
+        }
+    )
+
+    region center (
+        name: Center
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @header
+            slot: regionBody
+            startNewRow: false
+            column: 3
+            columnSpan: 9
+        }
+    )
+
+    region disclaimer (
+        name: Disclaimer
+        type: staticContent
+        layout {
+            sequence: 60
+            parentRegion: @center
+            slot: regionBody
+            startNewRow: false
+            column: 10
+            columnSpan: 3
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+            ]
+        }
+    )
+
+    region filters (
+        name: Filters
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @search-and-highlight-sessions-of-interest
+            slot: regionBody
+            rowCssClasses: ks_filter
+            column: 1
+            columnSpan: 10
+            columnCssClasses: ks_filter
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                t-Form--stretchInputs
+                margin-top-none
+                margin-bottom-none
+                margin-left-none
+            ]
+        }
+    )
+
+    region grid (
+        name: Grid
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    htp.p('<div class="ks_grid">');
+                    
+                    for i in (
+                
+                with rooms as (
+                    select
+                        row_number() over (order by r.display_seq) + 1 as gridx
+                      , 'u-color-45-bg' as css_class
+                      , '<p style="padding: .5em 0 0 0;"><b>'||r.name||'</b></p>' as content
+                      , gr.room_id
+                    from ks_sched_gridrooms gr
+                    join ks_sched_rooms r
+                        on r.event_id = gr.event_id
+                        and r.id = gr.room_id
+                    where gr.event_id = :P5742_EVENT_ID
+                    and gr.grid_id = :P5742_GRID_ID
+                ), slots as (
+                    select
+                        row_number() over (order by ts.display_seq) + 1 as gridy
+                      , 'u-color-15-bg' as css_class
+                      /*
+                      , '<p style="margin: 0 0 0 0;">' ||
+                            to_char(ts.start_at_date, 'FM"<i>"Mon DD"</i>"') ||
+                        '</p><p style="margin: .8em 0 0 0;">' ||
+                            '<b>' || ts.name || '</b>' ||
+                        '</p><p style="margin: .6em 0 0 0;">' ||
+                            to_char(ts.start_at_date, 'FM"<b>&nbsp;"HH:FMMIam"<br/>"-')||to_char(ts.end_at_date, 'FMHH:FMMIam"</b>"') ||
+                        '</p><p style="margin: .8em 0 0 0;">' ||
+                            '<i>'||to_char(ts.minutes)||' minutes</i>' ||
+                        '</p>'
+                      */
+                      , '<div style="height: 15%; display: flex; justify-content: center; align-items: center;">' ||
+                            to_char(ts.start_at_date, 'FM"<i>"Mon DD"</i>"') ||
+                        '</div><div style="height: 35%; display: flex; justify-content: center; align-items: center;">' ||
+                            '<b>' || ts.name || '</b>' ||
+                        '</div><div style="height: 35%; display: flex; justify-content: center; align-items: center;">' ||
+                            to_char(ts.start_at_date, 'FM"<b>&nbsp;"HH:FMMIam"<br/>"-')||to_char(ts.end_at_date, 'FMHH:FMMIam"</b>"') ||
+                        '</div><div style="height: 15%; display: flex; justify-content: center; align-items: center;">' ||
+                            '<i>'||to_char(ts.minutes)||' minutes</i>' ||
+                        '</div>'
+                      /* */
+                         as content
+                      , gts.timeslot_id
+                      , gts.all_row
+                      , gts.header
+                      , gts.body
+                      , gts.footer
+                      , gts.url
+                    from ks_sched_gridtimeslots gts
+                    join ks_sched_timeslots_v ts
+                        on ts.event_id = gts.event_id
+                        and ts.id = gts.timeslot_id
+                    where gts.event_id = :P5742_EVENT_ID
+                    and gts.grid_id = :P5742_GRID_ID
+                ), g as (
+                    select
+                        r.gridx
+                      , ts.gridy
+                      , gs.css_class
+                      , '<div style="height: 58%; overflow: hidden; text-overflow: ellipsis; cursor: pointer;"'||
+                             case when gs.id is not null then
+                                ' onclick="'||
+                                  'apex.navigation.redirect('''||
+                                    apex_page.get_url(p_page=>5743,p_items=>'P5743_ID',p_values=>gs.id)||
+                                  ''');'||
+                                '"'
+                             end||
+                             '>'||nvl(gs.title,'&nbsp;')||'</div>'||
+                        '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||gs.icon||' fa-flip-horizontal '||gs.modifier||' fam-is-disabled" title="'||gs.session_type||' | '||gs.target_audience||'"></span></div>'||
+                        --'<hr style="border: 1px dashed lightgrey;" /></div>'||
+                        '<div style="height: 17%; overflow: hidden; text-overflow: ellipsis; font-size: 112%;">'||gs.speaker1_icons||nvl2(gs.speaker1_icons,'&nbsp;','')||'<b>'||gs.speaker1_full_name||'</b></div>'||
+                        '<div style="height: 21%; overflow: hidden; text-overflow: ellipsis;"><i>'||gs.speaker1_company_name||'</i></div>'
+                            as content
+                      , least(gs.shown_tag, gs.shown_speaker, gs.shown_company, gs.shown_sessiontype, gs.shown_audience, gs.shown_text) as shown
+                
+                    from rooms r
+                    cross join slots ts
+                    left outer join (
+                        select
+                            gc.room_id
+                          , gc.timeslot_id
+                          , s.id
+                          , 'u-color-' || (t.color + a.color)||'-bg' as css_class
+                          , t.icon, a.modifier
+                          , t.session_type, a.target_audience
+                          , sb.title
+                          , sp.full_name as speaker1_full_name
+                          , sp.company_name as speaker1_company_name
+                          , replace(sp.icon_html,'#'||'APP_FILES'||'#','#APP_FILES#') as speaker1_icons  --< Hack to execute string substitution
+                          , case
+                                when :P5742_TAG_FILTER is null then 1
+                                when :P5742_FILTER_TYPE = 'ANY' then
+                                    case
+                                        when (
+                                                select count(*)
+                                                from apex_string.split(
+                                                    :P5742_TAG_FILTER, ':'
+                                                ) t
+                                                join ks_sboard_tags_used tu
+                                                    on tu.sb_eventid = :P5742_SB_EVENTID
+                                                    and tu.name = t.column_value
+                                                join json_table(
+                                                    sb.tags, '$[*]'
+                                                    columns (tagid path '$')
+                                                ) j
+                                                    on j.tagid = tu.tagid
+                                                where rownum = 1
+                                             ) = 1 then 1
+                                        else 0
+                                    end
+                                when :P5742_FILTER_TYPE = 'ALL' then
+                                    case
+                                        when (
+                                                select
+                                                    case when count(*) = count(j.tagid) then 1 else 0 end
+                                                from apex_string.split(
+                                                    :P5742_TAG_FILTER, ':'
+                                                ) t
+                                                join ks_sboard_tags_used tu
+                                                    on tu.sb_eventid = :P5742_SB_EVENTID
+                                                    and tu.name = t.column_value
+                                                left outer join json_table(
+                                                    sb.tags, '$[*]'
+                                                    columns (tagid path '$')
+                                                ) j
+                                                    on j.tagid = tu.tagid
+                                             ) = 1 then 1
+                                        else 0
+                                    end
+                                else 0
+                            end as shown_tag
+                          , case
+                                when :P5742_SPEAKER_FILTER is null then 1
+                                else
+                                    case
+                                        when (
+                                                select count(*)
+                                                from apex_string.split(
+                                                    :P5742_SPEAKER_FILTER, ':'
+                                                ) t
+                                                join ks_sboard_speakers sp
+                                                    on sp.sb_eventid = :P5742_SB_EVENTID
+                                                    and sp.full_name = t.column_value
+                                                join json_table(
+                                                    sb.speakers, '$[*]'
+                                                    columns (speakerid path '$')
+                                                ) j
+                                                    on j.speakerid = sp.speakerid
+                                                where rownum = 1
+                                             ) = 1 then 1
+                                        else 0
+                                    end
+                            end as shown_speaker
+                          , case
+                                when :P5742_COMPANY_FILTER is null then 1
+                                else
+                                    case
+                                        when (
+                                                select count(*)
+                                                from apex_string.split(
+                                                    :P5742_COMPANY_FILTER, ':'
+                                                ) t
+                                                join ks_sboard_speakers sp
+                                                    on sp.sb_eventid = :P5742_SB_EVENTID
+                                                    and sp.company_name = t.column_value
+                                                join json_table(
+                                                    sb.speakers, '$[*]'
+                                                    columns (speakerid path '$')
+                                                ) j
+                                                    on j.speakerid = sp.speakerid
+                                                where rownum = 1
+                                             ) = 1 then 1
+                                        else 0
+                                    end
+                            end as shown_company
+                          , case
+                                when :P5742_SESSIONTYPE_FILTER is null then 1
+                                else
+                                    case sb.formatid when :P5742_SESSIONTYPE_FILTER then 1 else 0 end
+                            end as shown_sessiontype
+                          , case
+                                when :P5742_AUDIENCE_FILTER is null then 1
+                                else
+                                    case sb.levelid when :P5742_AUDIENCE_FILTER then 1 else 0 end
+                            end as shown_audience
+                          , case
+                                when :P5742_TEXT_FILTER is null then 1
+                                else
+                                    case
+                                        when lower(sb.title) like lower('%'||:P5742_TEXT_FILTER||'%')
+                                        or lower(sb.description) like lower('%'||:P5742_TEXT_FILTER||'%')
+                                        then 1
+                                        else 0
+                                    end
+                            end as shown_text
+                
+                        from ks_sched_gridcells gc
+                        join ks_sessions s
+                            on s.id = gc.session_id
+                            and s.event_id = gc.event_id
+                        join ks_sboard_sessions sb
+                            on sb.sb_eventid = :P5742_SB_EVENTID
+                            and sb.sessionid = s.external_sys_ref
+                        join ks_sboard_sessiontypes t
+                            on t.sb_eventid = sb.sb_eventid
+                            and t.formatid = sb.formatid
+                        join ks_sboard_audiences a
+                            on a.sb_eventid = sb.sb_eventid
+                            and a.levelid = sb.levelid
+                        join ks_sboard_speakers sp
+                            on sp.sb_eventid = sb.sb_eventid
+                            and sp.speakerid = sb.presenterid
+                        where gc.event_id = :P5742_EVENT_ID
+                        and gc.grid_id = :P5742_GRID_ID
+                    ) gs
+                        on gs.room_id = r.room_id
+                        and gs.timeslot_id = ts.timeslot_id
+                    ---------------------
+                    where ts.all_row = 'N'
+                ), g2 as (
+                    select
+                        to_number(:P5742_ROOM_COUNT) as spanx
+                      , ts.gridy
+                      , 'u-color-37-bg' as css_class
+                      , '<div style="width=100%; height=100%; display: flex; justify-content: center; align-items: center;">'||
+                        '<table width="100%" height="100%"><tr width="100%" height="100%">' ||
+                            '<td height="100%" width="'||to_char(round(100*(to_number(:P5742_ROOM_COUNT)-1)/(2*to_number(:P5742_ROOM_COUNT)),2),'TM9','nls_numeric_characters=''.,''')||'%">' ||
+                                '&nbsp;' ||
+                            '</td>' ||
+                            '<td height="100%" width="'||to_char(round(100/to_number(:P5742_ROOM_COUNT),2),'TM9','nls_numeric_characters=''.,''')||'%">' ||
+                
+                        '<div style="height: 150px; overflow: hidden; text-overflow: ellipsis; cursor: pointer;' ||
+                             case when ts.url is not null then
+                                ' onclick="'||
+                                  'javascript:window.open('''||ts.url||''');'||
+                                '"'
+                             end||
+                        '">'||
+                        '<div style="height: 15%; display: flex; justify-content: center; align-items: center;">' ||
+                            '<b>' || nvl(ts.header,'&nbsp;') || '</b>' ||
+                        '</div><div style="height: 60%; display: flex; justify-content: center; align-items: center;">' ||
+                            nvl(ts.body,'&nbsp;') ||
+                        '</div><div style="height: 20%; display: flex; justify-content: center; align-items: center;">' ||
+                            '<b>' || nvl(ts.footer,'&nbsp;') || '</b>' ||
+                        '</div>' ||
+                
+                        '</div>' ||
+                
+                            '</td>' ||
+                            '<td height="100%" width="'||to_char(round(100*(to_number(:P5742_ROOM_COUNT)-1)/(2*to_number(:P5742_ROOM_COUNT)),2),'TM9','nls_numeric_characters=''.,''')||'%">' ||
+                                '&nbsp;' ||
+                            '</td>' ||
+                        '</tr></table></div>'
+                            as content
+                      , 1 as shown
+                    from slots ts
+                    where ts.all_row = 'Y'
+                    ---------------------
+                ), grid (gridx, spanx, gridy, spany, css_class, content, shown) as (
+                    -- Corners with grid name
+                    select
+                        corners.gridx, 1
+                      , corners.gridy, 1
+                      , 'u-color-44-bg' as css_class
+                      , '<p style="padding: .5em 0 0 0;"><b>'||:P5742_GRID_NAME||'</b></p>' as content
+                      , 1 as shown
+                    from dual
+                    cross join (
+                        select 1 as gridx, 1 as gridy from dual union all
+                        select 1 as gridx, :P5742_SLOT_COUNT + 2 as gridy from dual union all
+                        select :P5742_ROOM_COUNT + 2 as gridx, :P5742_SLOT_COUNT + 2 as gridy from dual union all
+                        select :P5742_ROOM_COUNT + 2 as gridx, 1 as gridy from dual
+                    ) corners
+                UNION ALL
+                    -- Room names as column headers top and bottom
+                    select
+                        r.gridx, 1
+                      , hs.gridy, 1
+                      , r.css_class
+                      , r.content
+                      , 1 as shown
+                    from rooms r
+                    cross join (
+                        select 1 as gridy from dual
+                        union all
+                        select :P5742_SLOT_COUNT + 2 as gridy from dual
+                    ) hs
+                UNION ALL
+                    -- Slots as row headers left and right
+                    select
+                        hr.gridx, 1
+                      , s.gridy, 1
+                      , s.css_class
+                      , s.content
+                      , 1 as shown
+                    from slots s
+                    cross join (
+                        select 1 as gridx from dual
+                        union all
+                        select :P5742_ROOM_COUNT + 2 as gridx from dual
+                    ) hr
+                UNION ALL
+                    -- Grid cells
+                    select
+                        g.gridx, 1
+                      , g.gridy, 1
+                      , g.css_class
+                      , g.content
+                      , g.shown
+                    from g
+                -------------------
+                UNION ALL
+                    -- Special rows
+                    select
+                        2, g2.spanx
+                      , g2.gridy, 1
+                      , g2.css_class
+                      , g2.content
+                      , g2.shown
+                    from g2
+                -------------------
+                )
+                select *
+                from grid
+                order by gridy, gridx
+                
+                    ) loop
+                /*
+                        htp.p('
+                <div class="ks_grid_item">
+                    <div class="ks_sess '||i.css_class||'" style="grid-column: '||i.gridx||' / span '||i.spanx||'; grid-row: '||i.gridy||' / span '||i.spany||'; opacity: '||case i.shown when 1 then '1' else '0.20' end||';">
+                    '||i.content||'
+                    </div>
+                </div>');
+                */
+                        htp.p('
+                <div class="ks_grid_item" style="grid-column: '||i.gridx||' / span '||i.spanx||'; grid-row: '||i.gridy||' / span '||i.spany||'; opacity: '||case i.shown when 1 then '1' else '0.20' end||';">
+                    <div class="ks_sess '||i.css_class||'">
+                    '||i.content||'
+                    </div>
+                </div>');
+                    end loop;
+                    
+                    htp.p('</div>');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: SessionGrid
+            customAttributes: style="transform: scale(&P5742_GRID_ZOOM.); transform-origin: top left;"
+        }
+    )
+
+    region grid-tabs (
+        name: Grid Tabs
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ID,
+                       DISPLAY_SEQ,
+                       NAME,
+                       case
+                           when id = :P5742_GRID_ID
+                           then 'u-color-45'
+                           else 'u-color-17'
+                       end as cell_css
+                  from KS_SCHED_GRIDS g
+                 where g.event_id = :P5742_EVENT_ID
+                 and g.visible = 'Y'
+                 and exists (
+                    select null
+                    from ks_sched_gridcells gc
+                    where gc.event_id = g.event_id
+                    and gc.grid_id = g.id
+                 )
+                ```
+            pageItemsToSubmit: P5742_EVENT_ID
+        }
+        orderBy {
+            type: staticValue
+            orderByClause: display_seq
+        }
+        layout {
+            sequence: 50
+            parentRegion: @center
+            slot: regionBody
+            column: 1
+            columnSpan: 9
+        }
+        appearance {
+            template: @cards-container
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+            ]
+        }
+        advanced {
+            htmlDomId: grid-tabs
+        }
+        componentAppearance {
+            gridColumns: 5
+        }
+        card {
+            cssClasses: &CELL_CSS.
+            primaryKeyColumn1: ID
+        }
+        title {
+            column: NAME
+        }
+
+        action action (
+            type: fullCard
+            layout {
+                sequence: 10
+            }
+            behavior {
+                target: {
+                    page: 5742
+                    items: {
+                        P5742_GRID_ID: &ID.
+                    }
+                }
+            }
+        )
+
+    )
+
+    region grid-zoom (
+        name: Grid Zoom
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @header
+            slot: regionBody
+            startNewRow: false
+            column: 12
+            columnSpan: 1
+            columnCssClasses: ks_filter
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                margin-top-none
+                margin-bottom-none
+                margin-right-none
+            ]
+        }
+    )
+
+    region header (
+        name: Header
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: fullWidthContent
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                margin-top-sm
+                margin-bottom-none
+            ]
+        }
+    )
+
+    region left-links (
+        name: Left-Links
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select label, url, display_seq
+                from ks_sched_links
+                where event_id = :P5742_EVENT_ID
+                and (grid_id is null or grid_id = :P5742_GRID_ID)
+                ```
+            pageItemsToSubmit: [
+                P5742_EVENT_ID
+                P5742_GRID_ID
+            ]
+        }
+        orderBy {
+            type: staticValue
+            orderByClause: display_seq
+        }
+        layout {
+            sequence: 20
+            parentRegion: @header
+            slot: regionBody
+            column: 1
+            columnSpan: 2
+        }
+        appearance {
+            template: @cards-container
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: left-links
+        }
+        componentAppearance {
+            gridColumns: 2
+        }
+        card {
+            cssClasses: [
+                u-color-44-bg
+                u-textCenter
+            ]
+        }
+        title {
+            column: LABEL
+        }
+
+        action action (
+            type: fullCard
+            layout {
+                sequence: 10
+            }
+            behavior {
+                type: redirectUrl
+                targetUrl: javascript:window.open('&URL.');
+            }
+        )
+
+    )
+
+    region left-old (
+        name: Left-OLD
+        type: staticContent
+        layout {
+            sequence: 999
+            parentRegion: @header
+            slot: regionBody
+            rowCssClasses: ks_filter
+            column: 1
+            columnSpan: 2
+            columnCssClasses: ks_filter
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Form--slimPadding
+                t-Form--stretchInputs
+                margin-top-none
+                margin-bottom-none
+                margin-left-md
+                margin-right-md
+            ]
+        }
+        config {
+            buildOption: @commented-out
+        }
+    )
+
+    region legend (
+        name: Legend
+        type: staticContent
+        layout {
+            sequence: 40
+            parentRegion: @center
+            slot: regionBody
+            column: 1
+            columnSpan: 12
+            columnCssClasses: ks_filter
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                is-collapsed
+                t-Region--accent6
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+            cssClasses: ks_filter
+        }
+    )
+
+    region legend-grid (
+        name: Legend Grid
+        type: plSqlDynamicContent
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                    htp.p('<div class="ks_legend_grid">');
+                    
+                    for i in (
+                        select
+                            c.gridx
+                          , r.gridy
+                          , 'u-color-' || (c.color + r.color)||'-bg' as css_class
+                          
+                          , '<div style="height: 48%; text-align: center;"><b>'||c.session_type||'</b></div>'||
+                            '<div style="height: 4%; text-align: left;"><span aria-hidden="true" class="fa '||c.icon||' fa-flip-horizontal '||r.modifier||' fam-is-disabled"></span></div>'||
+                            '<div style="height: 48%; text-align: center;"><i>'||r.target_audience||'</i></div>'
+                                as content
+                        from (
+                            select
+                                t.seq as gridx
+                              , t.session_type, t.color, t.icon
+                            from ks_sboard_sessiontypes t
+                            where t.sb_eventid = :P5742_SB_EVENTID
+                        ) c
+                        cross join (
+                            select
+                                a.seq as gridy
+                              , a.target_audience, a.color, a.modifier
+                            from ks_sboard_audiences a
+                            where a.sb_eventid = :P5742_SB_EVENTID
+                        ) r
+                        order by gridy, gridx
+                    ) loop
+                        htp.p('
+                <div class="ks_grid_item">
+                    <div class="ks_sess '||i.css_class||'" style="grid-column: '||i.gridx||' / '||i.gridx||'; grid-row: '||i.gridy||' / '||i.gridy||'; opacity: 1;">
+                    '||i.content||'
+                    </div>
+                </div>');
+                    end loop;
+                    
+                    htp.p('</div>');
+                
+                end;
+                
+                ```
+        }
+        layout {
+            sequence: 10
+            parentRegion: @legend
+            slot: regionBody
+            column: 1
+            columnSpan: 12
+        }
+        appearance {
+            template: @blank-with-attributes-no-grid
+            templateOptions: [
+                #DEFAULT#
+                margin-top-md
+            ]
+        }
+    )
+
+    region search-and-highlight-sessions-of-interest (
+        name: Search and Highlight Sessions of Interest
+        type: staticContent
+        layout {
+            sequence: 30
+            parentRegion: @center
+            slot: regionBody
+            column: 1
+            columnSpan: 12
+            columnCssClasses: ks_filter
+        }
+        appearance {
+            template: @collapsible
+            templateOptions: [
+                #DEFAULT#
+                js-useLocalStorage
+                is-collapsed
+                t-Region--accent12
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+            cssClasses: ks_filter
+            icon: fa-filter
+        }
+    )
+
+    region variables (
+        name: "{Variables}"
+        type: staticContent
+        layout {
+            sequence: 30
+            slot: banner
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    pageItem P5742_AUDIENCE_COUNT (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 100
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_AUDIENCE_FILTER (
+        type: selectList
+        label {
+            label: "{Select audience}"
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select /*+ RESULT_CACHE */
+                   a.target_audience
+                 , a.levelid
+                from ks_sboard_audiences a
+                where a.sb_eventid = :P5742_SB_EVENTID
+                order by a.seq
+                ```
+            displayExtraValues: false
+            nullDisplayValue: "{Select audience}"
+        }
+        layout {
+            sequence: 80
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 6
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5742_AUTOLIST (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 110
+            region: @variables
+            slot: regionBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5742_AUTOSESSION (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 120
+            region: @variables
+            slot: regionBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5742_BANNER (
+        type: displayOnly
+        label {
+            label: Kscope Logo
+            alignment: left
+        }
+        settings {
+            format: html
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @banner
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: staticValue
+            staticValue: <a href="https://www.odtug.com/kscope25" target="_blank"><img style="width: 100%;" src="#APP_FILES#img/Kscope25SAGHeader.png" alt="ODTUG Kscope Conference" title="ODTUG Kscope Conference"></a>
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P5742_COMPANY_FILTER (
+        type: popupLov
+        label {
+            label: "{Select companies}"
+            alignment: left
+        }
+        settings {
+            initialFetch: autoCurrentValue
+            fetchOnSearch: true
+            title: Companies
+            popupHeight: 600
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select /*+ RESULT_CACHE */
+                   c.company_name
+                from ks_sboard_companies c
+                where c.sb_eventid = :P5742_SB_EVENTID
+                order by c.company_name
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        multipleValues {
+            type: delimitedList
+        }
+        layout {
+            sequence: 60
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 6
+        }
+        appearance {
+            template: @optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                margin-top-none
+                margin-bottom-none
+            ]
+            width: 40
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5742_DISCLAIMER (
+        type: displayOnly
+        label {
+            label: Disclaimer
+            alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        layout {
+            sequence: 10
+            region: @disclaimer
+            slot: regionBody
+            alignment: left
+            column: 1
+            columnSpan: 12
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                margin-top-none
+                margin-bottom-none
+            ]
+        }
+        source {
+            type: staticValue
+            staticValue: Schedule subject to revision at any time.
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P5742_EVENT_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 10
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_EVENT_NAME (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 30
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_FILTER_TYPE (
+        type: radioGroup
+        label {
+            label: Show with
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:ANY tag;ANY,ALL tags;ALL
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 30
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 1
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        default {
+            type: static
+            staticValue: ANY
+        }
+    )
+
+    pageItem P5742_GRID_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 40
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_GRID_NAME (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 50
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_GRID_ZOOM (
+        type: radioGroup
+        label {
+            label: Grid Zoom
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:33%;0.33,50%;0.50,66%;0.66,80%;0.80,100%;1.00
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @grid-zoom
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional-above
+            templateOptions: [
+                #DEFAULT#
+                margin-top-none
+                margin-bottom-none
+                margin-left-none
+                margin-right-none
+            ]
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: static
+            staticValue: 0.66
+        }
+    )
+
+    pageItem P5742_LIST_URL (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 50
+            region: @buttons
+            slot: regionBody
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P5742_LOGO (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @banner
+            slot: regionBody
+        }
+        source {
+            type: staticValue
+            staticValue: <a href="https://kscope24.odtug.com/" target="_blank"><img style="max-height: 100px;" src="#APP_FILES#img/odtugkscope24nashville.png" alt="ODTUG Kscope24, Nashville, TN, July 14 - 18" title="ODTUG Kscope24, Nashville, TN, July 14 - 18"></a>
+            used: always
+        }
+        sessionState {
+            storage: request
+        }
+        security {
+            sessionStateProtection: restricted
+        }
+    )
+
+    pageItem P5742_ROOM_COUNT (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 60
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_SB_EVENTID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 20
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_SESSIONTYPE_FILTER (
+        type: selectList
+        label {
+            label: "{Select session type}"
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select /*+ RESULT_CACHE */
+                   st.session_type
+                 , st.formatid
+                from ks_sboard_sessiontypes st
+                where st.sb_eventid = :P5742_SB_EVENTID
+                order by st.seq
+                ```
+            displayExtraValues: false
+            nullDisplayValue: "{Select session type}"
+        }
+        layout {
+            sequence: 70
+            region: @filters
+            slot: regionBody
+            alignment: left
+            columnSpan: 6
+            labelColumnSpan: 0
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5742_SESTYPE_COUNT (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 90
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_SLOT_COUNT (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 80
+            region: @variables
+            slot: regionBody
+        }
+    )
+
+    pageItem P5742_SPEAKER_FILTER (
+        type: popupLov
+        label {
+            label: "{Select speakers}"
+            alignment: left
+        }
+        settings {
+            initialFetch: autoCurrentValue
+            fetchOnSearch: true
+            title: Speakers
+            popupHeight: 600
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select /*+ RESULT_CACHE */
+                   sp.full_name
+                from ks_sboard_speakers sp
+                where sp.sb_eventid = :P5742_SB_EVENTID
+                order by sp.last_name
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        multipleValues {
+            type: delimitedList
+        }
+        layout {
+            sequence: 50
+            region: @filters
+            slot: regionBody
+            alignment: left
+            columnSpan: 6
+        }
+        appearance {
+            template: @optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                margin-top-none
+                margin-bottom-none
+            ]
+            width: 40
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5742_TAG_FILTER (
+        type: popupLov
+        label {
+            label: "{Select tags}"
+            alignment: left
+        }
+        settings {
+            initialFetch: autoCurrentValue
+            fetchOnSearch: true
+            title: Tags
+            popupHeight: 600
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select /*+ RESULT_CACHE */
+                   tu.name
+                from ks_sboard_tags_used tu
+                where tu.sb_eventid = :P5742_SB_EVENTID
+                order by tu.name
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        multipleValues {
+            type: delimitedList
+        }
+        layout {
+            sequence: 20
+            region: @filters
+            slot: regionBody
+            alignment: left
+            columnSpan: 5
+        }
+        appearance {
+            template: @optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                margin-top-none
+                margin-bottom-none
+            ]
+            width: 40
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    pageItem P5742_TEXT_FILTER (
+        type: textField
+        label {
+            label: "{Search text in title and description}"
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @filters
+            slot: regionBody
+            alignment: left
+            startNewRow: false
+            columnSpan: 6
+        }
+        appearance {
+            template: @optional-floating
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--stretchInputs
+                margin-top-none
+                margin-bottom-none
+            ]
+            width: 40
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+    )
+
+    button analytics-labs (
+        buttonName: Analytics_Labs
+        label: Analytics Labs
+        layout {
+            sequence: 100
+            region: @left-old
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://www.odtug.com/analytics-lab','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button apex-bootcamp (
+        buttonName: APEX_Bootcamp
+        label: APEX Bootcamp
+        layout {
+            sequence: 140
+            region: @left-old
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://assets.noviams.com/novi-file-uploads/odtug/Bootcamp_Schedule-APEX_Conference_at_ODTUG_Kscope24-updated.pdf','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button apex-conference (
+        buttonName: APEX_Conference
+        label: APEX Conference
+        layout {
+            sequence: 110
+            region: @left-old
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://www.odtug.com/apex-conference','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button apex-sunday-symposium (
+        buttonName: APEX_Sunday_Symposium
+        label: APEX Symposium
+        layout {
+            sequence: 90
+            region: @left-old
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://drive.google.com/file/d/1ns_BXZsbtJ2kND0Y2NrXXCmT1gWXe8C7/view','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button breakout-room-map (
+        buttonName: Breakout_Room_Map
+        label: Breakout Room Map
+        layout {
+            sequence: 150
+            region: @left-old
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5745
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button clear-filter (
+        buttonName: Clear_Filter
+        label: Clear Highlights
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--danger
+                t-Button--stretch
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button daily-events (
+        buttonName: Daily_Events
+        label: Daily Events
+        layout {
+            sequence: 70
+            region: @left-old
+            slot: regionBody
+            startNewRow: false
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://www.odtug.com/kscope24-daily-events','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button filter (
+        buttonName: Filter
+        label: Apply Highlights
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--success
+                t-Button--stretch
+                t-Button--gapTop
+                t-Button--gapBottom
+            ]
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button filtered-list (
+        buttonName: Filtered_List
+        label: List Search Results
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--warning
+                t-Button--stretch
+                t-Button--gapBottom
+            ]
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button hands-on-labs (
+        buttonName: Hands_On_Labs
+        label: Hands On Labs
+        layout {
+            sequence: 120
+            region: @left-old
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: 5746
+            }
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button overall-agenda (
+        buttonName: Overall_Agenda
+        label: Overall Agenda
+        layout {
+            sequence: 60
+            region: @left-old
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://www.odtug.com/agenda','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button sunday-symposiums (
+        buttonName: Sunday_Symposiums
+        label: Sunday Symposiums
+        layout {
+            sequence: 80
+            region: @left-old
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: [
+                #DEFAULT#
+                t-Button--stretch
+                t-Button--padTop
+            ]
+        }
+        behavior {
+            action: redirectUrl
+            targetUrl: javascript:window.open('https://www.odtug.com/sunday-symposiums-and-events','_blank')
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    dynamicAction change-grid-zoom (
+        name: Change Grid Zoom
+        execution {
+            sequence: 30
+        }
+        when {
+            selectionType: items
+            items: P5742_GRID_ZOOM
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: null;
+                itemsToSubmit: P5742_GRID_ZOOM
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode: document.getElementById('SessionGrid').style.transform = "scale("+$v("P5742_GRID_ZOOM")+")";
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction clear-filters (
+        name: Clear Filters
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @clear-filter
+        }
+
+        action clear-audience-filter (
+            name: Clear Audience  Filter
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P5742_AUDIENCE_FILTER
+            }
+            execution {
+                sequence: 60
+                fireOnInit: false
+            }
+        )
+
+        action clear-company-filter (
+            name: Clear Company Filter
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P5742_COMPANY_FILTER
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action clear-sessiontype-filter (
+            name: Clear Sessiontype  Filter
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P5742_SESSIONTYPE_FILTER
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+        action clear-speaker-filter (
+            name: Clear Speaker Filter
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P5742_SPEAKER_FILTER
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action clear-tag-filter (
+            name: Clear Tag Filter
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P5742_TAG_FILTER
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action clear-text-filter (
+            name: Clear Text Filter
+            action: setValue
+            affectedElements {
+                selectionType: items
+                items: P5742_TEXT_FILTER
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action native-submit-page (
+            action: submitPage
+            execution {
+                sequence: 70
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction onclick (
+        name: OnClick
+        execution {
+            sequence: 20
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @filtered-list
+        }
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    declare
+                        v_url varchar2(4000);
+                    begin
+                    
+                        v_url := apex_page.get_url(
+                           p_page=>5744
+                         , p_items=>'P5744_EVENT_ID,P5744_SB_EVENTID,P5744_GRID_ID,P5744_FILTER_TYPE,P5744_TAG_FILTER,P5744_TEXT_FILTER,P5744_COMPANY_FILTER,P5744_SPEAKER_FILTER,P5744_AUDIENCE_FILTER,P5744_SESSIONTYPE_FILTER'
+                         , p_values=>:P5742_EVENT_ID||','||:P5742_SB_EVENTID||','||:P5742_GRID_ID||','||:P5742_FILTER_TYPE||','||:P5742_TAG_FILTER||','||:P5742_TEXT_FILTER||','||:P5742_COMPANY_FILTER||','||:P5742_SPEAKER_FILTER||','||:P5742_AUDIENCE_FILTER||','||:P5742_SESSIONTYPE_FILTER
+                        );
+                    
+                        :P5742_LIST_URL := v_url;
+                    end;
+                    
+                    ```
+                itemsToSubmit: [
+                    P5742_EVENT_ID
+                    P5742_SB_EVENTID
+                    P5742_GRID_ID
+                    P5742_FILTER_TYPE
+                    P5742_TAG_FILTER
+                    P5742_TEXT_FILTER
+                    P5742_COMPANY_FILTER
+                    P5742_SPEAKER_FILTER
+                    P5742_AUDIENCE_FILTER
+                    P5742_SESSIONTYPE_FILTER
+                ]
+                itemsToReturn: P5742_LIST_URL
+                showProcessing: true
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-javascript-code (
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    apex.navigation.redirect($v('P5742_LIST_URL'));
+                    
+                    ```
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    dynamicAction pageready (
+        name: PageReady
+        execution {
+            sequence: 40
+            eventScope: once
+        }
+        when {
+            event: custom
+            customEvent: apexreadyend
+            selectionType: jQuerySelector
+            jquerySelector: window
+        }
+        config {
+            buildOption: @commented-out
+        }
+
+        action auto-show-filter-list (
+            name: Auto show filter list
+            action: alert
+            settings {
+                message: AUTOLIST_IS_TRUE
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+            config {
+                buildOption: @commented-out
+            }
+        )
+
+    )
+
+    process autolist (
+        name: Autolist
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    v_url varchar2(4000);
+                begin
+                    if upper(:P5742_AUTOLIST) = 'TRUE' then
+                        htp.p('<!-- AUTOLIST_IS_TRUE -->');
+                
+                        v_url := apex_page.get_url(
+                           p_page=>5744
+                         , p_items=>'P5744_EVENT_ID,P5744_SB_EVENTID,P5744_GRID_ID,P5744_FILTER_TYPE,P5744_TAG_FILTER,P5744_TEXT_FILTER,P5744_COMPANY_FILTER,P5744_SPEAKER_FILTER,P5744_AUDIENCE_FILTER,P5744_SESSIONTYPE_FILTER'
+                         , p_values=>:P5742_EVENT_ID||','||:P5742_SB_EVENTID||','||:P5742_GRID_ID||','||:P5742_FILTER_TYPE||','||:P5742_TAG_FILTER||','||:P5742_TEXT_FILTER||','||:P5742_COMPANY_FILTER||','||:P5742_SPEAKER_FILTER||','||:P5742_AUDIENCE_FILTER||','||:P5742_SESSIONTYPE_FILTER
+                        );
+                
+                        :P5742_LIST_URL := v_url;
+                
+                    elsif :P5742_AUTOSESSION is not null then
+                
+                        htp.p('<!-- AUTOSESSION_IS_FILLED -->');
+                
+                        v_url := apex_page.get_url(p_page=>5743,p_items=>'P5743_ID',p_values=>:P5742_AUTOSESSION);
+                
+                    end if;
+                
+                    if v_url is not null then
+                        htp.p(q'[
+                <script>
+                apex.jQuery(window).on('theme42ready', function() {
+                setTimeout(function() {
+                apex.navigation.redirect(']'||v_url||q'[');
+                },1);
+                });
+                </script>
+                        ]');
+                    end if;
+                
+                    :P5742_AUTOLIST := 'DONE';
+                    :P5742_AUTOSESSION := null;
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterFooter
+        }
+        advanced {
+            executionMappingIdentifier: 30736914713051175910
+        }
+    )
+
+    process initialization (
+        name: Initialization
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                
+                if :P5742_EVENT_ID is null then
+                    :P5742_EVENT_ID := nvl(apex_util.get_preference('DEFAULT_EVENT_ID'), 181);
+                end if;
+                
+                select sb_eventid
+                into :P5742_SB_EVENTID
+                from ks_sboard_events se
+                where se.ks_event_id = :P5742_EVENT_ID;
+                
+                select name
+                into :P5742_EVENT_NAME
+                from ks_events e
+                where e.id = :P5742_EVENT_ID;
+                
+                if :P5742_GRID_ID is NOT null then
+                    -- Nullify P5742_GRID_ID if it is not valid for the event id or it is not visible
+                    select
+                        (
+                            select id
+                            from ks_sched_grids g
+                            where g.event_id = :P5742_EVENT_ID
+                            and g.id = :P5742_GRID_ID
+                            and g.visible = 'Y'
+                        )
+                    into :P5742_GRID_ID
+                    from dual;
+                end if;
+                
+                if :P5742_GRID_ID is null then
+                    select
+                        coalesce(
+                            (
+                                select min(gc.grid_id)
+                                from ks_sched_grids g
+                                join ks_sched_gridcells gc
+                                    on gc.event_id = g.event_id
+                                    and gc.grid_id = g.id
+                                join ks_sched_timeslots ts
+                                    on ts.event_id = gc.event_id
+                                    and ts.id = gc.timeslot_id
+                                    and ts.start_at >= trunc(sysdate)
+                                where g.event_id = :P5742_EVENT_ID
+                                and g.visible = 'Y'
+                            )
+                          , (
+                                select min(gc.grid_id)
+                                from ks_sched_grids g
+                                join ks_sched_gridcells gc
+                                    on gc.event_id = g.event_id
+                                    and gc.grid_id = g.id
+                                where g.event_id = :P5742_EVENT_ID
+                                and g.visible = 'Y'
+                            )
+                          , (
+                                select min(gr.grid_id)
+                                from ks_sched_grids g
+                                join ks_sched_gridrooms gr
+                                    on gr.event_id = g.event_id
+                                    and gr.grid_id = g.id
+                                where g.event_id = :P5742_EVENT_ID
+                                and g.visible = 'Y'
+                            )
+                          , (
+                                select min(id)
+                                from ks_sched_grids g
+                                where g.event_id = :P5742_EVENT_ID
+                                and g.visible = 'Y'
+                            )
+                        ) as grid_id
+                    into
+                        :P5742_GRID_ID
+                    from dual;
+                end if;
+                
+                select name
+                into :P5742_GRID_NAME
+                from ks_sched_grids
+                where event_id = :P5742_EVENT_ID
+                and id = :P5742_GRID_ID;
+                
+                select count(*)
+                into :P5742_ROOM_COUNT
+                from ks_sched_gridrooms
+                where event_id = :P5742_EVENT_ID
+                and grid_id = :P5742_GRID_ID;
+                
+                select count(*)
+                into :P5742_SLOT_COUNT
+                from ks_sched_gridtimeslots
+                where event_id = :P5742_EVENT_ID
+                and grid_id = :P5742_GRID_ID;
+                
+                select count(*)
+                into :P5742_SESTYPE_COUNT
+                from ks_sboard_sessiontypes
+                where sb_eventid = :P5742_SB_EVENTID;
+                
+                select count(*)
+                into :P5742_AUDIENCE_COUNT
+                from ks_sboard_audiences
+                where sb_eventid = :P5742_SB_EVENTID;
+                
+                htp.p(q'[
+                <script>
+                var range = 3 / (4 * ((]'||:P5742_SESTYPE_COUNT||q'[ * 180) + 50));
+                var vw = Math.min(1, range * window.innerWidth);
+                
+                document.documentElement.style.setProperty('--vw-scale', `${vw}`);
+                ]');
+                htp.p(q'[
+                window.addEventListener('resize', () => {
+                  document.documentElement.style.setProperty('--vw-scale', `${Math.min(1, range * window.innerWidth)}`);
+                });
+                </script>
+                ]');
+                
+                htp.p('
+                <style>
+                .ks_grid {
+                    display: grid;
+                    grid-template-columns: 115px repeat('||:P5742_ROOM_COUNT||', 250px) 115px;
+                    grid-template-rows: 40px repeat('||:P5742_SLOT_COUNT||', 150px) 40px;
+                    justify-items: center;
+                    align-items: center;
+                    gap: 3px;
+                }
+                ');
+                htp.p('
+                .ks_legend_grid {
+                    transform: scale(var(--vw-scale));
+                    transform-origin: left top;
+                    display: grid;
+                    grid-template-columns: repeat('||:P5742_SESTYPE_COUNT||', 180px);
+                    grid-template-rows: repeat('||:P5742_AUDIENCE_COUNT||', 50px);
+                    justify-items: center;
+                    align-items: center;
+                    gap: 3px;
+                }
+                ');
+                htp.p('
+                .ks_grid_item {
+                    height: 100%;
+                    width: 100%;
+                    background-color: lightgrey;
+                }
+                .ks_sess {
+                    max-height: 150px;
+                    height: 100%;
+                    width: 100%;
+                    text-align: center;
+                    color: white;
+                }
+                ');
+                htp.p('
+                .ks_filter {
+                    background-color: #f5f5f5;
+                }
+                </style>
+                ');
+                
+                
+                /*
+                var range = 3 / (4 * ((6 * 180) + 50));
+                var vw = Math.min(1, range * window.innerWidth);
+                
+                document.documentElement.style.setProperty('--vw-scale', `${vw}`);
+                
+                window.addEventListener('resize', () => {
+                  document.documentElement.style.setProperty('--vw-scale', `${Math.min(1, range * window.innerWidth)}`);
+                });
+                
+                
+                .ks_grid {
+                    display: grid;
+                    grid-template-columns: 115px repeat(15, 250px) 115px;
+                    grid-template-rows: 40px repeat(5, 150px) 40px repeat(7, 150px) 40px repeat(7, 150px) 40px repeat(2, 150px)
+                    justify-items: center;
+                    align-items: center;
+                    gap: 3px;
+                }
+                
+                
+                
+                
+                .ks_grid_item {
+                    height: 100%;
+                    width: 100%;
+                    background-color: lightgrey;
+                }
+                .ks_sess {
+                    max-height: 150px;
+                    height: 100%;
+                    width: 100%;
+                    text-align: center;
+                    color: white;
+                }
+                .ks_filter {
+                    background-color: #f5f5f5;
+                }
+                
+                */
+                
+                end;
+                
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 17819018224685487610
+        }
+    )
+
+)
+

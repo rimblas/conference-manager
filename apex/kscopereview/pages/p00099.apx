@@ -1,0 +1,569 @@
+page 99 (
+    name: Change Preferences
+    title: Change Preferences
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    dialog {
+        resizable: false
+    }
+    navigation {
+        warnOnUnsavedChanges: false
+    }
+    security {
+        pageAccessProtection: unrestricted
+        formAutoComplete: true
+    }
+    advanced {
+        reloadOnSubmit: always
+    }
+    help {
+        helpText: No help is available for this page.
+    }
+
+    region preferences (
+        name: Preferences
+        type: staticContent
+        layout {
+            sequence: 5
+            parentRegion: @user-preferences
+            slot: subRegions
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noUI
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region system-access (
+        name: System Access
+        type: staticContent
+        layout {
+            sequence: 10
+            parentRegion: @user-preferences
+            slot: subRegions
+        }
+        appearance {
+            template: @alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--noIcon
+                t-Alert--warning
+            ]
+        }
+    )
+
+    region user-preferences (
+        name: User Preferences
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            outputAs: text
+        }
+    )
+
+    pageItem P99_DISABLE_CONFETTI_FLAG (
+        type: checkbox
+        label {
+            label: Disable Confetti?
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @preferences
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: expression
+            plsqlExpression: nvl(apex_util.get_preference('DISABLE_CONFETTI'), 'N')
+        }
+        help {
+            helpText: A Confetti "explosion" happens whenever a session is "Accepted". To disable the confetti, turn this option on.
+        }
+    )
+
+    pageItem P99_EMAIL (
+        type: textField
+        label {
+            label: Email
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 70
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 254
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: EMAIL
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_FIRST_NAME (
+        type: textField
+        label {
+            label: First Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 50
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: FIRST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_ID (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @user-preferences
+            slot: regionBody
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: ID
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P99_ID
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_LAST_NAME (
+        type: textField
+        label {
+            label: Last Name
+            alignment: left
+        }
+        settings {
+            trimSpaces: none
+        }
+        layout {
+            sequence: 60
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 50
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: LAST_NAME
+            used: always
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_PASSWORD (
+        type: password
+        label {
+            label: New Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 20
+            region: @system-access
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_PASSWORD_ORIG (
+        type: password
+        label {
+            label: Current Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 10
+            region: @system-access
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_PASSWORD_VERIFY (
+        type: password
+        label {
+            label: Verify Password
+            alignment: left
+        }
+        settings {
+            submitWhenEnterPressed: false
+        }
+        layout {
+            sequence: 30
+            region: @system-access
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+            width: 32
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P99_USERNAME (
+        type: displayOnly
+        label {
+            label: Username
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @user-preferences
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 3
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        source {
+            type: databaseColumn
+            databaseColumn: USERNAME
+            used: always
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+            encryptSessionState: false
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @user-preferences
+            slot: top
+        }
+        appearance {
+            buttonTemplate: @text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Apply Changes
+        layout {
+            sequence: 30
+            region: @user-preferences
+            slot: top
+        }
+        appearance {
+            buttonTemplate: @text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+            databaseAction: update
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P99_USERNAME
+        }
+    )
+
+    dynamicAction close-dialog (
+        name: Close Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation verify-password (
+        name: Verify Password
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBodyReturningBoolean
+            plsqlFunctionBody:
+                ```plsql
+                if :P99_PASSWORD_ORIG is null then
+                  return true;
+                else
+                  return ks_sec.is_valid_user(:APP_USER, :P99_PASSWORD_ORIG);
+                end if;
+                ```
+        }
+        error {
+            errorMessage: Current password doesn't match.
+            associatedItem: @P99_PASSWORD_ORIG
+        }
+    )
+
+    validation verify-passwords-match (
+        name: Verify Passwords Match
+        execution {
+            sequence: 20
+        }
+        validation {
+            plsqlExpression: :P99_PASSWORD = nvl(:P99_PASSWORD_VERIFY, '~NA~')
+        }
+        error {
+            errorMessage: Passwords don't match.
+            associatedItem: @P99_PASSWORD
+        }
+        serverSideCondition {
+            whenButtonPressed: @save
+            type: itemIsNotNull
+            item: P99_PASSWORD
+        }
+    )
+
+    computation p99-username (
+        itemName: P99_USERNAME
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        computation {
+            type: item
+            itemName: APP_USER
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        settings {
+            showSuccessMessages: false
+        }
+        execution {
+            sequence: 50
+        }
+        advanced {
+            executionMappingIdentifier: 223629444633348315827
+        }
+    )
+
+    process fetch-row-from-ks-users (
+        name: Fetch Row from KS_USERS
+        type: autoRowFetch
+        source {
+            tableName: KS_USERS
+            pkColumn: USERNAME
+            pkItem: P99_USERNAME
+        }
+        execution {
+            sequence: 10
+            point: afterHeader
+        }
+        advanced {
+            executionMappingIdentifier: 223629994917919896739
+        }
+    )
+
+    process process-row-of-ks-users (
+        name: Process Row of KS_USERS
+        type: autoRowProcessing
+        target {
+            tableName: KS_USERS
+            pkColumn: USERNAME
+            pkItem: P99_USERNAME
+            supportedOperations: update
+        }
+        execution {
+            sequence: 20
+        }
+        successMessage {
+            successMessage: Action Processed.
+        }
+        advanced {
+            executionMappingIdentifier: 223629995295949896740
+        }
+    )
+
+    process reset-page (
+        name: reset page
+        type: clearSessionState
+        execution {
+            sequence: 40
+        }
+        advanced {
+            executionMappingIdentifier: 223629995684669896740
+        }
+    )
+
+    process save-preferences (
+        name: Save Preferences
+        type: executeCode
+        source {
+            plsqlCode: apex_util.set_preference('DISABLE_CONFETTI', :P99_DISABLE_CONFETTI_FLAG);
+        }
+        execution {
+            sequence: 30
+        }
+        advanced {
+            executionMappingIdentifier: 68568255851491172301
+        }
+    )
+
+    process update-password (
+        name: Update Password
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                update ks_users
+                  set password = :P99_PASSWORD
+                    , login_attempts = 0
+                    , expired_passwd_flag = null
+                where username = :APP_USER;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 223629444514397315825
+        }
+        serverSideCondition {
+            type: expression
+            plsqlExpression: :P99_PASSWORD is not null and (:REQUEST = 'SAVE' or :REQUEST like 'P99_PASSWORD%')
+        }
+    )
+
+    branch (
+        execution {
+            sequence: 1
+        }
+        behavior {
+            target: {
+                page: 99
+            }
+        }
+    )
+
+)
+

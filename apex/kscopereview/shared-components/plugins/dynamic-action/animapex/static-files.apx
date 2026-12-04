@@ -1,0 +1,30 @@
+file "js/animapex.js" (
+    mimeType: application/x-javascript
+    charSet: utf-8
+)
+
+file "js/animapex.js.map" (
+    mimeType: application/octet-stream
+    charSet: utf-8
+)
+
+file "js/animapex.min.js" (
+    mimeType: application/x-javascript
+    charSet: utf-8
+)
+
+file "js/animapex.min.js.map" (
+    mimeType: application/octet-stream
+    charSet: utf-8
+)
+
+file "lib/animate/animate.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+
+file "lib/animate/animate.min.css" (
+    mimeType: text/css
+    charSet: utf-8
+)
+

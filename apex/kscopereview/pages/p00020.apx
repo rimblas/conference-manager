@@ -1,0 +1,1776 @@
+page 20 (
+    name: Voting Stats
+    title: Voting Stats
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        executeWhenPageLoads:
+            ```javascript-browser
+            //Relocate committee voter pie
+            var item=$("#P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER");
+            $("#voteStatsRegion .t-Region-title").append(item);
+            
+            //Relocate blind voter pie
+            var item=$("#P20_BLIND_COUNT_OF_TOTAL_CONTAINER");
+            $("#blindVoteStatsRegion .t-Region-title").append(item);
+            
+            $("#blindVoteStatsRegion .pie").attr("title", $v("P20_COMMITTEE_PERCENT_VOTED") + " % completed" )
+            .css("animation-delay", "-" + $v("P20_COMMITTEE_PERCENT_VOTED") + "s")
+            .text($v("P20_COMMITTEE_PERCENT_VOTED"));
+            
+            
+            $("#voteStatsRegion .pie").attr("title", $v("P20_COMMITTEE_PERCENT_VOTED") + " % completed" )
+            .css("animation-delay", "-" + $v("P20_COMMITTEE_PERCENT_VOTED") + "s")
+            .text($v("P20_COMMITTEE_PERCENT_VOTED"));
+            
+            $("blindVoteStatsRegion .pie").attr("title", $v("P20_BLIND_PERCENT_VOTED") + " % completed" )
+            .css("animation-delay", "-" + $v("P20_BLIND_PERCENT_VOTED") + "s")
+            .text($v("P20_BLIND_PERCENT_VOTED"));
+            ```
+    }
+    css {
+        inline:
+            ```css
+            td[headers~="PRESENTER"] {white-space: nowrap;}
+            
+            td[headers~="VOTE"] {width: 85px;}
+            td[headers~="BAR"] {width: 80px;}
+            
+            .skippedY:before {
+            content: "\f056";
+            color: #9dd4e7;
+            }
+            
+            button.t-Button.reportSelection.is-selected {
+                background-color: #dedede;
+                color: #383838;
+                box-shadow: 0 0 0 1px rgba(0,0,0,.15) inset, 0 2px 2px rgba(0,0,0,.1) inset;
+            }
+            
+            #voteStatsRegion .t-Report-wrap,
+            #blindVoteStatsRegion .t-Report-wrap {
+                margin: 0 auto;
+                width: 250px;
+                float: none;
+            }
+            
+            #blindVoteStatsRegion .t-Report-colHead, #voteStatsRegion .t-Report-colHead {
+              padding: 3px 7px;
+            }
+            #blindVoteStatsRegion .t-Report-cell, #voteStatsRegion .t-Report-cell {
+              padding: 1px 5px;
+            }
+            #blindVoteStatsRegion .a-Report-percentChart, #voteStatsRegion .a-Report-percentChart {
+                height: 10px;
+            }
+            #blindVoteStatsRegion .a-Report-percentChart-fill, #voteStatsRegion .a-Report-percentChart-fill {
+              height: 10px;
+              border-top-right-radius: 4px;
+              border-bottom-right-radius: 4px;
+            }
+            #blindVoteStatsRegion t-Region-headerItems--title, #voteStatsRegion t-Region-headerItems--title {padding: 0;}
+            
+            
+            
+            #P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER .pie {
+              top: -3px;
+              left: 3px;
+            }
+            
+            #P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER .t-Form-labelContainer.col-null,
+            #P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER .t-Form-inputContainer.col-null {
+              width: auto;
+            }
+            
+            #P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER .pie {
+              top: -3px;
+              left: 3px;
+            }
+            
+            #P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER .t-Form-labelContainer.col-null,
+            #P20_COMMITTEE_COUNT_OF_TOTAL_CONTAINER .t-Form-inputContainer.col-null {
+              width: auto;
+            }
+            
+            #P20_BLIND_COUNT_OF_TOTAL_CONTAINER .pie {
+              top: -3px;
+              left: 3px;
+            }
+            
+            #P20_BLIND_COUNT_OF_TOTAL_CONTAINER .t-Form-labelContainer.col-null,
+            #P20_BLIND_COUNT_OF_TOTAL_CONTAINER .t-Form-inputContainer.col-null {
+              width: auto;
+            }
+            
+            #voteStatsRegion_heading {
+                min-width: 250px;
+            }
+            
+            #blindVoteStatsRegion_heading {
+                min-width: 250px;
+            }
+            
+            /**
+             * Static pie charts
+             * http://dabblet.com/gist/66e1e52ac2a44ad87aa4
+             * By Lea Verou
+             */
+            
+            .pieContainer {
+               display: inline-block;
+               position: relative;
+            }
+            .pie {
+              display: inline-block;
+              position: relative;
+              width: 30px;
+              line-height: 30px;
+              border-radius: 50%;
+              background:#DDD;
+              background-image: linear-gradient(to right, transparent 50%, yellowgreen 0);
+              color: transparent;
+              text-align: center;
+            }
+            .pie.full {
+              background-color: yellowgreen;
+            }
+            .pie.overtime {
+              /*Flip color, make overtime orange*/
+              background-image: linear-gradient(to right, transparent 50%, orange 0);
+              background-color: yellowgreen;
+            }
+            .pieLabel {
+              position: relative;
+              display: inline-block;
+              left: .5em;
+            
+            }
+            .pieLabel.full {
+              color: #7cac39;
+            }
+            .pieLabel.overtime {
+              /*Red #d74242;*/
+              background-color: #eca013;
+              color: white;
+              padding: 1px 3px;
+            }
+            @keyframes spin {
+              to { transform: rotate(.5turn); }
+            }
+            @keyframes bg {
+              50% { background: yellowgreen; }
+            }   
+            
+            .pie::before {
+              content: '';
+              position: absolute;
+              top: 0; left: 50%;
+              width: 50%; height: 100%;
+              border-radius: 0 100% 100% 0 / 50%;
+              background-color: inherit;
+              transform-origin: left;
+              animation: spin 50s linear infinite, bg 100s step-end infinite;
+              animation-play-state: paused;
+              animation-delay: inherit;
+            }
+            
+            /* END pie */
+            
+            ```
+    }
+    security {
+        pageAccessProtection: unrestricted
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region committee-votes (
+        name: Committee Votes
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(vote, null, 'Total', vote) vote, cnt
+                , decode(:P20_COMMITTEE_VOTE_TOTAL,0, 0, round(cnt * 100 / :P20_COMMITTEE_VOTE_TOTAL))  percent_complete
+                , apex_util.html_pct_graph_mask(decode(:P20_COMMITTEE_VOTE_TOTAL,0, 0, round(cnt * 100 / :P20_COMMITTEE_VOTE_TOTAL,2))) bar
+                from (
+                    select vote, sum(cnt) cnt
+                    from (
+                    select level vote, 0 cnt from dual connect by level < 6
+                    union all
+                    select v.vote, count(*) cnt
+                      from ks_session_votes v
+                         , ks_sessions s
+                     where s.id = v.session_id
+                       and v.vote is not null
+                       and v.vote_type = 'COMMITTEE'
+                       and s.event_track_id = :P1_TRACK_ID
+                    group by v.vote
+                    )
+                    group by vote
+                    order by vote
+                )
+                
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+            column: 3
+            columnSpan: 4
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+                t-Form--slimPadding
+            ]
+        }
+        advanced {
+            htmlDomId: voteStatsRegion
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column BAR (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+            columnFormatting {
+                htmlExpression: <div class="color#VOTE#">#BAR#</div>
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column CNT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Count
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: %
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: end
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    region list-of-all-votes (
+        name: List of All Votes
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    v.id session_vote_id,
+                    s.id session_id,
+                    u.full_name voter,
+                    s.sub_category,
+                    s.session_type,
+                    s.title,
+                    s.presenter,
+                    s.company,
+                    s.co_presenter,
+                    v.vote_type,
+                    v.vote,
+                    v.decline_vote_flag,
+                    v.comments
+                from
+                    ks_event_tracks t,
+                    ks_events e,
+                    ks_sessions s,
+                    ks_session_votes v,
+                    ks_users_v u
+                where 1=1
+                    and e.id = t.event_id
+                    and e.id = s.event_id
+                    and t.id = s.event_track_id
+                    and s.id = v.session_id
+                    and v.username = u.username 
+                    and t.active_ind = 'Y'
+                    and e.active_ind = 'Y'
+                    and s.event_track_id = :P1_TRACK_ID
+                ```
+        }
+        layout {
+            sequence: 110
+            slot: body
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                js-showMaximizeButton
+                t-Region--noBorder
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: No votes have been cast for this track
+        }
+        actionsMenu {
+            savePublicReport: true
+            savePublicReportAuthorization: @event-admin
+        }
+        advanced {
+            savedReportMappingIdentifier: 194186119925535419
+        }
+
+        column COMMENTS (
+            type: plainText
+            heading {
+                heading: Comments
+                alignment: center
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: N
+            }
+        )
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+                alignment: center
+            }
+            layout {
+                sequence: 100
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: J
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co-presenter
+                alignment: center
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: K
+            }
+        )
+
+        column DECLINE_VOTE_FLAG (
+            type: plainText
+            heading {
+                heading: Decline vote?
+                alignment: center
+            }
+            layout {
+                sequence: 150
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <i class="fa cfa-check_#DECLINE_VOTE_FLAG# cfa-1_5x" title="#DECLINE_VOTE_FLAG#"></i>
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: O
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+                alignment: center
+            }
+            layout {
+                sequence: 90
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: I
+            }
+        )
+
+        column SESSION_ID (
+            type: plainText
+            heading {
+                heading: Session Id
+                alignment: center
+            }
+            layout {
+                sequence: 20
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: B
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+                alignment: center
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: G
+            }
+        )
+
+        column SESSION_VOTE_ID (
+            type: plainText
+            heading {
+                heading: Session Vote Id
+                alignment: center
+            }
+            layout {
+                sequence: 10
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: A
+            }
+        )
+
+        column SUB_CATEGORY (
+            type: plainText
+            heading {
+                heading: Sub Category
+                alignment: center
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: F
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: H
+            }
+        )
+
+        column VOTE (
+            type: plainText
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 130
+                columnAlignment: end
+            }
+            columnFormatting {
+                htmlExpression: #VOTE#<span class="fa skipped#DECLINE_VOTE_FLAG#"></span>
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: M
+            }
+        )
+
+        column VOTER (
+            type: plainText
+            heading {
+                heading: Voter
+                alignment: center
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: E
+            }
+        )
+
+        column VOTE_TYPE (
+            type: plainText
+            heading {
+                heading: Vote Type
+                alignment: center
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: L
+            }
+        )
+
+        page {
+            width: 8.5
+            height: 11
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+        columnHeadings {
+            fontWeight: normal
+            backgroundColor: #9bafde
+        }
+        columns {
+            backgroundColor: #efefef
+        }
+
+        savedReport 1945777 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY (
+                sequence: 5
+            )
+
+            displayColumn CO_PRESENTER (
+                sequence: 4
+            )
+
+            displayColumn PRESENTER (
+                sequence: 3
+            )
+
+            displayColumn SESSION_TYPE (
+                sequence: 7
+            )
+
+            displayColumn SUB_CATEGORY (
+                sequence: 6
+            )
+
+            displayColumn TITLE (
+                sequence: 2
+            )
+
+            displayColumn VOTE (
+                sequence: 9
+            )
+
+            displayColumn VOTER (
+                sequence: 1
+            )
+
+            displayColumn VOTE_TYPE (
+                sequence: 8
+            )
+
+            sort (
+                column: TITLE
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: SESSION_ID
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: VOTE_TYPE
+                sort {
+                    sequence: 3
+                }
+            )
+
+            sort (
+                column: VOTER
+                sort {
+                    sequence: 4
+                }
+            )
+
+            filter ir-condition (
+                column: VOTE
+                operator: isNotNull
+            )
+
+            filter ir-condition-2 (
+                column: VOTE_TYPE
+                value: BLIND
+                advanced {
+                    enabled: false
+                }
+            )
+
+            filter ir-condition-3 (
+                column: VOTE_TYPE
+                value: COMMITTEE
+                advanced {
+                    enabled: false
+                }
+            )
+
+        )
+
+        savedReport 5775494 (
+            visibility: alternativeDefault
+            name: Declined to vote
+            view {
+                rowsPerPage: 50
+            }
+
+            displayColumn COMPANY (
+                sequence: 5
+            )
+
+            displayColumn CO_PRESENTER (
+                sequence: 4
+            )
+
+            displayColumn DECLINE_VOTE_FLAG (
+                sequence: 10
+            )
+
+            displayColumn PRESENTER (
+                sequence: 3
+            )
+
+            displayColumn SESSION_TYPE (
+                sequence: 7
+            )
+
+            displayColumn SUB_CATEGORY (
+                sequence: 6
+            )
+
+            displayColumn TITLE (
+                sequence: 2
+            )
+
+            displayColumn VOTE (
+                sequence: 9
+            )
+
+            displayColumn VOTER (
+                sequence: 1
+            )
+
+            displayColumn VOTE_TYPE (
+                sequence: 8
+            )
+
+            sort (
+                column: TITLE
+                sort {
+                    sequence: 1
+                }
+            )
+
+            sort (
+                column: SESSION_ID
+                sort {
+                    sequence: 2
+                }
+            )
+
+            sort (
+                column: VOTE_TYPE
+                sort {
+                    sequence: 3
+                }
+            )
+
+            sort (
+                column: VOTER
+                sort {
+                    sequence: 4
+                }
+            )
+
+            filter ir-condition (
+                column: DECLINE_VOTE_FLAG
+                value: Y
+            )
+
+            filter ir-condition-2 (
+                column: VOTE
+                operator: isNotNull
+                advanced {
+                    enabled: false
+                }
+            )
+
+            filter ir-condition-3 (
+                column: VOTE_TYPE
+                value: BLIND
+                advanced {
+                    enabled: false
+                }
+            )
+
+            filter ir-condition-4 (
+                column: VOTE_TYPE
+                value: COMMITTEE
+                advanced {
+                    enabled: false
+                }
+            )
+
+        )
+
+    )
+
+    region public-votes (
+        name: Public Votes
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(vote, null, 'Total', vote) vote, cnt
+                , decode(:P20_BLIND_VOTE_TOTAL,0, 0, round(cnt * 100 / :P20_BLIND_VOTE_TOTAL))  percent_complete
+                , apex_util.html_pct_graph_mask(decode(:P20_BLIND_VOTE_TOTAL,0, 0, round(cnt * 100 / :P20_BLIND_VOTE_TOTAL,2))) bar
+                from (
+                    select vote, sum(cnt) cnt
+                    from (
+                    select level vote, 0 cnt from dual connect by level < 6
+                    union all
+                    select v.vote, count(*) cnt
+                      from ks_session_votes v
+                         , ks_sessions s
+                     where s.id = v.session_id
+                       and v.vote is not null
+                       and v.vote_type = 'BLIND'
+                       and s.event_track_id = :P1_TRACK_ID
+                    group by v.vote
+                    )
+                    group by vote
+                    order by vote
+                )
+                
+                ```
+        }
+        layout {
+            sequence: 50
+            slot: body
+            startNewRow: false
+            columnSpan: 4
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+                t-Form--slimPadding
+            ]
+        }
+        advanced {
+            htmlDomId: blindVoteStatsRegion
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: showAll
+        }
+
+        column BAR (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                alignment: center
+            }
+            layout {
+                sequence: 4
+            }
+            columnFormatting {
+                htmlExpression: <div class="color#VOTE#">#BAR#</div>
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column CNT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Count
+                alignment: center
+            }
+            layout {
+                sequence: 2
+                columnAlignment: end
+            }
+            appearance {
+                formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+        column PERCENT_COMPLETE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: %
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: end
+            }
+        )
+
+        column VOTE (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: Vote
+                alignment: center
+            }
+            layout {
+                sequence: 1
+                columnAlignment: center
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+    )
+
+    region session-voting-stats (
+        name: Session Voting Stats
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with all_members as (
+                    select ur.event_track_id
+                         , sum(decode(ur.voting_role_code, 'COMMITTEE', 1,0)) total_committee_members
+                         , sum(decode(ur.voting_role_code, 'BLIND', 1,0)) total_blind_members
+                      from ks_user_event_track_roles ur
+                     group by ur.event_track_id
+                ),
+                stats as (
+                  select s.id
+                       , count(decode(v.vote_type, 'COMMITTEE' , v.vote, null)) total_committee_votes
+                       , round(avg  (decode(v.vote_type, 'COMMITTEE' , v.vote, null)), 2) avg_committee_vote
+                       , count(decode(v.vote_type, 'BLIND', v.vote, null)) total_blind_votes
+                       , round(avg  (decode(v.vote_type, 'BLIND', v.vote, null)), 2) avg_blind_vote
+                    from ks_sessions s
+                       , ks_session_votes v
+                   where s.id = v.session_id
+                     and s.event_track_id = :P1_TRACK_ID
+                   group by s.id
+                )
+                select s.id
+                     , s.title
+                     , st.total_committee_votes
+                     , st.total_blind_votes
+                     , st.avg_committee_vote
+                     , st.avg_blind_vote
+                     , m.total_committee_members
+                     , decode(m.total_committee_members, 0, 0, round(st.total_committee_votes * 100 / m.total_committee_members,2)) percent_committee_complete
+                     , decode(m.total_committee_members, 0, '', st.total_committee_votes, 'full', '') committee_full_class
+                     , m.total_blind_members
+                     , decode(m.total_blind_members, 0, 0, round(st.total_blind_votes * 100 / m.total_blind_members,2)) percent_blind_complete
+                     , decode(m.total_blind_members, 0, '', st.total_blind_votes, 'full', '') blind_full_class
+                  from ks_sessions s
+                     , all_members m
+                     , stats st
+                 where s.event_track_id = m.event_track_id
+                   and s.id = st.id
+                   and s.event_track_id = :P1_TRACK_ID
+                
+                ```
+        }
+        layout {
+            sequence: 80
+            slot: body
+            column: 2
+            columnSpan: 10
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+            showNullValuesAs: -
+        }
+        pagination {
+            type: setPaginationSelectList
+        }
+        messages {
+            whenNoDataFound: There are no votes yet.
+        }
+
+        column AVG_BLIND_VOTE (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Avg. Public Vote
+                alignment: center
+            }
+            layout {
+                sequence: 8
+                columnAlignment: center
+            }
+        )
+
+        column AVG_COMMITTEE_VOTE (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Avg. Committee Vote
+                alignment: center
+            }
+            layout {
+                sequence: 3
+                columnAlignment: center
+            }
+            sorting {
+                defaultSequence: 1
+                direction: desc
+            }
+        )
+
+        column BLIND_FULL_CLASS (
+            reportColumnQueryId: 12
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 12
+            }
+        )
+
+        column COMMITTEE_FULL_CLASS (
+            reportColumnQueryId: 9
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 7
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 1
+            }
+        )
+
+        column PERCENT_BLIND_COMPLETE (
+            reportColumnQueryId: 11
+            derivedColumn: N
+            heading {
+                heading: % Complete
+                alignment: center
+            }
+            layout {
+                sequence: 11
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <div class="pie #BLIND_FULL_CLASS#" title="#PERCENT_BLIND_COMPLETE# % completed" style="animation-delay: -#PERCENT_BLIND_COMPLETE#s;">#PERCENT_BLIND_COMPLETE#</div>
+            }
+        )
+
+        column PERCENT_COMMITTEE_COMPLETE (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            heading {
+                heading: % Complete
+                alignment: center
+            }
+            layout {
+                sequence: 6
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: <div class="pie #COMMITTEE_FULL_CLASS#" title="#PERCENT_COMMITTEE_COMPLETE# % completed" style="animation-delay: -#PERCENT_COMMITTEE_COMPLETE#s;">#PERCENT_COMMITTEE_COMPLETE#</div>
+            }
+        )
+
+        column TITLE (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: link
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 2
+            }
+            link {
+                target: {
+                    page: 3
+                    items: {
+                        P3_ID: #ID#
+                    }
+                    action: resetPagination
+                }
+                linkText: #TITLE#
+            }
+        )
+
+        column TOTAL_BLIND_MEMBERS (
+            reportColumnQueryId: 10
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 10
+            }
+        )
+
+        column TOTAL_BLIND_VOTES (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Total Public Votes
+                alignment: center
+            }
+            layout {
+                sequence: 9
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: #TOTAL_BLIND_VOTES# of #TOTAL_BLIND_MEMBERS#
+            }
+        )
+
+        column TOTAL_COMMITTEE_MEMBERS (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 5
+            }
+        )
+
+        column TOTAL_COMMITTEE_VOTES (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Total Committee Votes
+                alignment: center
+            }
+            layout {
+                sequence: 4
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression: #TOTAL_COMMITTEE_VOTES# of #TOTAL_COMMITTEE_MEMBERS#
+            }
+        )
+
+    )
+
+    region sessions-with-zero-committee-votes (
+        name: Sessions With Zero Committee Votes
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ks.id
+                     , ks.title 
+                  from ks_sessions ks 
+                 where ks.id not in 
+                   (select s.id session_id
+                      from ks_sessions s
+                         , ks_session_votes kv
+                     where kv.session_id = s.id
+                       and kv.vote_type = 'COMMITTEE'
+                       and kv.vote is not null
+                       and s.event_track_id = ks.event_track_id
+                    )
+                  and ks.event_track_id = :P1_TRACK_ID;
+                ```
+        }
+        layout {
+            sequence: 90
+            slot: body
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--scrollBody
+            ]
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: All sessions in this track have at least one  vote!
+        }
+        searchBar {
+            includeSearchBar: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 193689979019299026
+        }
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: C
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column TITLE (
+            type: link
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            link {
+                target: {
+                    page: 3
+                    items: {
+                        P3_ID: #ID#
+                    }
+                    action: resetPagination
+                }
+                linkText: #TITLE#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+            enableUsersTo {
+                hide: false
+                filter: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        savedReport 1949609 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 10
+            }
+
+            displayColumn ID (
+                sequence: 2
+            )
+
+            displayColumn TITLE (
+                sequence: 1
+            )
+
+            sort (
+                column: TITLE
+                sort {
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    region sessions-with-zero-public-votes (
+        name: Sessions With Zero Public Votes
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ks.id
+                     , ks.title 
+                  from ks_sessions ks 
+                 where ks.id not in 
+                   (select s.id session_id
+                      from ks_sessions s
+                         , ks_session_votes kv
+                     where kv.session_id = s.id
+                           and kv.vote_type = 'BLIND'
+                       and kv.vote is not null
+                       and s.event_track_id = ks.event_track_id
+                    )
+                  and ks.event_track_id = :P1_TRACK_ID;
+                ```
+        }
+        layout {
+            sequence: 100
+            slot: body
+            startNewRow: false
+        }
+        appearance {
+            template: @standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            regionDisplaySelector: true
+        }
+        componentAppearance {
+            showNullValuesAs: -
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        messages {
+            whenNoDataFound: All sessions in this track have at least one  vote!
+        }
+        searchBar {
+            includeSearchBar: false
+        }
+        advanced {
+            savedReportMappingIdentifier: 193690281175299029
+        }
+
+        column ID (
+            type: hidden
+            heading {
+                heading: Id
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: C
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column TITLE (
+            type: link
+            heading {
+                heading: Session
+                alignment: center
+            }
+            layout {
+                sequence: 20
+            }
+            link {
+                target: {
+                    page: 3
+                    items: {
+                        P3_ID: #ID#
+                    }
+                    clearCache: 3
+                    action: resetPagination
+                }
+                linkText: #TITLE#
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: B
+            }
+            enableUsersTo {
+                hide: false
+                filter: false
+                highlight: false
+                controlBreak: false
+                aggregate: false
+                compute: false
+                chart: false
+                groupBy: false
+                pivot: false
+            }
+        )
+
+        savedReport 1949672 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 10
+            }
+
+            displayColumn ID (
+                sequence: 2
+            )
+
+            displayColumn TITLE (
+                sequence: 1
+            )
+
+            sort (
+                column: TITLE
+                sort {
+                    sequence: 1
+                }
+            )
+
+        )
+
+    )
+
+    pageItem P20_BLIND_COUNT_OF_TOTAL (
+        type: displayOnly
+        label {
+            label: Possible:
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @public-votes
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 5
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <div class="pie &P20_BLIND_PERCENT_FULL." title="&P20_BLIND_PERCENT_VOTED. % completed" style="animation-delay: -&P20_BLIND_PERCENT_VOTED.s;">&P20_BLIND_PERCENT_VOTED.</div>
+        }
+        security {
+            encryptSessionState: false
+        }
+        comments {
+            comments:
+                ```
+                Font Pie:  <span id="PIE_CHART" class = "fa fa-pie-chart-&P20_BLIND_VOTED." aria-hidden="true"/>
+                
+                ```
+        }
+    )
+
+    pageItem P20_BLIND_PERCENT_FULL (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @public-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_BLIND_PERCENT_VOTED (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @public-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_BLIND_VOTE_COUNT (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @public-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_BLIND_VOTE_TOTAL (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @public-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_COMMITTEE_COUNT_OF_TOTAL (
+        type: displayOnly
+        label {
+            label: Possible:
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @committee-votes
+            slot: regionBody
+            alignment: left
+            labelColumnSpan: 5
+        }
+        appearance {
+            template: @optional
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            postText: <div class="pie &P20_COMMITTEE_PERCENT_FULL." title="&P20_COMMITTEE_PERCENT_VOTED. % completed" style="animation-delay: -&P20_COMMITTEE_PERCENT_VOTED.s;">&P20_COMMITTEE_PERCENT_VOTED.</div>
+        }
+        security {
+            encryptSessionState: false
+        }
+        comments {
+            comments:
+                ```
+                Font Pie:  <span id="PIE_CHART" class = "fa fa-pie-chart-&P20_PERCENT_VOTED." aria-hidden="true"/>
+                
+                ```
+        }
+    )
+
+    pageItem P20_COMMITTEE_PERCENT_FULL (
+        type: hidden
+        layout {
+            sequence: 30
+            region: @committee-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_COMMITTEE_PERCENT_VOTED (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @committee-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_COMMITTEE_VOTE_COUNT (
+        type: hidden
+        layout {
+            sequence: 40
+            region: @committee-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P20_COMMITTEE_VOTE_TOTAL (
+        type: hidden
+        layout {
+            sequence: 50
+            region: @committee-votes
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    process init-vote-stats (
+        name: Init Vote Stats
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_tens_column number;
+                    l_ones_column number;
+                    l_total_sessions number;
+                begin
+                  --The user is most likely logged out, and will already receive an error message(s)
+                  if :P1_TRACK_ID is null
+                  then
+                      return;
+                  end if;
+                    
+                    
+                  --Calculate Committe vote stats
+                  select count(*) 
+                    into l_total_sessions
+                    from ks_sessions s
+                   where s.event_track_id = :P1_TRACK_ID;
+                  
+                  select count(*) * l_total_sessions
+                    into :P20_COMMITTEE_VOTE_TOTAL
+                    from ks_user_event_track_roles r
+                   where r.event_track_id = :P1_TRACK_ID
+                     and r.voting_role_code = 'COMMITTEE';
+                      
+                    
+                  select count(*)
+                    into :P20_COMMITTEE_VOTE_COUNT
+                    from ks_session_votes v
+                       , ks_sessions s
+                   where v.session_id = s.id
+                     and s.event_track_id = :P1_TRACK_ID
+                     and v.vote_type = 'COMMITTEE'
+                     and v.vote is not null;
+                
+                  :P20_COMMITTEE_COUNT_OF_TOTAL := :P20_COMMITTEE_VOTE_COUNT || ' of ' || :P20_COMMITTEE_VOTE_TOTAL;
+                
+                  if :P20_COMMITTEE_VOTE_COUNT = :P20_COMMITTEE_VOTE_TOTAL then
+                    :P20_COMMITTEE_PERCENT_VOTED := 100;
+                    :P20_COMMITTEE_PERCENT_FULL := 'full';
+                  else
+                    :P20_COMMITTEE_PERCENT_FULL := '';
+                      
+                    if :P20_COMMITTEE_VOTE_TOTAL = 0 then
+                      :P20_COMMITTEE_PERCENT_VOTED := 0;
+                    else
+                      :P20_COMMITTEE_PERCENT_VOTED := round((:P20_COMMITTEE_VOTE_COUNT * 100) / :P20_COMMITTEE_VOTE_TOTAL,2);
+                    end if;
+                
+                  end if;
+                
+                  --Now give Blind votes the same treatment
+                  select count(*) * l_total_sessions
+                    into :P20_BLIND_VOTE_TOTAL
+                    from ks_user_event_track_roles r
+                   where r.event_track_id = :P1_TRACK_ID
+                     and r.voting_role_code = 'BLIND';
+                     
+                   
+                  select count(*)
+                    into :P20_BLIND_VOTE_COUNT
+                    from ks_session_votes v
+                       , ks_sessions s
+                   where v.session_id = s.id
+                     and s.event_track_id = :P1_TRACK_ID
+                     and v.vote_type = 'BLIND'
+                     and v.vote is not null;
+                
+                  :P20_BLIND_COUNT_OF_TOTAL := :P20_BLIND_VOTE_COUNT || ' of ' || :P20_BLIND_VOTE_TOTAL;
+                
+                  if :P20_BLIND_VOTE_COUNT = :P20_COMMITTEE_VOTE_TOTAL then
+                    :P20_BLIND_PERCENT_VOTED := 100;
+                    :P20_BLIND_PERCENT_FULL := 'full';
+                  else
+                    :P20_BLIND_PERCENT_FULL := '';
+                     
+                    if :P20_BLIND_VOTE_TOTAL = 0 then
+                      :P20_BLIND_PERCENT_VOTED := 0;
+                    else
+                      :P20_BLIND_PERCENT_VOTED := round((:P20_BLIND_VOTE_COUNT * 100) / :P20_BLIND_VOTE_TOTAL,2);
+                    end if;
+                
+                  end if;
+                    
+                
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 47329255217231910530
+        }
+    )
+
+)
+

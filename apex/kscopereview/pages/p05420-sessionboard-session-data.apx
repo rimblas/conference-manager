@@ -1,0 +1,974 @@
+page 5420 (
+    name: Sessionboard Session Data
+    alias: SESSIONBOARD-SESSION-DATA
+    title: Sessionboard Session Data
+    appearance {
+        pageTemplate: @standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @event-admin
+    }
+
+    region breadcrumb (
+        name: Breadcrumb
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 30
+            slot: breadcrumbBar
+        }
+        appearance {
+            template: @title-bar
+            templateOptions: [
+                #DEFAULT#
+                t-BreadcrumbRegion--useBreadcrumbTitle
+            ]
+        }
+        componentAppearance {
+            breadcrumbTemplate: @breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region parameters (
+        name: "{Parameters}"
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region session-data (
+        name: Session Data
+        type: interactiveReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select
+                    sbs.sessionid, et.name as track
+                  , case when st.code is null then '<Unknown>' when st.code = 'Rejected' then 'Declined' else st.name end as status
+                  , s.session_num, s.title, s.tags, s.session_summary as summary, s.session_abstract as abstract
+                  , s.presented_before_ind as presented_before, s.presented_before_where, s.contains_demo_ind as contains_demo
+                  , sbs.material, sbs.elevator_talk, sbs.session_approval, sbs.sunday_symposium
+                  , s.sub_category, s.session_type, s.target_audience
+                  , s.presenter, s.company
+                  , sp1.oracle_employee
+                  , sp1.oracle_ace_program
+                  , sp1.symposium42_member
+                --  , replace(sp1.icon_html, '#APP_FILES#', 'r/apex/83791/files/static/v363/') as icon_html
+                --  , '[[['||replace(sp1.icon_html, '#APP_FILES#', 'blablablabla')||']]]' as icon_html
+                  , s.co_presenter, s.co_presenter_company
+                  , sp2.oracle_employee as co_oracle_employee
+                  , sp2.oracle_ace_program as co_oracle_ace_program
+                  , sp2.symposium42_member as co_symposium42_member
+                --  , replace(sp2.icon_html, '#APP_FILES#', 'r/apex/83791/files/static/v363/') as co_icon_html
+                  , s.minutes as accepted_minutes
+                  , g.name as grid
+                  , r.name as room
+                  , t.name as slot
+                  , cast(t.start_at as date) as start_at
+                  , t.minutes as slot_minutes
+                  , cast(t.start_at + numtodsinterval(t.minutes, 'minute') as date) as end_at
+                from ks_sessions s
+                join ks_event_tracks et
+                    on et.id = s.event_track_id
+                left join ks_session_status st
+                    on st.code = s.status_code
+                join ks_sboard_events e
+                    on e.ks_event_id = s.event_id
+                join ks_sboard_sessions sbs
+                    on sbs.sb_eventid = e.sb_eventid
+                    and sbs.sessionid = s.external_sys_ref
+                left join ks_sboard_speakers sp1
+                    on sp1.sb_eventid = sbs.sb_eventid
+                    and sp1.speakerid = sbs.presenterid
+                left join ks_sboard_speakers sp2
+                    on sp2.sb_eventid = sbs.sb_eventid
+                    and sp2.speakerid = sbs.copresenterid
+                left join ks_sched_gridcells gc
+                    on gc.event_id = s.event_id
+                    and gc.session_id = s.id
+                left join ks_sched_grids g
+                    on g.event_id = gc.event_id
+                    and g.id = gc.grid_id
+                left join ks_sched_rooms r
+                    on r.event_id = gc.event_id
+                    and r.id = gc.room_id
+                left join ks_sched_timeslots t
+                    on t.event_id = gc.event_id
+                    and t.id = gc.timeslot_id
+                where s.event_id = :P5420_EVENT_ID
+                ;
+                
+                ```
+            pageItemsToSubmit: P5420_EVENT_ID
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @interactive-report
+            templateOptions: #DEFAULT#
+        }
+        security {
+            authorizationScheme: @event-admin
+        }
+        pagination {
+            type: rowRangesXToY
+        }
+        performance {
+            maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            savePublicReport: true
+        }
+        advanced {
+            savedReportMappingIdentifier: 26772337374405359332
+        }
+
+        column ABSTRACT (
+            type: richText
+            heading {
+                heading: Abstract
+            }
+            layout {
+                sequence: 100
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: clob
+            }
+            advanced {
+                endUserAlias: AH
+            }
+        )
+
+        column ACCEPTED_MINUTES (
+            type: plainText
+            heading {
+                heading: Accepted Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 250
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AW
+            }
+        )
+
+        column COMPANY (
+            type: plainText
+            heading {
+                heading: Company
+            }
+            layout {
+                sequence: 220
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AT
+            }
+        )
+
+        column CONTAINS_DEMO (
+            type: plainText
+            heading {
+                heading: Contains Demo
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AK
+            }
+        )
+
+        column CO_ORACLE_ACE_PROGRAM (
+            type: plainText
+            heading {
+                heading: Co Oracle Ace Program
+            }
+            layout {
+                sequence: 380
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BJ
+            }
+        )
+
+        column CO_ORACLE_EMPLOYEE (
+            type: plainText
+            heading {
+                heading: Co Oracle Employee
+            }
+            layout {
+                sequence: 370
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BI
+            }
+        )
+
+        column CO_PRESENTER (
+            type: plainText
+            heading {
+                heading: Co Presenter
+            }
+            layout {
+                sequence: 230
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AU
+            }
+        )
+
+        column CO_PRESENTER_COMPANY (
+            type: plainText
+            heading {
+                heading: Co Presenter Company
+            }
+            layout {
+                sequence: 240
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AV
+            }
+        )
+
+        column CO_SYMPOSIUM42_MEMBER (
+            type: plainText
+            heading {
+                heading: Co Symposium42 Member
+            }
+            layout {
+                sequence: 390
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BK
+            }
+        )
+
+        column ELEVATOR_TALK (
+            type: plainText
+            heading {
+                heading: Elevator Talk
+            }
+            layout {
+                sequence: 150
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AM
+            }
+        )
+
+        column END_AT (
+            type: plainText
+            heading {
+                heading: End At
+            }
+            layout {
+                sequence: 320
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BD
+            }
+        )
+
+        column GRID (
+            type: plainText
+            heading {
+                heading: Grid
+            }
+            layout {
+                sequence: 260
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AX
+            }
+        )
+
+        column MATERIAL (
+            type: plainText
+            heading {
+                heading: Material
+            }
+            layout {
+                sequence: 140
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AL
+            }
+        )
+
+        column ORACLE_ACE_PROGRAM (
+            type: plainText
+            heading {
+                heading: Oracle Ace Program
+            }
+            layout {
+                sequence: 340
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BF
+            }
+        )
+
+        column ORACLE_EMPLOYEE (
+            type: plainText
+            heading {
+                heading: Oracle Employee
+            }
+            layout {
+                sequence: 330
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BE
+            }
+        )
+
+        column PRESENTED_BEFORE (
+            type: plainText
+            heading {
+                heading: Presented Before
+            }
+            layout {
+                sequence: 110
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AI
+            }
+        )
+
+        column PRESENTED_BEFORE_WHERE (
+            type: plainText
+            heading {
+                heading: Presented Before Where
+            }
+            layout {
+                sequence: 120
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AJ
+            }
+        )
+
+        column PRESENTER (
+            type: plainText
+            heading {
+                heading: Presenter
+            }
+            layout {
+                sequence: 210
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AS
+            }
+        )
+
+        column ROOM (
+            type: plainText
+            heading {
+                heading: Room
+            }
+            layout {
+                sequence: 270
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AY
+            }
+        )
+
+        column SESSIONID (
+            type: plainText
+            heading {
+                heading: Sessionid
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AC
+            }
+        )
+
+        column SESSION_APPROVAL (
+            type: plainText
+            heading {
+                heading: Session Approval
+            }
+            layout {
+                sequence: 160
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AN
+            }
+        )
+
+        column SESSION_NUM (
+            type: plainText
+            heading {
+                heading: Session Num
+                alignment: end
+            }
+            layout {
+                sequence: 70
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: AE
+            }
+        )
+
+        column SESSION_TYPE (
+            type: plainText
+            heading {
+                heading: Session Type
+            }
+            layout {
+                sequence: 190
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AQ
+            }
+        )
+
+        column SLOT (
+            type: plainText
+            heading {
+                heading: Slot
+            }
+            layout {
+                sequence: 280
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AZ
+            }
+        )
+
+        column SLOT_MINUTES (
+            type: plainText
+            heading {
+                heading: Slot Minutes
+                alignment: end
+            }
+            layout {
+                sequence: 300
+                columnAlignment: end
+            }
+            source {
+                dataType: number
+            }
+            advanced {
+                endUserAlias: BB
+            }
+        )
+
+        column START_AT (
+            type: plainText
+            heading {
+                heading: Start At
+            }
+            layout {
+                sequence: 290
+            }
+            appearance {
+                formatMask: Dy DD Mon HH:MI AM
+            }
+            source {
+                dataType: date
+            }
+            advanced {
+                endUserAlias: BA
+            }
+        )
+
+        column STATUS (
+            type: plainText
+            heading {
+                heading: Status
+            }
+            layout {
+                sequence: 310
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BC
+            }
+        )
+
+        column SUB_CATEGORY (
+            type: plainText
+            heading {
+                heading: Sub Category
+            }
+            layout {
+                sequence: 180
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AP
+            }
+        )
+
+        column SUMMARY (
+            type: richText
+            heading {
+                heading: Summary
+            }
+            layout {
+                sequence: 90
+            }
+            settings {
+                format: html
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AG
+            }
+        )
+
+        column SUNDAY_SYMPOSIUM (
+            type: plainText
+            heading {
+                heading: Sunday Symposium
+            }
+            layout {
+                sequence: 170
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AO
+            }
+        )
+
+        column SYMPOSIUM42_MEMBER (
+            type: plainText
+            heading {
+                heading: Symposium42 Member
+            }
+            layout {
+                sequence: 350
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: BG
+            }
+        )
+
+        column TAGS (
+            type: plainText
+            heading {
+                heading: Tags
+            }
+            layout {
+                sequence: 80
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AF
+            }
+        )
+
+        column TARGET_AUDIENCE (
+            type: plainText
+            heading {
+                heading: Target Audience
+            }
+            layout {
+                sequence: 200
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AR
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 40
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: V
+            }
+        )
+
+        column TRACK (
+            type: plainText
+            heading {
+                heading: Track
+            }
+            layout {
+                sequence: 60
+            }
+            source {
+                dataType: varchar2
+            }
+            advanced {
+                endUserAlias: AD
+            }
+        )
+
+        page {
+            borderWidth: 0.5
+            borderColor: #666666
+        }
+
+        savedReport 82139598 (
+            visibility: primaryDefault
+            view {
+                rowsPerPage: 100000
+            }
+
+            displayColumn ABSTRACT (
+                sequence: 8
+            )
+
+            displayColumn ACCEPTED_MINUTES (
+                sequence: 29
+            )
+
+            displayColumn COMPANY (
+                sequence: 20
+            )
+
+            displayColumn CONTAINS_DEMO (
+                sequence: 11
+            )
+
+            displayColumn CO_ORACLE_ACE_PROGRAM (
+                sequence: 27
+            )
+
+            displayColumn CO_ORACLE_EMPLOYEE (
+                sequence: 26
+            )
+
+            displayColumn CO_PRESENTER (
+                sequence: 24
+            )
+
+            displayColumn CO_PRESENTER_COMPANY (
+                sequence: 25
+            )
+
+            displayColumn CO_SYMPOSIUM42_MEMBER (
+                sequence: 28
+            )
+
+            displayColumn ELEVATOR_TALK (
+                sequence: 13
+            )
+
+            displayColumn GRID (
+                sequence: 30
+            )
+
+            displayColumn MATERIAL (
+                sequence: 12
+            )
+
+            displayColumn ORACLE_ACE_PROGRAM (
+                sequence: 22
+            )
+
+            displayColumn ORACLE_EMPLOYEE (
+                sequence: 21
+            )
+
+            displayColumn PRESENTED_BEFORE (
+                sequence: 9
+            )
+
+            displayColumn PRESENTED_BEFORE_WHERE (
+                sequence: 10
+            )
+
+            displayColumn PRESENTER (
+                sequence: 19
+            )
+
+            displayColumn ROOM (
+                sequence: 31
+            )
+
+            displayColumn SESSIONID (
+                sequence: 1
+            )
+
+            displayColumn SESSION_APPROVAL (
+                sequence: 14
+            )
+
+            displayColumn SESSION_NUM (
+                sequence: 2
+            )
+
+            displayColumn SESSION_TYPE (
+                sequence: 17
+            )
+
+            displayColumn SLOT (
+                sequence: 32
+            )
+
+            displayColumn SLOT_MINUTES (
+                sequence: 34
+            )
+
+            displayColumn START_AT (
+                sequence: 33
+            )
+
+            displayColumn STATUS (
+                sequence: 3
+            )
+
+            displayColumn SUB_CATEGORY (
+                sequence: 16
+            )
+
+            displayColumn SUMMARY (
+                sequence: 7
+            )
+
+            displayColumn SUNDAY_SYMPOSIUM (
+                sequence: 15
+            )
+
+            displayColumn SYMPOSIUM42_MEMBER (
+                sequence: 23
+            )
+
+            displayColumn TAGS (
+                sequence: 6
+            )
+
+            displayColumn TARGET_AUDIENCE (
+                sequence: 18
+            )
+
+            displayColumn TITLE (
+                sequence: 5
+            )
+
+            displayColumn TRACK (
+                sequence: 4
+            )
+
+            sort (
+                column: SESSION_NUM
+                sort {
+                    sequence: 1
+                }
+            )
+
+            aggregate (
+                column: ACCEPTED
+            )
+
+            aggregate (
+                column: ACCEPTED_BUT_NOT_SCHEDULED
+            )
+
+            aggregate (
+                column: ACCEPTED_AND_SCHEDULED
+            )
+
+            aggregate (
+                column: SCHEDULED_BUT_NOT_ACCEPTED
+            )
+
+            aggregate (
+                column: SCHEDULED
+            )
+
+            aggregate (
+                column: MAX_SESSIONS
+            )
+
+            aggregate (
+                column: ALLOCATED_BUT_NO_SESSION
+            )
+
+            filter ir-condition (
+                column: STATUS
+                value: Accepted
+            )
+
+        )
+
+    )
+
+    pageItem P5420_EVENT_ID (
+        type: selectList
+        label {
+            label: Event
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @events-secure
+            nullDisplayValue: - Choose -
+        }
+        layout {
+            sequence: 10
+            region: @parameters
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--xlarge
+            ]
+            height: 1
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: expression
+            plsqlExpression: apex_util.get_preference('DEFAULT_EVENT_ID')
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    dynamicAction refresh-reports (
+        name: Refresh Reports
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P5420_EVENT_ID
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @session-data
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

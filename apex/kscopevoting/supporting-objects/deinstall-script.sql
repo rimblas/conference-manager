@@ -1,0 +1,10 @@
+drop package KV_fw;
+drop package KV_email;
+drop table   KV_error_lookup      cascade constraints;
+drop table   KV_errors            cascade constraints;
+drop table   KV_preferences       cascade constraints;
+drop table   KV_users             cascade constraints;
+drop table   KV_user_preferences  cascade constraints;
+drop table   KV_email_templates   cascade constraints;
+drop table   KV_emails            cascade constraints;
+drop table   KV_email_affects     cascade constraints;

@@ -1,0 +1,70 @@
+appComputation a-application-title (
+    itemName: A_APPLICATION_TITLE
+    execution {
+        sequence: 30
+    }
+    computation {
+        type: functionBody
+        plsqlFunctionBody:
+            ```plsql
+            declare
+                l_app_name varchar2(255);
+                l_app_name_pref boolean;
+            begin
+                l_app_name := KV_fw.get_preference_value('APPLICATION_TITLE',l_app_name_pref);
+                if l_app_name_pref then
+                    return l_app_name;
+                else
+                    return :APP_NAME;
+                end if;
+            end;
+            ```
+    }
+)
+
+appComputation a-current-user-id (
+    itemName: A_CURRENT_USER_ID
+    execution {
+        sequence: 20
+        point: beforeHeader
+    }
+    computation {
+        type: sqlQuerySingleValue
+        sqlQuery: select id from KV_users where username = upper(:APP_USER)
+    }
+)
+
+appComputation a-nice-username (
+    itemName: A_NICE_USERNAME
+    execution {
+        sequence: 10
+        point: afterAuthentication
+    }
+    computation {
+        type: expression
+        plsqlExpression: ks_sec.get_name_from_user(:APP_USER);
+    }
+)
+
+appComputation g-admin-app-id (
+    itemName: G_ADMIN_APP_ID
+    execution {
+        sequence: 10
+    }
+    computation {
+        type: functionBody
+        plsqlFunctionBody: return ks_util.get_param('ADMIN_APP_ID');
+    }
+)
+
+appComputation g-voting-app-id (
+    itemName: G_VOTING_APP_ID
+    execution {
+        sequence: 10
+    }
+    computation {
+        type: functionBody
+        plsqlFunctionBody: return ks_util.get_param('VOTING_APP_ID');
+    }
+)
+
