@@ -3,6 +3,7 @@ is
  
    c_sb_eventid_kscope24   constant ks_sboard_raw_json.sb_eventid%type := 4507; 
    c_sb_eventid_kscope25   constant ks_sboard_raw_json.sb_eventid%type := 5136; 
+   c_sb_eventid_kscope26   constant ks_sboard_raw_json.sb_eventid%type := 5866; 
  
    -- 
     

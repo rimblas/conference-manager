@@ -486,6 +486,19 @@ is
    ) 
    is 
    begin 
+      begin
+         dbms_errlog.create_error_log(
+            dml_table_name   => 'KS_SBOARD_SESSIONS'
+          , skip_unsupported => true
+         );
+      exception
+         when others then
+            -- ORA-00955: name is already used by an existing object
+            if sqlcode != -955 then
+               raise;
+            end if;
+      end;
+
       delete ks_sboard_sessions tab 
       where tab.sb_eventid = p_sb_eventid 
       and tab.sessionid not in ( 
@@ -615,6 +628,7 @@ is
              , updated_at timestamp with time zone 
 --             , track_name path '$.track.name'
              , track_name path '$.custom_fields[*]?(@.internal_name == "session_track").value' 
+             , format_name path '$.custom_fields[*]?(@.internal_name == "preferred_format").value' 
              , statuscode path '$.status'
             ) 
          ) j 
@@ -712,7 +726,9 @@ is
        , sb.updated_at 
        , sb.track_name
        , sb.statuscode
-      ); 
+      )
+      log errors into err$_ks_sboard_sessions ('merge_sessions:'||p_sb_eventid)
+      reject limit unlimited; 
    end merge_sessions; 
     
    procedure merge_files( 
@@ -819,7 +835,7 @@ is
       merge_rooms(p_sb_eventid); 
       merge_levels(p_sb_eventid); 
       merge_tags(p_sb_eventid); 
-      merge_formats(p_sb_eventid); 
+      -- merge_formats(p_sb_eventid); <<<<<--  Kscope26 used a custom field instead of the SB formatid
       merge_speakers(p_sb_eventid); 
       merge_sessions(p_sb_eventid); 
       merge_files(p_sb_eventid); 
