@@ -6,6 +6,8 @@ is
    c_sb_eventid_kscope26   constant ks_sboard_raw_json.sb_eventid%type := 5866; 
  
    -- 
+
+    procedure setup_session_error_table;
     
    procedure get_endpoint_raw_json ( 
       p_sb_eventid   in ks_sboard_raw_json.sb_eventid%type 

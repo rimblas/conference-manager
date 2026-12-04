@@ -1,7 +1,7 @@
 create or replace package body ks_sboard_pck 
 is 
  
-   c_access_token    constant varchar2(255) := ks_util.get_param('SBOARD_API_TOKEN');
+   c_access_token    constant varchar2(255) := ks_util.get_param('SBOARD_API_TOKEN'); 
  
    -- 
     
@@ -481,24 +481,26 @@ is
       ); 
    end merge_speakers; 
     
+   procedure setup_session_error_table
+   is
+   begin
+      dbms_errlog.create_error_log(
+         dml_table_name   => 'KS_SBOARD_SESSIONS'
+         , skip_unsupported => true
+      );
+   exception
+      when others then
+         -- ORA-00955: name is already used by an existing object
+         if sqlcode != -955 then
+            raise;
+         end if;
+   end setup_session_error_table;
+
    procedure merge_sessions( 
       p_sb_eventid   in ks_sboard_raw_json.sb_eventid%type 
    ) 
    is 
    begin 
-      begin
-         dbms_errlog.create_error_log(
-            dml_table_name   => 'KS_SBOARD_SESSIONS'
-          , skip_unsupported => true
-         );
-      exception
-         when others then
-            -- ORA-00955: name is already used by an existing object
-            if sqlcode != -955 then
-               raise;
-            end if;
-      end;
-
       delete ks_sboard_sessions tab 
       where tab.sb_eventid = p_sb_eventid 
       and tab.sessionid not in ( 
@@ -517,6 +519,8 @@ is
          and j.id != '484c251a-3ade-47f1-8a36-e37b595a9433'
          --<<<<<
       ); 
+
+commit;  --<<<< troubleshooting commit
        
       merge into ks_sboard_sessions tab 
       using ( 
@@ -539,7 +543,9 @@ is
           , j.sunday_symposium
 
           , j.levelid 
-          , j.formatid 
+--          , nvl(j.formatid, '9fe80ce1-6736-43ef-a60f-c33f9e019ab3') formatid -->>>>> Temporary due to empty formats
+-- formatid in SB cannot be edited, so we opted for a custom field "preferred_format"
+          , j.preferred_format
           , case when j.moderator1 is not null 
                then j.moderator1 
 --               else j.speaker1 
@@ -613,7 +619,8 @@ is
              , sunday_symposium path '$.custom_fields[*]?(@.internal_name == "sunday_symposium").value' 
 
              , levelid path '$.level.id' 
-             , formatid path '$.format.id' 
+--             , formatid path '$.format.id' 
+             , preferred_format path '$.custom_fields[*]?(@.internal_name == "preferred_format").value' 
              , moderator1 path '$.moderators[0].id' 
 --             , speaker1 path '$.speakers[0].id' 
 --             , speaker2 path '$.speakers[1].id' 
@@ -628,7 +635,6 @@ is
              , updated_at timestamp with time zone 
 --             , track_name path '$.track.name'
              , track_name path '$.custom_fields[*]?(@.internal_name == "session_track").value' 
-             , format_name path '$.custom_fields[*]?(@.internal_name == "preferred_format").value' 
              , statuscode path '$.status'
             ) 
          ) j 
@@ -656,7 +662,7 @@ is
           , tab.session_approval = sb.session_approval
           , tab.sunday_symposium = sb.sunday_symposium
           , tab.levelid = sb.levelid 
-          , tab.formatid = sb.formatid 
+          , tab.preferred_format = sb.preferred_format
           , tab.presenterid = sb.presenterid 
           , tab.copresenterid = sb.copresenterid 
           , tab.moderators = sb.moderators 
@@ -684,7 +690,7 @@ is
        , tab.session_approval
        , tab.sunday_symposium
        , tab.levelid 
-       , tab.formatid 
+       , tab.preferred_format 
        , tab.presenterid 
        , tab.copresenterid 
        , tab.moderators 
@@ -712,7 +718,7 @@ is
        , sb.session_approval
        , sb.sunday_symposium
        , sb.levelid 
-       , sb.formatid 
+       , sb.preferred_format 
        , sb.presenterid 
        , sb.copresenterid 
        , sb.moderators 
@@ -727,7 +733,7 @@ is
        , sb.track_name
        , sb.statuscode
       )
-      log errors into err$_ks_sboard_sessions ('merge_sessions:'||p_sb_eventid)
+      log errors into err$_ks_sboard_sessions ('merge_sessions:'||p_sb_eventid || '_' || to_char(sysdate, 'YYYYMMDDHHMI'))
       reject limit unlimited; 
    end merge_sessions; 
     
@@ -1234,7 +1240,7 @@ is
          , substr(s.description,1,3800) as session_summary
          , replace(s.abstract,chr(10),'<br/>') as session_abstract
          , s.elevator_talk as video_link
-         , f.name as session_type
+         , s.preferred_format
          , substr(s.demo_included,1,1) as contains_demo_ind
          , a.target_audience
          , s.length as session_length
@@ -1291,9 +1297,7 @@ is
         join ks_sboard_tracks t
             on t.sb_eventid = s.sb_eventid
             and t.sb_track_name = s.track_name
-        join ks_sboard_formats f
-            on f.sb_eventid = s.sb_eventid
-            and f.formatid = s.formatid
+--        join ks_sboard_formats f on f.sb_eventid = s.sb_eventid  and f.formatid = s.formatid
         join ks_sboard_audiences a
             on a.sb_eventid = s.sb_eventid
             and a.levelid = s.levelid
@@ -1310,7 +1314,7 @@ is
       , s.session_summary         = sb.session_summary
       , s.session_abstract        = sb.session_abstract
       , s.video_link              = sb.video_link
-      , s.session_type            = sb.session_type
+      , s.preferred_format        = sb.preferred_format
       , s.contains_demo_ind       = sb.contains_demo_ind
       , s.target_audience         = sb.target_audience
       , s.session_length          = sb.session_length
@@ -1332,7 +1336,8 @@ is
       , s.co_presenter_user_id    = sb.co_presenter_user_id
       , s.sub_category            = sb.sub_category
       , s.technology_product      = sb.technology_product
-      , s.status_code             = sb.status_code
+     --  >>> don't change the status of existing session
+     --  , s.status_code             = sb.status_code
     when not matched then insert (
         s.event_id
       , s.event_track_id
@@ -1341,7 +1346,7 @@ is
       , s.session_summary
       , s.session_abstract
       , s.video_link
-      , s.session_type
+      , s.preferred_format
       , s.contains_demo_ind
       , s.target_audience
       , s.session_length
@@ -1372,7 +1377,7 @@ is
       , sb.session_summary
       , sb.session_abstract
       , sb.video_link
-      , sb.session_type
+      , sb.preferred_format
       , sb.contains_demo_ind
       , sb.target_audience
       , sb.session_length
@@ -1395,7 +1400,19 @@ is
       , sb.sub_category
       , sb.technology_product
       , sb.status_code
-    );
+    )
+      log errors into err$_ks_sessions ('merge_sessions:'||p_sb_eventid || '_' || to_char(sysdate, 'YYYYMMDDHHMI'))
+      reject limit unlimited; 
+
+    -- Now update the new session_types, select the first one
+    update ks_sessions
+       set session_type =  trim(substr(preferred_format, 1, instr(preferred_format || ',', ',') - 1))
+    where event_id in (
+        select e.ks_event_id
+        from ks_sboard_events e 
+        where e.sb_eventid = p_sb_eventid
+    )
+      and session_type is null;  -- very important, only update when there's no session_type selected
 
    end refresh_ks_sessions;
  
@@ -1459,7 +1476,7 @@ is
        when others then
            declare
              l_to      varchar2(200) := ks_util.get_param('SB_ERROR_EMAIL');
-             l_from    varchar2(200) := ks_util.get_param('SB_ERROR_EMAIL');
+             l_from    varchar2(200) := ks_util.get_param('EMAIL_FROM_ADDRESS');
              l_subject varchar2(200);
              l_body    clob;
            begin
