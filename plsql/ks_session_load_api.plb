@@ -151,7 +151,6 @@ begin
       return false;
     end if;
   end loop;
-
   --Do the same thing for external_sys_ref
   for row in (
     select external_sys_ref
@@ -199,13 +198,10 @@ function validate_not_null
   return boolean
 is
   l_scope ks_log.scope := gc_scope_prefix || 'validate_not_null';
-
   l_username varchar2(60);
 begin
   ks_log.log('START', l_scope);
-
   l_username := v('APP_USER');
-
   for row in (
     select title
       from ks_full_session_load
@@ -223,8 +219,6 @@ begin
       return false;
     end if;
   end loop;
-
-
   for row in (
     select session_num || ':' || title name
       from ks_full_session_load
@@ -273,13 +267,10 @@ function validate_new_session(p_into_event_id varchar2)
   return boolean
 is
   l_scope ks_log.scope := gc_scope_prefix || 'validate_new_session';
-
   l_username varchar2(60);
 begin
   ks_log.log('START', l_scope);
-
   l_username := v('APP_USER');
-
   for row in (
     select sl.session_num
       from ks_full_session_load sl
@@ -297,8 +288,6 @@ begin
       return false;
     end if;
   end loop;
-
-
   for row in (
     select sl.external_sys_ref
       from ks_full_session_load sl
@@ -380,20 +369,14 @@ begin
       return false;
     end if;
   end loop;
-
   ks_log.log('END', l_scope);
-  
+
   return true;
 exception
   when others then
     ks_log.log_error('Unhandled Exception', l_scope);
     raise;
 end validate_correct_tracks;
-
-
-
-
-
 --==============================================================================
 -- Function: validate_data
 -- Purpose: Runs validations checks on the data. This occurs after ks_full_session_load is loaded and it's columns are validated,
@@ -420,7 +403,6 @@ begin
       return false;
     end if;
   end if;
-
   if not validate_not_null
   then
     if not check_continue then
@@ -447,9 +429,7 @@ begin
   then
     return false;
   end if;
-
   ks_log.log('END', l_scope);
-
   return true;
 exception
   when others then
@@ -487,14 +467,14 @@ begin
   ks_log.log('START', l_scope);
 
 
-  for row in (select trim(upper(lm.header_name)) header
-                from ks_load_mapping lm
-                where 1=1
-                  and table_name = c_session_load_table)
+  for row in (
+    select trim(upper(lm.header_name)) header
+      from ks_load_mapping lm
+     where table_name = c_session_load_table
+  )
   loop
     l_column_names_dict(row.header) := 'not_matched';
   end loop;
-
   for i in 1..p_column_names.count
   loop
       if not l_column_names_dict.exists(trim(upper(p_column_names(i))))
@@ -509,9 +489,7 @@ begin
         l_column_names_dict(trim(upper(p_column_names(i)))) := 'matched';
       end if;
   end loop;
-
   ks_log.log('before l_column_names_dict loop', l_scope);
-
   idx := l_column_names_dict.first;
   while idx is not null
   loop
@@ -527,24 +505,17 @@ begin
     end if;
     idx := l_column_names_dict.next(idx);
   end loop;
-
   ks_log.log('after l_column_names_dict loop. Errors:' || apex_error.get_error_count, l_scope);
-
   if apex_error.get_error_count > 0 then
     return false;
   else
     return true;
   end if;
-
 exception
   when others then
     ks_log.log('Unhandled Exception', l_scope);
     raise;
 end validate_column_names;
-
-
-
-
 --==============================================================================
 -- Function: validate_column_order
 -- Purpose: validates that the columns provided in the export file are in the correct order
@@ -566,7 +537,6 @@ is
 begin
   --logger.append_param(l_params, 'p_column_names', p_column_names);
   ks_log.log('START', l_scope);
-
   for row in (select trim(upper(lm.header_name)) header_name,
                      display_seq
               from ks_load_mapping lm
@@ -583,8 +553,6 @@ begin
         from ks_load_mapping lm
         where 1=1
           and table_name = c_session_load_table;
-
-
         apex_error.add_error(
                   p_message => 'The columns in the export file are in an incorrect order. The proper order is: ' ||
                                   l_columns_in_their_order || '. At least this column is out of order: ' || p_column_names(l_idx)
@@ -593,23 +561,18 @@ begin
       --This is a big error (lots of text), so exit here regardless of number of errors.
       return false;
     end if;
-
   end loop;
-
   return true;
 exception
   when others then
     ks_log.log('Unhandled Exception', l_scope);
     raise;
 end validate_column_order;
-
-
-
 --==============================================================================
 -- Procedure: init_index_map
 -- Purpose: After the column names have been validated from the file,
 --            we need to map which columns headers in the export go to which columns in ks_full_session_load
--- ASUMPTION(S): Column names are valid, and there aren't any missing
+-- ASSUMPTION(S): Column names are valid, and there aren't any missing
 -- Inputs:  l_column_names - column names from the import file
 --          l_cells - the final table we will create our view from.
 -- Output:
@@ -622,30 +585,61 @@ procedure init_index_map ( p_index_map in out nocopy index_map_t)
 is
   l_scope ks_log.scope := gc_scope_prefix || 'init_index_map';
   --l_params logger.tab_param;
+  l_index pls_integer;
 begin
   --logger.append_param(l_params, 'l_column_names', l_column_names);
   ks_log.log('START', l_scope);
-
   for row in (
     select m.to_column_name
          , m.display_seq
       from ks_load_mapping m
      where m.table_name = c_session_load_table
-       and m.to_column_name is not null
      order by m.display_seq
   )
   loop
-    p_index_map(to_char(row.display_seq)) := row.to_column_name;
-    ks_log.log('mapped: ' || row.display_seq || ' to '  || row.to_column_name, l_scope);
+    p_index_map(p_index_map.count + 1) := nvl(row.to_column_name, '- not mapped -');
+    ks_log.log('mapped: ' || p_index_map.count || ' to '  || row.to_column_name, l_scope);
   end loop;
-
+  ks_log.log('map size: ' || p_index_map.count, l_scope);
+  $IF $$VERBOSE_OUTPUT $THEN
+  l_index := p_index_map.first;
+  while l_index is not null
+  loop
+    ks_log.log('p_index_map(' || l_index ||'): ' || p_index_map(l_index), l_scope);
+    l_index := p_index_map.next(l_index);
+  end loop;
+  $END
   ks_log.log('END', l_scope);
-
 exception
   when others then
     ks_log.log('Unhandled Exception', l_scope);
     raise;
 end init_index_map;
+--==============================================================================
+-- Function: dedupe_stringlist
+-- Purpose: Dedupes strings in a list of string
+--
+-- Inputs:  p_string - delimited string to be deduped
+--          p_delimiter - delimiter
+-- Output: deduped string, delimited by  delimiter
+-- Scope: Not publicly accessible
+-- Errors: Logged and Raised.
+-- Notes:
+-- Author: K Cannell (THTech for ODTUF) - Nov/02/2021
+--==============================================================================
+function dedupe_stringlist (p_string IN VARCHAR2, p_in_delimiter IN VARCHAR2) RETURN VARCHAR2
+AS
+ lt_stringtable apex_t_varchar2;
+ l_outstring VARCHAR2(4000);
+begin
+select distinct column_value
+   BULK COLLECT INTO lt_stringtable
+   FROM  TABLE( APEX_STRING.SPLIT( p_string, p_in_delimiter) );
+
+ l_outstring := APEX_STRING.JOIN( lt_stringtable, ':');
+ return l_outstring;
+end;
+
 
 
 /**
@@ -653,12 +647,15 @@ end init_index_map;
  * loaded to into the session APP_USER
  *
  * @example
- * 
+ *
  * @issue
  *
  * @author Ben Shumway (Insum Solutions)
  * @created Oct/09/2017
  * @param p_xlsx blob with all data
+ *
+ * @updated Oct 2020 jrimblas  Session Length added
+ * @updated Oct/30/2021 kcannell (ODTUG/THTechnology) Personas added
  */
 procedure load_xlsx_data (
     p_xlsx      in blob
@@ -666,64 +663,59 @@ procedure load_xlsx_data (
 )
 is
   l_scope ks_log.scope := gc_scope_prefix || 'load_xlsx_data';
-
   l_column_names column_names_t;
-
   l_cells as_read_xlsx_clob.tp_all_cells;
   l_curr_row number;
-
   l_rows_row number;
-
   type session_load_row_t is table of ks_full_session_load%rowtype;
   l_rows session_load_row_t;
-
   l_curr_col varchar2(30);
-
   --column index for spreadsheet_content
   l_col_ind number;
-
   l_index_map index_map_t;
-  l_index varchar2(4000);
-
+  l_index pls_integer;
   --used to get the first 4000 bytes of any string data
   l_substr varchar2(4000);
   --used to get the length of the string data
   l_substr_len number;
-
   l_string_val clob;
   l_number_val number;
   l_date_val date;
-
   l_reached_final_line boolean := false;
-
   --An array of tags
   l_tags apex_application_global.vc_arr2;
-    
+  --An array of session_length
+  l_session_length apex_application_global.vc_arr2;
+   -- arrays of persona - for trimming
+  l_analytics_persona apex_application_global.vc_arr2;
+  l_apex_persona apex_application_global.vc_arr2;
+  l_mad_persona apex_application_global.vc_arr2;
+  l_emergingtech_persona apex_application_global.vc_arr2;
+  l_coredb_persona apex_application_global.vc_arr2;
+  l_epm_persona apex_application_global.vc_arr2;
+  l_persona_str  VARCHAR2(2500); --- check size
+  -- table of persona - for deduping -- include DEDUPE_STRINGLIST function
+ --- lt_persona apex_t_varchar2;
 
 begin
    --logger.append_param(l_params, 'p_username', p_username);
    --logger.append_param(l_params, 'p_into_event_id', p_into_event_id);
    --logger.append_param(l_params, 'p_into_track_id', p_into_track_id);
    ks_log.log('BEGIN', l_scope);
-
    l_column_names := column_names_t();
    l_rows := session_load_row_t();
-
    select *
     bulk collect into l_cells
-    from
-    table(AS_READ_XLSX_CLOB.read(p_xlsx => p_xlsx))
-    order by row_nr, col_nr;
-
+    from table(AS_READ_XLSX_CLOB.read(p_xlsx => p_xlsx))
+   order by row_nr, col_nr;
    for i in 1 ..  l_cells.count
    loop
-      l_curr_row := to_number(l_cells(i).row_nr);
+      l_curr_row := l_cells(i).row_nr;
       $IF $$VERBOSE_OUTPUT $THEN
       ks_log.log('BEGIN cell: ' ||  l_cells(i).row_nr || ',' || l_cells(i).col_nr, l_scope);
       $END
-
       --NOTE: Assumption, the bulk collect gets all cells in order by row then column
-      if l_curr_row = 2 and l_cells(i).col_nr = '1'
+      if l_curr_row = 2 and l_cells(i).col_nr = 1
       then
         $IF $$VERBOSE_OUTPUT $THEN
         ks_log.log('Length of l_column_names: ' || l_column_names.count, l_scope);
@@ -731,42 +723,22 @@ begin
         if not ks_session_load_api.validate_column_names(l_column_names) then
           return;
         end if;
-
         --modify l_cells so that the column names are correct
         init_index_map(l_index_map);
-
-        $IF $$VERBOSE_OUTPUT $THEN
-        ks_log.log('l_index_map size: ' || l_index_map.count, l_scope);
-        $END
-        l_index := l_index_map.first;
-        while l_index is not null
-        loop
-          $IF $$VERBOSE_OUTPUT $THEN
-          ks_log.log('l_index_map(' || l_index ||'): ' || l_index_map(l_index), l_scope);
-          $END
-          
-          l_index := l_index_map.next(l_index);
-        end loop;
-
-      elsif l_curr_row = '1'
-      then
+      elsif l_curr_row = 1 then
         l_column_names.extend;
         --Get the column name (allows the .xlsx header to be defined "fuzzilly"
         $IF $$VERBOSE_OUTPUT $THEN
-        ks_log.log('Adding name: ' || l_cells(i).string_val, l_scope);
+        ks_log.log('Adding name: "' || l_cells(i).string_val || '"" to (' || i || ')', l_scope);
         $END
         l_column_names(i) := trim(upper(cast(l_cells(i).string_val as varchar2)));
      end if;
-
      $IF $$VERBOSE_OUTPUT $THEN
      ks_log.log('i: ' || i, l_scope);
      $END
-
      if l_curr_row > 1 then
-        if l_rows.count < l_curr_row -1
-        then
-          if l_reached_final_line
-          then
+        if l_rows.count < l_curr_row -1 then
+          if l_reached_final_line then
             l_rows.delete(l_rows.count);
             exit;
           else
@@ -774,50 +746,49 @@ begin
           end if;
           l_rows.extend;
         end if;
-
         -- l_string_val := coalesce(l_cells(i).string_val, to_char(l_cells(i).number_val), to_char(l_cells(i).date_val));
-
         l_string_val := trim(l_cells(i).string_val);
         l_number_val := l_cells(i).number_val;
         l_date_val := l_cells(i).date_val;
-
         l_rows_row := l_curr_row -1;
-
         if   l_string_val is not null
           or l_number_val is not null
           or l_date_val is not null
         then
           l_reached_final_line := false;
         end if;
-        
+
         if l_number_val is not null
         then
+          $IF $$VERBOSE_OUTPUT $THEN
+          ks_log.log('found number column, converting to vc', l_scope);
+          $END
           l_string_val := to_char(l_number_val);
         end if;
-
-
+        $IF $$VERBOSE_OUTPUT $THEN
+        ks_log.log('current:' || l_string_val, l_scope);
+        $END
         --The commented out code shows when the as_read_xlsx_clob package skips cells
-        /*ks_log.log('Checking existence of: ' || to_char(case when 
-                                                                  mod(i, l_column_names.count) = 0 
-                                                                  then l_column_names.count 
+        /*ks_log.log('Checking existence of: ' || to_char(case when
+                                                                  mod(i, l_column_names.count) = 0
+                                                                  then l_column_names.count
                                                                   else mod(i, l_column_names.count)
-                                                                  end) || ', l_cells(i).col_nr: ' || l_cells(i).col_nr 
+                                                                  end) || ', l_cells(i).col_nr: ' || l_cells(i).col_nr
                                                                        || ', string_val: ' || l_cells(i).string_val );
-        l_index := to_char(case when 
-                                                                  mod(i, l_column_names.count) = 0 
-                                                                  then l_column_names.count 
+        l_index := to_char(case when
+                                                                  mod(i, l_column_names.count) = 0
+                                                                  then l_column_names.count
                                                                   else mod(i, l_column_names.count)
                                                                   end);*/
-        l_index := l_cells(i).col_nr;                                                  
-        if l_index_map.exists(l_index)
-        then
+        l_index := l_cells(i).col_nr;
+        if l_index_map.exists(l_index) then
           l_curr_col := l_index_map(l_index);
           $IF $$VERBOSE_OUTPUT $THEN
           ks_log.log('l_curr_col: ' || l_curr_col, l_scope);
           $END
-          
+
           if l_curr_col = 'EXTERNAL_SYS_REF'
-          then            
+          then
             l_rows(l_rows_row).external_sys_ref := l_string_val;
           elsif l_curr_col = 'SESSION_NUM'
           then
@@ -863,7 +834,7 @@ begin
             l_rows(l_rows_row).presented_anything_ind := l_string_val;
           elsif l_curr_col = 'PRESENTED_ANYTHING_WHERE'
           then
-            l_rows(l_rows_row).presented_anything_where := substr(l_string_val,1,4000);            
+            l_rows(l_rows_row).presented_anything_where := substr(l_string_val,1,4000);
           elsif l_curr_col = 'VIDEO_LINK'
           then
             l_rows(l_rows_row).video_link := substr(l_string_val,1,4000);
@@ -887,6 +858,14 @@ begin
               l_tags(i) := trim(l_tags(i));
             end loop;
             l_rows(l_rows_row).tags := substr(apex_util.table_to_string(l_tags,':'),1,1000);
+          elsif l_curr_col = 'SESSION_LENGTH'
+          then
+            l_session_length := apex_util.string_to_table(l_string_val,',');
+            for i in 1..l_session_length.count
+            loop
+              l_session_length(i) := trim(l_session_length(i));
+            end loop;
+            l_rows(l_rows_row).session_length := substr(apex_util.table_to_string(l_session_length,':'),1,500);
           elsif l_curr_col = 'CONTAINS_DEMO_IND'
           then
             l_rows(l_rows_row).contains_demo_ind := l_string_val;
@@ -906,19 +885,120 @@ begin
           then
             -- l_rows(l_rows_row).submission_date := to_date(l_string_val, 'DD/MM/RR HH24:MI');
             l_rows(l_rows_row).submission_date := l_date_val;
+          elsif l_curr_col = 'ANALYTICS_PERSONA'
+          then
+            if (l_string_val IS NOT NULL) then
+              l_analytics_persona := apex_util.string_to_table(l_string_val,',');
+              for i in 1..l_analytics_persona.count
+              loop
+                l_analytics_persona(i) := trim(l_analytics_persona(i));
+              end loop;
+              l_rows(l_rows_row).persona := substr(apex_util.table_to_string(l_analytics_persona,':'),1,500);
+              l_rows(l_rows_row).analytics_persona := substr(apex_util.table_to_string(l_analytics_persona,':'),1,500);
+              l_persona_str := l_rows(l_rows_row).analytics_persona;
+              l_rows(l_rows_row).persona := l_persona_str;
+            else
+             l_rows(l_rows_row).analytics_persona := ' ';
+            end if;
+            l_persona_str := l_rows(l_rows_row).analytics_persona;
+            l_rows(l_rows_row).persona := l_persona_str;
+          -- ks_log.log('Analytics persona: '||l_rows(l_rows_row).analytics_persona, l_scope);
+          -- ks_log.log('Persona: '||l_rows(l_rows_row).persona, l_scope);
+          elsif l_curr_col = 'APEX_PERSONA'
+          then
+           if (l_string_val IS NOT NULL) then
+            l_apex_persona := apex_util.string_to_table(l_string_val,',');
+            for i in 1..l_apex_persona.count
+            loop
+              l_apex_persona(i) := trim(l_apex_persona(i));
+            end loop;
+            l_rows(l_rows_row).apex_persona := substr(apex_util.table_to_string(l_apex_persona,':'),1,500);
+           else
+            l_rows(l_rows_row).apex_persona := ' ';
+           end if;
+           l_persona_str := substr( DEDUPE_STRINGLIST( l_rows(l_rows_row).persona||':'||substr(apex_util.table_to_string(l_apex_persona,':'),1,500),':'), 1, 500);
+           l_rows(l_rows_row).persona := l_persona_str;
+          -- ks_log.log('APEX persona: '||l_rows(l_rows_row).apex_persona, l_scope);
+          -- ks_log.log('Persona: '||l_rows(l_rows_row).persona, l_scope);
+          elsif l_curr_col = 'COREDB_PERSONA'
+          then
+           if (l_string_val IS NOT NULL) then
+            l_coredb_persona := apex_util.string_to_table(l_string_val,',');
+            for i in 1..l_coredb_persona.count
+            loop
+              l_coredb_persona(i) := trim(l_coredb_persona(i));
+            end loop;
+            l_rows(l_rows_row).coredb_persona := substr(apex_util.table_to_string(l_coredb_persona,':'),1,500);
+           else
+            l_rows(l_rows_row).coredb_persona := ' ';
+           end if;
+           l_persona_str := substr( DEDUPE_STRINGLIST( l_rows(l_rows_row).persona||':'||substr(apex_util.table_to_string(l_coredb_persona,':'),1,500),':'), 1, 500);
+           l_rows(l_rows_row).persona := l_persona_str;
+           -- ks_log.log('Core&DB persona: '||l_rows(l_rows_row).coredb_persona, l_scope);
+           -- ks_log.log('Persona: '||l_rows(l_rows_row).persona, l_scope);
+          elsif l_curr_col = 'EMERGINGTECH_PERSONA'
+          then
+           if (l_string_val IS NOT NULL) then
+            l_emergingtech_persona := apex_util.string_to_table(l_string_val,',');
+            for i in 1..l_emergingtech_persona.count
+            loop
+              l_emergingtech_persona(i) := trim(l_emergingtech_persona(i));
+            end loop;
+            l_rows(l_rows_row).emergingtech_persona := substr(apex_util.table_to_string(l_emergingtech_persona,':'),1,500);
+
+            else
+             l_rows(l_rows_row).emergingtech_persona := ' ';
+            end if;
+            l_persona_str := substr( DEDUPE_STRINGLIST( l_rows(l_rows_row).persona||':'||substr(apex_util.table_to_string(l_emergingtech_persona,':'),1,500),':'), 1, 500);
+            l_rows(l_rows_row).persona := l_persona_str;
+            -- ks_log.log('EmerginTech persona: '||l_rows(l_rows_row).emergingtech_persona, l_scope);
+            -- ks_log.log('Persona: '||l_rows(l_rows_row).persona, l_scope);
+          elsif l_curr_col = 'EPM_PERSONA'
+          then
+            if (l_string_val IS NOT NULL) then
+            l_epm_persona := apex_util.string_to_table(l_string_val,',');
+            for i in 1..l_epm_persona.count
+            loop
+              l_epm_persona(i) := trim(l_epm_persona(i));
+            end loop;
+            l_rows(l_rows_row).epm_persona := substr(apex_util.table_to_string(l_epm_persona,':'),1,500);
+           else
+            l_rows(l_rows_row).epm_persona := ' ';
+           end if;
+           l_persona_str := substr( DEDUPE_STRINGLIST( l_rows(l_rows_row).persona||':'||substr(apex_util.table_to_string(l_epm_persona,':'),1,500),':'), 1, 2500);
+           l_rows(l_rows_row).persona := l_persona_str;
+           -- ks_log.log('EPM persona: '||l_rows(l_rows_row).epm_persona, l_scope);
+           -- ks_log.log('Persona: '||l_rows(l_rows_row).persona, l_scope);
+          elsif l_curr_col = 'MAD_PERSONA'
+          then
+            if (l_string_val IS NOT NULL) then
+            l_mad_persona := apex_util.string_to_table(l_string_val,',');
+            for i in 1..l_mad_persona.count
+            loop
+              l_mad_persona(i) := trim(l_mad_persona(i));
+            end loop;
+            l_rows(l_rows_row).mad_persona := substr(apex_util.table_to_string(l_mad_persona,':'),1,500);
+
+           else
+            l_rows(l_rows_row).mad_persona := ' ';
+           end if;
+           l_persona_str := substr( DEDUPE_STRINGLIST( l_rows(l_rows_row).persona||':'||substr(apex_util.table_to_string(l_mad_persona,':'),1,500),':'), 1, 2500);
+           l_persona_str := REPLACE( l_persona_str, '::',':');
+           l_rows(l_rows_row).persona := l_persona_str;
+           -- ks_log.log('MAD persona: '||l_rows(l_rows_row).mad_persona, l_scope);
+           -- ks_log.log('Persona: '||l_rows(l_rows_row).persona, l_scope);
           end if;
-
         end if;
-      end if;
-    end loop;
 
+      end if;
+
+    end loop;
+    -- end of going through all columns and rows
 
     ks_log.log('Removing previous load data (if present)', l_scope);
-    delete 
+    delete
       from ks_full_session_load s
      where app_user = p_username;
-
-
     ks_log.log('Inserting into ks_full_session_load', l_scope);
     forall i in l_rows.first .. l_rows.last
       insert into ks_full_session_load (
@@ -943,6 +1023,7 @@ begin
         , session_abstract
         , session_summary
         , tags
+        , session_length
         , target_audience
         , technology_product
         , contains_demo_ind
@@ -951,6 +1032,13 @@ begin
         , co_presenter_user_id
         , presenter_user_id
         , submission_date
+        , apex_persona
+        , analytics_persona
+        , coredb_persona
+        , epm_persona
+        , emergingtech_persona
+        , mad_persona
+        , persona
       )
       values (
           p_username
@@ -973,7 +1061,9 @@ begin
         , l_rows(i).presenter
         , l_rows(i).session_abstract
         , l_rows(i).session_summary
-        , l_rows(i).tags
+       --- , l_rows(i).tags   -- eventually make this smarter to cover for empty persona
+        , l_rows(i).tags ||nvl2(l_rows(i).session_length, nvl2(l_rows(i).tags, ':', ''), '') || l_rows(i).session_length||':'||l_rows(i).persona
+        , l_rows(i).session_length
         , l_rows(i).target_audience
         , l_rows(i).technology_product
         , l_rows(i).contains_demo_ind
@@ -982,19 +1072,24 @@ begin
         , l_rows(i).co_presenter_user_id
         , l_rows(i).presenter_user_id
         , l_rows(i).submission_date
+        , l_rows(i).apex_persona
+        , l_rows(i).analytics_persona
+        , l_rows(i).coredb_persona
+        , l_rows(i).epm_persona
+        , l_rows(i).emergingtech_persona
+        , l_rows(i).mad_persona
+        , l_rows(i).persona
       );
 
+  -- KC thought: could do one update of ks_session_load here?
+  --
   ks_log.log('END', l_scope);
-  
+
   exception when others
   then
-    ks_log.log('ERROR', l_scope);
+    ks_log.log('ERROR ', l_scope);
     raise;
-
 end load_xlsx_data;
-
-
-
 /**
  *
  *
@@ -1003,7 +1098,7 @@ end load_xlsx_data;
  *      p_event_id   => :P5040_EVENT_ID
  *    , x_load_count => :P5041_ROW_COUNT
  *  );
- * 
+ *
  * @issue
  *
  * @author Jorge Rimblas
@@ -1022,9 +1117,9 @@ is
   l_scope  ks_log.scope := gc_scope_prefix || 'load_sessions';
 begin
   ks_log.log('BEGIN', l_scope);
-
   insert into ks_sessions(
-      event_id
+      id
+    , event_id
     , event_track_id
     , external_sys_ref
     , session_num
@@ -1036,6 +1131,7 @@ begin
     , co_presenter
     , co_presenter_company
     , tags
+    , session_length
     , presenter_email
     , session_abstract
     , session_summary
@@ -1046,15 +1142,17 @@ begin
     , presented_anything_where
     , technology_product
     , ace_level
-    , video_link        
+    , video_link
     , contains_demo_ind
     , webinar_willing_ind
     , presenter_biography
     , co_presenter_user_id
     , presenter_user_id
     , submission_date
-   )            
-  select p_event_id
+    , persona
+   )
+  select null
+       , p_event_id
        , e.id
        , s.external_sys_ref
        , s.session_num
@@ -1065,7 +1163,8 @@ begin
        , s.company
        , s.co_presenter
        , s.co_presenter_company
-       , s.tags
+       , RTRIM ( REPLACE(s.tags,'::',':'),':')
+       , s.session_length
        , s.presenter_email
        , s.session_abstract
        , s.session_summary
@@ -1086,9 +1185,9 @@ begin
           , 'N'
          )
        , s.presented_anything_where
-       , s.technology_product        
+       , s.technology_product
        , s.ace_level
-       , s.video_link        
+       , s.video_link
        , decode(trim(lower(s.contains_demo_ind))
           , null, 'N'
           , 'n', 'N'
@@ -1107,25 +1206,18 @@ begin
        , co_presenter_user_id
        , presenter_user_id
        , coalesce(submission_date, sysdate)
+       , s.persona   --- assumes ks_full_session_load has a plain persona col that holds all persona, deduped
     from ks_full_session_load s
          left outer join ks_event_tracks e on s.event_track_id = e.name and e.event_id = p_event_id
-   where s.app_user = p_username;
-      
+   where s.app_user = p_username
+   order by s.session_num;
   x_load_count := SQL%ROWCOUNT;
-
   ks_log.log('END', l_scope);
-
   exception
     when OTHERS then
       ks_log.log_error('Unhandled Exception', l_scope);
       raise;
 end load_sessions;
-
-
-
-
-
-
 /**
  * Process to purge votes, sessions and tags from and event and/or track.
  *
@@ -1149,14 +1241,10 @@ procedure purge_event(
 )
 is
   l_scope  ks_log.scope := gc_scope_prefix || 'purge_event';
-
   no_action exception;
-
   l_votes_count number := 0;
-
 begin
   ks_log.log('BEGIN', l_scope);
-
   -- This count is for pretection.
   -- We don't want to delete when there are votes present.
   select count(1)
@@ -1167,16 +1255,12 @@ begin
      and s.event_id = p_event_id
      and (p_track_id is null or s.event_track_id = p_track_id)
      and p_votes_only_ind = 'N';
-
-
   if l_votes_count > 0 then
     -- if this parameter equals No 'N' then the process raises an error indicating no action will be done.
     raise no_action;
   end if;
-
-
   -- Delete the votes when the user selects "Votes Only" or "Force Purge"
-  delete 
+  delete
     from ks_session_votes v
    where v.session_id in (
       select ss.id
@@ -1185,10 +1269,8 @@ begin
          and (p_track_id is null or ss.event_track_id = p_track_id)
    )
      and (p_votes_only_ind = 'Y' or p_force_ind = 'Y');
-
-
   -- Only delete sessions when the there are no votes and user selected Votes Only
-  -- OR 
+  -- OR
   -- Delete when user selected "Force Purge"
   delete
     from ks_sessions
@@ -1197,11 +1279,9 @@ begin
      and ( (l_votes_count = 0 and p_votes_only_ind = 'N')
          or p_force_ind = 'Y'
        );
-
-
   -- Remove unused tags after the "delete ks_sessions"
   --   When the there are no votes and user selected Votes Only
-  --   OR 
+  --   OR
   --   Delete when user selected "Force Purge"
   delete
     from ks_tag_type_sums ts
@@ -1218,31 +1298,25 @@ begin
     and ( (l_votes_count = 0 and p_votes_only_ind = 'N')
         or p_force_ind = 'Y'
       );
-
   ks_log.log('END', l_scope);
-
   exception
     when no_action then
       raise_application_error (-20000,'Votes are present. Purge action aborted.');
-    
+
 end purge_event;
-
-
-
-
 /**
  * Create collection session loaded having
- *    - The name of the track 
+ *    - The name of the track
  *    - The number of loaded sessions by track
  *    - The checked flag (set Y by default)
  *
  * @example
- * 
+ *
  * @issue
  *
  * @author Juan Wall (Insum Solutions)
  * @created Nov/07/2019
- * @param 
+ * @param
  */
 procedure create_loaded_session_coll (
     p_event_id   in ks_events.id%TYPE
@@ -1255,7 +1329,7 @@ is
   l_param_values apex_application_global.vc_arr2;
 begin
   ks_log.log('START', l_scope);
-  
+
   l_sql := q'[select e.id track_id
           ,count(*) session_count
           ,null
@@ -1269,45 +1343,37 @@ begin
           ,s.event_track_id track_name
           ,'Y' notify_ind
   from    ks_full_session_load s
-  left    outer join ks_event_tracks e 
-  on      s.event_track_id = e.name 
+  left    outer join ks_event_tracks e
+  on      s.event_track_id = e.name
   and     e.event_id = :p_event_id
   where   s.app_user = :p_username
   group   by s.event_track_id
          ,e.id]';
-
-  if apex_collection.collection_exists (p_collection_name => c_loaded_session_coll) then 
+  if apex_collection.collection_exists (p_collection_name => c_loaded_session_coll) then
     apex_collection.delete_collection (p_collection_name  => c_loaded_session_coll);
   end if;
-
   l_param_names(l_param_names.count + 1) := 'p_event_id';
   l_param_values(l_param_values.count + 1) := p_event_id;
-  
+
   l_param_names(l_param_names.count + 1) := 'p_username';
   l_param_values(l_param_values.count + 1) := p_username;
-
   apex_collection.create_collection_from_queryb2 (
     p_collection_name => c_loaded_session_coll
    ,p_query           => l_sql
    ,p_names           => l_param_names
    ,p_values          => l_param_values
   );
-
   ks_log.log('END', l_scope);
-
 exception
   when others then
     ks_log.log('Unhandled Exception', l_scope);
     raise;
 end create_loaded_session_coll;
-
-
-
 /**
  * Toggle the notification status of a loaded track
  *
  * @example
- * 
+ *
  * @issue
  *
  * @author Juan Wall (Insum Solutions)
@@ -1318,37 +1384,28 @@ end create_loaded_session_coll;
 procedure toggle_track_notification(p_seq_id in number)
 is
   l_scope ks_log.scope := gc_scope_prefix || 'toggle_track_notification';
-
   l_notification_ind varchar2(1);
-
 begin
   ks_log.log('START', l_scope);
   ks_log.log('p_seq_id:' || p_seq_id, l_scope);
-  
+
   -- Get the new value
   select decode(notify_ind, 'Y', 'N', 'Y')
     into l_notification_ind
     from ks_session_load_coll_v
    where seq_id = p_seq_id;
-
   ks_log.log('l_notification_ind:' || l_notification_ind, l_scope);
-
   apex_collection.update_member_attribute  (
       p_collection_name => c_loaded_session_coll
     , p_seq => p_seq_id
     , p_attr_number => 2
     , p_attr_value  => l_notification_ind
   );
-
   ks_log.log('END', l_scope);
-
 exception
   when others then
     ks_log.log('Unhandled Exception:' || sqlerrm, l_scope);
     raise;
 end toggle_track_notification;
-
-
-
 end ks_session_load_api;
 /
