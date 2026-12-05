@@ -33,6 +33,11 @@ create table ks_sessions (
   , presenter_user_id    varchar2(20)
   , co_presenter_user_id varchar2(20)
   , room_size_code       varchar2(20)
+  , ranking              number
+  , session_length       varchar2(500)
+  , persona              varchar2(3000)
+  , minutes              number(4,0)
+  , preferred_format     varchar2(100)
   , created_by           varchar2(60) default
                            coalesce(
                               sys_context('APEX$SESSION','app_user')

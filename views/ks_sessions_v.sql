@@ -1,4 +1,3 @@
-
 PRO ks_sessions_v
 create or replace view ks_sessions_v
 as
@@ -15,13 +14,16 @@ select  s.id
       , s.session_num
       , s.sub_category
       , s.session_type
+      , s.preferred_format
       , s.title
       , s.presenter
       , s.company
       , s.co_presenter
       , s.status_code
       , s.notes
-      , s.tags      
+      , s.tags
+      , s.session_length
+      , s.minutes
       , t.votes_total
       , t.votes_average
       , s.presenter_email
@@ -62,6 +64,7 @@ select  s.id
       , s.room_size_code
       , s.presented_anything_ind
       , s.presented_anything_where
+      , s.ranking
       , s.created_by
       , s.created_on
       , s.updated_by
@@ -69,4 +72,4 @@ select  s.id
   from ks_sessions s
      , totals t
  where s.id = t.session_id (+)
-/
+ /

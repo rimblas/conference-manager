@@ -3,7 +3,8 @@ set define '^'
 set verify off
 set feedback off
 
-
+PROMPT = dependencies
+@@as_crypto.sql
 
 PROMPT
 PROMPT == Package Specs

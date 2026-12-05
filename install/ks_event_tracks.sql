@@ -6,6 +6,9 @@ create table ks_event_tracks (
   , alias                  varchar2(32)
   , max_sessions           number
   , max_comps              number
+  , max_30_sessions        number
+  , max_50_sessions        number
+  , max_60_sessions        number
   , blind_vote_help        varchar2(4000)
   , committee_vote_help    varchar2(4000)
   , blind_vote_begin_date  date
