@@ -201,8 +201,11 @@ create or replace package body ks_test_session_load is
     ut.expect(l_list).to_equal('Ann Owner, Bob Helper');
 
     -- Legacy session: no presenter links -> fall back to presenter/co_presenter.
-    insert into ks_sessions (event_id, session_num, presenter, co_presenter)
-    values (g_event_id, 9000099, 'Legacy P', 'Legacy C');
+    -- (ks_sessions_v inner-joins ks_event_tracks, so give it a real track.)
+    insert into ks_sessions (event_id, event_track_id, session_num, presenter, co_presenter)
+    select g_event_id, et.id, 9000099, 'Legacy P', 'Legacy C'
+      from ks_event_tracks et
+     where et.event_id = g_event_id and et.name = g_track;
 
     select presenters_list into l_list
       from ks_sessions_v
