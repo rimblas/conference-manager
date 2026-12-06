@@ -61,39 +61,39 @@ page 5041 (
                 ```sql
                 select 
                       external_sys_ref
-                    , session_num
-                    , sub_category
+                --    , session_num
+                --    , sub_category
                     , session_type
-                    , title
-                    , presenter
-                    , company
-                    , co_presenter
-                    , co_presenter_company
-                    , tags
-                    , session_length
+                 --   , title
+                --    , presenter
+                --    , company
+                --    , co_presenter
+                --    , co_presenter_company
+                --    , tags
+                --    , session_length
                     , event_track_id
-                    , presenter_email               
+                --    , presenter_email               
                     , session_abstract
                     , session_summary
                     , target_audience               
-                    , presented_before_ind
-                    , presented_before_where
-                    , technology_product        
-                    , ace_level
+                --    , presented_before_ind
+                --    , presented_before_where
+                --    , technology_product        
+                --    , ace_level
                     , video_link        
                     , contains_demo_ind
-                    , webinar_willing_ind        
-                    , presenter_biography
-                    , co_presenter_user_id
-                    , presenter_user_id
-                    , presented_anything_ind
-                    , presented_anything_where
-                    , analytics_persona
-                    , apex_persona
-                    , coredb_persona
-                    , emergingtech_persona
-                    , mad_persona
-                    , persona
+                --    , webinar_willing_ind        
+                --    , presenter_biography
+                --    , co_presenter_user_id
+                --    , presenter_user_id
+                --    , presented_anything_ind
+                --    , presented_anything_where
+                --    , analytics_persona
+                --    , apex_persona
+                --    , coredb_persona
+                --    , emergingtech_persona
+                --    , mad_persona
+                --    , persona
                 from ks_full_session_load
                    where app_user = :APP_USER
                 order by external_sys_ref
@@ -126,68 +126,8 @@ page 5041 (
             type: setPaginationSelectList
         }
 
-        column ACE_LEVEL (
-            reportColumnQueryId: 20
-            derivedColumn: N
-            heading {
-                heading: Ace level
-                alignment: center
-            }
-            layout {
-                sequence: 22
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column ANALYTICS_PERSONA (
-            reportColumnQueryId: 29
-            derivedColumn: N
-            heading {
-                heading: Analytics Persona
-                alignment: center
-            }
-            layout {
-                sequence: 47
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column APEX_PERSONA (
-            reportColumnQueryId: 30
-            derivedColumn: N
-            heading {
-                heading: Apex Persona
-                alignment: center
-            }
-            layout {
-                sequence: 57
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column COMPANY (
-            reportColumnQueryId: 7
-            derivedColumn: N
-            heading {
-                heading: Company
-                alignment: center
-            }
-            layout {
-                sequence: 11
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
         column CONTAINS_DEMO_IND (
-            reportColumnQueryId: 22
+            reportColumnQueryId: 8
             derivedColumn: N
             heading {
                 heading: Contains demo ind
@@ -201,83 +141,8 @@ page 5041 (
             }
         )
 
-        column COREDB_PERSONA (
-            reportColumnQueryId: 31
-            derivedColumn: N
-            heading {
-                heading: Coredb Persona
-                alignment: center
-            }
-            layout {
-                sequence: 67
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column CO_PRESENTER (
-            reportColumnQueryId: 8
-            derivedColumn: N
-            heading {
-                heading: Co presenter
-                alignment: center
-            }
-            layout {
-                sequence: 12
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column CO_PRESENTER_COMPANY (
-            reportColumnQueryId: 9
-            derivedColumn: N
-            heading {
-                heading: Co presenter Co
-                alignment: center
-            }
-            layout {
-                sequence: 13
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column CO_PRESENTER_USER_ID (
-            reportColumnQueryId: 25
-            derivedColumn: N
-            heading {
-                heading: Co presenter user id
-                alignment: center
-            }
-            layout {
-                sequence: 24
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column EMERGINGTECH_PERSONA (
-            reportColumnQueryId: 32
-            derivedColumn: N
-            heading {
-                heading: Emergingtech Persona
-                alignment: center
-            }
-            layout {
-                sequence: 77
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
         column EVENT_TRACK_ID (
-            reportColumnQueryId: 12
+            reportColumnQueryId: 3
             derivedColumn: N
             heading {
                 heading: Track
@@ -306,158 +171,8 @@ page 5041 (
             }
         )
 
-        column MAD_PERSONA (
-            reportColumnQueryId: 33
-            derivedColumn: N
-            heading {
-                heading: Mad Persona
-                alignment: center
-            }
-            layout {
-                sequence: 87
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PERSONA (
-            reportColumnQueryId: 34
-            derivedColumn: N
-            heading {
-                heading: Persona
-                alignment: center
-            }
-            layout {
-                sequence: 97
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTED_ANYTHING_IND (
-            reportColumnQueryId: 27
-            derivedColumn: N
-            heading {
-                heading: Presented Anything Before?
-                alignment: center
-            }
-            layout {
-                sequence: 26
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTED_ANYTHING_WHERE (
-            reportColumnQueryId: 28
-            derivedColumn: N
-            heading {
-                heading: Presented Anything at
-                alignment: center
-            }
-            layout {
-                sequence: 27
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTED_BEFORE_IND (
-            reportColumnQueryId: 17
-            derivedColumn: N
-            heading {
-                heading: Presented before ind
-                alignment: center
-            }
-            layout {
-                sequence: 7
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTED_BEFORE_WHERE (
-            reportColumnQueryId: 18
-            derivedColumn: N
-            heading {
-                heading: Presented before where
-                alignment: center
-            }
-            layout {
-                sequence: 8
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTER (
-            reportColumnQueryId: 6
-            derivedColumn: N
-            heading {
-                heading: Presenter
-                alignment: center
-            }
-            layout {
-                sequence: 10
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTER_BIOGRAPHY (
-            reportColumnQueryId: 24
-            derivedColumn: N
-            heading {
-                heading: Presenter biography
-                alignment: center
-            }
-            layout {
-                sequence: 14
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTER_EMAIL (
-            reportColumnQueryId: 13
-            derivedColumn: N
-            heading {
-                heading: Presenter email
-                alignment: center
-            }
-            layout {
-                sequence: 19
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column PRESENTER_USER_ID (
-            reportColumnQueryId: 26
-            derivedColumn: N
-            heading {
-                heading: Presenter user id
-                alignment: center
-            }
-            layout {
-                sequence: 25
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
         column SESSION_ABSTRACT (
-            reportColumnQueryId: 14
+            reportColumnQueryId: 4
             derivedColumn: N
             heading {
                 heading: Session abstract
@@ -471,38 +186,8 @@ page 5041 (
             }
         )
 
-        column SESSION_LENGTH (
-            reportColumnQueryId: 11
-            derivedColumn: N
-            heading {
-                heading: Session Length
-                alignment: center
-            }
-            layout {
-                sequence: 37
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column SESSION_NUM (
-            reportColumnQueryId: 2
-            derivedColumn: N
-            heading {
-                heading: Session num
-                alignment: center
-            }
-            layout {
-                sequence: 2
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
         column SESSION_SUMMARY (
-            reportColumnQueryId: 15
+            reportColumnQueryId: 5
             derivedColumn: N
             heading {
                 heading: Session summary
@@ -517,7 +202,7 @@ page 5041 (
         )
 
         column SESSION_TYPE (
-            reportColumnQueryId: 4
+            reportColumnQueryId: 2
             derivedColumn: N
             heading {
                 heading: Session type
@@ -531,38 +216,8 @@ page 5041 (
             }
         )
 
-        column SUB_CATEGORY (
-            reportColumnQueryId: 3
-            derivedColumn: N
-            heading {
-                heading: Sub category
-                alignment: center
-            }
-            layout {
-                sequence: 4
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column TAGS (
-            reportColumnQueryId: 10
-            derivedColumn: N
-            heading {
-                heading: Tags
-                alignment: center
-            }
-            layout {
-                sequence: 15
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
         column TARGET_AUDIENCE (
-            reportColumnQueryId: 16
+            reportColumnQueryId: 6
             derivedColumn: N
             heading {
                 heading: Target audience
@@ -576,38 +231,8 @@ page 5041 (
             }
         )
 
-        column TECHNOLOGY_PRODUCT (
-            reportColumnQueryId: 19
-            derivedColumn: N
-            heading {
-                heading: Technology product
-                alignment: center
-            }
-            layout {
-                sequence: 17
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column TITLE (
-            reportColumnQueryId: 5
-            derivedColumn: N
-            heading {
-                heading: Title
-                alignment: center
-            }
-            layout {
-                sequence: 6
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
         column VIDEO_LINK (
-            reportColumnQueryId: 21
+            reportColumnQueryId: 7
             derivedColumn: N
             heading {
                 heading: Video link
@@ -615,21 +240,6 @@ page 5041 (
             }
             layout {
                 sequence: 9
-            }
-            sorting {
-                sortable: false
-            }
-        )
-
-        column WEBINAR_WILLING_IND (
-            reportColumnQueryId: 23
-            derivedColumn: N
-            heading {
-                heading: Webinar willing ind
-                alignment: center
-            }
-            layout {
-                sequence: 18
             }
             sorting {
                 sortable: false

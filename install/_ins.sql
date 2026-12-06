@@ -73,8 +73,14 @@ PRO .ks_event_communities
 PRO .ks_event_community_tracks
 @@ks_event_community_tracks.sql
 
+PRO .ks_presenters
+@@ks_presenters.sql
+
 PRO .ks_sessions
 @@ks_sessions.sql
+
+PRO .ks_session_presenters
+@@ks_session_presenters.sql
 
 PRO .ks_sched_grids
 @@ks_sched_grids.sql

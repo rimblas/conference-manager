@@ -38,6 +38,7 @@ create table ks_sessions (
   , persona              varchar2(3000)
   , minutes              number(4,0)
   , preferred_format     varchar2(100)
+  , primary_presenter_id number
   , created_by           varchar2(60) default
                            coalesce(
                               sys_context('APEX$SESSION','app_user')
@@ -54,6 +55,7 @@ create table ks_sessions (
   , constraint ks_sessions_pres_any_yn check (presented_anything_ind in ('Y','N'))
   , constraint ks_events_fk foreign key ( event_id ) references ks_events ( id ) not deferrable
   , constraint ks_event_track_sessions_fk foreign key ( event_track_id ) references ks_event_tracks ( id ) not deferrable
+  , constraint ks_sessions_primpres_fk foreign key ( primary_presenter_id ) references ks_presenters ( id ) not deferrable
 )
 /
 
@@ -69,6 +71,7 @@ comment on column ks_sessions.event_track_id is 'Track this session was submitte
 comment on column ks_sessions.presenter is 'The name of the presenter for this session.';
 comment on column ks_sessions.company is 'The company the presenter works for.';
 comment on column ks_sessions.room_size_code is 'Define the size for a room S|M|L';
+comment on column ks_sessions.primary_presenter_id is 'The primary presenter for this session (ks_presenters.id). Null for legacy events loaded before the presenters table existed.';
 comment on column ks_sessions.presented_before_ind is 'Whether the session has been presented before';
 comment on column ks_sessions.presented_before_where is 'Where the presentaton been done before';
 comment on column ks_sessions.presented_anything_ind is 'Whether the presenter has ever done a live presentation(s), anywhere for anything.';

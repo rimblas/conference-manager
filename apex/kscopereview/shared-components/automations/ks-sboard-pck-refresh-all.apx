@@ -2,7 +2,6 @@ automation ks-sboard-pck-refresh-all (
     name: ks_sboard_pck_refresh_all
     execution {
         scheduleExpression: FREQ=HOURLY;INTERVAL=3;BYMINUTE=59
-        scheduleStatus: active
         actionsInitiatedOn: always
     }
 

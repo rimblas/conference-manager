@@ -1505,14 +1505,12 @@ page 3 (
                 ```sql
                 select session_type r, session_type d
                 from (
-                select st.session_type
-                     , st.seq
-                from ks_sboard_sessiontypes st
-                join ks_sboard_events se on se.sb_eventid = st.sb_eventid
-                join ks_events e on e.id = se.ks_event_id
+                select distinct se.session_type
+                from ks_sessions se
+                join ks_events e on e.id = se.event_id
                 where e.id = :P3_EVENT_ID
                 )
-                order by seq, session_type
+                order by session_type
                 
                 ```
         }

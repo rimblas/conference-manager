@@ -51,6 +51,7 @@ page 5500 (
                 excel
                 pdf
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 107853774559366721447
@@ -375,6 +376,7 @@ page 5500 (
                 excel
                 pdf
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 17819020450747487632
@@ -664,6 +666,7 @@ page 5500 (
                 excel
                 pdf
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 105849648654894802617
@@ -949,6 +952,7 @@ page 5500 (
                 excel
                 pdf
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 107853772048402721422

@@ -1,4 +1,27 @@
 
+# Unreleased
+
+## Changes and Enhancements
+* Flattened (Sessionize) session import: one row per session+speaker, with
+  multiple presenters per session.
+* New per-event presenter directory `ks_presenters` (keyed by the file's
+  Speaker Id GUID) and session link table `ks_session_presenters`.
+* `ks_sessions.primary_presenter_id` identifies the primary presenter;
+  `co_presenter` is still populated (first non-primary) for backward
+  compatibility.
+* `ks_sessions_v` now exposes `presenters_list` (full ordered presenter list)
+  with a fallback to `presenter`/`co_presenter` for legacy events.
+
+## Small Technical Changes
+* `ks_load_mapping` + `ks_full_session_load` reworked for the flattened columns;
+  previous mapping/DDL archived under `archive/`.
+* `ks_session_load_api.load_xlsx_data` now parses non-CLOB columns with
+  `APEX_DATA_PARSER` driven by `ks_load_mapping`, and loads the CLOB columns
+  (`Description`, `Bio`) CLOB-safe via `AS_READ_XLSX_CLOB`.
+* Upgrade script: `release/upgrade_flattened_sessions.sql`. utPLSQL suite under
+  `test/`.
+
+
 # v3.0.0 | Kscope19
 
 ## Changes and Enhancements

@@ -67,6 +67,7 @@ page 5300 (
                 pdf
                 excel
             ]
+            sendAsEmail: false
         }
         advanced {
             savedReportMappingIdentifier: 105843226266028734460

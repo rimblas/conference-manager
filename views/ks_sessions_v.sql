@@ -11,6 +11,7 @@ with totals as (
 select  s.id
       , s.event_id
       , s.event_track_id
+      , et.name track_name
       , s.session_num
       , s.sub_category
       , s.session_type
@@ -19,6 +20,21 @@ select  s.id
       , s.presenter
       , s.company
       , s.co_presenter
+      , s.primary_presenter_id
+      , ( select pr.full_name
+            from ks_presenters pr
+           where pr.id = s.primary_presenter_id ) primary_presenter
+        -- Full ordered presenter list from the new presenter tables, with a
+        -- fallback to the denormalized presenter/co_presenter columns for
+        -- legacy events that have no ks_session_presenters rows.
+      , coalesce(
+          ( select listagg(pr.full_name, ', ') within group (order by sp.presenter_seq, pr.full_name)
+              from ks_session_presenters sp
+                 , ks_presenters pr
+             where sp.session_id = s.id
+               and sp.presenter_id = pr.id )
+        , trim(s.presenter || case when s.co_presenter is not null then ', ' || s.co_presenter end)
+        ) presenters_list
       , s.status_code
       , s.notes
       , s.tags
@@ -70,6 +86,8 @@ select  s.id
       , s.updated_by
       , s.updated_on
   from ks_sessions s
+     , ks_event_tracks et
      , totals t
- where s.id = t.session_id (+)
+ where s.event_track_id = et.id
+   and s.id = t.session_id (+)
  /

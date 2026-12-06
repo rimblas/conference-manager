@@ -1,6 +1,6 @@
 app KSCOPEREVIEW (
     name: ODTUG Abstract Review
-    version: release 6.0.0
+    version: release 7.0.0
     logo {
         type: text
         text: ODTUG Abstract Review
@@ -66,9 +66,6 @@ app KSCOPEREVIEW (
     progressiveWebApp {
         enable: false
     }
-    rowSearch {
-        tokenize: false
-    }
     reportPrinting {
         type: useInstanceSettings
     }
@@ -76,7 +73,6 @@ app KSCOPEREVIEW (
         errorHandlingFunctionName: ks_error_handler.error_handler_logging
     }
     runtime {
-        compatibilityMode: 21.2
         accessibleReadOnlyItems: false
     }
     advanced {
