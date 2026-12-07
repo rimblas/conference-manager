@@ -40,8 +40,9 @@ gc_parameter_tokens_name constant ks_parameters.name_key%type := 'ANONYMIZE_EXTR
  * @return
  */
 procedure presenter_tracks_json(
-    p_event_id  in ks_events.id%TYPE
-  , p_presenter in ks_sessions.presenter%TYPE)
+    p_event_id          in ks_events.id%TYPE
+  , p_presenter_user_id in ks_sessions.presenter_user_id%type
+)
 is
   -- l_scope logger_logs.scope%type := gc_scope_prefix || 'presenter_tracks_json';
   -- l_params logger.tab_param;
@@ -53,20 +54,23 @@ begin
   -- logger.log('BEGIN', l_scope, null, l_params);
 
   open list_cur for
-    select p_presenter "presenter"
+    select presenter "presenter"
          , '<ul><li>' ||listagg(n || ' in ' || p || ' (' || status || ')', '</li><li>') within group (order by display_seq) || '</li></ul>' "trackList"
     from (
-      select t.display_seq, nvl(t.alias, t.name) p, count(*) n
+      select s.presenter
+           , t.display_seq, nvl(t.alias, t.name) p, count(*) n
            , listagg(nvl(st.name, '?'), ',') within group (order by st.display_seq) status
         from ks_event_tracks t
            , ks_sessions s
            , ks_session_status st
        where t.id = s.event_track_id
          and s.event_id = to_number(p_event_id)
-         and s.presenter = p_presenter
+         and s.presenter_user_id = p_presenter_user_id
          and s.status_code = st.code (+)
-       group by t.display_seq, nvl(t.alias, t.name)
-    );
+       group by s.presenter
+              , t.display_seq, nvl(t.alias, t.name)
+    )
+    group by presenter;
 
   apex_json.write(list_cur);
 
@@ -77,7 +81,7 @@ exception
     -- logger.log_error('Unhandled Exception', l_scope, null, l_params);
     apex_json.open_array;
     apex_json.open_object;
-    apex_json.write('presenter', p_presenter);
+    apex_json.write('presenter', p_presenter_user_id);
     apex_json.write('trackList', 'Unable to fetch list:<br>' || sqlerrm || '<br>');
     apex_json.close_object;
     apex_json.close_array;
