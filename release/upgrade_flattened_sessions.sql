@@ -62,10 +62,10 @@ exception when others then if sqlcode != -942 then raise; end if; end;
 -- 2) Recreate the presenter directory and the flattened staging table.
 -- -----------------------------------------------------------------------------
 PROMPT .ks_presenters
-@@../install/ks_presenters.sql
+@../install/ks_presenters.sql
 
 PROMPT .ks_full_session_load
-@@../install/ks_full_session_load.sql
+@../install/ks_full_session_load.sql
 
 -- -----------------------------------------------------------------------------
 -- 3) ks_sessions: add primary_presenter_id (+ FK) if not already present.
@@ -88,23 +88,23 @@ exception when others then if sqlcode not in (-2275, -955) then raise; end if; e
 -- 4) Link table (depends on ks_sessions and ks_presenters).
 -- -----------------------------------------------------------------------------
 PROMPT .ks_session_presenters
-@@../install/ks_session_presenters.sql
+@../install/ks_session_presenters.sql
 
 -- -----------------------------------------------------------------------------
 -- 5) New column mapping for the flattened file.
 -- -----------------------------------------------------------------------------
 PROMPT .seed ks_load_mapping
-@@../conversion/seed_ks_load_mapping.sql
+@../conversion/seed_ks_load_mapping.sql
 
 -- -----------------------------------------------------------------------------
 -- 6) Recompile the load API and the session view.
 -- -----------------------------------------------------------------------------
 PROMPT .ks_session_load_api (spec + body)
-@@../plsql/ks_session_load_api.pls
-@@../plsql/ks_session_load_api.plb
+@../plsql/ks_session_load_api.pls
+@../plsql/ks_session_load_api.plb
 
 PROMPT .ks_sessions_v
-@@../views/ks_sessions_v.sql
+@../views/ks_sessions_v.sql
 
 -- -----------------------------------------------------------------------------
 -- 7) Recompile the schema and report any invalid objects.

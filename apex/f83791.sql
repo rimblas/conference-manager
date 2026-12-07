@@ -33,16 +33,16 @@ prompt APPLICATION 83791 - ODTUG Abstract Review
 -- Application Export:
 --   Application:     83791
 --   Name:            ODTUG Abstract Review
---   Date and Time:   08:04 Sunday December 6, 2026
+--   Date and Time:   04:04 Monday December 7, 2026
 --   Exported By:     JORGE
 --   Flashback:       0
 --   Export Type:     Application Export
 --     Pages:                    107
---       Items:                  627
+--       Items:                  628
 --       Computations:            16
 --       Validations:             20
 --       Processes:              157
---       Regions:                402
+--       Regions:                403
 --       Buttons:                172
 --       Dynamic Actions:        173
 --     Shared Components:
@@ -142,12 +142,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_06=>'G_NUMBER_FORMAT_MASK'
 ,p_substitution_value_06=>'999G999G999G999G999G999G990D00'
 ,p_created_on=>wwv_flow_imp.dz('20211115180024Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261206080410Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261207040355Z')
 ,p_created_by=>'KCANNELL@THTECHNOLOGY.COM'
 ,p_last_updated_by=>'JORGE'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>363
-,p_version_scn=>'24536663'
+,p_version_scn=>'24769301'
 ,p_print_server_type=>'INSTANCE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'N'
@@ -103188,7 +103188,7 @@ wwv_flow_imp_page.create_page(
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180030Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261206075601Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261207033742Z')
 ,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -103821,11 +103821,11 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_template_options=>'#DEFAULT#:t-Button--link'
 ,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
 ,p_button_image_alt=>'Presenter Bio'
-,p_button_redirect_url=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.:RP,5:P5_ID,P5_SHOW_TYPE,P5_PRESENTER:&P3_ID.,PRESENTER_BIOGRAPHY,&P3_PRESENTER.'
+,p_button_redirect_url=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.:RP,5:P5_ID,P5_SHOW_TYPE,P5_PRESENTER,P5_PRESENTER_USER_ID:&P3_ID.,PRESENTER_BIOGRAPHY,&P3_PRESENTER.,&P3_PRESENTER_USER_ID.'
 ,p_grid_new_row=>'N'
 ,p_grid_new_column=>'Y'
-,p_updated_on=>wwv_flow_imp.dz('20251210015540Z')
-,p_updated_by=>'JORGE@RIMBLAS.COM'
+,p_updated_on=>wwv_flow_imp.dz('20261207033742Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(239439712843336898877)
@@ -105665,36 +105665,40 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>'Loading...'
 ,p_autocomplete_on_off=>'OFF'
 ,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'var show_type = $v(''P5_SHOW_TYPE'');',
+'var show_type = $v(''P5_SHOW_TYPE''), show_title = "";',
 'switch(show_type) {',
-'    case "SESSION_SUMMARY": show_type = ''Summary'';',
+'    case "SESSION_SUMMARY": show_title = ''Summary'';',
 '    break;',
-'    case "SESSION_ABSTRACT": show_type =  ''Abstract/For Review Committee'';',
+'    case "SESSION_ABSTRACT": show_title =  ''Abstract/For Review Committee'';',
 '    break;',
-'    case "PRESENTER_BIOGRAPHY": show_type =  $v(''P5_PRESENTER'');',
+'    case "PRESENTER_BIOGRAPHY": show_title =  $v(''P5_PRESENTER'');',
 '    break;',
 '}',
-'apex.util.getTopApex().jQuery(".P5-Page .ui-dialog-content").dialog("option", "title", show_type);',
+'apex.util.getTopApex().jQuery(".P5-Page .ui-dialog-content").dialog("option", "title", show_title);',
 ''))
+,p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'img.avatar {',
+'    width: 240px;',
+'}'))
 ,p_step_template=>wwv_flow_imp.id(239439669713115898654)
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_css_classes=>'P5-Page'
 ,p_dialog_chained=>'N'
-,p_page_component_map=>'10'
+,p_page_component_map=>'03'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20211101024853Z')
-,p_last_updated_by=>'KCANNELL@THTECHNOLOGY.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261207040355Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(47329251138053910490)
 ,p_plug_name=>'Content'
 ,p_static_id=>'content'
 ,p_region_template_options=>'#DEFAULT#:t-Region--hideHeader:t-Region--textContent:t-Region--scrollBody'
-,p_escape_on_http_output=>'N'
 ,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
-,p_plug_display_sequence=>10
+,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
 ,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'declare',
 '    l_content_clob clob;',
@@ -105727,6 +105731,255 @@ wwv_flow_imp_page.create_page_plug(
 'end;'))
 ,p_plug_source_type=>'NATIVE_PLSQL'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
+,p_updated_on=>wwv_flow_imp.dz('20261207032521Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(21392492097048823)
+,p_name=>'{Presenter}'
+,p_static_id=>'presenter'
+,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-ContextualInfo-item--stacked:t-ContextualInfo-label--stacked:t-Report--hideNoPagination'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'TABLE'
+,p_query_table=>'KS_PRESENTERS'
+,p_query_where=>'id = :P5_PRESENTER_USER_ID'
+,p_include_rowid_column=>false
+,p_display_when_condition=>'P5_SHOW_TYPE'
+,p_display_when_cond2=>'PRESENTER_BIOGRAPHY'
+,p_display_condition_type=>'VAL_OF_ITEM_IN_COND_EQ_COND2'
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>wwv_flow_imp.id(32110867913540294504)
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20261207032521Z')
+,p_updated_on=>wwv_flow_imp.dz('20261207040355Z')
+,p_created_by=>'JORGE'
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393792940048836)
+,p_query_column_id=>13
+,p_column_alias=>'COMPANY'
+,p_column_display_sequence=>90
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207040355Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21394056129048839)
+,p_query_column_id=>16
+,p_column_alias=>'CREATED_BY'
+,p_column_display_sequence=>170
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21394131153048840)
+,p_query_column_id=>17
+,p_column_alias=>'CREATED_ON'
+,p_column_display_sequence=>180
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393158485048830)
+,p_query_column_id=>7
+,p_column_alias=>'EMAIL'
+,p_column_display_sequence=>110
+,p_column_heading=>'Email'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207035601Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21392625659048825)
+,p_query_column_id=>2
+,p_column_alias=>'EVENT_ID'
+,p_column_display_sequence=>20
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207032521Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393545057048834)
+,p_query_column_id=>11
+,p_column_alias=>'FACEBOOK'
+,p_column_display_sequence=>130
+,p_column_heading=>'Facebook'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207035602Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21392856824048827)
+,p_query_column_id=>4
+,p_column_alias=>'FIRST_NAME'
+,p_column_display_sequence=>50
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393982019048838)
+,p_query_column_id=>15
+,p_column_alias=>'FIRST_TIME_PRESENTER_IND'
+,p_column_display_sequence=>150
+,p_column_heading=>'First Time Presenter ?'
+,p_column_css_class=>'u-bold'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393066028048829)
+,p_query_column_id=>6
+,p_column_alias=>'FULL_NAME'
+,p_column_display_sequence=>70
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034655Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21392581450048824)
+,p_query_column_id=>1
+,p_column_alias=>'ID'
+,p_column_display_sequence=>10
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207032521Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21392921699048828)
+,p_query_column_id=>5
+,p_column_alias=>'LAST_NAME'
+,p_column_display_sequence=>60
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393426180048833)
+,p_query_column_id=>10
+,p_column_alias=>'LINKEDIN'
+,p_column_display_sequence=>120
+,p_column_heading=>'Linkedin'
+,p_column_html_expression=>'<a href="#LINKEDIN#" target="_linkedin">#LINKEDIN#</a>'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207035602Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393860696048837)
+,p_query_column_id=>14
+,p_column_alias=>'ORACLE_IND'
+,p_column_display_sequence=>100
+,p_column_heading=>'Oracle ?'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207035602Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393606277048835)
+,p_query_column_id=>12
+,p_column_alias=>'PROFILE_PICTURE'
+,p_column_display_sequence=>30
+,p_column_html_expression=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'<div class="u-flex u-align-items-center">',
+'    <div class="u-order-1 u-align-self-center"><img src="#PROFILE_PICTURE#" class="avatar"></div>',
+'    <div class="u-order-2">',
+'        <div class="u-text-title-3">#FULL_NAME#</div>',
+'        <div class="u-text-body-md">#COMPANY#</div>',
+'        <div class="u-text-body-md">#TAGLINE#</div>',
+'    </div>',
+'</div>',
+'',
+''))
+,p_column_alignment=>'CENTER'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207040354Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21392747523048826)
+,p_query_column_id=>3
+,p_column_alias=>'SPEAKER_GUID'
+,p_column_display_sequence=>160
+,p_column_heading=>'Speaker GUID'
+,p_column_html_expression=>'<code>#SPEAKER_GUID#</code>'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21393291004048831)
+,p_query_column_id=>8
+,p_column_alias=>'TAGLINE'
+,p_column_display_sequence=>80
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034440Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21394273995048841)
+,p_query_column_id=>18
+,p_column_alias=>'UPDATED_BY'
+,p_column_display_sequence=>190
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(21394368103048842)
+,p_query_column_id=>19
+,p_column_alias=>'UPDATED_ON'
+,p_column_display_sequence=>200
+,p_hidden_column=>'Y'
+,p_derived_column=>'N'
+,p_updated_on=>wwv_flow_imp.dz('20261207034336Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47329251724924910495)
@@ -105749,6 +106002,21 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'value_protected', 'Y')).to_clob
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(21394537691048844)
+,p_name=>'P5_PRESENTER_USER_ID'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(47329251138053910490)
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_HIDDEN'
+,p_encrypt_session_state_yn=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'value_protected', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261207033828Z')
+,p_updated_on=>wwv_flow_imp.dz('20261207033828Z')
+,p_created_by=>'JORGE'
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47329251252807910491)
