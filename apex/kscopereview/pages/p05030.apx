@@ -2,7 +2,7 @@ page 5030 (
     name: Data Load Source
     title: Data Load Source
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -33,7 +33,11 @@ page 5030 (
             excludeTitleFromTranslation: true
         }
         componentAppearance {
-            listTemplate: @wizard-progress
+            listTemplate: @/wizard-progress
+            templateOptions: [
+                #DEFAULT#
+                t-WizardSteps--displayLabels
+            ]
         }
     )
 
@@ -45,7 +49,7 @@ page 5030 (
             slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -68,7 +72,7 @@ page 5030 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -91,7 +95,7 @@ page 5030 (
             slot: subRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -112,7 +116,7 @@ page 5030 (
             slot: subRegions
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -150,7 +154,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         default {
@@ -183,7 +187,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -218,7 +222,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 80
             height: 10
@@ -244,7 +248,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 2
         }
@@ -288,7 +292,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 2
         }
@@ -333,7 +337,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 2
         }
@@ -370,7 +374,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -402,7 +406,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         help {
@@ -427,7 +431,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         default {
@@ -458,7 +462,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 2
         }
@@ -505,7 +509,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         validation {
@@ -536,7 +540,7 @@ page 5030 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 2
         }
@@ -602,7 +606,7 @@ page 5030 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -626,7 +630,7 @@ page 5030 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -647,7 +651,7 @@ page 5030 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

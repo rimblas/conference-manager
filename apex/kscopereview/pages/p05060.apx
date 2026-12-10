@@ -2,7 +2,7 @@ page 5060 (
     name: Parameters
     title: Parameters
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     css {
@@ -33,14 +33,14 @@ page 5060 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -72,7 +72,7 @@ page 5060 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         link {
@@ -324,7 +324,7 @@ page 5060 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

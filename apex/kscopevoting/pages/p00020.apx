@@ -2,7 +2,7 @@ page 20 (
     name: Abstract Review
     title: Abstract Review
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     javaScript {
@@ -121,10 +121,10 @@ page 20 (
         }
         layout {
             sequence: 20
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -144,7 +144,7 @@ page 20 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
     )
@@ -157,10 +157,10 @@ page 20 (
         }
         layout {
             sequence: 5
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -229,10 +229,10 @@ page 20 (
         }
         layout {
             sequence: 40
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: [
                 #DEFAULT#
                 js-showMaximizeButton
@@ -934,7 +934,7 @@ page 20 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @hero
+            template: @/hero
             templateOptions: [
                 #DEFAULT#
                 t-HeroRegion--noPadding
@@ -977,12 +977,12 @@ page 20 (
         }
         layout {
             sequence: 30
-            slot: contentBody
+            slot: body
             startNewRow: false
             column: 10
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -995,7 +995,7 @@ page 20 (
             htmlDomId: voteStatsRegion
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--altRowsDefault
@@ -1090,11 +1090,11 @@ page 20 (
         layout {
             sequence: 10
             region: @no-grid-placeholder
-            slot: body
+            slot: regionBody
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1198,7 +1198,7 @@ page 20 (
             slot: belowBox
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--primary
@@ -1223,7 +1223,7 @@ page 20 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--pillStart
@@ -1259,7 +1259,7 @@ page 20 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--pillEnd
@@ -1297,7 +1297,7 @@ page 20 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--pillEnd
@@ -1335,7 +1335,7 @@ page 20 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--pill
@@ -1373,7 +1373,7 @@ page 20 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--pill

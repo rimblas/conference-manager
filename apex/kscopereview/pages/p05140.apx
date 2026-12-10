@@ -2,7 +2,7 @@ page 5140 (
     name: Export Sessions
     title: Export Sessions
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     css {
@@ -51,7 +51,7 @@ page 5140 (
             slot: subRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -71,14 +71,14 @@ page 5140 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -116,14 +116,14 @@ page 5140 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         reportLayout {
             numberOfRows: 20
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--altRowsDefault
@@ -258,7 +258,7 @@ page 5140 (
             slot: body
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -286,7 +286,7 @@ page 5140 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--xlarge

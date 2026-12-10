@@ -2,7 +2,7 @@ page 1030 (
     name: Presenters with Multiple Sessions
     title: Presenters with Multiple Sessions
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     css {
@@ -29,14 +29,14 @@ page 1030 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -79,7 +79,7 @@ page 1030 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -245,7 +245,7 @@ page 1030 (
             labelColumnSpan: 2
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -272,7 +272,7 @@ page 1030 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--xlarge

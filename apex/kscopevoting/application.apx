@@ -1,6 +1,6 @@
 app KSCOPEVOTING (
     name: ODTUG Kscope Voting
-    version: Release 4.1.4
+    version: Release 4.5.0
     logo {
         type: text
         text: &A_APPLICATION_TITLE.
@@ -14,7 +14,7 @@ app KSCOPEVOTING (
         }
     }
     navigationMenu {
-        listTemplate: @side-navigation-menu
+        listTemplate: @/side-navigation-menu
         templateOptions: [
             #DEFAULT#
             t-TreeNav--classic
@@ -23,7 +23,7 @@ app KSCOPEVOTING (
     }
     navigationBar {
         list: @desktop-navigation-bar
-        listTemplate: @navigation-bar
+        listTemplate: @/navigation-bar
         templateOptions: #DEFAULT#
     }
     userInterface {
@@ -79,7 +79,6 @@ app KSCOPEVOTING (
         errorHandlingFunctionName: ks_error_handler.error_handler_logging
     }
     runtime {
-        compatibilityMode: 19.1
         accessibleReadOnlyItems: false
     }
     advanced {

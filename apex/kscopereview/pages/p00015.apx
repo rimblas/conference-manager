@@ -3,14 +3,11 @@ page 15 (
     title: Admin Session Edit
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
         resizable: false
-    }
-    javaScript {
-        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
     }
     security {
         authorizationScheme: @event-admin
@@ -24,7 +21,7 @@ page 15 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         settings {
@@ -41,7 +38,7 @@ page 15 (
             slot: subRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -59,7 +56,7 @@ page 15 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         settings {
@@ -83,7 +80,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -113,7 +110,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -143,7 +140,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -169,7 +166,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -199,7 +196,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -232,7 +229,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -262,7 +259,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -288,7 +285,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -318,7 +315,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -356,7 +353,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -385,7 +382,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -438,7 +435,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -462,7 +459,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -493,7 +490,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -519,7 +516,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -550,7 +547,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -576,7 +573,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -607,7 +604,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -637,7 +634,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -668,7 +665,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -701,7 +698,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -727,7 +724,6 @@ page 15 (
         }
         settings {
             numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 360
@@ -736,7 +732,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 5
         }
@@ -764,7 +760,7 @@ page 15 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         default {
@@ -794,7 +790,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -821,7 +817,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -852,7 +848,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -878,7 +874,6 @@ page 15 (
         }
         settings {
             numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 50
@@ -887,7 +882,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -918,7 +913,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -949,7 +944,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -984,7 +979,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -1011,7 +1006,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: DD-MON-YYYY HH:MIPM
         }
@@ -1038,7 +1033,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -1068,7 +1063,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -1102,7 +1097,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -1132,7 +1127,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -1163,7 +1158,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -1193,7 +1188,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -1219,7 +1214,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -1245,7 +1240,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
             height: 4
@@ -1276,7 +1271,7 @@ page 15 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -1298,7 +1293,7 @@ page 15 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -1324,7 +1319,7 @@ page 15 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1350,7 +1345,7 @@ page 15 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--danger
@@ -1359,11 +1354,13 @@ page 15 (
             icon: fa-trash
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: itemIsNotNull
@@ -1380,7 +1377,7 @@ page 15 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

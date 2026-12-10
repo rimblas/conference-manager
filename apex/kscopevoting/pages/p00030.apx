@@ -3,7 +3,7 @@ page 30 (
     title: Session
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: [
             #DEFAULT#
             ui-dialog--stretch
@@ -133,7 +133,7 @@ page 30 (
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -156,7 +156,7 @@ page 30 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -169,7 +169,7 @@ page 30 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -190,7 +190,7 @@ page 30 (
             columnSpan: 8
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -244,7 +244,7 @@ page 30 (
             slot: contentBody
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -259,7 +259,7 @@ page 30 (
             authorizationScheme: !@public-voter
         }
         componentAppearance {
-            template: @value-attribute-pairs-column
+            template: @/value-attribute-pairs-column
             templateOptions: [
                 #DEFAULT#
                 t-AVPList--leftAligned
@@ -471,7 +471,7 @@ page 30 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -487,7 +487,7 @@ page 30 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -537,7 +537,7 @@ page 30 (
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -558,7 +558,7 @@ page 30 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -576,10 +576,10 @@ page 30 (
             columnSpan: 8
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
-                t-Region--removeHeader
+                t-Region--removeHeader js-removeLandmark
                 t-Region--scrollBody
             ]
         }
@@ -603,7 +603,7 @@ page 30 (
             startNewRow: false
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -621,7 +621,7 @@ page 30 (
             alignment: left
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -648,7 +648,7 @@ page 30 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -676,7 +676,7 @@ page 30 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -697,7 +697,7 @@ page 30 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -728,7 +728,7 @@ page 30 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -761,7 +761,7 @@ page 30 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -843,7 +843,7 @@ page 30 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -901,7 +901,7 @@ page 30 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -928,7 +928,7 @@ page 30 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -954,7 +954,7 @@ page 30 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1065,7 +1065,7 @@ page 30 (
             startNewRow: false
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--radioButtonGroup
@@ -1098,7 +1098,7 @@ page 30 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -1122,7 +1122,7 @@ page 30 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1146,7 +1146,7 @@ page 30 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -1171,7 +1171,7 @@ page 30 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -1200,7 +1200,7 @@ page 30 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--simple
@@ -1231,7 +1231,7 @@ page 30 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -1251,7 +1251,7 @@ page 30 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -1280,7 +1280,7 @@ page 30 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -1305,7 +1305,7 @@ page 30 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -1334,7 +1334,7 @@ page 30 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -1357,7 +1357,7 @@ page 30 (
             columnSpan: 1
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--link

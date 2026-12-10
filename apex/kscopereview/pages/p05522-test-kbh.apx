@@ -3,7 +3,7 @@ page 5522 (
     alias: TEST-KBH
     title: test kbh
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
 
@@ -19,7 +19,7 @@ page 5522 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         link {
@@ -163,7 +163,7 @@ page 5522 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

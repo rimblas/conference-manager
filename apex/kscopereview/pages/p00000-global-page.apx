@@ -9,7 +9,7 @@ page 0 (
             slot: footer
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )

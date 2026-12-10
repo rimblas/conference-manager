@@ -3,7 +3,8 @@ page 20400 (
     alias: PREFERENCES
     title: Preferences
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
     }
     navigation {
         cursorFocus: firstItemOnPage
@@ -23,7 +24,7 @@ page 20400 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @hero
+            template: @/hero
             templateOptions: [
                 #DEFAULT#
                 t-HeroRegion--hideIcon
@@ -36,13 +37,13 @@ page 20400 (
         type: staticContent
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
-                t-Region--hideHeader
+                t-Region--hideHeader js-addHiddenHeadingRoleDesc
                 t-Region--hiddenOverflow
                 t-Form--stretchInputs
             ]
@@ -62,7 +63,7 @@ page 20400 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -96,7 +97,8 @@ page 20400 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
         }
         behavior {
             action: redirectThisApp
@@ -116,8 +118,9 @@ page 20400 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
+            templateOptions: #DEFAULT#
         }
         behavior {
             warnOnUnsavedChanges: doNotCheck

@@ -4,7 +4,7 @@ page 6046 (
     title: ODTUG Kscope24 Hands On Labs
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -199,7 +199,7 @@ page 6046 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: [
                 #DEFAULT#
                 t-Form--standardPadding

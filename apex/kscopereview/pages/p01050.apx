@@ -2,7 +2,7 @@ page 1050 (
     name: Page Views/Activity Log
     title: Page Views/Activity Log
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -32,14 +32,14 @@ page 1050 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -84,7 +84,7 @@ page 1050 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: [
                 #DEFAULT#
                 js-showMaximizeButton
@@ -513,7 +513,7 @@ page 1050 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {

@@ -2,7 +2,7 @@ page 100 (
     name: Spotlight Redirect Page
     title: Spotlight Redirect Page
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     security {
@@ -20,7 +20,7 @@ page 100 (
             slot: body
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--horizontal

@@ -16,6 +16,28 @@ list desktop-navigation-bar (
         }
     )
 
+    entry action-a-pwa-install (
+        label: Install App
+        icon {
+            imageIconCssClasses: fa-cloud-download
+        }
+        layout {
+            sequence: 1
+        }
+        isCurrent {
+            type: never
+        }
+        link {
+            target: {
+                type: url
+                url: #action$a-pwa-install
+            }
+        }
+        userDefinedAttributes {
+            2: a-pwaInstall
+        }
+    )
+
     entry feedback (
         label: Feedback
         icon {

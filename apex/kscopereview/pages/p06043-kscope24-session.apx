@@ -4,7 +4,7 @@ page 6043 (
     title: ODTUG Kscope24 Session
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -289,7 +289,7 @@ page 6043 (
             slot: regionBody
         }
         appearance {
-            template: @tabs-container
+            template: @/tabs-container
             templateOptions: [
                 #DEFAULT#
                 t-TabsRegion-mod--simple
@@ -368,7 +368,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -397,7 +397,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -447,7 +447,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -477,7 +477,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -506,7 +506,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -538,7 +538,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -567,7 +567,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -596,7 +596,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -628,7 +628,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -657,7 +657,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -686,7 +686,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -728,7 +728,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -787,7 +787,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -845,7 +845,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -874,7 +874,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -904,7 +904,7 @@ page 6043 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {

@@ -3,7 +3,7 @@ page 4 (
     title: Edit Track Goals
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -32,7 +32,7 @@ page 4 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         settings {
@@ -50,7 +50,7 @@ page 4 (
             startNewRow: false
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -67,7 +67,7 @@ page 4 (
             slot: subRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-expanded
@@ -89,7 +89,7 @@ page 4 (
             startNewRow: false
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-expanded
@@ -106,7 +106,7 @@ page 4 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--large
@@ -128,7 +128,7 @@ page 4 (
             columnSpan: 3
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -142,7 +142,7 @@ page 4 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -155,7 +155,7 @@ page 4 (
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noBorder
@@ -180,7 +180,7 @@ page 4 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 30
         }
@@ -214,7 +214,7 @@ page 4 (
             startNewRow: false
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -256,7 +256,7 @@ page 4 (
             alignment: left
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -320,7 +320,7 @@ page 4 (
             labelColumnSpan: 6
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 6
         }
@@ -355,7 +355,7 @@ page 4 (
             labelColumnSpan: 6
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 6
         }
@@ -390,7 +390,7 @@ page 4 (
             labelColumnSpan: 6
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 6
         }
@@ -416,7 +416,6 @@ page 4 (
         }
         settings {
             numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 20
@@ -426,7 +425,7 @@ page 4 (
             labelColumnSpan: 6
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 6
         }
@@ -458,7 +457,6 @@ page 4 (
         }
         settings {
             numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 10
@@ -468,7 +466,7 @@ page 4 (
             labelColumnSpan: 6
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 6
         }
@@ -502,7 +500,7 @@ page 4 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -524,7 +522,7 @@ page 4 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -541,7 +539,7 @@ page 4 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

@@ -3,7 +3,7 @@ page 3 (
     title: Session Details
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: [
             #DEFAULT#
             ui-dialog--stretch
@@ -21,7 +21,7 @@ page 3 (
     javaScript {
         functionAndGlobalVariableDeclaration:
             ```javascript-browser
-            var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
+            
             var htmldb_ch_message='"OK_TO_GET_NEXT_PREV_PK_VALUE"';
             ```
     }
@@ -121,7 +121,7 @@ page 3 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -141,7 +141,7 @@ page 3 (
             slot: contentBody
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -168,7 +168,7 @@ page 3 (
             column: 8
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -181,7 +181,7 @@ page 3 (
             slot: dialogHeader
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: [
                 #DEFAULT#
                 t-ButtonRegion--slimPadding
@@ -233,14 +233,14 @@ page 3 (
             newColumn: false
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
             htmlDomId: voteStatsRegion
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--altRowsDefault
@@ -335,7 +335,7 @@ page 3 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -369,14 +369,14 @@ page 3 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         reportLayout {
             numberOfRows: 25
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--stretch
@@ -462,7 +462,7 @@ page 3 (
             slot: subRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -473,7 +473,7 @@ page 3 (
             numberOfRows: 50
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--stretch
@@ -545,7 +545,7 @@ page 3 (
             slot: contentBody
         }
         appearance {
-            template: @inline-dialog
+            template: @/inline-dialog
             templateOptions: [
                 #DEFAULT#
                 js-dialog-size600x400
@@ -569,7 +569,7 @@ page 3 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -584,7 +584,7 @@ page 3 (
             startNewRow: false
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -601,7 +601,7 @@ page 3 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -614,7 +614,7 @@ page 3 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--slimPadding
@@ -662,7 +662,7 @@ page 3 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -682,7 +682,7 @@ page 3 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -739,7 +739,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--large
@@ -768,7 +768,7 @@ page 3 (
             labelColumnSpan: 4
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -799,7 +799,7 @@ page 3 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 60
         }
@@ -836,7 +836,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 25
         }
@@ -869,7 +869,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 35
         }
@@ -956,7 +956,7 @@ page 3 (
             labelColumnSpan: 2
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1032,7 +1032,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -1056,7 +1056,7 @@ page 3 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 70
             height: 4
@@ -1092,7 +1092,7 @@ page 3 (
             labelColumnSpan: 2
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1139,7 +1139,7 @@ page 3 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1192,7 +1192,7 @@ page 3 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1247,7 +1247,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--postTextBlock
@@ -1289,7 +1289,7 @@ page 3 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--postTextBlock
@@ -1326,7 +1326,7 @@ page 3 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 20
         }
@@ -1351,7 +1351,6 @@ page 3 (
         }
         settings {
             numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 120
@@ -1362,7 +1361,7 @@ page 3 (
             column: 5
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 5
         }
@@ -1403,7 +1402,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -1432,7 +1431,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 30
         }
@@ -1457,7 +1456,6 @@ page 3 (
         }
         settings {
             numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 200
@@ -1468,7 +1466,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 8
         }
@@ -1522,7 +1520,7 @@ page 3 (
             startNewRow: false
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 30
         }
@@ -1563,7 +1561,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -1621,7 +1619,7 @@ page 3 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &APP_DATE_TIME_FORMAT.
         }
@@ -1648,7 +1646,7 @@ page 3 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -1690,7 +1688,7 @@ page 3 (
             columnSpan: 4
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -1742,7 +1740,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 30
         }
@@ -1771,7 +1769,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 70
         }
@@ -1801,7 +1799,7 @@ page 3 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--large
@@ -1841,7 +1839,7 @@ page 3 (
             labelColumnSpan: 4
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -1866,7 +1864,7 @@ page 3 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             cssClasses: markdown
         }
@@ -1895,7 +1893,7 @@ page 3 (
             newColumn: false
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--small
@@ -1932,7 +1930,7 @@ page 3 (
             slot: create
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--warning
@@ -1970,7 +1968,7 @@ page 3 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -1987,7 +1985,7 @@ page 3 (
             slot: create
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -2017,15 +2015,17 @@ page 3 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: never
@@ -2047,7 +2047,7 @@ page 3 (
             columnSpan: 1
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--pillEnd
@@ -2080,7 +2080,7 @@ page 3 (
             columnSpan: 1
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--pillStart
@@ -2110,7 +2110,7 @@ page 3 (
             slot: create
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--warning
@@ -2149,7 +2149,7 @@ page 3 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--link
@@ -2163,6 +2163,7 @@ page 3 (
                     P5_ID: &P3_ID.
                     P5_SHOW_TYPE: PRESENTER_BIOGRAPHY
                     P5_PRESENTER: &P3_PRESENTER.
+                    P5_PRESENTER_USER_ID: &P3_PRESENTER_USER_ID.
                 }
                 clearCache: 5
                 action: resetPagination
@@ -2183,7 +2184,7 @@ page 3 (
             slot: create
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -2213,7 +2214,7 @@ page 3 (
             slot: create
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -2245,7 +2246,7 @@ page 3 (
             columnSpan: 5
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--small
@@ -2284,7 +2285,7 @@ page 3 (
             newColumn: false
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--small

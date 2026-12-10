@@ -4,7 +4,7 @@ page 20300 (
     title: Feedback
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -26,7 +26,11 @@ page 20300 (
             slot: contentBody
         }
         appearance {
-            template: @wizard-container
+            template: @/wizard-container
+            templateOptions: [
+                #DEFAULT#
+                t-Wizard--hideStepsXSmall
+            ]
         }
         settings {
             outputAs: text
@@ -67,7 +71,8 @@ page 20300 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
             width: 60
             height: 4
         }
@@ -104,7 +109,7 @@ page 20300 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--radioButtonGroup
@@ -143,7 +148,8 @@ page 20300 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
         }
         advanced {
             customAttributes: class="fielddatabold"
@@ -165,7 +171,11 @@ page 20300 (
             slot: top
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
         }
         behavior {
             action: definedByDynamicAction
@@ -182,7 +192,7 @@ page 20300 (
             slot: top
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

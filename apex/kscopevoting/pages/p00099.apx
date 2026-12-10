@@ -3,7 +3,7 @@ page 99 (
     title: Change Preferences
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -28,7 +28,7 @@ page 99 (
             slot: subRegions
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--horizontal
@@ -47,7 +47,7 @@ page 99 (
             slot: subRegions
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--horizontal
@@ -65,7 +65,7 @@ page 99 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -87,7 +87,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -121,7 +121,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -152,7 +152,7 @@ page 99 (
             labelColumnSpan: 4
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -213,7 +213,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -247,7 +247,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -276,7 +276,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -305,7 +305,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -331,7 +331,7 @@ page 99 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -353,7 +353,7 @@ page 99 (
             slot: top
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -370,7 +370,7 @@ page 99 (
             slot: top
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: #DEFAULT#
         }

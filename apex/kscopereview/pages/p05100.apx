@@ -2,7 +2,7 @@ page 5100 (
     name: Admin: Users
     title: Admin: Users
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -31,14 +31,14 @@ page 5100 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -77,7 +77,7 @@ page 5100 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         link {
@@ -497,7 +497,7 @@ page 5100 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

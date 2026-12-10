@@ -3,7 +3,7 @@ page 5500 (
     alias: SCHEDULING
     title: Scheduling
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     security {
@@ -27,7 +27,7 @@ page 5500 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -355,7 +355,7 @@ page 5500 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         edit {
@@ -621,7 +621,7 @@ page 5500 (
             slot: body
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -642,7 +642,7 @@ page 5500 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -896,7 +896,7 @@ page 5500 (
             slot: body
         }
         appearance {
-            template: @tabs-container
+            template: @/tabs-container
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -928,7 +928,7 @@ page 5500 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1261,7 +1261,7 @@ page 5500 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--xlarge

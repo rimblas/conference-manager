@@ -49,7 +49,7 @@ page 6062 (
             ]
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-none
@@ -433,7 +433,7 @@ page 6062 (
             slot: body
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
     )
@@ -456,7 +456,7 @@ page 6062 (
             ]
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-sm
@@ -485,7 +485,7 @@ page 6062 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -522,7 +522,7 @@ page 6062 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -557,7 +557,7 @@ page 6062 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -604,7 +604,7 @@ page 6062 (
             newColumn: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         validation {
@@ -677,7 +677,7 @@ page 6062 (
             startNewRow: false
         }
         appearance {
-            template: @optional-floating
+            template: @/optional-floating
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -701,7 +701,7 @@ page 6062 (
             newColumn: false
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -724,7 +724,7 @@ page 6062 (
             columnSpan: 2
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

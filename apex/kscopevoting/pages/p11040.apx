@@ -4,7 +4,8 @@ page 11040 (
     pageGroup: @administration
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
     }
     dialog {
         chained: false
@@ -45,7 +46,7 @@ page 11040 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -87,14 +88,14 @@ page 11040 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         reportLayout {
             numberOfRows: 500
         }
         componentAppearance {
-            template: @value-attribute-pairs-column
+            template: @/value-attribute-pairs-column
             templateOptions: [
                 #DEFAULT#
                 t-AVPList--leftAligned

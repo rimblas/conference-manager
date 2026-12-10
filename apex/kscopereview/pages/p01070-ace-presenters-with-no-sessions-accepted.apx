@@ -3,7 +3,7 @@ page 1070 (
     alias: ACE-PRESENTERS-WITH-NO-SESSIONS-ACCEPTED
     title: ACE Presenters with No Sessions Accepted
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     css {
@@ -56,7 +56,7 @@ page 1070 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -206,14 +206,14 @@ page 1070 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -245,7 +245,7 @@ page 1070 (
             labelColumnSpan: 2
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -272,7 +272,7 @@ page 1070 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--xlarge

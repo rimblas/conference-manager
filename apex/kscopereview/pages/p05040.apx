@@ -2,7 +2,7 @@ page 5040 (
     name: Import Sessions
     title: Import Sessions
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -24,7 +24,7 @@ page 5040 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
@@ -34,7 +34,7 @@ page 5040 (
             regionDisplaySelector: true
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -48,7 +48,7 @@ page 5040 (
             slot: wizardSubRegions
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: [
                 #DEFAULT#
                 t-ButtonRegion--noPadding
@@ -66,7 +66,7 @@ page 5040 (
             slot: wizardSubRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         settings {
@@ -91,7 +91,7 @@ page 5040 (
             slot: wizardSubRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -111,14 +111,18 @@ page 5040 (
             slot: body
         }
         appearance {
-            template: @wizard-container
+            template: @/wizard-container
             templateOptions: [
                 #DEFAULT#
                 t-Wizard--hideStepsXSmall
             ]
         }
         componentAppearance {
-            listTemplate: @wizard-progress
+            listTemplate: @/wizard-progress
+            templateOptions: [
+                #DEFAULT#
+                t-WizardSteps--displayLabels
+            ]
         }
     )
 
@@ -133,7 +137,7 @@ page 5040 (
             slot: body
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -170,7 +174,7 @@ page 5040 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -208,7 +212,7 @@ page 5040 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 30
         }
@@ -244,7 +248,7 @@ page 5040 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -265,7 +269,7 @@ page 5040 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--primary
@@ -293,7 +297,7 @@ page 5040 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -315,7 +319,7 @@ page 5040 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--danger

@@ -3,15 +3,12 @@ page 5160 (
     title: Community
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
         chained: false
         resizable: false
-    }
-    javaScript {
-        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
     }
     security {
         authorizationScheme: @event-admin
@@ -25,7 +22,7 @@ page 5160 (
             slot: contentBody
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -46,7 +43,7 @@ page 5160 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         settings {
@@ -62,7 +59,7 @@ page 5160 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         settings {
@@ -83,7 +80,7 @@ page 5160 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -109,7 +106,7 @@ page 5160 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             formatMask: &DATETIME_FORMAT_MASK.
         }
@@ -142,7 +139,7 @@ page 5160 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -196,7 +193,7 @@ page 5160 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 35
         }
@@ -227,7 +224,7 @@ page 5160 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -253,7 +250,7 @@ page 5160 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATETIME_FORMAT_MASK.
         }
@@ -276,7 +273,7 @@ page 5160 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -296,7 +293,7 @@ page 5160 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -323,7 +320,7 @@ page 5160 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--danger
@@ -332,11 +329,13 @@ page 5160 (
             icon: fa-trash
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: itemIsNotNull
@@ -353,7 +352,7 @@ page 5160 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

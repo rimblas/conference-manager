@@ -4,7 +4,7 @@ page 10000 (
     title: Administration
     pageGroup: @administration
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     security {
@@ -33,7 +33,7 @@ page 10000 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -44,7 +44,7 @@ page 10000 (
             buildOption: @activity-reporting
         }
         componentAppearance {
-            listTemplate: @media-list
+            listTemplate: @/media-list
             templateOptions: [
                 #DEFAULT#
                 u-colors
@@ -63,14 +63,14 @@ page 10000 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -80,10 +80,10 @@ page 10000 (
         type: staticContent
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
     )
@@ -93,11 +93,11 @@ page 10000 (
         type: staticContent
         layout {
             sequence: 20
-            slot: contentBody
+            slot: body
             startNewRow: false
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
     )
@@ -114,7 +114,7 @@ page 10000 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -122,7 +122,7 @@ page 10000 (
             ]
         }
         componentAppearance {
-            listTemplate: @media-list
+            listTemplate: @/media-list
             templateOptions: [
                 #DEFAULT#
                 u-colors
@@ -142,7 +142,7 @@ page 10000 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -153,7 +153,7 @@ page 10000 (
             buildOption: @email-framework
         }
         componentAppearance {
-            listTemplate: @media-list
+            listTemplate: @/media-list
             templateOptions: [
                 #DEFAULT#
                 u-colors

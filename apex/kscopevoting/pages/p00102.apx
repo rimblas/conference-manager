@@ -2,7 +2,7 @@ page 102 (
     name: Reset Password
     title: Reset Password
     appearance {
-        pageTemplate: @login
+        pageTemplate: @/login
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -24,7 +24,7 @@ page 102 (
             slot: contentBody
         }
         appearance {
-            template: @login
+            template: @/login
             templateOptions: #DEFAULT#
             icon: fa-key
         }
@@ -42,11 +42,11 @@ page 102 (
         layout {
             sequence: 40
             region: @password-reset
-            slot: contentBody
+            slot: regionBody
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             cssClasses: icon-login-password
             width: 30
@@ -75,11 +75,11 @@ page 102 (
         layout {
             sequence: 50
             region: @password-reset
-            slot: contentBody
+            slot: regionBody
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             cssClasses: icon-login-password
             width: 30
@@ -113,11 +113,11 @@ page 102 (
         layout {
             sequence: 20
             region: @password-reset
-            slot: contentBody
+            slot: regionBody
             alignment: left
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
         }
         security {
@@ -134,7 +134,7 @@ page 102 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: #DEFAULT#
         }

@@ -4,7 +4,7 @@ page 10530 (
     title: Activity Dashboard
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: [
             #DEFAULT#
             ui-dialog--stretch
@@ -28,7 +28,7 @@ page 10530 (
             slot: dialogHeader
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: [
                 #DEFAULT#
                 t-ButtonRegion--slimPadding
@@ -46,7 +46,7 @@ page 10530 (
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -156,7 +156,7 @@ page 10530 (
             startNewRow: false
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -168,7 +168,7 @@ page 10530 (
             numberOfRows: 20
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--stretch
@@ -229,7 +229,7 @@ page 10530 (
             startNewRow: false
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -326,7 +326,7 @@ page 10530 (
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -338,7 +338,7 @@ page 10530 (
             numberOfRows: 20
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--stretch
@@ -398,7 +398,7 @@ page 10530 (
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -486,7 +486,7 @@ page 10530 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -512,7 +512,7 @@ page 10530 (
             slot: edit
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -539,7 +539,7 @@ page 10530 (
             slot: edit
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -566,7 +566,7 @@ page 10530 (
             slot: edit
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -593,7 +593,7 @@ page 10530 (
             slot: edit
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI

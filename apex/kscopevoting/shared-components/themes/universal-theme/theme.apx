@@ -1,61 +1,76 @@
 theme universal-theme (
     name: Universal Theme
     themeNumber: 42
-    version: 1.4
+    baseTheme: ut-26.2
     style {
-        currentThemeStyle: @vita-slate
+        currentThemeStyle: @iris-v1
     }
     javaScript {
         fileUrls: [
-            #IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#
-            #THEME_IMAGES#js/theme42#MIN#.js?v=#APEX_VERSION#
+            #APEX_FILES#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#
+            #THEME_FILES#js/theme42#MIN#.js?v=#APEX_VERSION#
         ]
     }
     css {
-        fileUrls: #THEME_IMAGES#css/Core#MIN#.css?v=#APEX_VERSION#
+        fileUrls: #THEME_FILES#css/Core#MIN#.css?v=#APEX_VERSION#
     }
     componentDefaults {
-        page: @standard
-        navigationBarList: @navigation-bar
+        page: @/standard
+        navigationBarList: @/navigation-bar
         navigationMenuListPosition: side
-        navigationMenuListTop: @top-navigation-menu
-        navigationMenuListSide: @side-navigation-menu
-        loginPage: @login
-        errorPage: @login
-        printerFriendlyPage: @standard
-        breadcrumb: @breadcrumb
-        button: @text-with-icon
-        defaultLabel: @optional
-        optionalLabel: @optional
-        requiredLabel: @required
-        list: @links-list
-        region: @standard
-        classicReport: @standard
+        navigationMenuListTop: @/top-navigation-menu
+        navigationMenuListSide: @/side-navigation-menu
+        loginPage: @/login
+        errorPage: @/login
+        printerFriendlyPage: @/standard
+        breadcrumb: @/breadcrumb
+        button: @/text-with-icon
+        defaultLabel: @/optional
+        optionalLabel: @/optional
+        requiredLabel: @/required
+        list: @/links-list
+        region: @/standard
+        classicReport: @/standard
+        headerToolbar: @/alert
+        footerToolbar: @/alert
     }
     regionDefaults {
-        breadcrumbs: @title-bar
-        charts: @standard
-        forms: @standard
-        lists: @standard
-        reports: @standard
-        wizards: @standard
-        interactiveReports: @interactive-report
+        breadcrumbs: @/title-bar
+        charts: @/standard
+        forms: @/standard
+        lists: @/standard
+        reports: @/standard
+        wizards: @/standard
+        interactiveReports: @/interactive-report
     }
     dialogDefaults {
-        dialogContentRegion: @blank-with-attributes
-        dialogButtonRegion: @buttons-container
-        dialogPage: @modal-dialog
+        dialogContentRegion: @/blank-with-attributes
+        dialogButtonRegion: @/buttons-container
+        dialogPage: @/modal-dialog
     }
     icons {
         library: fontApex
     }
     advanced {
-        filePrefix: #IMAGE_PREFIX#themes/theme_42/1.4/
+        filePrefix: #APEX_FILES#themes/theme_42/26.2/
         identifier: UNIVERSAL_THEME
     }
-    subscription {
-        master: @/8842/universal-theme
-    }
+
+    style iris-v1 (
+        name: Iris (v1)
+        css {
+            fileUrls: #APEX_FILES#libraries/oracle-fonts/oraclesans-apex#MIN#.css?v=#APEX_VERSION#
+        }
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_FILES#less/theme/Iris.less
+            outputCssFileUrl: #THEME_DB_FILES#9655060490024495.css
+            jsonConfig: "{\"classes\":[],\"vars\":{\"@g_Accent-Pillar\":\"pebble\",\"@g_Header_Style\":\"pillar-light\",\"@g_Nav_Style\":\"pillar-light\",\"@g_Header_Pillar_Strip\":\"hide\",\"@g_FontFamily\":\"oracle_sans\"},\"customCSS\":\"\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+    )
 
     style vista (
         name: Vista
@@ -67,67 +82,6 @@ theme universal-theme (
         }
         advanced {
             endUserCanPick: true
-        }
-    )
-
-    style vita (
-        name: Vita
-        themeRollerAttributes {
-            readOnly: true
-            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita.less
-            outputCssFileUrl: #THEME_IMAGES#css/Vita#MIN#.css?v=#APEX_VERSION#
-        }
-        advanced {
-            endUserCanPick: true
-            accessibilityTested: true
-        }
-        subscription {
-            master: @vita
-        }
-    )
-
-    style vita-dark (
-        name: Vita - Dark
-        themeRollerAttributes {
-            readOnly: true
-            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Dark.less
-            outputCssFileUrl: #THEME_IMAGES#css/Vita-Dark#MIN#.css?v=#APEX_VERSION#
-        }
-        advanced {
-            endUserCanPick: true
-        }
-        subscription {
-            master: @vita-dark
-        }
-    )
-
-    style vita-red (
-        name: Vita - Red
-        themeRollerAttributes {
-            readOnly: true
-            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Red.less
-            outputCssFileUrl: #THEME_IMAGES#css/Vita-Red#MIN#.css?v=#APEX_VERSION#
-        }
-        advanced {
-            endUserCanPick: true
-        }
-        subscription {
-            master: @vita-red
-        }
-    )
-
-    style vita-slate (
-        name: Vita - Slate
-        themeRollerAttributes {
-            readOnly: true
-            inputParameterFileUrls: #THEME_IMAGES#less/theme/Vita-Slate.less
-            outputCssFileUrl: #THEME_IMAGES#css/Vita-Slate#MIN#.css?v=#APEX_VERSION#
-        }
-        advanced {
-            endUserCanPick: true
-        }
-        subscription {
-            master: @vita-slate
         }
     )
 

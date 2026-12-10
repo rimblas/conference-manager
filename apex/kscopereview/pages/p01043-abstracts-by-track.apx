@@ -3,7 +3,7 @@ page 1043 (
     alias: ABSTRACTS-BY-TRACK
     title: Abstracts by Track
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     css {
@@ -47,7 +47,7 @@ page 1043 (
             slot: body
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -261,7 +261,7 @@ page 1043 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--xlarge

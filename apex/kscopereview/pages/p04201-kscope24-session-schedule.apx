@@ -3,7 +3,7 @@ page 4201 (
     alias: KSCOPE24-SESSION-SCHEDULE
     title: Kscope24 Session Schedule
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
 
@@ -23,7 +23,7 @@ page 4201 (
             slot: body
         }
         appearance {
-            template: @cards-container
+            template: @/cards-container
             templateOptions: #DEFAULT#
         }
         body {

@@ -105,7 +105,7 @@ page 6048 (
             columnSpan: 12
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-none
@@ -259,7 +259,7 @@ page 6048 (
             columnSpan: 12
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: [
                 #DEFAULT#
                 margin-bottom-none
@@ -278,7 +278,7 @@ page 6048 (
             slot: body
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--noPadding
@@ -311,7 +311,7 @@ page 6048 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 margin-bottom-lg

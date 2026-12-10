@@ -5,7 +5,8 @@ page 11020 (
     pageGroup: @administration
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
     }
     dialog {
         chained: false
@@ -59,7 +60,7 @@ page 11020 (
             slot: contentBody
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -78,7 +79,7 @@ page 11020 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
     )
@@ -91,7 +92,7 @@ page 11020 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--stretchInputs
@@ -112,7 +113,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
             width: 80
             height: 4
         }
@@ -142,7 +144,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
             width: 80
             height: 2
         }
@@ -175,7 +178,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
             width: 80
             height: 2
         }
@@ -208,7 +212,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
+            templateOptions: #DEFAULT#
             width: 80
             height: 4
         }
@@ -256,7 +261,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
             width: 80
             height: 4
         }
@@ -286,7 +292,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
+            templateOptions: #DEFAULT#
             width: 60
         }
         validation {
@@ -317,7 +324,8 @@ page 11020 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
+            templateOptions: #DEFAULT#
             width: 80
             height: 4
         }
@@ -343,7 +351,7 @@ page 11020 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -363,8 +371,9 @@ page 11020 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
+            templateOptions: #DEFAULT#
         }
         behavior {
             warnOnUnsavedChanges: doNotCheck
@@ -385,7 +394,7 @@ page 11020 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--danger
@@ -413,7 +422,7 @@ page 11020 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -442,8 +451,9 @@ page 11020 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
+            templateOptions: #DEFAULT#
         }
         behavior {
             warnOnUnsavedChanges: doNotCheck

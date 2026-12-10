@@ -3,7 +3,7 @@ page 9999 (
     alias: LOGIN_DESKTOP
     title: Kscope Voting - Sign In
     appearance {
-        pageTemplate: @login
+        pageTemplate: @/login
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -23,7 +23,7 @@ page 9999 (
             slot: contentBody
         }
         appearance {
-            template: @login
+            template: @/login
             templateOptions: #DEFAULT#
             icon: app-logo
         }
@@ -47,7 +47,7 @@ page 9999 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -61,11 +61,11 @@ page 9999 (
         layout {
             sequence: 20
             region: @a-application-title
-            slot: contentBody
+            slot: regionBody
             alignment: left
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
             icon: fa-key
             width: 40
@@ -91,11 +91,11 @@ page 9999 (
         layout {
             sequence: 10
             region: @a-application-title
-            slot: contentBody
+            slot: regionBody
             alignment: left
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
             icon: fa-user
             width: 40
@@ -118,7 +118,7 @@ page 9999 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -138,7 +138,7 @@ page 9999 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: #DEFAULT#
         }

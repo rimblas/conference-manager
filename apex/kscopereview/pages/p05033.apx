@@ -2,7 +2,7 @@ page 5033 (
     name: Data Load Results
     title: Data Load Results
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -33,7 +33,11 @@ page 5033 (
             excludeTitleFromTranslation: true
         }
         componentAppearance {
-            listTemplate: @wizard-progress
+            listTemplate: @/wizard-progress
+            templateOptions: [
+                #DEFAULT#
+                t-WizardSteps--displayLabels
+            ]
         }
     )
 
@@ -45,7 +49,7 @@ page 5033 (
             slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -96,7 +100,7 @@ page 5033 (
             slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -890,7 +894,7 @@ page 5033 (
             slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -1660,7 +1664,7 @@ page 5033 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1692,7 +1696,7 @@ page 5033 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1719,7 +1723,7 @@ page 5033 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1746,7 +1750,7 @@ page 5033 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1766,7 +1770,7 @@ page 5033 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -1787,7 +1791,7 @@ page 5033 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--primary

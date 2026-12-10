@@ -4,7 +4,7 @@ page 6045 (
     title: ODTUG Kscope24 Breakout Rooms
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -39,7 +39,7 @@ page 6045 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {

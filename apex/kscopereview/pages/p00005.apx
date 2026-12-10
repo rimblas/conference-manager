@@ -3,7 +3,7 @@ page 5 (
     title: Loading...
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -14,16 +14,16 @@ page 5 (
     javaScript {
         executeWhenPageLoads:
             ```javascript-browser
-            var show_type = $v('P5_SHOW_TYPE');
+            var show_type = $v('P5_SHOW_TYPE'), show_title = "";
             switch(show_type) {
-                case "SESSION_SUMMARY": show_type = 'Summary';
+                case "SESSION_SUMMARY": show_title = 'Summary';
                 break;
-                case "SESSION_ABSTRACT": show_type =  'Abstract/For Review Committee';
+                case "SESSION_ABSTRACT": show_title =  'Abstract/For Review Committee';
                 break;
-                case "PRESENTER_BIOGRAPHY": show_type =  $v('P5_PRESENTER');
+                case "PRESENTER_BIOGRAPHY": show_title =  $v('P5_PRESENTER');
                 break;
             }
-            apex.util.getTopApex().jQuery(".P5-Page .ui-dialog-content").dialog("option", "title", show_type);
+            apex.util.getTopApex().jQuery(".P5-Page .ui-dialog-content").dialog("option", "title", show_title);
             
             ```
     }
@@ -69,14 +69,14 @@ page 5 (
                 ```
         }
         layout {
-            sequence: 10
+            sequence: 20
             slot: contentBody
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
-                t-Region--hideHeader
+                t-Region--hideHeader js-addHiddenHeadingRoleDesc
                 t-Region--textContent
                 t-Region--scrollBody
             ]
@@ -84,6 +84,243 @@ page 5 (
         advanced {
             regionDisplaySelector: true
         }
+    )
+
+    region presenter (
+        name: "{Presenter}"
+        type: classicReport
+        source {
+            location: localDatabase
+            tableName: KS_PRESENTERS
+            whereClause: id = :P5_PRESENTER_USER_ID
+        }
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--removeHeader js-removeLandmark
+                t-Region--scrollBody
+            ]
+        }
+        serverSideCondition {
+            type: item=value
+            item: P5_SHOW_TYPE
+            value: PRESENTER_BIOGRAPHY
+        }
+        componentAppearance {
+            template: @/contextual-info
+            templateOptions: [
+                #DEFAULT#
+                t-ContextualInfo-item--stacked
+                t-ContextualInfo-label--stacked
+                t-Report--hideNoPagination
+            ]
+        }
+
+        column COMPANY (
+            reportColumnQueryId: 13
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 90
+            }
+        )
+
+        column CREATED_BY (
+            reportColumnQueryId: 16
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 170
+            }
+        )
+
+        column CREATED_ON (
+            reportColumnQueryId: 17
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 180
+            }
+        )
+
+        column EMAIL (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Email
+            }
+            layout {
+                sequence: 110
+            }
+        )
+
+        column EVENT_ID (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 20
+            }
+        )
+
+        column FACEBOOK (
+            reportColumnQueryId: 11
+            derivedColumn: N
+            heading {
+                heading: Facebook
+            }
+            layout {
+                sequence: 130
+            }
+        )
+
+        column FIRST_NAME (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 50
+            }
+        )
+
+        column FIRST_TIME_PRESENTER_IND (
+            reportColumnQueryId: 15
+            derivedColumn: N
+            heading {
+                heading: First Time Presenter ?
+            }
+            layout {
+                sequence: 150
+            }
+            columnFormatting {
+                cssClasses: u-bold
+            }
+        )
+
+        column FULL_NAME (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 70
+            }
+        )
+
+        column ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 10
+            }
+        )
+
+        column LAST_NAME (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 60
+            }
+        )
+
+        column LINKEDIN (
+            reportColumnQueryId: 10
+            derivedColumn: N
+            heading {
+                heading: Linkedin
+            }
+            layout {
+                sequence: 120
+            }
+            columnFormatting {
+                htmlExpression: <a href="#LINKEDIN#" target="_linkedin">#LINKEDIN#</a>
+            }
+        )
+
+        column ORACLE_IND (
+            reportColumnQueryId: 14
+            derivedColumn: N
+            heading {
+                heading: Oracle ?
+            }
+            layout {
+                sequence: 100
+            }
+        )
+
+        column PROFILE_PICTURE (
+            reportColumnQueryId: 12
+            derivedColumn: N
+            layout {
+                sequence: 30
+                columnAlignment: center
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <div class="u-flex u-align-items-center">
+                        <div class="u-order-1 u-align-self-center">
+                            <span class="t-Avatar t-Avatar--image t-Avatar--xl"><img src="#PROFILE_PICTURE#"></span>
+                        </div>
+                        <div class="u-order-2">
+                            <div class="u-text-title-3">#FULL_NAME#</div>
+                            <div class="u-text-body-md">#COMPANY#</div>
+                            <div class="u-text-body-md">#TAGLINE#</div>
+                        </div>
+                    </div>
+                    
+                    
+                    ```
+            }
+        )
+
+        column SPEAKER_GUID (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Speaker GUID
+            }
+            layout {
+                sequence: 160
+            }
+            columnFormatting {
+                htmlExpression: <code>#SPEAKER_GUID#</code>
+            }
+        )
+
+        column TAGLINE (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 80
+            }
+        )
+
+        column UPDATED_BY (
+            reportColumnQueryId: 18
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 190
+            }
+        )
+
+        column UPDATED_ON (
+            reportColumnQueryId: 19
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 200
+            }
+        )
+
     )
 
     pageItem P5_ID (
@@ -102,6 +339,18 @@ page 5 (
         type: hidden
         layout {
             sequence: 30
+            region: @content
+            slot: regionBody
+        }
+        security {
+            encryptSessionState: false
+        }
+    )
+
+    pageItem P5_PRESENTER_USER_ID (
+        type: hidden
+        layout {
+            sequence: 40
             region: @content
             slot: regionBody
         }

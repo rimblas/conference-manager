@@ -4,7 +4,7 @@ page 5301 (
     title: Sessionboard Track Mapping
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -33,7 +33,7 @@ page 5301 (
             slot: contentBody
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         edit {

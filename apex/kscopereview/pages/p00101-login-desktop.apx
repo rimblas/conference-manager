@@ -3,7 +3,7 @@ page 101 (
     alias: LOGIN_DESKTOP
     title: ODTUG Abstract Review - Log In
     appearance {
-        pageTemplate: @login
+        pageTemplate: @/login
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -46,7 +46,7 @@ page 101 (
             slot: contentBody
         }
         appearance {
-            template: @login
+            template: @/login
             templateOptions: #DEFAULT#
         }
         settings {
@@ -67,7 +67,7 @@ page 101 (
             alignment: left
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
             cssClasses: icon-login-password
             width: 40
@@ -97,7 +97,7 @@ page 101 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         serverSideCondition {
@@ -122,7 +122,7 @@ page 101 (
             alignment: left
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
             cssClasses: icon-login-username
             width: 40
@@ -149,7 +149,7 @@ page 101 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -169,7 +169,7 @@ page 101 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: #DEFAULT#
         }

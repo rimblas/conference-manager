@@ -3,7 +3,7 @@ page 5120 (
     title: Switch Voting Role
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -21,7 +21,7 @@ page 5120 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -44,7 +44,7 @@ page 5120 (
             slot: contentBody
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -78,7 +78,7 @@ page 5120 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -110,7 +110,7 @@ page 5120 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -142,7 +142,7 @@ page 5120 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -163,7 +163,7 @@ page 5120 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -208,7 +208,7 @@ page 5120 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--large
@@ -233,7 +233,7 @@ page 5120 (
             horizontalAlignment: left
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -254,7 +254,7 @@ page 5120 (
             slot: bottom
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--warning

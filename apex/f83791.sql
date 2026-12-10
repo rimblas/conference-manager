@@ -33,7 +33,7 @@ prompt APPLICATION 83791 - ODTUG Abstract Review
 -- Application Export:
 --   Application:     83791
 --   Name:            ODTUG Abstract Review
---   Date and Time:   04:04 Monday December 7, 2026
+--   Date and Time:   04:52 Tuesday December 8, 2026
 --   Exported By:     JORGE
 --   Flashback:       0
 --   Export Type:     Application Export
@@ -62,14 +62,8 @@ prompt APPLICATION 83791 - ODTUG Abstract Review
 --       User Interface:
 --         Themes:                 1
 --         Templates:
---           Page:                11
---           Region:              18
---           Label:                7
---           List:                14
---           Popup LOV:            1
---           Breadcrumb:           1
---           Button:               3
---           Report:              12
+--           Page:                 1
+--           List:                 1
 --         LOVs:                  26
 --         Shortcuts:              3
 --         Plug-ins:               8
@@ -128,7 +122,6 @@ wwv_imp_workspace.create_flow(
 ,p_rejoin_existing_sessions=>'N'
 ,p_csv_encoding=>'Y'
 ,p_error_handling_function=>'ks_error_handler.error_handler_logging'
-,p_modernization_available=>'Y'
 ,p_substitution_string_01=>'EDIT_BUTTON'
 ,p_substitution_value_01=>'<i class="fa fa-pencil-square-o cfa-1_5x"></i>'
 ,p_substitution_string_02=>'VIEW_BUTTON'
@@ -142,15 +135,19 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_06=>'G_NUMBER_FORMAT_MASK'
 ,p_substitution_value_06=>'999G999G999G999G999G999G990D00'
 ,p_created_on=>wwv_flow_imp.dz('20211115180024Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261207040355Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
 ,p_created_by=>'KCANNELL@THTECHNOLOGY.COM'
 ,p_last_updated_by=>'JORGE'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>363
-,p_version_scn=>'24769301'
+,p_version_scn=>'24882838'
 ,p_print_server_type=>'INSTANCE'
 ,p_file_storage=>'DB'
-,p_is_pwa=>'N'
+,p_is_pwa=>'Y'
+,p_pwa_is_installable=>'Y'
+,p_pwa_manifest_display=>'fullscreen'
+,p_pwa_manifest_orientation=>'any'
+,p_pwa_is_push_enabled=>'N'
 ,p_theme_id=>42
 ,p_home_url=>'f?p=&APP_ID.:1:&SESSION.'
 ,p_login_url=>'f?p=&APP_ID.:LOGIN_DESKTOP:&SESSION.'
@@ -160,13 +157,13 @@ wwv_imp_workspace.create_flow(
 ,p_global_page_id=>0
 ,p_navigation_list_id=>wwv_flow_imp.id(239439665559241898638)
 ,p_navigation_list_position=>'SIDE'
-,p_navigation_list_template_id=>wwv_flow_imp.id(239439700208288898705)
+,p_navigation_list_template_id=>2471166859590295591
 ,p_nav_list_template_options=>'#DEFAULT#:js-defaultCollapsed:js-navCollapsed--hidden:t-TreeNav--classic'
 ,p_css_file_urls=>'#APP_IMAGES#css/app.css?version=#APP_VERSION#'
 ,p_javascript_file_urls=>'#APP_IMAGES#js/cm#MIN#.js'
 ,p_nav_bar_type=>'LIST'
 ,p_nav_bar_list_id=>wwv_flow_imp.id(239439708056632898750)
-,p_nav_bar_list_template_id=>wwv_flow_imp.id(239439700137651898704)
+,p_nav_bar_list_template_id=>2850970698196720012
 ,p_nav_bar_template_options=>'#DEFAULT#'
 );
 end;
@@ -19598,7 +19595,9 @@ wwv_flow_imp_shared.create_list(
  p_id=>wwv_flow_imp.id(239439708056632898750)
 ,p_name=>'Desktop Navigation Bar'
 ,p_static_id=>'desktop-navigation-bar'
-,p_version_scn=>'1'
+,p_version_scn=>'SH256:J4O3QycR0Buah4ZgzoA0OF_poqvGx17Z_KSkszyppSs'
+,p_updated_on=>wwv_flow_imp.dz('20261207042617Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(223631200595524522795)
@@ -19608,6 +19607,20 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_link_target=>'f?p=&APP_ID.:99:&SESSION.::&DEBUG.::::'
 ,p_list_item_icon=>'fa-user'
 ,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(8832274381883619)
+,p_list_item_display_sequence=>1
+,p_list_item_link_text=>'Install App'
+,p_static_id=>'action-a-pwa-install'
+,p_list_item_link_target=>'#action$a-pwa-install'
+,p_list_item_icon=>'fa-cloud-download'
+,p_list_text_02=>'a-pwaInstall'
+,p_list_item_current_type=>'NEVER'
+,p_created_on=>wwv_flow_imp.dz('20261207042617Z')
+,p_updated_on=>wwv_flow_imp.dz('20261207042617Z')
+,p_created_by=>'JORGE'
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(47333440671666176370)
@@ -79945,70 +79958,55 @@ wwv_flow_imp_shared.create_theme(
 ,p_static_id=>'universal-theme'
 ,p_theme_name=>'Universal Theme'
 ,p_theme_internal_name=>'UNIVERSAL_THEME'
-,p_version_identifier=>'21.2'
+,p_version_identifier=>'26.2'
 ,p_navigation_type=>'L'
 ,p_nav_bar_type=>'LIST'
 ,p_is_locked=>false
-,p_current_theme_style_id=>wwv_flow_imp.id(47327278671581408002)
-,p_default_page_template=>wwv_flow_imp.id(239439670990719898655)
-,p_default_dialog_template=>wwv_flow_imp.id(239439669713115898654)
-,p_error_template=>wwv_flow_imp.id(239439667558322898652)
-,p_printer_friendly_template=>wwv_flow_imp.id(239439670990719898655)
-,p_login_template=>wwv_flow_imp.id(239439667558322898652)
-,p_default_button_template=>wwv_flow_imp.id(239439702929161898712)
-,p_default_region_template=>wwv_flow_imp.id(239439681746599898680)
-,p_default_chart_template=>wwv_flow_imp.id(239439681746599898680)
-,p_default_form_template=>wwv_flow_imp.id(239439681746599898680)
-,p_default_reportr_template=>wwv_flow_imp.id(239439681746599898680)
-,p_default_wizard_template=>wwv_flow_imp.id(239439681746599898680)
-,p_default_menur_template=>wwv_flow_imp.id(239439685070481898684)
-,p_default_listr_template=>wwv_flow_imp.id(239439681746599898680)
-,p_default_irr_template=>wwv_flow_imp.id(239439681265247898679)
-,p_default_report_template=>wwv_flow_imp.id(239439690593921898691)
-,p_default_label_template=>wwv_flow_imp.id(239439702322174898709)
-,p_default_menu_template=>wwv_flow_imp.id(239439703295495898712)
-,p_default_list_template=>wwv_flow_imp.id(239439697782872898702)
-,p_default_top_nav_list_temp=>wwv_flow_imp.id(239439701168507898706)
-,p_default_side_nav_list_temp=>wwv_flow_imp.id(239439700208288898705)
+,p_current_theme_style_id=>4194319937007846
+,p_default_page_template=>4075783602716660119
+,p_default_dialog_template=>2103835248774687739
+,p_error_template=>2104585595298951431
+,p_printer_friendly_template=>4075783602716660119
+,p_login_template=>2104585595298951431
+,p_default_button_template=>2086257187394300437
+,p_default_region_template=>4075786578761660127
+,p_default_chart_template=>4075786578761660127
+,p_default_form_template=>4075786578761660127
+,p_default_reportr_template=>4075786578761660127
+,p_default_wizard_template=>4075786578761660127
+,p_default_menur_template=>2534890969069732905
+,p_default_listr_template=>4075786578761660127
+,p_default_irr_template=>2103954283454391425
+,p_default_report_template=>2542081983073888486
+,p_default_label_template=>2322028657308407345
+,p_default_menu_template=>4075790987805660140
+,p_default_list_template=>4075788786379660133
+,p_default_top_nav_list_temp=>2530182346535839887
+,p_default_side_nav_list_temp=>2471166859590295591
 ,p_default_nav_list_position=>'SIDE'
-,p_default_dialogbtnr_template=>wwv_flow_imp.id(239439673748979898667)
-,p_default_dialogr_template=>wwv_flow_imp.id(239439673644708898666)
-,p_default_option_label=>wwv_flow_imp.id(239439702322174898709)
-,p_default_required_label=>wwv_flow_imp.id(239439702508677898709)
-,p_default_navbar_list_template=>wwv_flow_imp.id(239439700137651898704)
-,p_file_prefix=>nvl(wwv_flow_application_install.get_static_theme_file_prefix(42),'#IMAGE_PREFIX#themes/theme_42/21.2/')
-,p_files_version=>65
+,p_default_dialogbtnr_template=>2129856781885180476
+,p_default_dialogr_template=>4504868307683981366
+,p_default_option_label=>2322028657308407345
+,p_default_header_template=>2044111091335791563
+,p_default_footer_template=>2044111091335791563
+,p_default_required_label=>2530188257487313616
+,p_default_navbar_list_template=>2850970698196720012
+,p_file_prefix=>nvl(wwv_flow_application_install.get_static_theme_file_prefix(42),'#APEX_FILES#themes/theme_42/26.2/')
+,p_files_version=>64
 ,p_icon_library=>'FONTAPEX'
 ,p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#',
-'#THEME_IMAGES#js/theme42#MIN#.js?v=#APEX_VERSION#'))
-,p_css_file_urls=>'#THEME_IMAGES#css/Core#MIN#.css?v=#APEX_VERSION#'
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070917134413059350,2000,'universal-theme',8842)
-,p_version_scn_master=>'UT_REFRESH_REQUIRED'
-,p_updated_on=>wwv_flow_imp.dz('20251208012406Z')
-,p_updated_by=>'JORGE@RIMBLAS.COM'
+'#APEX_FILES#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#',
+'#THEME_FILES#js/theme42#MIN#.js?v=#APEX_VERSION#'))
+,p_css_file_urls=>'#THEME_FILES#css/Core#MIN#.css?v=#APEX_VERSION#'
+,p_reference_id=>wwv_imp_util.get_subscription_id(4075791579648660165,2000,'universal-theme',8842.262)
+,p_version_scn_master=>'SH256:S3Fh7S4ZMPpy-ID1j0RgxJIrTUyM6ZXOJB4KD7haOtc'
+,p_updated_on=>wwv_flow_imp.dz('20261207040556Z')
+,p_updated_by=>'JORGE'
 );
 end;
 /
 prompt --application/shared_components/user_interface/theme_style
 begin
-wwv_flow_imp_shared.create_theme_style(
- p_id=>wwv_flow_imp.id(32110112886387294069)
-,p_theme_id=>42
-,p_name=>'Redwood Light'
-,p_static_id=>'redwood-light'
-,p_css_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#IMAGE_PREFIX#libraries/oracle-fonts/oraclesans-apex#MIN#.css?v=#APEX_VERSION#',
-'#THEME_IMAGES#css/Redwood#MIN#.css?v=#APEX_VERSION#'))
-,p_is_public=>true
-,p_is_accessible=>false
-,p_theme_roller_input_file_urls=>'#THEME_IMAGES#less/theme/Redwood-Theme.less'
-,p_theme_roller_output_file_url=>'#THEME_IMAGES#css/Redwood-Theme#MIN#.css?v=#APEX_VERSION#'
-,p_theme_roller_read_only=>true
-,p_reference_id=>wwv_imp_util.get_subscription_id(2596426436825065489,2010,'redwood-light',8842,null,'universal-theme')
-,p_updated_on=>wwv_flow_imp.dz('20241129165734Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
-);
 wwv_flow_imp_shared.create_theme_style(
  p_id=>wwv_flow_imp.id(223629600224090820979)
 ,p_theme_id=>42
@@ -80039,62 +80037,6 @@ wwv_flow_imp_shared.create_theme_style(
 ,p_theme_roller_config=>'{"classes":[],"vars":{"@g_Accent-BG":"#505f6d","@g_Accent-OG":"#ececec","@g_Body-Title-BG":"#dee1e4","@l_Link-Base":"#337ac0","@g_Body-BG":"#f5f5f5"},"customCSS":"","useCustomLess":"N"}'
 ,p_theme_roller_output_file_url=>'#THEME_DB_FILES#23136026711903032487.css'
 ,p_theme_roller_read_only=>false
-,p_updated_on=>wwv_flow_imp.dz('20241129165734Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
-);
-wwv_flow_imp_shared.create_theme_style(
- p_id=>wwv_flow_imp.id(32110113266851294069)
-,p_theme_id=>42
-,p_name=>'Vita'
-,p_static_id=>'vita'
-,p_is_public=>true
-,p_is_accessible=>true
-,p_theme_roller_input_file_urls=>'#THEME_IMAGES#less/theme/Vita.less'
-,p_theme_roller_output_file_url=>'#THEME_IMAGES#css/Vita#MIN#.css?v=#APEX_VERSION#'
-,p_theme_roller_read_only=>true
-,p_reference_id=>wwv_imp_util.get_subscription_id(2719875314571594493,2010,'vita',8842,null,'universal-theme')
-,p_updated_on=>wwv_flow_imp.dz('20241129165734Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
-);
-wwv_flow_imp_shared.create_theme_style(
- p_id=>wwv_flow_imp.id(32110113698829294069)
-,p_theme_id=>42
-,p_name=>'Vita - Dark'
-,p_static_id=>'vita-dark'
-,p_is_public=>true
-,p_is_accessible=>false
-,p_theme_roller_input_file_urls=>'#THEME_IMAGES#less/theme/Vita-Dark.less'
-,p_theme_roller_output_file_url=>'#THEME_IMAGES#css/Vita-Dark#MIN#.css?v=#APEX_VERSION#'
-,p_theme_roller_read_only=>true
-,p_reference_id=>wwv_imp_util.get_subscription_id(3543348412015319650,2010,'vita-dark',8842,null,'universal-theme')
-,p_updated_on=>wwv_flow_imp.dz('20241129165734Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
-);
-wwv_flow_imp_shared.create_theme_style(
- p_id=>wwv_flow_imp.id(32110114080714294069)
-,p_theme_id=>42
-,p_name=>'Vita - Red'
-,p_static_id=>'vita-red'
-,p_is_public=>true
-,p_is_accessible=>false
-,p_theme_roller_input_file_urls=>'#THEME_IMAGES#less/theme/Vita-Red.less'
-,p_theme_roller_output_file_url=>'#THEME_IMAGES#css/Vita-Red#MIN#.css?v=#APEX_VERSION#'
-,p_theme_roller_read_only=>true
-,p_reference_id=>wwv_imp_util.get_subscription_id(1938457712423918173,2010,'vita-red',8842,null,'universal-theme')
-,p_updated_on=>wwv_flow_imp.dz('20241129165734Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
-);
-wwv_flow_imp_shared.create_theme_style(
- p_id=>wwv_flow_imp.id(32110114554686294069)
-,p_theme_id=>42
-,p_name=>'Vita - Slate'
-,p_static_id=>'vita-slate'
-,p_is_public=>true
-,p_is_accessible=>false
-,p_theme_roller_input_file_urls=>'#THEME_IMAGES#less/theme/Vita-Slate.less'
-,p_theme_roller_output_file_url=>'#THEME_IMAGES#css/Vita-Slate#MIN#.css?v=#APEX_VERSION#'
-,p_theme_roller_read_only=>true
-,p_reference_id=>wwv_imp_util.get_subscription_id(3291983347983194966,2010,'vita-slate',8842,null,'universal-theme')
 ,p_updated_on=>wwv_flow_imp.dz('20241129165734Z')
 ,p_updated_by=>'KIBEHA@GMAIL.COM'
 );
@@ -85065,183 +85007,6 @@ end;
 prompt --application/shared_components/user_interface/template_opt_groups
 begin
 wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110334900242294145)
-,p_theme_id=>42
-,p_name=>'BUTTON_SET'
-,p_static_id=>'button-set'
-,p_display_name=>'Button Set'
-,p_display_sequence=>40
-,p_template_types=>'BUTTON'
-,p_help_text=>'Enables you to group many buttons together into a pill. You can use this option to specify where the button is within this set. Set the option to Default if this button is not part of a button set.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110335332652294145)
-,p_theme_id=>42
-,p_name=>'ICON_HOVER_ANIMATION'
-,p_static_id=>'icon-hover-animation'
-,p_display_name=>'Icon Hover Animation'
-,p_display_sequence=>55
-,p_template_types=>'BUTTON'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110335742980294146)
-,p_theme_id=>42
-,p_name=>'ICON_POSITION'
-,p_static_id=>'icon-position'
-,p_display_name=>'Icon Position'
-,p_display_sequence=>50
-,p_template_types=>'BUTTON'
-,p_help_text=>'Sets the position of the icon relative to the label.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110336099636294146)
-,p_theme_id=>42
-,p_name=>'SIZE'
-,p_static_id=>'size'
-,p_display_name=>'Size'
-,p_display_sequence=>10
-,p_template_types=>'BUTTON'
-,p_help_text=>'Sets the size of the button.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110336498862294146)
-,p_theme_id=>42
-,p_name=>'SPACING_BOTTOM'
-,p_static_id=>'spacing-bottom'
-,p_display_name=>'Spacing Bottom'
-,p_display_sequence=>100
-,p_template_types=>'BUTTON'
-,p_help_text=>'Controls the spacing to the bottom of the button.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110336908718294146)
-,p_theme_id=>42
-,p_name=>'SPACING_LEFT'
-,p_static_id=>'spacing-left'
-,p_display_name=>'Spacing Left'
-,p_display_sequence=>70
-,p_template_types=>'BUTTON'
-,p_help_text=>'Controls the spacing to the left of the button.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110337318414294146)
-,p_theme_id=>42
-,p_name=>'SPACING_RIGHT'
-,p_static_id=>'spacing-right'
-,p_display_name=>'Spacing Right'
-,p_display_sequence=>80
-,p_template_types=>'BUTTON'
-,p_help_text=>'Controls the spacing to the right of the button.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110337672669294146)
-,p_theme_id=>42
-,p_name=>'SPACING_TOP'
-,p_static_id=>'spacing-top'
-,p_display_name=>'Spacing Top'
-,p_display_sequence=>90
-,p_template_types=>'BUTTON'
-,p_help_text=>'Controls the spacing to the top of the button.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110338094878294147)
-,p_theme_id=>42
-,p_name=>'STYLE'
-,p_static_id=>'style'
-,p_display_name=>'Style'
-,p_display_sequence=>30
-,p_template_types=>'BUTTON'
-,p_help_text=>'Sets the style of the button. Use the "Simple" option for secondary actions or sets of buttons. Use the "Remove UI Decoration" option to make the button appear as text.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110338462571294147)
-,p_theme_id=>42
-,p_name=>'TYPE'
-,p_static_id=>'type'
-,p_display_name=>'Type'
-,p_display_sequence=>20
-,p_template_types=>'BUTTON'
-,p_null_text=>'Normal'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110338937312294147)
-,p_theme_id=>42
-,p_name=>'WIDTH'
-,p_static_id=>'width'
-,p_display_name=>'Width'
-,p_display_sequence=>60
-,p_template_types=>'BUTTON'
-,p_help_text=>'Sets the width of the button.'
-,p_null_text=>'Auto - Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110339320123294147)
-,p_theme_id=>42
-,p_name=>'BOTTOM_MARGIN'
-,p_static_id=>'bottom-margin'
-,p_display_name=>'Bottom Margin'
-,p_display_sequence=>220
-,p_template_types=>'FIELD'
-,p_help_text=>'Set the bottom margin for this field.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110339722885294147)
-,p_theme_id=>42
-,p_name=>'ITEM_POST_TEXT'
-,p_static_id=>'item-post-text'
-,p_display_name=>'Item Post Text'
-,p_display_sequence=>30
-,p_template_types=>'FIELD'
-,p_help_text=>'Adjust the display of the Item Post Text'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110340060732294147)
-,p_theme_id=>42
-,p_name=>'ITEM_PRE_TEXT'
-,p_static_id=>'item-pre-text'
-,p_display_name=>'Item Pre Text'
-,p_display_sequence=>20
-,p_template_types=>'FIELD'
-,p_help_text=>'Adjust the display of the Item Pre Text'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110340523636294148)
-,p_theme_id=>42
-,p_name=>'LEFT_MARGIN'
-,p_static_id=>'left-margin'
-,p_display_name=>'Left Margin'
-,p_display_sequence=>220
-,p_template_types=>'FIELD'
-,p_help_text=>'Set the left margin for this field.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
  p_id=>wwv_flow_imp.id(32110340884707294148)
 ,p_theme_id=>42
 ,p_name=>'PRESERVE_LABEL_SPACING'
@@ -85251,108 +85016,6 @@ wwv_flow_imp_shared.create_template_opt_group(
 ,p_template_types=>'FIELD'
 ,p_help_text=>'Preserves the label space and enables use of the Label Column Span property.'
 ,p_null_text=>'Yes'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110341278636294148)
-,p_theme_id=>42
-,p_name=>'RADIO_GROUP_DISPLAY'
-,p_static_id=>'radio-group-display'
-,p_display_name=>'Item Group Display'
-,p_display_sequence=>300
-,p_template_types=>'FIELD'
-,p_help_text=>'Determines the display style for radio and check box items.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110341716060294148)
-,p_theme_id=>42
-,p_name=>'REQUIRED_INDICATOR'
-,p_static_id=>'required-indicator'
-,p_display_name=>'Required Indicator'
-,p_display_sequence=>1
-,p_template_types=>'FIELD'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110342089200294148)
-,p_theme_id=>42
-,p_name=>'RIGHT_MARGIN'
-,p_static_id=>'right-margin'
-,p_display_name=>'Right Margin'
-,p_display_sequence=>230
-,p_template_types=>'FIELD'
-,p_help_text=>'Set the right margin for this field.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110342555986294149)
-,p_theme_id=>42
-,p_name=>'SIZE'
-,p_static_id=>'size'
-,p_display_name=>'Size'
-,p_display_sequence=>10
-,p_template_types=>'FIELD'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110342876243294149)
-,p_theme_id=>42
-,p_name=>'TOP_MARGIN'
-,p_static_id=>'top-margin'
-,p_display_name=>'Top Margin'
-,p_display_sequence=>200
-,p_template_types=>'FIELD'
-,p_help_text=>'Set the top margin for this field.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110343341531294149)
-,p_theme_id=>42
-,p_name=>'ANIMATION'
-,p_static_id=>'animation'
-,p_display_name=>'Animation'
-,p_display_sequence=>80
-,p_template_types=>'LIST'
-,p_help_text=>'Sets the hover and focus animation.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110343712682294149)
-,p_theme_id=>42
-,p_name=>'BADGE_SIZE'
-,p_static_id=>'badge-size'
-,p_display_name=>'Badge Size'
-,p_display_sequence=>70
-,p_template_types=>'LIST'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110344146686294149)
-,p_theme_id=>42
-,p_name=>'BODY_TEXT'
-,p_static_id=>'body-text'
-,p_display_name=>'Body Text'
-,p_display_sequence=>40
-,p_template_types=>'LIST'
-,p_help_text=>'Determines the height of the card body.'
-,p_null_text=>'Auto'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110344461395294149)
-,p_theme_id=>42
-,p_name=>'COLLAPSE_STYLE'
-,p_static_id=>'collapse-style'
-,p_display_name=>'Collapse Mode'
-,p_display_sequence=>30
-,p_template_types=>'LIST'
 ,p_is_advanced=>'N'
 );
 wwv_flow_imp_shared.create_template_opt_group(
@@ -85367,41 +85030,6 @@ wwv_flow_imp_shared.create_template_opt_group(
 ,p_is_advanced=>'N'
 );
 wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110345264703294150)
-,p_theme_id=>42
-,p_name=>'DESKTOP'
-,p_static_id=>'desktop'
-,p_display_name=>'Desktop'
-,p_display_sequence=>90
-,p_template_types=>'LIST'
-,p_help_text=>'Determines the display for a desktop-sized screen'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110345739113294150)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ICONS'
-,p_static_id=>'display-icons'
-,p_display_name=>'Display Icons'
-,p_display_sequence=>30
-,p_template_types=>'LIST'
-,p_null_text=>'No Icons'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110346534880294150)
-,p_theme_id=>42
-,p_name=>'ICON_SHAPE'
-,p_static_id=>'icon-shape'
-,p_display_name=>'Icon Shape'
-,p_display_sequence=>60
-,p_template_types=>'LIST'
-,p_help_text=>'Determines the shape of the icon.'
-,p_null_text=>'Circle'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
  p_id=>wwv_flow_imp.id(32110346890148294151)
 ,p_theme_id=>42
 ,p_name=>'ICON_STYLE'
@@ -85409,94 +85037,6 @@ wwv_flow_imp_shared.create_template_opt_group(
 ,p_display_name=>'Icon Style'
 ,p_display_sequence=>35
 ,p_template_types=>'LIST'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110346137713294150)
-,p_theme_id=>42
-,p_name=>'ICONS'
-,p_static_id=>'icons'
-,p_display_name=>'Icons'
-,p_display_sequence=>20
-,p_template_types=>'LIST'
-,p_null_text=>'No Icons'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110347333607294151)
-,p_theme_id=>42
-,p_name=>'LABEL_DISPLAY'
-,p_static_id=>'label-display'
-,p_display_name=>'Label Display'
-,p_display_sequence=>50
-,p_template_types=>'LIST'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110347754277294151)
-,p_theme_id=>42
-,p_name=>'LAYOUT'
-,p_static_id=>'layout'
-,p_display_name=>'Layout'
-,p_display_sequence=>30
-,p_template_types=>'LIST'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110348111840294151)
-,p_theme_id=>42
-,p_name=>'MOBILE'
-,p_static_id=>'mobile'
-,p_display_name=>'Mobile'
-,p_display_sequence=>100
-,p_template_types=>'LIST'
-,p_help_text=>'Determines the display for a mobile-sized screen'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110348497408294151)
-,p_theme_id=>42
-,p_name=>'SIZE'
-,p_static_id=>'size'
-,p_display_name=>'Size'
-,p_display_sequence=>1
-,p_template_types=>'LIST'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110348913579294151)
-,p_theme_id=>42
-,p_name=>'STYLE'
-,p_static_id=>'style'
-,p_display_name=>'Style'
-,p_display_sequence=>10
-,p_template_types=>'LIST'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110349303867294152)
-,p_theme_id=>42
-,p_name=>'CONTENT_PADDING'
-,p_static_id=>'content-padding'
-,p_display_name=>'Content Padding'
-,p_display_sequence=>1
-,p_template_types=>'PAGE'
-,p_help_text=>'Sets the Content Body padding for the page.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110349750150294152)
-,p_theme_id=>42
-,p_name=>'DIALOG_SIZE'
-,p_static_id=>'dialog-size'
-,p_display_name=>'Size'
-,p_display_sequence=>1
-,p_template_types=>'PAGE'
 ,p_is_advanced=>'N'
 );
 wwv_flow_imp_shared.create_template_opt_group(
@@ -85512,225 +85052,6 @@ wwv_flow_imp_shared.create_template_opt_group(
 ,p_is_advanced=>'N'
 );
 wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110350536825294152)
-,p_theme_id=>42
-,p_name=>'PAGE_BACKGROUND'
-,p_static_id=>'page-background'
-,p_display_name=>'Page Background'
-,p_display_sequence=>20
-,p_template_types=>'PAGE'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110350881023294152)
-,p_theme_id=>42
-,p_name=>'PAGE_LAYOUT'
-,p_static_id=>'page-layout'
-,p_display_name=>'Page Layout'
-,p_display_sequence=>10
-,p_template_types=>'PAGE'
-,p_null_text=>'Floating (Default)'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110351292704294153)
-,p_theme_id=>42
-,p_name=>'PAGE_POSITION'
-,p_static_id=>'page-position'
-,p_display_name=>'Position'
-,p_display_sequence=>1
-,p_template_types=>'PAGE'
-,p_help_text=>'Sets the position of the page.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110351745502294153)
-,p_theme_id=>42
-,p_name=>'ACCENT'
-,p_static_id=>'accent'
-,p_display_name=>'Accent'
-,p_display_sequence=>30
-,p_template_types=>'REGION'
-,p_help_text=>'Set the Region''s accent. This accent corresponds to a Theme-Rollable color and sets the background of the Region''s Header.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110352099887294153)
-,p_theme_id=>42
-,p_name=>'ALERT_DISPLAY'
-,p_static_id=>'alert-display'
-,p_display_name=>'Alert Display'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the layout of the Alert Region.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110352532759294153)
-,p_theme_id=>42
-,p_name=>'ALERT_ICONS'
-,p_static_id=>'alert-icons'
-,p_display_name=>'Alert Icons'
-,p_display_sequence=>2
-,p_template_types=>'REGION'
-,p_help_text=>'Sets how icons are handled for the Alert Region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110352897187294153)
-,p_theme_id=>42
-,p_name=>'ALERT_TITLE'
-,p_static_id=>'alert-title'
-,p_display_name=>'Alert Title'
-,p_display_sequence=>40
-,p_template_types=>'REGION'
-,p_help_text=>'Determines how the title of the alert is displayed.'
-,p_null_text=>'Visible - Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110353342864294154)
-,p_theme_id=>42
-,p_name=>'ALERT_TYPE'
-,p_static_id=>'alert-type'
-,p_display_name=>'Alert Type'
-,p_display_sequence=>3
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the type of alert which can be used to determine the icon, icon color, and the background color.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110353725650294154)
-,p_theme_id=>42
-,p_name=>'ANIMATION'
-,p_static_id=>'animation'
-,p_display_name=>'Animation'
-,p_display_sequence=>10
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the animation when navigating within the Carousel Region.'
-,p_null_text=>'Fade'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110354119457294154)
-,p_theme_id=>42
-,p_name=>'BODY_HEIGHT'
-,p_static_id=>'body-height'
-,p_display_name=>'Body Height'
-,p_display_sequence=>10
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the Region Body height. You can also specify a custom height by modifying the Region''s CSS Classes and using the height helper classes "i-hXXX" where XXX is any increment of 10 from 100 to 800.'
-,p_null_text=>'Auto - Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110354507891294154)
-,p_theme_id=>42
-,p_name=>'BODY_OVERFLOW'
-,p_static_id=>'body-overflow'
-,p_display_name=>'Body Overflow'
-,p_display_sequence=>2
-,p_template_types=>'REGION'
-,p_help_text=>'Determines the scroll behavior when the region contents are larger than their container.'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110354872473294154)
-,p_theme_id=>42
-,p_name=>'BODY_PADDING'
-,p_static_id=>'body-padding'
-,p_display_name=>'Body Padding'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the Region Body padding for the region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110355338933294155)
-,p_theme_id=>42
-,p_name=>'BODY_STYLE'
-,p_static_id=>'body-style'
-,p_display_name=>'Body Style'
-,p_display_sequence=>20
-,p_template_types=>'REGION'
-,p_help_text=>'Controls the display of the region''s body container.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110355673248294155)
-,p_theme_id=>42
-,p_name=>'CALLOUT_POSITION'
-,p_static_id=>'callout-position'
-,p_display_name=>'Callout Position'
-,p_display_sequence=>10
-,p_template_types=>'REGION'
-,p_help_text=>'Determines where the callout for the popup will be positioned relative to its parent.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110356154933294155)
-,p_theme_id=>42
-,p_name=>'COLLAPSIBLE_BUTTON_ICONS'
-,p_static_id=>'collapsible-button-icons'
-,p_display_name=>'Collapsible Button Icons'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Determines which arrows to use to represent the icons for the collapse and expand button.'
-,p_null_text=>'Arrows'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110356523991294155)
-,p_theme_id=>42
-,p_name=>'COLLAPSIBLE_ICON_POSITION'
-,p_static_id=>'collapsible-icon-position'
-,p_display_name=>'Collapsible Icon Position'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Determines the position of the expand and collapse toggle for the region.'
-,p_null_text=>'Start'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110356918894294155)
-,p_theme_id=>42
-,p_name=>'DEFAULT_STATE'
-,p_static_id=>'default-state'
-,p_display_name=>'Default State'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the default state of the region.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110357268980294155)
-,p_theme_id=>42
-,p_name=>'DIALOG_SIZE'
-,p_static_id=>'dialog-size'
-,p_display_name=>'Size'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110357706994294156)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ICON'
-,p_static_id=>'display-icon'
-,p_display_name=>'Display Icon'
-,p_display_sequence=>50
-,p_template_types=>'REGION'
-,p_help_text=>'Display the Hero Region icon.'
-,p_null_text=>'Yes (Default)'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
  p_id=>wwv_flow_imp.id(32110358108966294156)
 ,p_theme_id=>42
 ,p_name=>'DISPLAY_MODE'
@@ -85743,373 +85064,6 @@ wwv_flow_imp_shared.create_template_opt_group(
 ,p_is_advanced=>'N'
 );
 wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110358557148294156)
-,p_theme_id=>42
-,p_name=>'HEADER'
-,p_static_id=>'header'
-,p_display_name=>'Header'
-,p_display_sequence=>20
-,p_template_types=>'REGION'
-,p_help_text=>'Determines the display of the Region Header which also contains the Region Title.'
-,p_null_text=>'Visible - Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110358909705294156)
-,p_theme_id=>42
-,p_name=>'HEADING_FONT'
-,p_static_id=>'heading-font'
-,p_display_name=>'Heading Font'
-,p_display_sequence=>100
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the font-family of the heading for this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110359316171294156)
-,p_theme_id=>42
-,p_name=>'HEADING_LEVEL'
-,p_static_id=>'heading-level'
-,p_display_name=>'Heading Level'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110359675311294157)
-,p_theme_id=>42
-,p_name=>'HIDE_STEPS_FOR'
-,p_static_id=>'hide-steps-for'
-,p_display_name=>'Hide Steps For'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110360098542294157)
-,p_theme_id=>42
-,p_name=>'ICON_SHAPE'
-,p_static_id=>'icon-shape'
-,p_display_name=>'Icon Shape'
-,p_display_sequence=>60
-,p_template_types=>'REGION'
-,p_help_text=>'Determines the shape of the icon.'
-,p_null_text=>'Rounded Corners'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110360503742294157)
-,p_theme_id=>42
-,p_name=>'ITEM_PADDING'
-,p_static_id=>'item-padding'
-,p_display_name=>'Item Spacing'
-,p_display_sequence=>100
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the padding around items within this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110360945765294157)
-,p_theme_id=>42
-,p_name=>'ITEM_SIZE'
-,p_static_id=>'item-size'
-,p_display_name=>'Item Size'
-,p_display_sequence=>110
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the size of the form items within this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110361304408294157)
-,p_theme_id=>42
-,p_name=>'ITEM_WIDTH'
-,p_static_id=>'item-width'
-,p_display_name=>'Item Width'
-,p_display_sequence=>120
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the width of the form items within this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110361669356294157)
-,p_theme_id=>42
-,p_name=>'LABEL_ALIGNMENT'
-,p_static_id=>'label-alignment'
-,p_display_name=>'Label Alignment'
-,p_display_sequence=>130
-,p_template_types=>'REGION'
-,p_help_text=>'Set the label text alignment for items within this region.'
-,p_null_text=>'Right'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110362069753294158)
-,p_theme_id=>42
-,p_name=>'LABEL_POSITION'
-,p_static_id=>'label-position'
-,p_display_name=>'Label Position'
-,p_display_sequence=>140
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the position of the label relative to the form item.'
-,p_null_text=>'Inline - Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110362475586294158)
-,p_theme_id=>42
-,p_name=>'LAYOUT'
-,p_static_id=>'layout'
-,p_display_name=>'Layout'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110362902313294158)
-,p_theme_id=>42
-,p_name=>'LOGIN_HEADER'
-,p_static_id=>'login-header'
-,p_display_name=>'Login Header'
-,p_display_sequence=>10
-,p_template_types=>'REGION'
-,p_help_text=>'Controls the display of the Login region header.'
-,p_null_text=>'Icon and Title (Default)'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110363310207294158)
-,p_theme_id=>42
-,p_name=>'REGION_BOTTOM_MARGIN'
-,p_static_id=>'region-bottom-margin'
-,p_display_name=>'Bottom Margin'
-,p_display_sequence=>210
-,p_template_types=>'REGION'
-,p_help_text=>'Set the bottom margin for this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110363687055294158)
-,p_theme_id=>42
-,p_name=>'REGION_LEFT_MARGIN'
-,p_static_id=>'region-left-margin'
-,p_display_name=>'Left Margin'
-,p_display_sequence=>220
-,p_template_types=>'REGION'
-,p_help_text=>'Set the left margin for this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110364156536294159)
-,p_theme_id=>42
-,p_name=>'REGION_POSITION'
-,p_static_id=>'region-position'
-,p_display_name=>'Position'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the position of the region.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110364521645294159)
-,p_theme_id=>42
-,p_name=>'REGION_RIGHT_MARGIN'
-,p_static_id=>'region-right-margin'
-,p_display_name=>'Right Margin'
-,p_display_sequence=>230
-,p_template_types=>'REGION'
-,p_help_text=>'Set the right margin for this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110364894219294159)
-,p_theme_id=>42
-,p_name=>'REGION_TITLE'
-,p_static_id=>'region-title'
-,p_display_name=>'Region Title'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the source of the Title Bar region''s title.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110365342937294159)
-,p_theme_id=>42
-,p_name=>'REGION_TOP_MARGIN'
-,p_static_id=>'region-top-margin'
-,p_display_name=>'Top Margin'
-,p_display_sequence=>200
-,p_template_types=>'REGION'
-,p_help_text=>'Set the top margin for this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110365705391294159)
-,p_theme_id=>42
-,p_name=>'STYLE'
-,p_static_id=>'style'
-,p_display_name=>'Style'
-,p_display_sequence=>40
-,p_template_types=>'REGION'
-,p_help_text=>'Determines how the region is styled. Use the "Remove Borders" template option to remove the region''s borders and shadows.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110366476882294160)
-,p_theme_id=>42
-,p_name=>'TAB_STYLE'
-,p_static_id=>'tab-style'
-,p_display_name=>'Tab Style'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110366148616294159)
-,p_theme_id=>42
-,p_name=>'TABS_SIZE'
-,p_static_id=>'tabs-size'
-,p_display_name=>'Tabs Size'
-,p_display_sequence=>1
-,p_template_types=>'REGION'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110366894598294160)
-,p_theme_id=>42
-,p_name=>'TIMER'
-,p_static_id=>'timer'
-,p_display_name=>'Timer'
-,p_display_sequence=>2
-,p_template_types=>'REGION'
-,p_help_text=>'Sets the timer for when to automatically navigate to the next region within the Carousel Region.'
-,p_null_text=>'No Timer'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110367356583294160)
-,p_theme_id=>42
-,p_name=>'ALTERNATING_ROWS'
-,p_static_id=>'alternating-rows'
-,p_display_name=>'Alternating Rows'
-,p_display_sequence=>10
-,p_template_types=>'REPORT'
-,p_help_text=>'Shades alternate rows in the report with slightly different background colors.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110367697752294160)
-,p_theme_id=>42
-,p_name=>'ANIMATION'
-,p_static_id=>'animation'
-,p_display_name=>'Animation'
-,p_display_sequence=>70
-,p_template_types=>'REPORT'
-,p_help_text=>'Sets the hover and focus animation.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110368119171294160)
-,p_theme_id=>42
-,p_name=>'BADGE_SIZE'
-,p_static_id=>'badge-size'
-,p_display_name=>'Badge Size'
-,p_display_sequence=>10
-,p_template_types=>'REPORT'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110368479493294161)
-,p_theme_id=>42
-,p_name=>'BODY_TEXT'
-,p_static_id=>'body-text'
-,p_display_name=>'Body Text'
-,p_display_sequence=>40
-,p_template_types=>'REPORT'
-,p_help_text=>'Determines the height of the card body.'
-,p_null_text=>'Auto'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110369266175294161)
-,p_theme_id=>42
-,p_name=>'COL_ACTIONS'
-,p_static_id=>'col-actions'
-,p_display_name=>'Actions'
-,p_display_sequence=>150
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110369725106294161)
-,p_theme_id=>42
-,p_name=>'COL_CONTENT_DESCRIPTION'
-,p_static_id=>'col-content-description'
-,p_display_name=>'Description'
-,p_display_sequence=>130
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110370061519294161)
-,p_theme_id=>42
-,p_name=>'COL_CONTENT_TITLE'
-,p_static_id=>'col-content-title'
-,p_display_name=>'Title'
-,p_display_sequence=>120
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110370482081294161)
-,p_theme_id=>42
-,p_name=>'COL_ICON'
-,p_static_id=>'col-icon'
-,p_display_name=>'Icon'
-,p_display_sequence=>110
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110370911103294162)
-,p_theme_id=>42
-,p_name=>'COL_MISC'
-,p_static_id=>'col-misc'
-,p_display_name=>'Misc'
-,p_display_sequence=>140
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110371310874294162)
-,p_theme_id=>42
-,p_name=>'COL_SELECTION'
-,p_static_id=>'col-selection'
-,p_display_name=>'Selection'
-,p_display_sequence=>100
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
  p_id=>wwv_flow_imp.id(32110368876329294161)
 ,p_theme_id=>42
 ,p_name=>'COLOR_ACCENTS'
@@ -86120,1306 +85074,11 @@ wwv_flow_imp_shared.create_template_opt_group(
 ,p_null_text=>'Default'
 ,p_is_advanced=>'N'
 );
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110371737425294162)
-,p_theme_id=>42
-,p_name=>'COMMENTS_STYLE'
-,p_static_id=>'comments-style'
-,p_display_name=>'Comments Style'
-,p_display_sequence=>10
-,p_template_types=>'REPORT'
-,p_help_text=>'Determines the style in which comments are displayed.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110372116171294162)
-,p_theme_id=>42
-,p_name=>'CONTENT_ALIGNMENT'
-,p_static_id=>'content-alignment'
-,p_display_name=>'Content Alignment'
-,p_display_sequence=>90
-,p_template_types=>'REPORT'
-,p_null_text=>'Center (Default)'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110372551931294162)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ITEMS'
-,p_static_id=>'display-items'
-,p_display_name=>'Display Items'
-,p_display_sequence=>20
-,p_template_types=>'REPORT'
-,p_null_text=>'Inline (Default)'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110372903898294163)
-,p_theme_id=>42
-,p_name=>'DISPLAY_LABELS'
-,p_static_id=>'display-labels'
-,p_display_name=>'Display Labels'
-,p_display_sequence=>30
-,p_template_types=>'REPORT'
-,p_null_text=>'Inline (Default)'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110373748468294163)
-,p_theme_id=>42
-,p_name=>'ICON_SHAPE'
-,p_static_id=>'icon-shape'
-,p_display_name=>'Icon Shape'
-,p_display_sequence=>60
-,p_template_types=>'REPORT'
-,p_help_text=>'Determines the shape of the icon.'
-,p_null_text=>'Circle'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110373264974294163)
-,p_theme_id=>42
-,p_name=>'ICONS'
-,p_static_id=>'icons'
-,p_display_name=>'Icons'
-,p_display_sequence=>20
-,p_template_types=>'REPORT'
-,p_help_text=>'Controls how to handle icons in the report.'
-,p_null_text=>'No Icons'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110374079377294163)
-,p_theme_id=>42
-,p_name=>'LABEL_WIDTH'
-,p_static_id=>'label-width'
-,p_display_name=>'Label Width'
-,p_display_sequence=>10
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110374475129294163)
-,p_theme_id=>42
-,p_name=>'LAYOUT'
-,p_static_id=>'layout'
-,p_display_name=>'Layout'
-,p_display_sequence=>30
-,p_template_types=>'REPORT'
-,p_help_text=>'Determines the layout of Cards in the report.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110374887608294163)
-,p_theme_id=>42
-,p_name=>'PAGINATION_DISPLAY'
-,p_static_id=>'pagination-display'
-,p_display_name=>'Pagination Display'
-,p_display_sequence=>10
-,p_template_types=>'REPORT'
-,p_help_text=>'Controls the display of pagination for this region.'
-,p_null_text=>'Default'
-,p_is_advanced=>'Y'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110375343321294164)
-,p_theme_id=>42
-,p_name=>'REPORT_BORDER'
-,p_static_id=>'report-border'
-,p_display_name=>'Report Border'
-,p_display_sequence=>30
-,p_template_types=>'REPORT'
-,p_help_text=>'Controls the display of the Report''s borders.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110375744517294164)
-,p_theme_id=>42
-,p_name=>'ROW_HIGHLIGHTING'
-,p_static_id=>'row-highlighting'
-,p_display_name=>'Row Highlighting'
-,p_display_sequence=>20
-,p_template_types=>'REPORT'
-,p_help_text=>'Determines whether you want the row to be highlighted on hover.'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110376155449294164)
-,p_theme_id=>42
-,p_name=>'SIZE'
-,p_static_id=>'size'
-,p_display_name=>'Size'
-,p_display_sequence=>35
-,p_template_types=>'REPORT'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
-wwv_flow_imp_shared.create_template_opt_group(
- p_id=>wwv_flow_imp.id(32110376541663294164)
-,p_theme_id=>42
-,p_name=>'STYLE'
-,p_static_id=>'style'
-,p_display_name=>'Style'
-,p_display_sequence=>10
-,p_template_types=>'REPORT'
-,p_help_text=>'Determines the overall style for the component.'
-,p_null_text=>'Default'
-,p_is_advanced=>'N'
-);
 end;
 /
 prompt --application/shared_components/user_interface/template_options
 begin
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110432848771294197)
-,p_theme_id=>42
-,p_name=>'PILL'
-,p_static_id=>'pill'
-,p_display_name=>'Inner Button'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--pill'
-,p_group_id=>wwv_flow_imp.id(32110334900242294145)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110433529674294197)
-,p_theme_id=>42
-,p_name=>'PILLEND'
-,p_static_id=>'pillend'
-,p_display_name=>'Last Button'
-,p_display_sequence=>30
-,p_css_classes=>'t-Button--pillEnd'
-,p_group_id=>wwv_flow_imp.id(32110334900242294145)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110434174600294198)
-,p_theme_id=>42
-,p_name=>'PILLSTART'
-,p_static_id=>'pillstart'
-,p_display_name=>'First Button'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--pillStart'
-,p_group_id=>wwv_flow_imp.id(32110334900242294145)
-,p_template_types=>'BUTTON'
-,p_help_text=>'Use this for the start of a pill button.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110427667910294194)
-,p_theme_id=>42
-,p_name=>'LARGE'
-,p_static_id=>'large'
-,p_display_name=>'Large'
-,p_display_sequence=>30
-,p_css_classes=>'t-Button--large'
-,p_group_id=>wwv_flow_imp.id(32110336099636294146)
-,p_template_types=>'BUTTON'
-,p_help_text=>'A large button.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110436624091294199)
-,p_theme_id=>42
-,p_name=>'SMALL'
-,p_static_id=>'small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--small'
-,p_group_id=>wwv_flow_imp.id(32110336099636294146)
-,p_template_types=>'BUTTON'
-,p_help_text=>'A small button.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110439032910294200)
-,p_theme_id=>42
-,p_name=>'TINY'
-,p_static_id=>'tiny'
-,p_display_name=>'Tiny'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--tiny'
-,p_group_id=>wwv_flow_imp.id(32110336099636294146)
-,p_template_types=>'BUTTON'
-,p_help_text=>'A very small button.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110424869621294193)
-,p_theme_id=>42
-,p_name=>'LARGEBOTTOMMARGIN'
-,p_static_id=>'largebottommargin'
-,p_display_name=>'Large'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--gapBottom'
-,p_group_id=>wwv_flow_imp.id(32110336498862294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110429795563294195)
-,p_theme_id=>42
-,p_name=>'SMALLBOTTOMMARGIN'
-,p_static_id=>'smallbottommargin'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--padBottom'
-,p_group_id=>wwv_flow_imp.id(32110336498862294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110425562704294193)
-,p_theme_id=>42
-,p_name=>'LARGELEFTMARGIN'
-,p_static_id=>'largeleftmargin'
-,p_display_name=>'Large'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--gapLeft'
-,p_group_id=>wwv_flow_imp.id(32110336908718294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110430492335294196)
-,p_theme_id=>42
-,p_name=>'SMALLLEFTMARGIN'
-,p_static_id=>'smallleftmargin'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--padLeft'
-,p_group_id=>wwv_flow_imp.id(32110336908718294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110426279433294193)
-,p_theme_id=>42
-,p_name=>'LARGERIGHTMARGIN'
-,p_static_id=>'largerightmargin'
-,p_display_name=>'Large'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--gapRight'
-,p_group_id=>wwv_flow_imp.id(32110337318414294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110431249969294196)
-,p_theme_id=>42
-,p_name=>'SMALLRIGHTMARGIN'
-,p_static_id=>'smallrightmargin'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--padRight'
-,p_group_id=>wwv_flow_imp.id(32110337318414294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110427003201294194)
-,p_theme_id=>42
-,p_name=>'LARGETOPMARGIN'
-,p_static_id=>'largetopmargin'
-,p_display_name=>'Large'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--gapTop'
-,p_group_id=>wwv_flow_imp.id(32110337672669294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110432004668294196)
-,p_theme_id=>42
-,p_name=>'SMALLTOPMARGIN'
-,p_static_id=>'smalltopmargin'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--padTop'
-,p_group_id=>wwv_flow_imp.id(32110337672669294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110428387188294194)
-,p_theme_id=>42
-,p_name=>'DISPLAY_AS_LINK'
-,p_static_id=>'display-as-link'
-,p_display_name=>'Display as Link'
-,p_display_sequence=>30
-,p_css_classes=>'t-Button--link'
-,p_group_id=>wwv_flow_imp.id(32110338094878294147)
-,p_template_types=>'BUTTON'
-,p_help_text=>'This option makes the button appear as a text link.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110429143591294195)
-,p_theme_id=>42
-,p_name=>'NOUI'
-,p_static_id=>'noui'
-,p_display_name=>'Remove UI Decoration'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--noUI'
-,p_group_id=>wwv_flow_imp.id(32110338094878294147)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110435865405294198)
-,p_theme_id=>42
-,p_name=>'SIMPLE'
-,p_static_id=>'simple'
-,p_display_name=>'Simple'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--simple'
-,p_group_id=>wwv_flow_imp.id(32110338094878294147)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110424162981294192)
-,p_theme_id=>42
-,p_name=>'DANGER'
-,p_static_id=>'danger'
-,p_display_name=>'Danger'
-,p_display_sequence=>30
-,p_css_classes=>'t-Button--danger'
-,p_group_id=>wwv_flow_imp.id(32110338462571294147)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110434911856294198)
-,p_theme_id=>42
-,p_name=>'PRIMARY'
-,p_static_id=>'primary'
-,p_display_name=>'Primary'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--primary'
-,p_group_id=>wwv_flow_imp.id(32110338462571294147)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110438281800294199)
-,p_theme_id=>42
-,p_name=>'SUCCESS'
-,p_static_id=>'success'
-,p_display_name=>'Success'
-,p_display_sequence=>40
-,p_css_classes=>'t-Button--success'
-,p_group_id=>wwv_flow_imp.id(32110338462571294147)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110439998437294200)
-,p_theme_id=>42
-,p_name=>'WARNING'
-,p_static_id=>'warning'
-,p_display_name=>'Warning'
-,p_display_sequence=>20
-,p_css_classes=>'t-Button--warning'
-,p_group_id=>wwv_flow_imp.id(32110338462571294147)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110437556627294199)
-,p_theme_id=>42
-,p_name=>'STRETCH'
-,p_static_id=>'stretch'
-,p_display_name=>'Stretch'
-,p_display_sequence=>10
-,p_css_classes=>'t-Button--stretch'
-,p_group_id=>wwv_flow_imp.id(32110338937312294147)
-,p_template_types=>'BUTTON'
-,p_help_text=>'Stretches button to fill container'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110448960002294205)
-,p_theme_id=>42
-,p_name=>'STRETCH_FORM_ITEM'
-,p_static_id=>'stretch-form-item'
-,p_display_name=>'Stretch Form Item'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form-fieldContainer--stretchInputs'
-,p_template_types=>'FIELD'
-,p_help_text=>'Stretches the form item to fill its container.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110401855867294180)
-,p_theme_id=>42
-,p_name=>'FBM_LARGE'
-,p_static_id=>'fbm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-bottom-lg'
-,p_group_id=>wwv_flow_imp.id(32110339320123294147)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a large bottom margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110403201069294181)
-,p_theme_id=>42
-,p_name=>'FBM_MEDIUM'
-,p_static_id=>'fbm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-bottom-md'
-,p_group_id=>wwv_flow_imp.id(32110339320123294147)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a medium bottom margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110404631623294182)
-,p_theme_id=>42
-,p_name=>'FBM_NONE'
-,p_static_id=>'fbm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-bottom-none'
-,p_group_id=>wwv_flow_imp.id(32110339320123294147)
-,p_template_types=>'FIELD'
-,p_help_text=>'Removes the bottom margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110406049148294182)
-,p_theme_id=>42
-,p_name=>'FBM_SMALL'
-,p_static_id=>'fbm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-bottom-sm'
-,p_group_id=>wwv_flow_imp.id(32110339320123294147)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a small bottom margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110447220456294204)
-,p_theme_id=>42
-,p_name=>'POST_TEXT_BLOCK'
-,p_static_id=>'post-text-block'
-,p_display_name=>'Display as Block'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form-fieldContainer--postTextBlock'
-,p_group_id=>wwv_flow_imp.id(32110339722885294147)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays the Item Post Text in a block style immediately after the item.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110447953874294204)
-,p_theme_id=>42
-,p_name=>'PRE_TEXT_BLOCK'
-,p_static_id=>'pre-text-block'
-,p_display_name=>'Display as Block'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form-fieldContainer--preTextBlock'
-,p_group_id=>wwv_flow_imp.id(32110340060732294147)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays the Item Pre Text in a block style immediately before the item.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110407457312294183)
-,p_theme_id=>42
-,p_name=>'FLM_LARGE'
-,p_static_id=>'flm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-left-lg'
-,p_group_id=>wwv_flow_imp.id(32110340523636294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a large left margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110408777851294184)
-,p_theme_id=>42
-,p_name=>'FLM_MEDIUM'
-,p_static_id=>'flm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-left-md'
-,p_group_id=>wwv_flow_imp.id(32110340523636294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a medium left margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110410214585294185)
-,p_theme_id=>42
-,p_name=>'FLM_NONE'
-,p_static_id=>'flm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-left-none'
-,p_group_id=>wwv_flow_imp.id(32110340523636294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Removes the left margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110411570068294185)
-,p_theme_id=>42
-,p_name=>'FLM_SMALL'
-,p_static_id=>'flm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-left-sm'
-,p_group_id=>wwv_flow_imp.id(32110340523636294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a small left margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110448586523294205)
-,p_theme_id=>42
-,p_name=>'DISPLAY_AS_PILL_BUTTON'
-,p_static_id=>'display-as-pill-button'
-,p_display_name=>'Display as Pill Button'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form-fieldContainer--radioButtonGroup'
-,p_group_id=>wwv_flow_imp.id(32110341278636294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays the radio buttons to look like a button set / pill button.  Note that the the radio buttons must all be in the same row for this option to work.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110412972683294186)
-,p_theme_id=>42
-,p_name=>'FRM_LARGE'
-,p_static_id=>'frm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-right-lg'
-,p_group_id=>wwv_flow_imp.id(32110342089200294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a large right margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110414361891294187)
-,p_theme_id=>42
-,p_name=>'FRM_MEDIUM'
-,p_static_id=>'frm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-right-md'
-,p_group_id=>wwv_flow_imp.id(32110342089200294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a medium right margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110415794418294188)
-,p_theme_id=>42
-,p_name=>'FRM_NONE'
-,p_static_id=>'frm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-right-none'
-,p_group_id=>wwv_flow_imp.id(32110342089200294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Removes the right margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110417246200294189)
-,p_theme_id=>42
-,p_name=>'FRM_SMALL'
-,p_static_id=>'frm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-right-sm'
-,p_group_id=>wwv_flow_imp.id(32110342089200294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a small right margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110446465684294204)
-,p_theme_id=>42
-,p_name=>'LARGE_FIELD'
-,p_static_id=>'large-field'
-,p_display_name=>'Large'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form-fieldContainer--large'
-,p_group_id=>wwv_flow_imp.id(32110342555986294149)
-,p_template_types=>'FIELD'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110449753065294205)
-,p_theme_id=>42
-,p_name=>'X_LARGE_SIZE'
-,p_static_id=>'x-large-size'
-,p_display_name=>'X Large'
-,p_display_sequence=>20
-,p_css_classes=>'t-Form-fieldContainer--xlarge'
-,p_group_id=>wwv_flow_imp.id(32110342555986294149)
-,p_template_types=>'FIELD'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110418576561294189)
-,p_theme_id=>42
-,p_name=>'FTM_LARGE'
-,p_static_id=>'ftm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-top-lg'
-,p_group_id=>wwv_flow_imp.id(32110342876243294149)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a large top margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110419975298294190)
-,p_theme_id=>42
-,p_name=>'FTM_MEDIUM'
-,p_static_id=>'ftm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-top-md'
-,p_group_id=>wwv_flow_imp.id(32110342876243294149)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a medium top margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110421458173294191)
-,p_theme_id=>42
-,p_name=>'FTM_NONE'
-,p_static_id=>'ftm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-top-none'
-,p_group_id=>wwv_flow_imp.id(32110342876243294149)
-,p_template_types=>'FIELD'
-,p_help_text=>'Removes the top margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110422795100294191)
-,p_theme_id=>42
-,p_name=>'FTM_SMALL'
-,p_static_id=>'ftm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-top-sm'
-,p_group_id=>wwv_flow_imp.id(32110342876243294149)
-,p_template_types=>'FIELD'
-,p_help_text=>'Adds a small top margin for this field.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110450424737294206)
-,p_theme_id=>42
-,p_name=>'REMOVE_PADDING'
-,p_static_id=>'remove-padding'
-,p_display_name=>'Remove Padding'
-,p_display_sequence=>1
-,p_css_classes=>'t-PageBody--noContentPadding'
-,p_group_id=>wwv_flow_imp.id(32110349303867294152)
-,p_template_types=>'PAGE'
-,p_help_text=>'Removes padding from the content region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110399692261294179)
-,p_theme_id=>42
-,p_name=>'H4'
-,p_static_id=>'h4'
-,p_display_name=>'H4'
-,p_display_sequence=>40
-,p_css_classes=>'js-headingLevel-4'
-,p_group_id=>wwv_flow_imp.id(32110359316171294156)
-,p_template_types=>'REGION'
-,p_help_text=>'H4'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110397603473294178)
-,p_theme_id=>42
-,p_name=>'HEADING_LEVEL_H1'
-,p_static_id=>'heading-level-h1'
-,p_display_name=>'H1'
-,p_display_sequence=>10
-,p_css_classes=>'js-headingLevel-1'
-,p_group_id=>wwv_flow_imp.id(32110359316171294156)
-,p_template_types=>'REGION'
-,p_help_text=>'H1'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110398313413294178)
-,p_theme_id=>42
-,p_name=>'HEADING_LEVEL_H2'
-,p_static_id=>'heading-level-h2'
-,p_display_name=>'H2'
-,p_display_sequence=>20
-,p_css_classes=>'js-headingLevel-2'
-,p_group_id=>wwv_flow_imp.id(32110359316171294156)
-,p_template_types=>'REGION'
-,p_help_text=>'H2'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110398991178294178)
-,p_theme_id=>42
-,p_name=>'HEADING_LEVEL_H3'
-,p_static_id=>'heading-level-h3'
-,p_display_name=>'H3'
-,p_display_sequence=>30
-,p_css_classes=>'js-headingLevel-3'
-,p_group_id=>wwv_flow_imp.id(32110359316171294156)
-,p_template_types=>'REGION'
-,p_help_text=>'H3'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110400443603294179)
-,p_theme_id=>42
-,p_name=>'HEADING_LEVEL_H5'
-,p_static_id=>'heading-level-h5'
-,p_display_name=>'H5'
-,p_display_sequence=>50
-,p_css_classes=>'js-headingLevel-5'
-,p_group_id=>wwv_flow_imp.id(32110359316171294156)
-,p_template_types=>'REGION'
-,p_help_text=>'H5'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110401081906294180)
-,p_theme_id=>42
-,p_name=>'HEADING_LEVEL_H6'
-,p_static_id=>'heading-level-h6'
-,p_display_name=>'H6'
-,p_display_sequence=>60
-,p_css_classes=>'js-headingLevel-6'
-,p_group_id=>wwv_flow_imp.id(32110359316171294156)
-,p_template_types=>'REGION'
-,p_help_text=>'H6'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110443136797294202)
-,p_theme_id=>42
-,p_name=>'FORMREMOVEPADDING'
-,p_static_id=>'formremovepadding'
-,p_display_name=>'None'
-,p_display_sequence=>20
-,p_css_classes=>'t-Form--noPadding'
-,p_group_id=>wwv_flow_imp.id(32110360503742294157)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes spacing between items.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110443786283294202)
-,p_theme_id=>42
-,p_name=>'FORMSLIMPADDING'
-,p_static_id=>'formslimpadding'
-,p_display_name=>'Slim'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form--slimPadding'
-,p_group_id=>wwv_flow_imp.id(32110360503742294157)
-,p_template_types=>'REGION'
-,p_help_text=>'Reduces form item spacing.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110444542985294202)
-,p_theme_id=>42
-,p_name=>'FORMSTANDARDPADDING'
-,p_static_id=>'formstandardpadding'
-,p_display_name=>'Standard'
-,p_display_sequence=>5
-,p_css_classes=>'t-Form--standardPadding'
-,p_group_id=>wwv_flow_imp.id(32110360503742294157)
-,p_template_types=>'REGION'
-,p_help_text=>'Uses the standard spacing between items.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110441684443294201)
-,p_theme_id=>42
-,p_name=>'FORMSIZELARGE'
-,p_static_id=>'formsizelarge'
-,p_display_name=>'Large'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form--large'
-,p_group_id=>wwv_flow_imp.id(32110360945765294157)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110445886222294203)
-,p_theme_id=>42
-,p_name=>'FORMSIZEXLARGE'
-,p_static_id=>'formsizexlarge'
-,p_display_name=>'X Large'
-,p_display_sequence=>20
-,p_css_classes=>'t-Form--xlarge'
-,p_group_id=>wwv_flow_imp.id(32110360945765294157)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110445257932294203)
-,p_theme_id=>42
-,p_name=>'STRETCH_FORM_FIELDS'
-,p_static_id=>'stretch-form-fields'
-,p_display_name=>'Stretch Form Fields'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form--stretchInputs'
-,p_group_id=>wwv_flow_imp.id(32110361304408294157)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110442445857294201)
-,p_theme_id=>42
-,p_name=>'FORMLEFTLABELS'
-,p_static_id=>'formleftlabels'
-,p_display_name=>'Left'
-,p_display_sequence=>20
-,p_css_classes=>'t-Form--leftLabels'
-,p_group_id=>wwv_flow_imp.id(32110361669356294157)
-,p_template_types=>'REGION'
-,p_help_text=>'Align form labels to left.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110440678299294201)
-,p_theme_id=>42
-,p_name=>'SHOWFORMLABELSABOVE'
-,p_static_id=>'showformlabelsabove'
-,p_display_name=>'Show Form Labels Above'
-,p_display_sequence=>10
-,p_css_classes=>'t-Form--labelsAbove'
-,p_group_id=>wwv_flow_imp.id(32110362069753294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Show form labels above input fields.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110402523453294180)
-,p_theme_id=>42
-,p_name=>'RBM_LARGE'
-,p_static_id=>'rbm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-bottom-lg'
-,p_group_id=>wwv_flow_imp.id(32110363310207294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a large bottom margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110403902147294181)
-,p_theme_id=>42
-,p_name=>'RBM_MEDIUM'
-,p_static_id=>'rbm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-bottom-md'
-,p_group_id=>wwv_flow_imp.id(32110363310207294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a medium bottom margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110405290629294182)
-,p_theme_id=>42
-,p_name=>'RBM_NONE'
-,p_static_id=>'rbm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-bottom-none'
-,p_group_id=>wwv_flow_imp.id(32110363310207294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the bottom margin for this region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110406745382294183)
-,p_theme_id=>42
-,p_name=>'RBM_SMALL'
-,p_static_id=>'rbm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-bottom-sm'
-,p_group_id=>wwv_flow_imp.id(32110363310207294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a small bottom margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110408103559294184)
-,p_theme_id=>42
-,p_name=>'RLM_LARGE'
-,p_static_id=>'rlm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-left-lg'
-,p_group_id=>wwv_flow_imp.id(32110363687055294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a large right margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110409474325294184)
-,p_theme_id=>42
-,p_name=>'RLM_MEDIUM'
-,p_static_id=>'rlm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-left-md'
-,p_group_id=>wwv_flow_imp.id(32110363687055294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a medium right margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110410924827294185)
-,p_theme_id=>42
-,p_name=>'RLM_NONE'
-,p_static_id=>'rlm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-left-none'
-,p_group_id=>wwv_flow_imp.id(32110363687055294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the left margin from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110412292205294186)
-,p_theme_id=>42
-,p_name=>'RLM_SMALL'
-,p_static_id=>'rlm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-left-sm'
-,p_group_id=>wwv_flow_imp.id(32110363687055294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a small left margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110413665549294187)
-,p_theme_id=>42
-,p_name=>'RRM_LARGE'
-,p_static_id=>'rrm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-right-lg'
-,p_group_id=>wwv_flow_imp.id(32110364521645294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a large right margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110415134608294187)
-,p_theme_id=>42
-,p_name=>'RRM_MEDIUM'
-,p_static_id=>'rrm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-right-md'
-,p_group_id=>wwv_flow_imp.id(32110364521645294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a medium right margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110416478704294188)
-,p_theme_id=>42
-,p_name=>'RRM_NONE'
-,p_static_id=>'rrm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-right-none'
-,p_group_id=>wwv_flow_imp.id(32110364521645294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the right margin from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110417908337294189)
-,p_theme_id=>42
-,p_name=>'RRM_SMALL'
-,p_static_id=>'rrm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-right-sm'
-,p_group_id=>wwv_flow_imp.id(32110364521645294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a small right margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110419345137294190)
-,p_theme_id=>42
-,p_name=>'RTM_LARGE'
-,p_static_id=>'rtm-large'
-,p_display_name=>'Large'
-,p_display_sequence=>40
-,p_css_classes=>'margin-top-lg'
-,p_group_id=>wwv_flow_imp.id(32110365342937294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a large top margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110420712512294190)
-,p_theme_id=>42
-,p_name=>'RTM_MEDIUM'
-,p_static_id=>'rtm-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>30
-,p_css_classes=>'margin-top-md'
-,p_group_id=>wwv_flow_imp.id(32110365342937294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a medium top margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110422133417294191)
-,p_theme_id=>42
-,p_name=>'RTM_NONE'
-,p_static_id=>'rtm-none'
-,p_display_name=>'None'
-,p_display_sequence=>10
-,p_css_classes=>'margin-top-none'
-,p_group_id=>wwv_flow_imp.id(32110365342937294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the top margin for this region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110423533105294192)
-,p_theme_id=>42
-,p_name=>'RTM_SMALL'
-,p_static_id=>'rtm-small'
-,p_display_name=>'Small'
-,p_display_sequence=>20
-,p_css_classes=>'margin-top-sm'
-,p_group_id=>wwv_flow_imp.id(32110365342937294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Adds a small top margin to the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110451114872294206)
-,p_theme_id=>42
-,p_name=>'HIDE_WHEN_ALL_ROWS_DISPLAYED'
-,p_static_id=>'hide-when-all-rows-displayed'
-,p_display_name=>'Hide when all rows displayed'
-,p_display_sequence=>10
-,p_css_classes=>'t-Report--hideNoPagination'
-,p_group_id=>wwv_flow_imp.id(32110374887608294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'This option will hide the pagination when all rows are displayed.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/drawer
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(32110522190239294255)
-,p_theme_id=>42
-,p_name=>'Drawer'
-,p_static_id=>'drawer'
-,p_internal_name=>'DRAWER'
-,p_is_popup=>true
-,p_javascript_code_onload=>'apex.theme42.initializePage.modalDialog();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-Drawer-page t-PageTemplate--drawer #DIALOG_CSS_CLASSES# #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD#>',
-'#FORM_OPEN#'))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Drawer" role="dialog" aria-label="#TITLE#">',
-'  <div class="t-Drawer-header">#REGION_POSITION_01#</div>',
-'  <div class="t-Drawer-bodyWrapperOut">',
-'    <div class="t-Drawer-bodyWrapperIn">',
-'      <div class="t-Drawer-body" role="main">#SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION##BODY#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Drawer-footer">#REGION_POSITION_03#</div>',
-'</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>11
-,p_preset_template_options=>'js-dialog-class-t-Drawer--pullOutEnd'
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.theme42.dialog(#PAGE_URL#,{title:#TITLE#,w:#DIALOG_WIDTH#,mxw:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,dlgCls:''t-Drawer-page--standard ''+#DIALOG_CSS_CLASSES#,#DIALOG_ATTRIBUTES#},#PAGE_CSS_CLASSES#,#TRIGGERING_ELEMENT#)'
-,p_dialog_js_close_code=>'apex.theme42.dialog.close(#IS_MODAL#,#TARGET#)'
-,p_dialog_js_cancel_code=>'apex.theme42.dialog.cancel(#IS_MODAL#)'
-,p_dialog_height=>'auto'
-,p_dialog_width=>'720'
-,p_dialog_max_width=>'960'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(1659739787629394056,2510,'drawer',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110526602861294257)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>20
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'t-Dialog--noPadding'
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110524239174294256)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_EXTRA_LARGE'
-,p_static_id=>'drawer-size-extra-large'
-,p_display_name=>'Extra Large'
-,p_display_sequence=>40
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'js-dialog-class-t-Drawer--xl'
-,p_group_id=>wwv_flow_imp.id(32110349750150294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110524650672294256)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_LARGE'
-,p_static_id=>'drawer-size-large'
-,p_display_name=>'Large'
-,p_display_sequence=>30
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'js-dialog-class-t-Drawer--lg'
-,p_group_id=>wwv_flow_imp.id(32110349750150294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110524997967294257)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_MEDIUM'
-,p_static_id=>'drawer-size-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>20
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'js-dialog-class-t-Drawer--md'
-,p_group_id=>wwv_flow_imp.id(32110349750150294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110525378154294257)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_SMALL'
-,p_static_id=>'drawer-size-small'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'js-dialog-class-t-Drawer--sm'
-,p_group_id=>wwv_flow_imp.id(32110349750150294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110525785102294257)
-,p_theme_id=>42
-,p_name=>'POSITION_END'
-,p_static_id=>'position-end'
-,p_display_name=>'End'
-,p_display_sequence=>20
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'js-dialog-class-t-Drawer--pullOutEnd'
-,p_group_id=>wwv_flow_imp.id(32110351292704294153)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110526226525294257)
-,p_theme_id=>42
-,p_name=>'POSITION_START'
-,p_static_id=>'position-start'
-,p_display_name=>'Start'
-,p_display_sequence=>10
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_css_classes=>'js-dialog-class-t-Drawer--pullOutStart'
-,p_group_id=>wwv_flow_imp.id(32110351292704294153)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110522668171294255)
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_name=>'Content Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'contentBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110523694342294256)
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_name=>'Dialog Footer'
-,p_placeholder=>'REGION_POSITION_03'
-,p_apexlang_name=>'dialogFooter'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110523233741294256)
-,p_page_template_id=>wwv_flow_imp.id(32110522190239294255)
-,p_name=>'Dialog Header'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'dialogHeader'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
+null;
 end;
 /
 prompt --application/shared_components/user_interface/templates/page/ks24_kbh_minimal_for_grid
@@ -87799,8064 +85458,6 @@ wwv_flow_imp_shared.create_page_tmpl_display_point(
 );
 end;
 /
-prompt --application/shared_components/user_interface/templates/page/left_and_right_side_columns
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439666605433898651)
-,p_theme_id=>42
-,p_name=>'Left and Right Side Columns'
-,p_static_id=>'left-and-right-side-columns'
-,p_internal_name=>'LEFT_AND_RIGHT_SIDE_COLUMNS'
-,p_is_popup=>false
-,p_javascript_code_onload=>'apex.theme42.initializePage.bothSideCols();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">  ',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>',
-'</head>',
-'<body class="t-PageBody t-PageBody--showLeft no-anim t-PageTemplate--leftRightCol #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD# id="t_PageBody">',
-'<script>(sessionStorage.getItem("ORA_WWV_apex.toggleCore.right.&APP_ID..&APP_PAGE_ID..preferenceForExpanded") === "true") ? document.getElementById(''t_PageBody'').classList.add(''js-rightExpanded'') : document.getElementById(''t_PageBody'').classList.add('
-||'''js-rightCollapsed'')</script>',
-'<a href="#main" id="t_Body_skipToContent">&APP_TEXT$UI_PAGE_SKIP_TO_CONTENT.</a>',
-'#FORM_OPEN#',
-'<header class="t-Header" id="t_Header" role="banner">',
-'  #REGION_POSITION_07#',
-'  <div class="t-Header-branding">',
-'    <div class="t-Header-controls">',
-'      <button class="t-Button t-Button--icon t-Button--header t-Button--headerTree" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." title="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." id="t_Button_navControl" type="button"><span class="t-Header-'
-||'controlsIcon" aria-hidden="true"></span></button>',
-'    </div>',
-'    <div class="t-Header-logo">',
-'      <a href="#HOME_LINK#" class="t-Header-logo-link">#LOGO#</a>',
-'      #AFTER_LOGO#',
-'    </div>',
-'    <div class="t-Header-navBar">',
-'      <div class="t-Header-navBar--start">#BEFORE_NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--center">#NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--end">#AFTER_NAVIGATION_BAR#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Header-nav">#TOP_GLOBAL_NAVIGATION_LIST##REGION_POSITION_06#</div>',
-'</header>',
-''))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body">',
-'  #SIDE_GLOBAL_NAVIGATION_LIST#',
-'  <div class="t-Body-main">',
-'    <div class="t-Body-title" id="t_Body_title">#REGION_POSITION_01#</div>',
-'    <div class="t-Body-side" id="t_Body_side">#REGION_POSITION_02#</div>',
-'    <div class="t-Body-content" id="t_Body_content">',
-'      <main id="main" class="t-Body-mainContent">',
-'        #SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION#',
-'        <div class="t-Body-fullContent">#REGION_POSITION_08#</div>',
-'        <div class="t-Body-contentInner">#BODY#</div>',
-'      </main>',
-'      <footer class="t-Footer" id="t_Footer" role="contentinfo">',
-'        <div class="t-Footer-body">',
-'          <div class="t-Footer-content">#REGION_POSITION_05#</div>',
-'          <div class="t-Footer-apex">',
-'            <div class="t-Footer-version">#APP_VERSION#</div>',
-'            <div class="t-Footer-customize">#CUSTOMIZE#</div>',
-'            #BUILT_WITH_LOVE_USING_APEX#',
-'          </div>',
-'        </div>',
-'        <div class="t-Footer-top">',
-'          <a href="#top" class="t-Footer-topButton" id="t_Footer_topButton"><span class="a-Icon icon-up-chevron"></span></a>',
-'        </div>',
-'      </footer>',
-'    </div>',
-'  </div>',
-'  <div class="t-Body-actions" id="t_Body_actions">',
-'    <button class="t-Body-actionsToggle" title="#EXPAND_COLLAPSE_SIDE_COL_LABEL#" id="t_Button_rightControlButton" type="button"><span class="t-Body-actionsControlsIcon" aria-hidden="true"></span></button>',
-'    <div class="t-Body-actionsContent" role="complementary">#REGION_POSITION_03#</div>',
-'  </div>',
-'</div>',
-'<div class="t-Body-inlineDialogs" id="t_Body_inlineDialogs">#REGION_POSITION_04#</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_navigation_bar=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-NavigationBar" data-mode="classic">',
-'  <li class="t-NavigationBar-item">',
-'    <span class="t-Button t-Button--icon t-Button--noUI t-Button--header t-Button--navBar t-Button--headerUser">',
-'      <span class="t-Icon a-Icon icon-user"></span>',
-'      <span class="t-Button-label">&APP_USER.</span>',
-'    </span>',
-'  </li>#BAR_BODY#',
-'</ul>'))
-,p_navbar_entry=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item">',
-'  <a class="t-Button t-Button--icon t-Button--header t-Button--navBar" href="#LINK#">',
-'    <span class="t-Icon #IMAGE#"></span>',
-'    <span class="t-Button-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_sidebar_def_reg_pos=>'REGION_POSITION_03'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>17
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2525203692562657055,2510,'left-and-right-side-columns',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281456966663186080)
-,p_theme_id=>42
-,p_name=>'STICKY_HEADER_ON_MOBILE'
-,p_static_id=>'sticky-header-on-mobile'
-,p_display_name=>'Sticky Header on Mobile'
-,p_display_sequence=>100
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_css_classes=>'js-pageStickyMobileHeader'
-,p_template_types=>'PAGE'
-,p_help_text=>'This will position the contents of the Breadcrumb Bar region position so it sticks to the top of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110464742567294220)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'After Logo'
-,p_placeholder=>'AFTER_LOGO'
-,p_apexlang_name=>'afterLogo'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110465187748294221)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'After Navigation Bar'
-,p_placeholder=>'AFTER_NAVIGATION_BAR'
-,p_apexlang_name=>'afterNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110469722359294223)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Banner'
-,p_placeholder=>'REGION_POSITION_07'
-,p_apexlang_name=>'banner'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110465669017294221)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Before Navigation Bar'
-,p_placeholder=>'BEFORE_NAVIGATION_BAR'
-,p_apexlang_name=>'beforeNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110466230771294221)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'body'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>6
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110466750907294221)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Breadcrumb Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'breadcrumbBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110468209926294222)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Dialogs, Drawers and Popups'
-,p_placeholder=>'REGION_POSITION_04'
-,p_apexlang_name=>'dialogsDrawersAndPopups'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110468740576294222)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Footer'
-,p_placeholder=>'REGION_POSITION_05'
-,p_apexlang_name=>'footer'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>6
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110470164895294223)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Full Width Content'
-,p_placeholder=>'REGION_POSITION_08'
-,p_apexlang_name=>'fullWidthContent'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>6
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110467206735294221)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Left Column'
-,p_placeholder=>'REGION_POSITION_02'
-,p_apexlang_name=>'leftColumn'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>3
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110467739145294222)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Right Column'
-,p_placeholder=>'REGION_POSITION_03'
-,p_apexlang_name=>'rightColumn'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>3
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110469252587294222)
-,p_page_template_id=>wwv_flow_imp.id(239439666605433898651)
-,p_name=>'Top Navigation'
-,p_placeholder=>'REGION_POSITION_06'
-,p_apexlang_name=>'topNavigation'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/left_side_column
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439665733078898642)
-,p_theme_id=>42
-,p_name=>'Left Side Column'
-,p_static_id=>'left-side-column'
-,p_internal_name=>'LEFT_SIDE_COLUMN'
-,p_is_popup=>false
-,p_javascript_code_onload=>'apex.theme42.initializePage.leftSideCol();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-PageBody t-PageBody--showLeft t-PageBody--hideActions no-anim t-PageTemplate--leftCol #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD# id="t_PageBody">',
-'<a href="#main" id="t_Body_skipToContent">&APP_TEXT$UI_PAGE_SKIP_TO_CONTENT.</a>',
-'#FORM_OPEN#',
-'<header class="t-Header" id="t_Header" role="banner">',
-'  #REGION_POSITION_07#',
-'  <div class="t-Header-branding">',
-'    <div class="t-Header-controls">',
-'      <button class="t-Button t-Button--icon t-Button--header t-Button--headerTree" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." title="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." id="t_Button_navControl" type="button"><span class="t-Header-'
-||'controlsIcon" aria-hidden="true"></span></button>',
-'    </div>',
-'    <div class="t-Header-logo">',
-'      <a href="#HOME_LINK#" class="t-Header-logo-link">#LOGO#</a>',
-'      #AFTER_LOGO#',
-'    </div>',
-'    <div class="t-Header-navBar">',
-'      <div class="t-Header-navBar--start">#BEFORE_NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--center">#NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--end">#AFTER_NAVIGATION_BAR#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Header-nav">#TOP_GLOBAL_NAVIGATION_LIST##REGION_POSITION_06#</div>',
-'</header>',
-''))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body">',
-'  #SIDE_GLOBAL_NAVIGATION_LIST#',
-'  <div class="t-Body-main">',
-'    <div class="t-Body-title" id="t_Body_title">#REGION_POSITION_01#</div>',
-'    <div class="t-Body-side" id="t_Body_side">#REGION_POSITION_02#</div>',
-'    <div class="t-Body-content" id="t_Body_content">',
-'      <main class="t-Body-mainContent" id="main">',
-'        #SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION#',
-'        <div class="t-Body-fullContent">#REGION_POSITION_08#</div>',
-'        <div class="t-Body-contentInner">#BODY#</div>',
-'      </main>',
-'      <footer class="t-Footer" id="t_Footer" role="contentinfo">',
-'        <div class="t-Footer-body">',
-'          <div class="t-Footer-content">#REGION_POSITION_05#</div>',
-'          <div class="t-Footer-apex">',
-'            <div class="t-Footer-version">#APP_VERSION#</div>',
-'            <div class="t-Footer-customize">#CUSTOMIZE#</div>',
-'            #BUILT_WITH_LOVE_USING_APEX#',
-'          </div>',
-'        </div>',
-'        <div class="t-Footer-top">',
-'          <a href="#top" class="t-Footer-topButton" id="t_Footer_topButton"><span class="a-Icon icon-up-chevron"></span></a>',
-'        </div>',
-'      </footer>',
-'    </div>',
-'  </div>',
-'</div>',
-'<div class="t-Body-inlineDialogs" id="t_Body_inlineDialogs">#REGION_POSITION_04#</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_navigation_bar=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-NavigationBar" data-mode="classic">',
-'  <li class="t-NavigationBar-item">',
-'    <span class="t-Button t-Button--icon t-Button--noUI t-Button--header t-Button--navBar t-Button--headerUser">',
-'      <span class="t-Icon a-Icon icon-user"></span>',
-'      <span class="t-Button-label">&APP_USER.</span>',
-'    </span>',
-'  </li>#BAR_BODY#',
-'</ul>'))
-,p_navbar_entry=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item">',
-'  <a class="t-Button t-Button--icon t-Button--header t-Button--navBar" href="#LINK#">',
-'    <span class="t-Icon #IMAGE#"></span>',
-'    <span class="t-Button-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>17
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2525196570560608698,2510,'left-side-column',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281448035865186034)
-,p_theme_id=>42
-,p_name=>'STICKY_HEADER_ON_MOBILE'
-,p_static_id=>'sticky-header-on-mobile'
-,p_display_name=>'Sticky Header on Mobile'
-,p_display_sequence=>100
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_css_classes=>'js-pageStickyMobileHeader'
-,p_template_types=>'PAGE'
-,p_help_text=>'This will position the contents of the Breadcrumb Bar region position so it sticks to the top of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110455053517294212)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'After Logo'
-,p_placeholder=>'AFTER_LOGO'
-,p_apexlang_name=>'afterLogo'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110455512826294213)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'After Navigation Bar'
-,p_placeholder=>'AFTER_NAVIGATION_BAR'
-,p_apexlang_name=>'afterNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110459508805294215)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Banner'
-,p_placeholder=>'REGION_POSITION_07'
-,p_apexlang_name=>'banner'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110456029872294213)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Before Navigation Bar'
-,p_placeholder=>'BEFORE_NAVIGATION_BAR'
-,p_apexlang_name=>'beforeNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110456507031294213)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'body'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110456972271294213)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Breadcrumb Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'breadcrumbBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110457967001294214)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Dialogs, Drawers and Popups'
-,p_placeholder=>'REGION_POSITION_04'
-,p_apexlang_name=>'dialogsDrawersAndPopups'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110458538799294214)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Footer'
-,p_placeholder=>'REGION_POSITION_05'
-,p_apexlang_name=>'footer'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110459990430294215)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Full Width Content'
-,p_placeholder=>'REGION_POSITION_08'
-,p_apexlang_name=>'fullWidthContent'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110457485648294214)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Left Column'
-,p_placeholder=>'REGION_POSITION_02'
-,p_apexlang_name=>'leftColumn'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110459030960294214)
-,p_page_template_id=>wwv_flow_imp.id(239439665733078898642)
-,p_name=>'Top Navigation'
-,p_placeholder=>'REGION_POSITION_06'
-,p_apexlang_name=>'topNavigation'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/login
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439667558322898652)
-,p_theme_id=>42
-,p_name=>'Login'
-,p_static_id=>'login'
-,p_internal_name=>'LOGIN'
-,p_is_popup=>false
-,p_javascript_code_onload=>'apex.theme42.initializePage.appLogin();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-PageBody--login t-PageTemplate--login no-anim #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD#>',
-'#FORM_OPEN#'))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Login-container">',
-'  <header class="t-Login-containerHeader">#REGION_POSITION_01#</header>',
-'  <main class="t-Login-containerBody" id="main">#SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION##BODY#</main>',
-'  <footer class="t-Login-containerFooter">#REGION_POSITION_02#</footer>',
-'</div>',
-''))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>6
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2099711150063350616,2510,'login',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110473875848294227)
-,p_theme_id=>42
-,p_name=>'PAGE_BACKGROUND_1'
-,p_static_id=>'page-background-1'
-,p_display_name=>'Background 1'
-,p_display_sequence=>10
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_css_classes=>'t-LoginPage--bg1'
-,p_group_id=>wwv_flow_imp.id(32110350536825294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110476037335294228)
-,p_theme_id=>42
-,p_name=>'PAGE_BACKGROUND_2'
-,p_static_id=>'page-background-2'
-,p_display_name=>'Background 2'
-,p_display_sequence=>20
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_css_classes=>'t-LoginPage--bg2'
-,p_group_id=>wwv_flow_imp.id(32110350536825294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110475300078294228)
-,p_theme_id=>42
-,p_name=>'PAGE_BACKGROUND_3'
-,p_static_id=>'page-background-3'
-,p_display_name=>'Background 3'
-,p_display_sequence=>30
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_css_classes=>'t-LoginPage--bg3'
-,p_group_id=>wwv_flow_imp.id(32110350536825294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110474639573294228)
-,p_theme_id=>42
-,p_name=>'PAGE_LAYOUT_SPLIT'
-,p_static_id=>'page-layout-split'
-,p_display_name=>'Split'
-,p_display_sequence=>1
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_css_classes=>'t-LoginPage--split'
-,p_group_id=>wwv_flow_imp.id(32110350881023294152)
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110473155942294227)
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_name=>'Body Footer'
-,p_placeholder=>'REGION_POSITION_02'
-,p_apexlang_name=>'bodyFooter'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110472567152294226)
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_name=>'Body Header'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'bodyHeader'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110472065282294226)
-,p_page_template_id=>wwv_flow_imp.id(239439667558322898652)
-,p_name=>'Content Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'contentBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/marquee
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439667893918898652)
-,p_theme_id=>42
-,p_name=>'Marquee'
-,p_static_id=>'marquee'
-,p_internal_name=>'MASTER_DETAIL'
-,p_is_popup=>false
-,p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.stickyTableHeader#MIN#.js?v=#APEX_VERSION#',
-'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.apexTabs#MIN#.js?v=#APEX_VERSION#'))
-,p_javascript_code_onload=>'apex.theme42.initializePage.masterDetail();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-PageBody t-PageBody--masterDetail t-PageBody--hideLeft no-anim t-PageTemplate--marquee #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD# id="t_PageBody">',
-'<script>(sessionStorage.getItem("ORA_WWV_apex.toggleCore.right.&APP_ID..&APP_PAGE_ID..preferenceForExpanded") === "true") ? document.getElementById(''t_PageBody'').classList.add(''js-rightExpanded'') : document.getElementById(''t_PageBody'').classList.add('
-||'''js-rightCollapsed'')</script>',
-'<a href="#main" id="t_Body_skipToContent">&APP_TEXT$UI_PAGE_SKIP_TO_CONTENT.</a>',
-'#FORM_OPEN#',
-'<header class="t-Header" id="t_Header" role="banner">',
-'  #REGION_POSITION_07#',
-'  <div class="t-Header-branding">',
-'    <div class="t-Header-controls">',
-'      <button class="t-Button t-Button--icon t-Button--header t-Button--headerTree" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." title="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." id="t_Button_navControl" type="button"><span class="t-Header-'
-||'controlsIcon" aria-hidden="true"></span></button>',
-'    </div>',
-'    <div class="t-Header-logo">',
-'      <a href="#HOME_LINK#" class="t-Header-logo-link">#LOGO#</a>',
-'      #AFTER_LOGO#',
-'    </div>',
-'    <div class="t-Header-navBar">',
-'      <div class="t-Header-navBar--start">#BEFORE_NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--center">#NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--end">#AFTER_NAVIGATION_BAR#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Header-nav">#TOP_GLOBAL_NAVIGATION_LIST##REGION_POSITION_06#</div>',
-'</header>'))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body">',
-'  #SIDE_GLOBAL_NAVIGATION_LIST#',
-'  <div class="t-Body-main">',
-'    <div class="t-Body-title" id="t_Body_title">#REGION_POSITION_01#</div>',
-'    <div class="t-Body-content" id="t_Body_content">',
-'      <main id="main" class="t-Body-mainContent">',
-'        #SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION#',
-'        <div class="t-Body-fullContent">#REGION_POSITION_08#</div>',
-'        <div class="t-Body-info" id="t_Body_info">#REGION_POSITION_02#</div>',
-'        <div class="t-Body-contentInner" role="main">#BODY#</div>',
-'      </main>',
-'      <footer class="t-Footer" id="t_Footer" role="contentinfo">',
-'        <div class="t-Footer-body">',
-'          <div class="t-Footer-content">#REGION_POSITION_05#</div>',
-'          <div class="t-Footer-apex">',
-'            <div class="t-Footer-version">#APP_VERSION#</div>',
-'            <div class="t-Footer-customize">#CUSTOMIZE#</div>',
-'            #BUILT_WITH_LOVE_USING_APEX#',
-'          </div>',
-'        </div>',
-'        <div class="t-Footer-top">',
-'          <a href="#top" class="t-Footer-topButton" id="t_Footer_topButton"><span class="a-Icon icon-up-chevron"></span></a>',
-'        </div>',
-'      </footer>',
-'    </div>',
-'  </div>',
-'  <div class="t-Body-actions" id="t_Body_actions">',
-'    <button class="t-Body-actionsToggle" title="#EXPAND_COLLAPSE_SIDE_COL_LABEL#" id="t_Button_rightControlButton" type="button"><span class="t-Body-actionsControlsIcon" aria-hidden="true"></span></button>',
-'    <div class="t-Body-actionsContent" role="complementary">#REGION_POSITION_03#</div>',
-'  </div>',
-'</div>',
-'<div class="t-Body-inlineDialogs" id="t_Body_inlineDialogs">#REGION_POSITION_04#</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_navigation_bar=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-NavigationBar" data-mode="classic">',
-'  <li class="t-NavigationBar-item">',
-'    <span class="t-Button t-Button--icon t-Button--noUI t-Button--header t-Button--navBar t-Button--headerUser">',
-'      <span class="t-Icon a-Icon icon-user"></span>',
-'      <span class="t-Button-label">&APP_USER.</span>',
-'    </span>',
-'  </li>#BAR_BODY#',
-'</ul>'))
-,p_navbar_entry=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item">',
-'  <a class="t-Button t-Button--icon t-Button--header t-Button--navBar" href="#LINK#">',
-'    <span class="t-Icon #IMAGE#"></span>',
-'    <span class="t-Button-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_sidebar_def_reg_pos=>'REGION_POSITION_03'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>17
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(1996914646461572319,2510,'marquee',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281468200498186120)
-,p_theme_id=>42
-,p_name=>'STICKY_HEADER_ON_MOBILE'
-,p_static_id=>'sticky-header-on-mobile'
-,p_display_name=>'Sticky Header on Mobile'
-,p_display_sequence=>100
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_css_classes=>'js-pageStickyMobileHeader'
-,p_template_types=>'PAGE'
-,p_help_text=>'This will position the contents of the Breadcrumb Bar region position so it sticks to the top of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110482666396294233)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'After Logo'
-,p_placeholder=>'AFTER_LOGO'
-,p_apexlang_name=>'afterLogo'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110483241550294234)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'After Navigation Bar'
-,p_placeholder=>'AFTER_NAVIGATION_BAR'
-,p_apexlang_name=>'afterNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110487726794294236)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Banner'
-,p_placeholder=>'REGION_POSITION_07'
-,p_apexlang_name=>'banner'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110483734321294234)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Before Navigation Bar'
-,p_placeholder=>'BEFORE_NAVIGATION_BAR'
-,p_apexlang_name=>'beforeNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110484248955294234)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'body'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110484739966294234)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Breadcrumb Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'breadcrumbBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110486181478294235)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Dialogs, Drawers and Popups'
-,p_placeholder=>'REGION_POSITION_04'
-,p_apexlang_name=>'dialogsDrawersAndPopups'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110486727595294235)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Footer'
-,p_placeholder=>'REGION_POSITION_05'
-,p_apexlang_name=>'footer'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110488211322294236)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Full Width Content'
-,p_placeholder=>'REGION_POSITION_08'
-,p_apexlang_name=>'fullWidthContent'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110485249674294234)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Master Detail'
-,p_placeholder=>'REGION_POSITION_02'
-,p_apexlang_name=>'masterDetail'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110485680211294235)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Right Side Column'
-,p_placeholder=>'REGION_POSITION_03'
-,p_apexlang_name=>'rightSideColumn'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110487258652294235)
-,p_page_template_id=>wwv_flow_imp.id(239439667893918898652)
-,p_name=>'Top Navigation'
-,p_placeholder=>'REGION_POSITION_06'
-,p_apexlang_name=>'topNavigation'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/minimal_no_navigation
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439668903051898653)
-,p_theme_id=>42
-,p_name=>'Minimal (No Navigation)'
-,p_static_id=>'minimal-no-navigation'
-,p_internal_name=>'MINIMAL_NO_NAVIGATION'
-,p_is_popup=>false
-,p_javascript_code_onload=>'apex.theme42.initializePage.noSideCol();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#  ',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-PageBody t-PageBody--hideLeft t-PageBody--hideActions no-anim #PAGE_CSS_CLASSES# t-PageBody--noNav t-PageTemplate--minimal" #TEXT_DIRECTION# #ONLOAD# id="t_PageBody">',
-'<a href="#main" id="t_Body_skipToContent">&APP_TEXT$UI_PAGE_SKIP_TO_CONTENT.</a>',
-'#FORM_OPEN#',
-'<header class="t-Header" id="t_Header" role="banner">',
-'  #REGION_POSITION_07#',
-'  <div class="t-Header-branding">',
-'    <div class="t-Header-controls">',
-'      <button class="t-Button t-Button--icon t-Button--header t-Button--headerTree" aria-label="#EXPAND_COLLAPSE_NAV_LABEL#" title="#EXPAND_COLLAPSE_NAV_LABEL#" id="t_Button_navControl" type="button"><span class="t-Icon fa fa-bars" aria-hidden="true"'
-||'></span></button>',
-'    </div>',
-'    <div class="t-Header-logo">',
-'      <a href="#HOME_LINK#" class="t-Header-logo-link">#LOGO#</a>',
-'      #AFTER_LOGO#',
-'    </div>',
-'    <div class="t-Header-navBar">',
-'      <div class="t-Header-navBar--start">#BEFORE_NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--center">#NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--end">#AFTER_NAVIGATION_BAR#</div>',
-'    </div>',
-'  </div>',
-'</header>',
-'    '))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body">',
-'  <div class="t-Body-main">',
-'    <div class="t-Body-title" id="t_Body_title">#REGION_POSITION_01#</div>',
-'    <div class="t-Body-content" id="t_Body_content">',
-'      <main id="main" class="t-Body-mainContent">',
-'        #SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION#',
-'        <div class="t-Body-fullContent">#REGION_POSITION_08#</div>',
-'        <div class="t-Body-contentInner">#BODY#</div>',
-'      </main>',
-'      <footer class="t-Footer" id="t_Footer" role="contentinfo">',
-'        <div class="t-Footer-body">',
-'          <div class="t-Footer-content">#REGION_POSITION_05#</div>',
-'          <div class="t-Footer-apex">',
-'            <div class="t-Footer-version">#APP_VERSION#</div>',
-'            <div class="t-Footer-customize">#CUSTOMIZE#</div>',
-'            #BUILT_WITH_LOVE_USING_APEX#',
-'          </div>',
-'        </div>',
-'        <div class="t-Footer-top">',
-'          <a href="#top" class="t-Footer-topButton" id="t_Footer_topButton"><span class="a-Icon icon-up-chevron"></span></a>',
-'        </div>',
-'      </footer>',
-'    </div>',
-'  </div>',
-'</div>',
-'<div class="t-Body-inlineDialogs" id="t_Body_inlineDialogs">#REGION_POSITION_04#</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>',
-''))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_navigation_bar=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-NavigationBar t-NavigationBar--classic" data-mode="classic">',
-'  <li class="t-NavigationBar-item">',
-'    <span class="t-Button t-Button--icon t-Button--noUI t-Button--header t-Button--navBar t-Button--headerUser">',
-'      <span class="t-Icon a-Icon icon-user"></span>',
-'      <span class="t-Button-label">&APP_USER.</span>',
-'    </span>',
-'  </li>#BAR_BODY#',
-'</ul>'))
-,p_navbar_entry=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item">',
-'  <a class="t-Button t-Button--icon t-Button--header" href="#LINK#">',
-'    <span class="t-Icon #IMAGE#"></span>',
-'    <span class="t-Button-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>4
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2977628563533209425,2510,'minimal-no-navigation',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281475471195186145)
-,p_theme_id=>42
-,p_name=>'STICKY_HEADER_ON_MOBILE'
-,p_static_id=>'sticky-header-on-mobile'
-,p_display_name=>'Sticky Header on Mobile'
-,p_display_sequence=>100
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_css_classes=>'js-pageStickyMobileHeader'
-,p_template_types=>'PAGE'
-,p_help_text=>'This will position the contents of the Breadcrumb Bar region position so it sticks to the top of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110492138503294238)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'After Logo'
-,p_placeholder=>'AFTER_LOGO'
-,p_apexlang_name=>'afterLogo'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110492634579294238)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'After Navigation Bar'
-,p_placeholder=>'AFTER_NAVIGATION_BAR'
-,p_apexlang_name=>'afterNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110496063016294240)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Banner'
-,p_placeholder=>'REGION_POSITION_07'
-,p_apexlang_name=>'banner'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110493086212294239)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Before Navigation Bar'
-,p_placeholder=>'BEFORE_NAVIGATION_BAR'
-,p_apexlang_name=>'beforeNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110493654499294239)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'body'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110494119583294239)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Breadcrumb Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'breadcrumbBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110494629903294239)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Dialogs, Drawers and Popups'
-,p_placeholder=>'REGION_POSITION_04'
-,p_apexlang_name=>'dialogsDrawersAndPopups'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110495113063294240)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Footer'
-,p_placeholder=>'REGION_POSITION_05'
-,p_apexlang_name=>'footer'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110496607199294240)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Full Width Content'
-,p_placeholder=>'REGION_POSITION_08'
-,p_apexlang_name=>'fullWidthContent'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110495561875294240)
-,p_page_template_id=>wwv_flow_imp.id(239439668903051898653)
-,p_name=>'Top Navigation'
-,p_placeholder=>'REGION_POSITION_06'
-,p_apexlang_name=>'topNavigation'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/modal_dialog
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439669713115898654)
-,p_theme_id=>42
-,p_name=>'Modal Dialog'
-,p_static_id=>'modal-dialog'
-,p_internal_name=>'MODAL_DIALOG'
-,p_is_popup=>true
-,p_javascript_code_onload=>'apex.theme42.initializePage.modalDialog();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-Dialog-page t-Dialog-page--standard t-PageTemplate--dialog #DIALOG_CSS_CLASSES# #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD#>',
-'#FORM_OPEN#'))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Dialog" role="dialog" aria-label="#TITLE#">',
-'  <div class="t-Dialog-header">#REGION_POSITION_01#</div>',
-'  <div class="t-Dialog-bodyWrapperOut">',
-'    <div class="t-Dialog-bodyWrapperIn">',
-'      <div class="t-Dialog-body" role="main">#SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION##BODY#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Dialog-footer">#REGION_POSITION_03#</div>',
-'</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>3
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.theme42.dialog(#PAGE_URL#,{title:#TITLE#,h:#DIALOG_HEIGHT#,w:#DIALOG_WIDTH#,mxw:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,dlgCls:''t-Dialog-page--standard ''+#DIALOG_CSS_CLASSES#,#DIALOG_ATTRIBUTES#},#PAGE_CSS_CLASSES#,#TRIGGERING_ELEMEN'
-||'T#)'
-,p_dialog_js_close_code=>'apex.theme42.dialog.close(#IS_MODAL#,#TARGET#)'
-,p_dialog_js_cancel_code=>'apex.theme42.dialog.cancel(#IS_MODAL#)'
-,p_dialog_height=>'auto'
-,p_dialog_width=>'720'
-,p_dialog_max_width=>'960'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2098960803539086924,2510,'modal-dialog',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281479149801186156)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>20
-,p_page_template_id=>wwv_flow_imp.id(239439669713115898654)
-,p_css_classes=>'t-Dialog--noPadding'
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327079065624396550)
-,p_theme_id=>42
-,p_name=>'STRETCH_TO_FIT_WINDOW'
-,p_static_id=>'stretch-to-fit-window'
-,p_display_name=>'Stretch to Fit Window'
-,p_display_sequence=>1
-,p_page_template_id=>wwv_flow_imp.id(239439669713115898654)
-,p_css_classes=>'ui-dialog--stretch'
-,p_template_types=>'PAGE'
-,p_help_text=>'Stretch the dialog to fit the browser window.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110498926154294242)
-,p_page_template_id=>wwv_flow_imp.id(239439669713115898654)
-,p_name=>'Content Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'contentBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110499954455294242)
-,p_page_template_id=>wwv_flow_imp.id(239439669713115898654)
-,p_name=>'Dialog Footer'
-,p_placeholder=>'REGION_POSITION_03'
-,p_apexlang_name=>'dialogFooter'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110499454805294242)
-,p_page_template_id=>wwv_flow_imp.id(239439669713115898654)
-,p_name=>'Dialog Header'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'dialogHeader'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/right_side_column
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439670058264898654)
-,p_theme_id=>42
-,p_name=>'Right Side Column'
-,p_static_id=>'right-side-column'
-,p_internal_name=>'RIGHT_SIDE_COLUMN'
-,p_is_popup=>false
-,p_javascript_code_onload=>'apex.theme42.initializePage.rightSideCol();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8"> ',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-PageBody t-PageBody--hideLeft no-anim t-PageTemplate--rightSideCol #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD# id="t_PageBody">',
-'<script>(sessionStorage.getItem("ORA_WWV_apex.toggleCore.right.&APP_ID..&APP_PAGE_ID..preferenceForExpanded") === "true") ? document.getElementById(''t_PageBody'').classList.add(''js-rightExpanded'') : document.getElementById(''t_PageBody'').classList.add('
-||'''js-rightCollapsed'')</script>',
-'<a href="#main" id="t_Body_skipToContent">&APP_TEXT$UI_PAGE_SKIP_TO_CONTENT.</a>',
-'#FORM_OPEN#',
-'<header class="t-Header" id="t_Header" role="banner">',
-'  #REGION_POSITION_07#',
-'  <div class="t-Header-branding">',
-'    <div class="t-Header-controls">',
-'      <button class="t-Button t-Button--icon t-Button--header t-Button--headerTree" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." title="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." id="t_Button_navControl" type="button"><span class="t-Header-'
-||'controlsIcon" aria-hidden="true"></span></button>',
-'    </div>',
-'    <div class="t-Header-logo">',
-'      <a href="#HOME_LINK#" class="t-Header-logo-link">#LOGO#</a>',
-'      #AFTER_LOGO#',
-'    </div>',
-'    <div class="t-Header-navBar">',
-'      <div class="t-Header-navBar--start">#BEFORE_NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--center">#NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--end">#AFTER_NAVIGATION_BAR#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Header-nav">#TOP_GLOBAL_NAVIGATION_LIST##REGION_POSITION_06#</div>',
-'</header>'))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body">',
-'  #SIDE_GLOBAL_NAVIGATION_LIST#',
-'  <div class="t-Body-main">',
-'    <div class="t-Body-title" id="t_Body_title">#REGION_POSITION_01#</div>',
-'    <div class="t-Body-content" id="t_Body_content">',
-'      <main id="main" class="t-Body-mainContent">',
-'        #SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION#',
-'        <div class="t-Body-fullContent">#REGION_POSITION_08#</div>',
-'        <div class="t-Body-contentInner">#BODY#</div>',
-'      </main>',
-'      <footer class="t-Footer" id="t_Footer" role="contentinfo">',
-'        <div class="t-Footer-body">',
-'          <div class="t-Footer-content">#REGION_POSITION_05#</div>',
-'          <div class="t-Footer-apex">',
-'            <div class="t-Footer-version">#APP_VERSION#</div>',
-'            <div class="t-Footer-customize">#CUSTOMIZE#</div>',
-'            #BUILT_WITH_LOVE_USING_APEX#',
-'          </div>',
-'        </div>',
-'        <div class="t-Footer-top">',
-'          <a href="#top" class="t-Footer-topButton" id="t_Footer_topButton"><span class="a-Icon icon-up-chevron"></span></a>',
-'        </div>',
-'      </footer>',
-'    </div>',
-'  </div>',
-'  <div class="t-Body-actions" id="t_Body_actions">',
-'    <button class="t-Body-actionsToggle" aria-label="#EXPAND_COLLAPSE_SIDE_COL_LABEL#" title="#EXPAND_COLLAPSE_SIDE_COL_LABEL#" id="t_Button_rightControlButton" type="button"><span class="t-Body-actionsControlsIcon" aria-hidden="true"></span></button'
-||'>',
-'    <div class="t-Body-actionsContent" role="complementary">#REGION_POSITION_03#</div>',
-'  </div>',
-'</div>',
-'<div class="t-Body-inlineDialogs" id="t_Body_inlineDialogs">#REGION_POSITION_04#</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_navigation_bar=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-NavigationBar" data-mode="classic">',
-'  <li class="t-NavigationBar-item">',
-'    <span class="t-Button t-Button--icon t-Button--noUI t-Button--header t-Button--navBar t-Button--headerUser">',
-'      <span class="t-Icon a-Icon icon-user"></span>',
-'      <span class="t-Button-label">&APP_USER.</span>',
-'    </span>',
-'  </li>#BAR_BODY#',
-'</ul>'))
-,p_navbar_entry=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item">',
-'  <a class="t-Button t-Button--icon t-Button--header t-Button--navBar" href="#LINK#">',
-'    <span class="t-Icon #IMAGE#"></span>',
-'    <span class="t-Button-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_sidebar_def_reg_pos=>'REGION_POSITION_03'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>17
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2525200116240651575,2510,'right-side-column',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281487557090186177)
-,p_theme_id=>42
-,p_name=>'STICKY_HEADER_ON_MOBILE'
-,p_static_id=>'sticky-header-on-mobile'
-,p_display_name=>'Sticky Header on Mobile'
-,p_display_sequence=>100
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_css_classes=>'js-pageStickyMobileHeader'
-,p_template_types=>'PAGE'
-,p_help_text=>'This will position the contents of the Breadcrumb Bar region position so it sticks to the top of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110504480172294245)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'After Logo'
-,p_placeholder=>'AFTER_LOGO'
-,p_apexlang_name=>'afterLogo'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110505018047294245)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'After Navigation Bar'
-,p_placeholder=>'AFTER_NAVIGATION_BAR'
-,p_apexlang_name=>'afterNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110509044902294247)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Banner'
-,p_placeholder=>'REGION_POSITION_07'
-,p_apexlang_name=>'banner'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110505558350294246)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Before Navigation Bar'
-,p_placeholder=>'BEFORE_NAVIGATION_BAR'
-,p_apexlang_name=>'beforeNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110506013862294246)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'body'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110506548594294246)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Breadcrumb Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'breadcrumbBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110507531039294246)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Dialogs, Drawers and Popups'
-,p_placeholder=>'REGION_POSITION_04'
-,p_apexlang_name=>'dialogsDrawersAndPopups'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110507985224294247)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Footer'
-,p_placeholder=>'REGION_POSITION_05'
-,p_apexlang_name=>'footer'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110509553434294247)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Full Width Content'
-,p_placeholder=>'REGION_POSITION_08'
-,p_apexlang_name=>'fullWidthContent'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>8
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110507030570294246)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Right Column'
-,p_placeholder=>'REGION_POSITION_03'
-,p_apexlang_name=>'rightColumn'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110508523284294247)
-,p_page_template_id=>wwv_flow_imp.id(239439670058264898654)
-,p_name=>'Top Navigation'
-,p_placeholder=>'REGION_POSITION_06'
-,p_apexlang_name=>'topNavigation'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/standard
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439670990719898655)
-,p_theme_id=>42
-,p_name=>'Standard'
-,p_static_id=>'standard'
-,p_internal_name=>'STANDARD'
-,p_is_popup=>false
-,p_javascript_code_onload=>'apex.theme42.initializePage.noSideCol();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-PageBody t-PageBody--hideLeft t-PageBody--hideActions no-anim t-PageTemplate--standard #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD# id="t_PageBody">',
-'<a href="#main" id="t_Body_skipToContent">&APP_TEXT$UI_PAGE_SKIP_TO_CONTENT.</a>',
-'#FORM_OPEN#',
-'<header class="t-Header" id="t_Header" role="banner">',
-'  #REGION_POSITION_07#',
-'  <div class="t-Header-branding">',
-'    <div class="t-Header-controls">',
-'      <button class="t-Button t-Button--icon t-Button--header t-Button--headerTree" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." title="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL"." id="t_Button_navControl" type="button"><span class="t-Header-'
-||'controlsIcon" aria-hidden="true"></span></button>',
-'    </div>',
-'    <div class="t-Header-logo">',
-'      <a href="#HOME_LINK#" class="t-Header-logo-link">#LOGO#</a>',
-'      #AFTER_LOGO#',
-'    </div>',
-'    <div class="t-Header-navBar">',
-'      <div class="t-Header-navBar--start">#BEFORE_NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--center">#NAVIGATION_BAR#</div>',
-'      <div class="t-Header-navBar--end">#AFTER_NAVIGATION_BAR#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Header-nav">#TOP_GLOBAL_NAVIGATION_LIST##REGION_POSITION_06#</div>',
-'</header>',
-''))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body">',
-'  #SIDE_GLOBAL_NAVIGATION_LIST#',
-'  <div class="t-Body-main">',
-'    <div class="t-Body-title" id="t_Body_title">#REGION_POSITION_01#</div>',
-'    <div class="t-Body-content" id="t_Body_content">',
-'      <main id="main" class="t-Body-mainContent">',
-'        #SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION#',
-'        <div class="t-Body-fullContent">#REGION_POSITION_08#</div>',
-'        <div class="t-Body-contentInner">#BODY#</div>',
-'      </main>',
-'      <footer class="t-Footer" id="t_Footer" role="contentinfo">',
-'        <div class="t-Footer-body">',
-'          <div class="t-Footer-content">#REGION_POSITION_05#</div>',
-'          <div class="t-Footer-apex">',
-'            <div class="t-Footer-version">#APP_VERSION#</div>',
-'            <div class="t-Footer-customize">#CUSTOMIZE#</div>',
-'            #BUILT_WITH_LOVE_USING_APEX#',
-'          </div>',
-'        </div>',
-'        <div class="t-Footer-top">',
-'          <a href="#top" class="t-Footer-topButton" id="t_Footer_topButton"><span class="a-Icon icon-up-chevron"></span></a>',
-'        </div>',
-'      </footer>',
-'    </div>',
-'  </div>',
-'</div>',
-'<div class="t-Body-inlineDialogs" id="t_Body_inlineDialogs">#REGION_POSITION_04#</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>',
-''))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_navigation_bar=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-NavigationBar t-NavigationBar--classic" data-mode="classic">',
-'  <li class="t-NavigationBar-item">',
-'    <span class="t-Button t-Button--icon t-Button--noUI t-Button--header t-Button--navBar t-Button--headerUser">',
-'      <span class="t-Icon a-Icon icon-user"></span>',
-'      <span class="t-Button-label">&APP_USER.</span>',
-'    </span>',
-'  </li>#BAR_BODY#',
-'</ul>'))
-,p_navbar_entry=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item">',
-'  <a class="t-Button t-Button--icon t-Button--header" href="#LINK#">',
-'    <span class="t-Icon #IMAGE#"></span>',
-'    <span class="t-Button-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_breadcrumb_def_reg_pos=>'REGION_POSITION_01'
-,p_theme_class_id=>1
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070909157481059304,2510,'standard',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281494873597186198)
-,p_theme_id=>42
-,p_name=>'STICKY_HEADER_ON_MOBILE'
-,p_static_id=>'sticky-header-on-mobile'
-,p_display_name=>'Sticky Header on Mobile'
-,p_display_sequence=>100
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_css_classes=>'js-pageStickyMobileHeader'
-,p_template_types=>'PAGE'
-,p_help_text=>'This will position the contents of the Breadcrumb Bar region position so it sticks to the top of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110513365603294250)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'After Logo'
-,p_placeholder=>'AFTER_LOGO'
-,p_apexlang_name=>'afterLogo'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110513900253294250)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'After Navigation Bar'
-,p_placeholder=>'AFTER_NAVIGATION_BAR'
-,p_apexlang_name=>'afterNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110517375340294252)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Banner'
-,p_placeholder=>'REGION_POSITION_07'
-,p_apexlang_name=>'banner'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110514404004294250)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Before Navigation Bar'
-,p_placeholder=>'BEFORE_NAVIGATION_BAR'
-,p_apexlang_name=>'beforeNavigationBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-,p_max_fixed_grid_columns=>4
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110514919850294250)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'body'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110515387675294251)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Breadcrumb Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'breadcrumbBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110515902957294251)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Dialogs, Drawers and Popups'
-,p_placeholder=>'REGION_POSITION_04'
-,p_apexlang_name=>'dialogsDrawersAndPopups'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110516372361294251)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Footer'
-,p_placeholder=>'REGION_POSITION_05'
-,p_apexlang_name=>'footer'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110517932278294252)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Full Width Content'
-,p_placeholder=>'REGION_POSITION_08'
-,p_apexlang_name=>'fullWidthContent'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110516945726294251)
-,p_page_template_id=>wwv_flow_imp.id(239439670990719898655)
-,p_name=>'Top Navigation'
-,p_placeholder=>'REGION_POSITION_06'
-,p_apexlang_name=>'topNavigation'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/page/wizard_modal_dialog
-begin
-wwv_flow_imp_shared.create_template(
- p_id=>wwv_flow_imp.id(239439671779797898656)
-,p_theme_id=>42
-,p_name=>'Wizard Modal Dialog'
-,p_static_id=>'wizard-modal-dialog'
-,p_internal_name=>'WIZARD_MODAL_DIALOG'
-,p_is_popup=>true
-,p_javascript_code_onload=>'apex.theme42.initializePage.wizardModal();'
-,p_header_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html class="no-js #RTL_CLASS# page-&APP_PAGE_ID. app-&APP_ALIAS." lang="&BROWSER_LANGUAGE." #TEXT_DIRECTION#>',
-'<head>',
-'  <meta http-equiv="x-ua-compatible" content="IE=edge" />',
-'  <meta charset="utf-8">',
-'  <title>#TITLE#</title>',
-'  #APEX_CSS#',
-'  #THEME_CSS#',
-'  #TEMPLATE_CSS#',
-'  #THEME_STYLE_CSS#',
-'  #APPLICATION_CSS#',
-'  #PAGE_CSS#',
-'  #FAVICONS#',
-'  #HEAD#',
-'  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-'</head>',
-'<body class="t-Dialog-page t-Dialog-page--wizard t-PageTemplate--wizard #DIALOG_CSS_CLASSES# #PAGE_CSS_CLASSES#" #TEXT_DIRECTION# #ONLOAD#>',
-'#FORM_OPEN#'))
-,p_box=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Dialog" role="dialog" aria-label="#TITLE#">',
-'  <div class="t-Dialog-header">#REGION_POSITION_01#</div>',
-'  <div class="t-Dialog-bodyWrapperOut">',
-'    <div class="t-Dialog-bodyWrapperIn">',
-'      <div class="t-Dialog-body" role="main">#SUCCESS_MESSAGE##NOTIFICATION_MESSAGE##GLOBAL_NOTIFICATION##BODY#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Dialog-footer">#REGION_POSITION_03#</div>',
-'</div>'))
-,p_footer_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#FORM_CLOSE#',
-'#DEVELOPER_TOOLBAR#',
-'#APEX_JAVASCRIPT#',
-'#GENERATED_CSS#',
-'#THEME_JAVASCRIPT#',
-'#TEMPLATE_JAVASCRIPT#',
-'#APPLICATION_JAVASCRIPT#',
-'#PAGE_JAVASCRIPT#  ',
-'#GENERATED_JAVASCRIPT#',
-'</body>',
-'</html>'))
-,p_success_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--success t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Success" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-header">',
-'          <h2 class="t-Alert-title">#SUCCESS_MESSAGE#</h2>',
-'        </div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Success'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_notification_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-alert">',
-'  <div class="t-Alert t-Alert--defaultIcons t-Alert--warning t-Alert--horizontal t-Alert--page t-Alert--colorBG" id="t_Alert_Notification" role="alert">',
-'    <div class="t-Alert-wrap">',
-'      <div class="t-Alert-icon">',
-'        <span class="t-Icon"></span>',
-'      </div>',
-'      <div class="t-Alert-content">',
-'        <div class="t-Alert-body">#MESSAGE#</div>',
-'      </div>',
-'      <div class="t-Alert-buttons">',
-'        <button class="t-Button t-Button--noUI t-Button--icon t-Button--closeAlert" onclick="apex.jQuery(''#t_Alert_Notification'').remove();" type="button" title="#CLOSE_NOTIFICATION#"><span class="t-Icon icon-close"></span></button>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_region_table_cattributes=>' summary="" cellpadding="0" border="0" cellspacing="0" width="100%"'
-,p_theme_class_id=>3
-,p_error_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--danger t-Alert--wizard t-Alert--defaultIcons">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-body">',
-'        <h3>#MESSAGE#</h3>',
-'        <p>#ADDITIONAL_INFO#</p>',
-'        <div class="t-Alert-inset">#TECHNICAL_INFO#</div>',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      <button onclick="#BACK_LINK#" class="t-Button t-Button--hot w50p t-Button--large" type="button">#OK#</button>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_grid_type=>'FIXED'
-,p_grid_max_columns=>12
-,p_grid_always_use_max_columns=>true
-,p_grid_has_column_span=>true
-,p_grid_always_emit=>true
-,p_grid_emit_empty_leading_cols=>true
-,p_grid_emit_empty_trail_cols=>false
-,p_grid_default_label_col_span=>2
-,p_grid_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="container">',
-'#ROWS#',
-'</div>'))
-,p_grid_row_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="row #CSS_CLASSES#">',
-'#COLUMNS#',
-'</div>'))
-,p_grid_column_template=>'<div class="col col-#COLUMN_SPAN_NUMBER# #CSS_CLASSES# #FIRST_LAST_COLUMN_ATTRIBUTES#" #ATTRIBUTES#>#CONTENT#</div>'
-,p_grid_first_column_attributes=>'col-start'
-,p_grid_last_column_attributes=>'col-end'
-,p_dialog_js_init_code=>'apex.navigation.dialog(#PAGE_URL#,{title:#TITLE#,height:#DIALOG_HEIGHT#,width:#DIALOG_WIDTH#,maxWidth:#DIALOG_MAX_WIDTH#,modal:#IS_MODAL#,dialog:#DIALOG#,#DIALOG_ATTRIBUTES#},''t-Dialog-page--wizard ''+#DIALOG_CSS_CLASSES#,#TRIGGERING_ELEMENT#);'
-,p_dialog_js_close_code=>'apex.navigation.dialog.close(#IS_MODAL#,#TARGET#);'
-,p_dialog_js_cancel_code=>'apex.navigation.dialog.cancel(#IS_MODAL#);'
-,p_dialog_height=>'auto'
-,p_dialog_width=>'720'
-,p_dialog_max_width=>'960'
-,p_dialog_browser_frame=>'MODAL'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2120348229686426515,2510,'wizard-modal-dialog',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281498610787186207)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>20
-,p_page_template_id=>wwv_flow_imp.id(239439671779797898656)
-,p_css_classes=>'t-Dialog--noPadding'
-,p_template_types=>'PAGE'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327096902726396562)
-,p_theme_id=>42
-,p_name=>'STRETCH_TO_FIT_WINDOW'
-,p_static_id=>'stretch-to-fit-window'
-,p_display_name=>'Stretch to Fit Window'
-,p_display_sequence=>10
-,p_page_template_id=>wwv_flow_imp.id(239439671779797898656)
-,p_css_classes=>'ui-dialog--stretch'
-,p_template_types=>'PAGE'
-,p_help_text=>'Stretch the dialog to fit the browser window.'
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110520202556294253)
-,p_page_template_id=>wwv_flow_imp.id(239439671779797898656)
-,p_name=>'Wizard Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'wizardBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110521175418294254)
-,p_page_template_id=>wwv_flow_imp.id(239439671779797898656)
-,p_name=>'Wizard Buttons'
-,p_placeholder=>'REGION_POSITION_03'
-,p_apexlang_name=>'wizardButtons'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_page_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110520722704294254)
-,p_page_template_id=>wwv_flow_imp.id(239439671779797898656)
-,p_name=>'Wizard Progress Bar'
-,p_placeholder=>'REGION_POSITION_01'
-,p_apexlang_name=>'wizardProgressBar'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/button/icon
-begin
-wwv_flow_imp_shared.create_button_templates(
- p_id=>wwv_flow_imp.id(239439702682486898710)
-,p_template_name=>'Icon'
-,p_static_id=>'icon'
-,p_internal_name=>'ICON'
-,p_template=>'<button class="t-Button t-Button--noLabel t-Button--icon #BUTTON_CSS_CLASSES#" #BUTTON_ATTRIBUTES# onclick="#JAVASCRIPT#" type="button" id="#BUTTON_ID#" title="#LABEL!ATTR#" aria-label="#LABEL!ATTR#"><span class="t-Icon #ICON_CSS_CLASSES#" aria-hidde'
-||'n="true"></span></button>'
-,p_hot_template=>'<button class="t-Button t-Button--noLabel t-Button--icon #BUTTON_CSS_CLASSES# t-Button--hot" #BUTTON_ATTRIBUTES# onclick="#JAVASCRIPT#" type="button" id="#BUTTON_ID#" title="#LABEL!ATTR#" aria-label="#LABEL!ATTR#"><span class="t-Icon #ICON_CSS_CLASSE'
-||'S#" aria-hidden="true"></span></button>'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2347660919680321258,2530,'icon',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-,p_theme_class_id=>5
-,p_theme_id=>42
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281713058674186844)
-,p_theme_id=>42
-,p_name=>'PUSH'
-,p_static_id=>'push'
-,p_display_name=>'Push'
-,p_display_sequence=>20
-,p_button_template_id=>wwv_flow_imp.id(239439702682486898710)
-,p_css_classes=>'t-Button--hoverIconPush'
-,p_group_id=>wwv_flow_imp.id(32110335332652294145)
-,p_template_types=>'BUTTON'
-,p_help_text=>'The icon will animate to the right or left on button hover or focus.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281712415252186842)
-,p_theme_id=>42
-,p_name=>'SPIN'
-,p_static_id=>'spin'
-,p_display_name=>'Spin'
-,p_display_sequence=>10
-,p_button_template_id=>wwv_flow_imp.id(239439702682486898710)
-,p_css_classes=>'t-Button--hoverIconSpin'
-,p_group_id=>wwv_flow_imp.id(32110335332652294145)
-,p_template_types=>'BUTTON'
-,p_help_text=>'The icon will spin on button hover or focus.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/button/text
-begin
-wwv_flow_imp_shared.create_button_templates(
- p_id=>wwv_flow_imp.id(239439702813883898712)
-,p_template_name=>'Text'
-,p_static_id=>'text'
-,p_internal_name=>'TEXT'
-,p_template=>'<button onclick="#JAVASCRIPT#" class="t-Button #BUTTON_CSS_CLASSES#" type="button" #BUTTON_ATTRIBUTES# id="#BUTTON_ID#"><span class="t-Button-label">#LABEL#</span></button>'
-,p_hot_template=>'<button onclick="#JAVASCRIPT#" class="t-Button t-Button--hot #BUTTON_CSS_CLASSES#" type="button" #BUTTON_ATTRIBUTES# id="#BUTTON_ID#"><span class="t-Button-label">#LABEL#</span></button>'
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070916158035059322,2530,'text',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-,p_theme_class_id=>1
-,p_theme_id=>42
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/button/text_with_icon
-begin
-wwv_flow_imp_shared.create_button_templates(
- p_id=>wwv_flow_imp.id(239439702929161898712)
-,p_template_name=>'Text with Icon'
-,p_static_id=>'text-with-icon'
-,p_internal_name=>'TEXT_WITH_ICON'
-,p_template=>'<button class="t-Button t-Button--icon #BUTTON_CSS_CLASSES#" #BUTTON_ATTRIBUTES# onclick="#JAVASCRIPT#" type="button" id="#BUTTON_ID#"><span class="t-Icon t-Icon--left #ICON_CSS_CLASSES#" aria-hidden="true"></span><span class="t-Button-label">#LABEL#'
-||'</span><span class="t-Icon t-Icon--right #ICON_CSS_CLASSES#" aria-hidden="true"></span></button>'
-,p_hot_template=>'<button class="t-Button t-Button--icon #BUTTON_CSS_CLASSES# t-Button--hot" #BUTTON_ATTRIBUTES# onclick="#JAVASCRIPT#" type="button" id="#BUTTON_ID#"><span class="t-Icon t-Icon--left #ICON_CSS_CLASSES#" aria-hidden="true"></span><span class="t-Button-'
-||'label">#LABEL#</span><span class="t-Icon t-Icon--right #ICON_CSS_CLASSES#" aria-hidden="true"></span></button>'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2081382742158699622,2530,'text-with-icon',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-,p_theme_class_id=>4
-,p_preset_template_options=>'t-Button--iconLeft'
-,p_theme_id=>42
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110880653217294531)
-,p_theme_id=>42
-,p_name=>'HIDE_ICON_ON_DESKTOP'
-,p_static_id=>'hide-icon-on-desktop'
-,p_display_name=>'Hide Icon on Desktop'
-,p_display_sequence=>20
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
-,p_css_classes=>'t-Button--desktopHideIcon'
-,p_template_types=>'BUTTON'
-,p_help_text=>'This template options hides the button icon on large screens.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281715047421186848)
-,p_theme_id=>42
-,p_name=>'HIDE_LABEL_ON_MOBILE'
-,p_static_id=>'hide-label-on-mobile'
-,p_display_name=>'Hide Label on Mobile'
-,p_display_sequence=>10
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
-,p_css_classes=>'t-Button--mobileHideLabel'
-,p_template_types=>'BUTTON'
-,p_help_text=>'This template options hides the button label on small screens.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281716441373186850)
-,p_theme_id=>42
-,p_name=>'PUSH'
-,p_static_id=>'push'
-,p_display_name=>'Push'
-,p_display_sequence=>20
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
-,p_css_classes=>'t-Button--hoverIconPush'
-,p_group_id=>wwv_flow_imp.id(32110335332652294145)
-,p_template_types=>'BUTTON'
-,p_help_text=>'The icon will animate to the right or left on button hover or focus.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281715825321186849)
-,p_theme_id=>42
-,p_name=>'SPIN'
-,p_static_id=>'spin'
-,p_display_name=>'Spin'
-,p_display_sequence=>10
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
-,p_css_classes=>'t-Button--hoverIconSpin'
-,p_group_id=>wwv_flow_imp.id(32110335332652294145)
-,p_template_types=>'BUTTON'
-,p_help_text=>'The icon will spin on button hover or focus.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439703048798898712)
-,p_theme_id=>42
-,p_name=>'LEFTICON'
-,p_static_id=>'lefticon'
-,p_display_name=>'Left'
-,p_display_sequence=>10
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
-,p_css_classes=>'t-Button--iconLeft'
-,p_group_id=>wwv_flow_imp.id(32110335742980294146)
-,p_template_types=>'BUTTON'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439703162057898712)
-,p_theme_id=>42
-,p_name=>'RIGHTICON'
-,p_static_id=>'righticon'
-,p_display_name=>'Right'
-,p_display_sequence=>20
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
-,p_css_classes=>'t-Button--iconRight'
-,p_group_id=>wwv_flow_imp.id(32110335742980294146)
-,p_template_types=>'BUTTON'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/alert
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439672168514898657)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-Alert #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-header">',
-'        <h2 class="t-Alert-title" id="#REGION_STATIC_ID#_heading" data-apex-heading>#TITLE#</h2>',
-'      </div>',
-'      <div class="t-Alert-body">#BODY##SUB_REGIONS#</div>',
-'    </div>',
-'    <div class="t-Alert-buttons">#PREVIOUS##CLOSE##CREATE##NEXT#</div>',
-'  </div>',
-'</div>'))
-,p_page_plug_template_name=>'Alert'
-,p_static_id=>'alert'
-,p_internal_name=>'ALERT'
-,p_theme_id=>42
-,p_theme_class_id=>21
-,p_preset_template_options=>'t-Alert--horizontal:t-Alert--defaultIcons:t-Alert--warning'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2039236646100190748,2540,'alert',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439672439451898663)
-,p_theme_id=>42
-,p_name=>'COLOREDBACKGROUND'
-,p_static_id=>'coloredbackground'
-,p_display_name=>'Highlight Background'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--colorBG'
-,p_template_types=>'REGION'
-,p_help_text=>'Set alert background color to that of the alert type (warning, success, etc.)'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673013205898665)
-,p_theme_id=>42
-,p_name=>'HORIZONTAL'
-,p_static_id=>'horizontal'
-,p_display_name=>'Horizontal'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--horizontal'
-,p_group_id=>wwv_flow_imp.id(32110352099887294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Show horizontal alert with buttons to the right.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673583929898666)
-,p_theme_id=>42
-,p_name=>'WIZARD'
-,p_static_id=>'wizard'
-,p_display_name=>'Wizard'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--wizard'
-,p_group_id=>wwv_flow_imp.id(32110352099887294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Show the alert in a wizard style region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439672812784898665)
-,p_theme_id=>42
-,p_name=>'HIDE_ICONS'
-,p_static_id=>'hide-icons'
-,p_display_name=>'Hide Icons'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--noIcon'
-,p_group_id=>wwv_flow_imp.id(32110352532759294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Hides alert icons'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673192491898665)
-,p_theme_id=>42
-,p_name=>'SHOW_CUSTOM_ICONS'
-,p_static_id=>'show-custom-icons'
-,p_display_name=>'Show Custom Icons'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--customIcons'
-,p_group_id=>wwv_flow_imp.id(32110352532759294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Set custom icons by modifying the Alert Region''s Icon CSS Classes property.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673426058898666)
-,p_theme_id=>42
-,p_name=>'USEDEFAULTICONS'
-,p_static_id=>'usedefaulticons'
-,p_display_name=>'Show Default Icons'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--defaultIcons'
-,p_group_id=>wwv_flow_imp.id(32110352532759294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Uses default icons for alert types.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327099136331396569)
-,p_theme_id=>42
-,p_name=>'HIDDENHEADER'
-,p_static_id=>'hiddenheader'
-,p_display_name=>'Hidden but Accessible'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--accessibleHeading'
-,p_group_id=>wwv_flow_imp.id(32110352897187294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Visually hides the alert title, but assistive technologies can still read it.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327099807846396572)
-,p_theme_id=>42
-,p_name=>'HIDDENHEADERNOAT'
-,p_static_id=>'hiddenheadernoat'
-,p_display_name=>'Hidden'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--removeHeading js-removeLandmark'
-,p_group_id=>wwv_flow_imp.id(32110352897187294153)
-,p_template_types=>'REGION'
-,p_help_text=>'Hides the Alert Title from being displayed.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439672543136898665)
-,p_theme_id=>42
-,p_name=>'DANGER'
-,p_static_id=>'danger'
-,p_display_name=>'Danger'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--danger'
-,p_group_id=>wwv_flow_imp.id(32110353342864294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Show an error or danger alert.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673066042898665)
-,p_theme_id=>42
-,p_name=>'INFORMATION'
-,p_static_id=>'information'
-,p_display_name=>'Information'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--info'
-,p_group_id=>wwv_flow_imp.id(32110353342864294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Show informational alert.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673308760898666)
-,p_theme_id=>42
-,p_name=>'SUCCESS'
-,p_static_id=>'success'
-,p_display_name=>'Success'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--success'
-,p_group_id=>wwv_flow_imp.id(32110353342864294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Show success alert.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439673445106898666)
-,p_theme_id=>42
-,p_name=>'WARNING'
-,p_static_id=>'warning'
-,p_display_name=>'Warning'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_css_classes=>'t-Alert--warning'
-,p_group_id=>wwv_flow_imp.id(32110353342864294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Show a warning alert.'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110529677947294263)
-,p_plug_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110530250669294263)
-,p_plug_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110530687667294263)
-,p_plug_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110531182432294264)
-,p_plug_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110531839776294264)
-,p_plug_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110532285845294264)
-,p_plug_template_id=>wwv_flow_imp.id(239439672168514898657)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/blank_with_attributes
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439673644708898666)
-,p_layout=>'TABLE'
-,p_template=>'<div id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES# class="#REGION_CSS_CLASSES#">#PREVIOUS##BODY##SUB_REGIONS##NEXT#</div>'
-,p_page_plug_template_name=>'Blank with Attributes'
-,p_static_id=>'blank-with-attributes'
-,p_internal_name=>'BLANK_WITH_ATTRIBUTES'
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(4499993862448380551,2540,'blank-with-attributes',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110544305735294279)
-,p_plug_template_id=>wwv_flow_imp.id(239439673644708898666)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110544845683294279)
-,p_plug_template_id=>wwv_flow_imp.id(239439673644708898666)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110545284487294280)
-,p_plug_template_id=>wwv_flow_imp.id(239439673644708898666)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110545762858294280)
-,p_plug_template_id=>wwv_flow_imp.id(239439673644708898666)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/blank_with_attributes_no_grid
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(47327189262793396642)
-,p_layout=>'TABLE'
-,p_template=>'<div id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES# class="#REGION_CSS_CLASSES#">#PREVIOUS##BODY##SUB_REGIONS##NEXT#</div>'
-,p_page_plug_template_name=>'Blank with Attributes (No Grid)'
-,p_static_id=>'blank-with-attributes-no-grid'
-,p_internal_name=>'BLANK_WITH_ATTRIBUTES_NO_GRID'
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(3369790999010910123,2540,'blank-with-attributes-no-grid',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110548226862294281)
-,p_plug_template_id=>wwv_flow_imp.id(47327189262793396642)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110548709457294282)
-,p_plug_template_id=>wwv_flow_imp.id(47327189262793396642)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110549225959294282)
-,p_plug_template_id=>wwv_flow_imp.id(47327189262793396642)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110549690317294282)
-,p_plug_template_id=>wwv_flow_imp.id(47327189262793396642)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/buttons_container
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439673748979898667)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-ButtonRegion t-Form--floatLeft #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-ButtonRegion-wrap">',
-'    <div class="t-ButtonRegion-col t-ButtonRegion-col--left"><div class="t-ButtonRegion-buttons">#PREVIOUS##CLOSE##DELETE#</div></div>',
-'    <div class="t-ButtonRegion-col t-ButtonRegion-col--content">',
-'      #BODY#',
-'      <div class="t-ButtonRegion-buttons">#CHANGE#</div>',
-'      #SUB_REGIONS#',
-'    </div>',
-'    <div class="t-ButtonRegion-col t-ButtonRegion-col--right"><div class="t-ButtonRegion-buttons">#EDIT##CREATE##NEXT#</div></div>',
-'  </div>',
-'</div>'))
-,p_page_plug_template_name=>'Buttons Container'
-,p_static_id=>'buttons-container'
-,p_internal_name=>'BUTTONS_CONTAINER'
-,p_theme_id=>42
-,p_theme_class_id=>17
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2124982336649579661,2540,'buttons-container',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281512079781186282)
-,p_theme_id=>42
-,p_name=>'STICK_TO_BOTTOM'
-,p_static_id=>'stick-to-bottom'
-,p_display_name=>'Stick to Bottom for Mobile'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_css_classes=>'t-ButtonRegion--stickToBottom'
-,p_template_types=>'REGION'
-,p_help_text=>'This will position the button container region to the bottom of the screen for small screens.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439674411434898667)
-,p_theme_id=>42
-,p_name=>'NOPADDING'
-,p_static_id=>'nopadding'
-,p_display_name=>'No Padding'
-,p_display_sequence=>3
-,p_region_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_css_classes=>'t-ButtonRegion--noPadding'
-,p_group_id=>wwv_flow_imp.id(32110354872473294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439674596401898667)
-,p_theme_id=>42
-,p_name=>'SLIMPADDING'
-,p_static_id=>'slimpadding'
-,p_display_name=>'Slim Padding'
-,p_display_sequence=>5
-,p_region_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_css_classes=>'t-ButtonRegion--slimPadding'
-,p_group_id=>wwv_flow_imp.id(32110354872473294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439674188939898667)
-,p_theme_id=>42
-,p_name=>'BORDERLESS'
-,p_static_id=>'borderless'
-,p_display_name=>'Borderless'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_css_classes=>'t-ButtonRegion--noBorder'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439674444974898667)
-,p_theme_id=>42
-,p_name=>'REMOVEUIDECORATION'
-,p_static_id=>'removeuidecoration'
-,p_display_name=>'Remove UI Decoration'
-,p_display_sequence=>4
-,p_region_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_css_classes=>'t-ButtonRegion--noUI'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110554112681294285)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Change'
-,p_placeholder=>'CHANGE'
-,p_apexlang_name=>'change'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110554619706294285)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110555129925294285)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110555587991294286)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110556139201294286)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110556641544294286)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110557065868294286)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110557627349294286)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110558074279294287)
-,p_plug_template_id=>wwv_flow_imp.id(239439673748979898667)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/cards_container
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(32110752824036294412)
-,p_layout=>'TABLE'
-,p_template=>'<div role="region" aria-label="#TITLE!ATTR#" class="t-CardsRegion #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>#BODY##SUB_REGIONS#</div>'
-,p_page_plug_template_name=>'Cards Container'
-,p_static_id=>'cards-container'
-,p_internal_name=>'CARDS_CONTAINER'
-,p_theme_id=>42
-,p_theme_class_id=>21
-,p_default_template_options=>'u-colors'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2071277712695139743,2540,'cards-container',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110754346563294412)
-,p_theme_id=>42
-,p_name=>'APPLY_THEME_COLORS'
-,p_static_id=>'apply-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(32110752824036294412)
-,p_css_classes=>'u-colors'
-,p_template_types=>'REGION'
-,p_help_text=>'Applies the colors from the theme''s color palette to the icons or initials within cards.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110754722941294413)
-,p_theme_id=>42
-,p_name=>'STYLE_A'
-,p_static_id=>'style-a'
-,p_display_name=>'Style A'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(32110752824036294412)
-,p_css_classes=>'t-CardsRegion--styleA'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110755143668294413)
-,p_theme_id=>42
-,p_name=>'STYLE_B'
-,p_static_id=>'style-b'
-,p_display_name=>'Style B'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(32110752824036294412)
-,p_css_classes=>'t-CardsRegion--styleB'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110755527535294413)
-,p_theme_id=>42
-,p_name=>'STYLE_C'
-,p_static_id=>'style-c'
-,p_display_name=>'Style C'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(32110752824036294412)
-,p_css_classes=>'t-CardsRegion--styleC'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110753350420294412)
-,p_plug_template_id=>wwv_flow_imp.id(32110752824036294412)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110753796911294412)
-,p_plug_template_id=>wwv_flow_imp.id(32110752824036294412)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/carousel_container
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439674673577898667)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-Region t-Region--carousel #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-Region-header">',
-'    <div class="t-Region-headerItems t-Region-headerItems--title">',
-'      <span class="t-Region-headerIcon"><span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span></span>',
-'      <h2 class="t-Region-title" id="#REGION_STATIC_ID#_heading" data-apex-heading>#TITLE#</h2>',
-'    </div>',
-'    <div class="t-Region-headerItems t-Region-headerItems--buttons">#COPY##EDIT#<span class="js-maximizeButtonContainer"></span></div>',
-'  </div>',
-'  <div role="region" aria-label="#TITLE#" class="t-Region-bodyWrap">',
-'    <div class="t-Region-buttons t-Region-buttons--top">',
-'      <div class="t-Region-buttons-left">#PREVIOUS#</div>',
-'      <div class="t-Region-buttons-right">#NEXT#</div>',
-'    </div>',
-'    <div class="t-Region-body">',
-'      #BODY#',
-'      <div class="t-Region-carouselRegions">#SUB_REGIONS#</div>',
-'    </div>',
-'    <div class="t-Region-buttons t-Region-buttons--bottom">',
-'      <div class="t-Region-buttons-left">#CLOSE##HELP#</div>',
-'      <div class="t-Region-buttons-right">#DELETE##CHANGE##CREATE#</div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_sub_plug_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div data-label="#SUB_REGION_TITLE#" id="SR_#SUB_REGION_ID#">',
-'  #SUB_REGION#',
-'</div>'))
-,p_page_plug_template_name=>'Carousel Container'
-,p_static_id=>'carousel-container'
-,p_internal_name=>'CAROUSEL_CONTAINER'
-,p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.apexTabs#MIN#.js?v=#APEX_VERSION#',
-'#IMAGE_PREFIX#plugins/com.oracle.apex.carousel/1.1/com.oracle.apex.carousel#MIN#.js?v=#APEX_VERSION#'))
-,p_theme_id=>42
-,p_theme_class_id=>5
-,p_default_template_options=>'t-Region--showCarouselControls'
-,p_preset_template_options=>'t-Region--hiddenOverflow'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2865840475322558786,2540,'carousel-container',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677056593898669)
-,p_theme_id=>42
-,p_name=>'NOBODYPADDING'
-,p_static_id=>'nobodypadding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes padding from region body.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677299775898670)
-,p_theme_id=>42
-,p_name=>'REMEMBER_CAROUSEL_SLIDE'
-,p_static_id=>'remember-carousel-slide'
-,p_display_name=>'Remember Carousel Slide'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'js-useLocalStorage'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677449249898670)
-,p_theme_id=>42
-,p_name=>'SHOW_MAXIMIZE_BUTTON'
-,p_static_id=>'show-maximize-button'
-,p_display_name=>'Show Maximize Button'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'js-showMaximizeButton'
-,p_template_types=>'REGION'
-,p_help_text=>'Displays a button in the Region Header to maximize the region. Clicking this button will toggle the maximize state and stretch the region to fill the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677638707898670)
-,p_theme_id=>42
-,p_name=>'SHOW_NEXT_AND_PREVIOUS_BUTTONS'
-,p_static_id=>'show-next-and-previous-buttons'
-,p_display_name=>'Show Next and Previous Buttons'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--showCarouselControls'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281517293190186313)
-,p_theme_id=>42
-,p_name=>'SHOW_REGION_ICON'
-,p_static_id=>'show-region-icon'
-,p_display_name=>'Show Region Icon'
-,p_display_sequence=>50
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--showIcon'
-,p_template_types=>'REGION'
-,p_help_text=>'Displays the region icon in the region header beside the region title'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676065934898668)
-,p_theme_id=>42
-,p_name=>'ACCENT_1'
-,p_static_id=>'accent-1'
-,p_display_name=>'Accent 1'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--accent1'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676237429898669)
-,p_theme_id=>42
-,p_name=>'ACCENT_2'
-,p_static_id=>'accent-2'
-,p_display_name=>'Accent 2'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--accent2'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676272030898669)
-,p_theme_id=>42
-,p_name=>'ACCENT_3'
-,p_static_id=>'accent-3'
-,p_display_name=>'Accent 3'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--accent3'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676413830898669)
-,p_theme_id=>42
-,p_name=>'ACCENT_4'
-,p_static_id=>'accent-4'
-,p_display_name=>'Accent 4'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--accent4'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676531909898669)
-,p_theme_id=>42
-,p_name=>'ACCENT_5'
-,p_static_id=>'accent-5'
-,p_display_name=>'Accent 5'
-,p_display_sequence=>50
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--accent5'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677824821898670)
-,p_theme_id=>42
-,p_name=>'SLIDE'
-,p_static_id=>'slide'
-,p_display_name=>'Slide'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--carouselSlide'
-,p_group_id=>wwv_flow_imp.id(32110353725650294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677864266898670)
-,p_theme_id=>42
-,p_name=>'SPIN'
-,p_static_id=>'spin'
-,p_display_name=>'Spin'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--carouselSpin'
-,p_group_id=>wwv_flow_imp.id(32110353725650294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675515629898668)
-,p_theme_id=>42
-,p_name=>'240PX'
-,p_static_id=>'240px'
-,p_display_name=>'240px'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'i-h240'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets region body height to 240px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675590258898668)
-,p_theme_id=>42
-,p_name=>'320PX'
-,p_static_id=>'320px'
-,p_display_name=>'320px'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'i-h320'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets region body height to 320px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675703810898668)
-,p_theme_id=>42
-,p_name=>'480PX'
-,p_static_id=>'480px'
-,p_display_name=>'480px'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'i-h480'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675930997898668)
-,p_theme_id=>42
-,p_name=>'640PX'
-,p_static_id=>'640px'
-,p_display_name=>'640px'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'i-h640'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676913446898669)
-,p_theme_id=>42
-,p_name=>'HIDEOVERFLOW'
-,p_static_id=>'hideoverflow'
-,p_display_name=>'Hide'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--hiddenOverflow'
-,p_group_id=>wwv_flow_imp.id(32110354507891294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677349109898670)
-,p_theme_id=>42
-,p_name=>'SCROLLBODY'
-,p_static_id=>'scrollbody'
-,p_display_name=>'Scroll'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--scrollBody'
-,p_group_id=>wwv_flow_imp.id(32110354507891294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676734021898669)
-,p_theme_id=>42
-,p_name=>'HIDDENHEADERNOAT'
-,p_static_id=>'hiddenheadernoat'
-,p_display_name=>'Hidden'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--removeHeader'
-,p_group_id=>wwv_flow_imp.id(32110358557148294156)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439676955640898669)
-,p_theme_id=>42
-,p_name=>'HIDEREGIONHEADER'
-,p_static_id=>'hideregionheader'
-,p_display_name=>'Hidden but accessible'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--hideHeader'
-,p_group_id=>wwv_flow_imp.id(32110358557148294156)
-,p_template_types=>'REGION'
-,p_help_text=>'This option will hide the region header.  Note that the region title will still be audible for Screen Readers. Buttons placed in the region header will be hidden and inaccessible.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677223955898669)
-,p_theme_id=>42
-,p_name=>'NOBORDER'
-,p_static_id=>'noborder'
-,p_display_name=>'Remove Borders'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--noBorder'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes borders from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439677977463898670)
-,p_theme_id=>42
-,p_name=>'STACKED'
-,p_static_id=>'stacked'
-,p_display_name=>'Stack Region'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'t-Region--stacked'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes side borders and shadows, and can be useful for accordions and regions that need to be grouped together vertically.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675097838898668)
-,p_theme_id=>42
-,p_name=>'10_SECONDS'
-,p_static_id=>'10-seconds'
-,p_display_name=>'10 Seconds'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'js-cycle10s'
-,p_group_id=>wwv_flow_imp.id(32110366894598294160)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675181091898668)
-,p_theme_id=>42
-,p_name=>'15_SECONDS'
-,p_static_id=>'15-seconds'
-,p_display_name=>'15 Seconds'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'js-cycle15s'
-,p_group_id=>wwv_flow_imp.id(32110366894598294160)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675282338898668)
-,p_theme_id=>42
-,p_name=>'20_SECONDS'
-,p_static_id=>'20-seconds'
-,p_display_name=>'20 Seconds'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'js-cycle20s'
-,p_group_id=>wwv_flow_imp.id(32110366894598294160)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439675762620898668)
-,p_theme_id=>42
-,p_name=>'5_SECONDS'
-,p_static_id=>'5-seconds'
-,p_display_name=>'5 Seconds'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_css_classes=>'js-cycle5s'
-,p_group_id=>wwv_flow_imp.id(32110366894598294160)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110565977885294291)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Change'
-,p_placeholder=>'CHANGE'
-,p_apexlang_name=>'change'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110566492244294292)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110567058504294292)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Copy'
-,p_placeholder=>'COPY'
-,p_apexlang_name=>'copy'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110567516884294292)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110567989548294292)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110568556021294292)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110569053584294293)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Help'
-,p_placeholder=>'HELP'
-,p_apexlang_name=>'help'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110569492194294293)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110570044262294293)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110570525953294293)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110570972631294293)
-,p_plug_template_id=>wwv_flow_imp.id(239439674673577898667)
-,p_name=>'Slides'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'slides'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/collapsible
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439678122711898670)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!HTML#" class="t-Region t-Region--hideShow #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-' <div class="t-Region-header">',
-'  <div class="t-Region-headerItems t-Region-headerItems--controls"><span class="t-Button t-Button--icon t-Button--hideShow"><span class="a-Icon _a-Collapsible-icon" aria-hidden="true"></span></span></div>',
-'  <div class="t-Region-headerItems t-Region-headerItems--title">',
-'    <h2 class="t-Region-title" data-apex-heading><button class="t-Region-titleButton" type="button">#TITLE#</button></h2>',
-'  </div>',
-'  <div class="t-Region-headerItems t-Region-headerItems--buttons">#EDIT#</div>',
-' </div>',
-' <div class="t-Region-bodyWrap">',
-'   <div class="t-Region-buttons t-Region-buttons--top">',
-'    <div class="t-Region-buttons-left">#CLOSE#</div>',
-'    <div class="t-Region-buttons-right">#CREATE#</div>',
-'   </div>',
-'   <div class="t-Region-body">',
-'     #COPY#',
-'     #BODY#',
-'     #SUB_REGIONS#',
-'     #CHANGE#',
-'   </div>',
-'   <div class="t-Region-buttons t-Region-buttons--bottom">',
-'    <div class="t-Region-buttons-left">#PREVIOUS#</div>',
-'    <div class="t-Region-buttons-right">#NEXT#</div>',
-'   </div>',
-' </div>',
-'</div>'))
-,p_page_plug_template_name=>'Collapsible'
-,p_static_id=>'collapsible'
-,p_internal_name=>'COLLAPSIBLE'
-,p_theme_id=>42
-,p_theme_class_id=>1
-,p_preset_template_options=>'is-expanded:t-Region--scrollBody'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2662888092628347716,2540,'collapsible',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679690385898675)
-,p_theme_id=>42
-,p_name=>'NOBODYPADDING'
-,p_static_id=>'nobodypadding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes padding from region body.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327129930534396597)
-,p_theme_id=>42
-,p_name=>'REMEMBER_COLLAPSIBLE_STATE'
-,p_static_id=>'remember-collapsible-state'
-,p_display_name=>'Remember Collapsible State'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'js-useLocalStorage'
-,p_template_types=>'REGION'
-,p_help_text=>'This option saves the current state of the collapsible region for the duration of the session.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678744330898671)
-,p_theme_id=>42
-,p_name=>'ACCENT_1'
-,p_static_id=>'accent-1'
-,p_display_name=>'Accent 1'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent1'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110599114500294311)
-,p_theme_id=>42
-,p_name=>'ACCENT_10'
-,p_static_id=>'accent-10'
-,p_display_name=>'Accent 10'
-,p_display_sequence=>100
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent10'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110600467025294311)
-,p_theme_id=>42
-,p_name=>'ACCENT_11'
-,p_static_id=>'accent-11'
-,p_display_name=>'Accent 11'
-,p_display_sequence=>110
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent11'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110594235183294308)
-,p_theme_id=>42
-,p_name=>'ACCENT_12'
-,p_static_id=>'accent-12'
-,p_display_name=>'Accent 12'
-,p_display_sequence=>120
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent12'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110598409627294310)
-,p_theme_id=>42
-,p_name=>'ACCENT_13'
-,p_static_id=>'accent-13'
-,p_display_name=>'Accent 13'
-,p_display_sequence=>130
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent13'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110595657702294308)
-,p_theme_id=>42
-,p_name=>'ACCENT_14'
-,p_static_id=>'accent-14'
-,p_display_name=>'Accent 14'
-,p_display_sequence=>140
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent14'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110596286985294309)
-,p_theme_id=>42
-,p_name=>'ACCENT_15'
-,p_static_id=>'accent-15'
-,p_display_name=>'Accent 15'
-,p_display_sequence=>150
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent15'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678894474898675)
-,p_theme_id=>42
-,p_name=>'ACCENT_2'
-,p_static_id=>'accent-2'
-,p_display_name=>'Accent 2'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent2'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678966919898675)
-,p_theme_id=>42
-,p_name=>'ACCENT_3'
-,p_static_id=>'accent-3'
-,p_display_name=>'Accent 3'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent3'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679116913898675)
-,p_theme_id=>42
-,p_name=>'ACCENT_4'
-,p_static_id=>'accent-4'
-,p_display_name=>'Accent 4'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent4'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679237082898675)
-,p_theme_id=>42
-,p_name=>'ACCENT_5'
-,p_static_id=>'accent-5'
-,p_display_name=>'Accent 5'
-,p_display_sequence=>50
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent5'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110599788280294311)
-,p_theme_id=>42
-,p_name=>'ACCENT_6'
-,p_static_id=>'accent-6'
-,p_display_name=>'Accent 6'
-,p_display_sequence=>60
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent6'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110597738288294310)
-,p_theme_id=>42
-,p_name=>'ACCENT_7'
-,p_static_id=>'accent-7'
-,p_display_name=>'Accent 7'
-,p_display_sequence=>70
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent7'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110594892692294308)
-,p_theme_id=>42
-,p_name=>'ACCENT_8'
-,p_static_id=>'accent-8'
-,p_display_name=>'Accent 8'
-,p_display_sequence=>80
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent8'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110597018252294309)
-,p_theme_id=>42
-,p_name=>'ACCENT_9'
-,p_static_id=>'accent-9'
-,p_display_name=>'Accent 9'
-,p_display_sequence=>90
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--accent9'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678392281898670)
-,p_theme_id=>42
-,p_name=>'240PX'
-,p_static_id=>'240px'
-,p_display_name=>'240px'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'i-h240'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets region body height to 240px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678483032898670)
-,p_theme_id=>42
-,p_name=>'320PX'
-,p_static_id=>'320px'
-,p_display_name=>'320px'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'i-h320'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets region body height to 320px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678570464898671)
-,p_theme_id=>42
-,p_name=>'480PX'
-,p_static_id=>'480px'
-,p_display_name=>'480px'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'i-h480'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets body height to 480px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439678678807898671)
-,p_theme_id=>42
-,p_name=>'640PX'
-,p_static_id=>'640px'
-,p_display_name=>'640px'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'i-h640'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets body height to 640px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679607870898675)
-,p_theme_id=>42
-,p_name=>'HIDEOVERFLOW'
-,p_static_id=>'hideoverflow'
-,p_display_name=>'Hide'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--hiddenOverflow'
-,p_group_id=>wwv_flow_imp.id(32110354507891294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679981451898678)
-,p_theme_id=>42
-,p_name=>'SCROLLBODY'
-,p_static_id=>'scrollbody'
-,p_display_name=>'Scroll - Default'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--scrollBody'
-,p_group_id=>wwv_flow_imp.id(32110354507891294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281534165240186367)
-,p_theme_id=>42
-,p_name=>'ICONS_PLUS_OR_MINUS'
-,p_static_id=>'icons-plus-or-minus'
-,p_display_name=>'Plus or Minus'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--hideShowIconsMath'
-,p_group_id=>wwv_flow_imp.id(32110356154933294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Use the plus and minus icons for the expand and collapse button.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281534928793186369)
-,p_theme_id=>42
-,p_name=>'CONRTOLS_POSITION_END'
-,p_static_id=>'conrtols-position-end'
-,p_display_name=>'End'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--controlsPosEnd'
-,p_group_id=>wwv_flow_imp.id(32110356523991294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Position the expand / collapse button to the end of the region header.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679364174898675)
-,p_theme_id=>42
-,p_name=>'COLLAPSED'
-,p_static_id=>'collapsed'
-,p_display_name=>'Collapsed'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'is-collapsed'
-,p_group_id=>wwv_flow_imp.id(32110356918894294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679456732898675)
-,p_theme_id=>42
-,p_name=>'EXPANDED'
-,p_static_id=>'expanded'
-,p_display_name=>'Expanded'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'is-expanded'
-,p_group_id=>wwv_flow_imp.id(32110356918894294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679812591898678)
-,p_theme_id=>42
-,p_name=>'NOBORDER'
-,p_static_id=>'noborder'
-,p_display_name=>'Remove Borders'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--noBorder'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes borders from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439679932151898678)
-,p_theme_id=>42
-,p_name=>'REMOVE_UI_DECORATION'
-,p_static_id=>'remove-ui-decoration'
-,p_display_name=>'Remove UI Decoration'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--noUI'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes UI decoration (borders, backgrounds, shadows, etc) from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439680047415898678)
-,p_theme_id=>42
-,p_name=>'STACKED'
-,p_static_id=>'stacked'
-,p_display_name=>'Stack Region'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_css_classes=>'t-Region--stacked'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes side borders and shadows, and can be useful for accordions and regions that need to be grouped together vertically.'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110589363194294305)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Change'
-,p_placeholder=>'CHANGE'
-,p_apexlang_name=>'change'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110589945510294305)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110590412751294306)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Copy'
-,p_placeholder=>'COPY'
-,p_apexlang_name=>'copy'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110590892755294306)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110591446816294306)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110591900773294306)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110592404670294307)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110592938418294307)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110593402808294307)
-,p_plug_template_id=>wwv_flow_imp.id(239439678122711898670)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/content_block
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(47327190723353396649)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-ContentBlock #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-ContentBlock-header">',
-'    <div class="t-ContentBlock-headerItems t-ContentBlock-headerItems--title">',
-'      <span class="t-ContentBlock-headerIcon"><span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span></span>',
-'      <h1 class="t-ContentBlock-title" id="#REGION_STATIC_ID#_heading" data-apex-heading>#TITLE#</h1>',
-'      #EDIT#',
-'    </div>',
-'    <div class="t-ContentBlock-headerItems t-ContentBlock-headerItems--buttons">#CHANGE#</div>',
-'  </div>',
-'  <div class="t-ContentBlock-body">#BODY##SUB_REGIONS#</div>',
-'  <div class="t-ContentBlock-buttons">#PREVIOUS##NEXT#</div>',
-'</div>',
-''))
-,p_page_plug_template_name=>'Content Block'
-,p_static_id=>'content-block'
-,p_internal_name=>'CONTENT_BLOCK'
-,p_theme_id=>42
-,p_theme_class_id=>21
-,p_preset_template_options=>'t-ContentBlock--h1'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2320668864738842174,2540,'content-block',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327191188259396649)
-,p_theme_id=>42
-,p_name=>'ADD_BODY_PADDING'
-,p_static_id=>'add-body-padding'
-,p_display_name=>'Add Body Padding'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--padded'
-,p_template_types=>'REGION'
-,p_help_text=>'Adds padding to the region''s body container.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281547036557186411)
-,p_theme_id=>42
-,p_name=>'SHOW_REGION_ICON'
-,p_static_id=>'show-region-icon'
-,p_display_name=>'Show Region Icon'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--showIcon'
-,p_template_types=>'REGION'
-,p_help_text=>'Displays the region icon in the region header beside the region title'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327192831481396650)
-,p_theme_id=>42
-,p_name=>'LIGHT_BACKGROUND'
-,p_static_id=>'light-background'
-,p_display_name=>'Light Background'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--lightBG'
-,p_group_id=>wwv_flow_imp.id(32110355338933294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Gives the region body a slightly lighter background.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327193223657396650)
-,p_theme_id=>42
-,p_name=>'SHADOW_BACKGROUND'
-,p_static_id=>'shadow-background'
-,p_display_name=>'Shadow Background'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--shadowBG'
-,p_group_id=>wwv_flow_imp.id(32110355338933294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Gives the region body a slightly darker background.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110624324672294326)
-,p_theme_id=>42
-,p_name=>'HEADING_FONT_ALTERNATIVE'
-,p_static_id=>'heading-font-alternative'
-,p_display_name=>'Alternative'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--headingFontAlt'
-,p_group_id=>wwv_flow_imp.id(32110358909705294156)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327191615895396649)
-,p_theme_id=>42
-,p_name=>'CONTENT_TITLE_H1'
-,p_static_id=>'content-title-h1'
-,p_display_name=>'Large'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--h1'
-,p_group_id=>wwv_flow_imp.id(32110364894219294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327191973052396650)
-,p_theme_id=>42
-,p_name=>'CONTENT_TITLE_H2'
-,p_static_id=>'content-title-h2'
-,p_display_name=>'Medium'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--h2'
-,p_group_id=>wwv_flow_imp.id(32110364894219294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327192337678396650)
-,p_theme_id=>42
-,p_name=>'CONTENT_TITLE_H3'
-,p_static_id=>'content-title-h3'
-,p_display_name=>'Small'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_css_classes=>'t-ContentBlock--h3'
-,p_group_id=>wwv_flow_imp.id(32110364894219294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110621033494294324)
-,p_plug_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_name=>'Change'
-,p_placeholder=>'CHANGE'
-,p_apexlang_name=>'change'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110621476619294325)
-,p_plug_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110621967168294325)
-,p_plug_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110622477854294325)
-,p_plug_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110622963960294325)
-,p_plug_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110623525719294326)
-,p_plug_template_id=>wwv_flow_imp.id(47327190723353396649)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/hero
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439680240687898678)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-HeroRegion #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-HeroRegion-top">',
-'    <div class="t-HeroRegion-wrap">',
-'      <div class="t-HeroRegion-col t-HeroRegion-col--left"><span class="t-HeroRegion-icon t-Icon #ICON_CSS_CLASSES#"></span></div>',
-'      <div class="t-HeroRegion-col t-HeroRegion-col--content">',
-'        <h1 class="t-HeroRegion-title" data-apex-heading>#TITLE#</h1>',
-'        #BODY#',
-'      </div>',
-'      <div class="t-HeroRegion-col t-HeroRegion-col--right"><div class="t-HeroRegion-form">#SUB_REGIONS#</div><div class="t-HeroRegion-buttons">#NEXT#</div></div>',
-'    </div>',
-'  </div>',
-'  <div class="t-HeroRegion-bottom">#SMART_FILTERS#</div>',
-'</div>',
-''))
-,p_page_plug_template_name=>'Hero'
-,p_static_id=>'hero'
-,p_internal_name=>'HERO'
-,p_theme_id=>42
-,p_theme_class_id=>22
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2672571031438297268,2540,'hero',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327143761872396608)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the padding around the hero region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327143355569396607)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ICON_NO'
-,p_static_id=>'display-icon-no'
-,p_display_name=>'No'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--hideIcon'
-,p_group_id=>wwv_flow_imp.id(32110357706994294156)
-,p_template_types=>'REGION'
-,p_help_text=>'Hide the Hero Region icon.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110632738095294331)
-,p_theme_id=>42
-,p_name=>'HEADING_FONT_ALTERNATIVE'
-,p_static_id=>'heading-font-alternative'
-,p_display_name=>'Alternative'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--headingFontAlt'
-,p_group_id=>wwv_flow_imp.id(32110358909705294156)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281552489255186432)
-,p_theme_id=>42
-,p_name=>'ICONS_CIRCULAR'
-,p_static_id=>'icons-circular'
-,p_display_name=>'Circle'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--iconsCircle'
-,p_group_id=>wwv_flow_imp.id(32110360098542294157)
-,p_template_types=>'REGION'
-,p_help_text=>'The icons are displayed within a circle.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281553215064186436)
-,p_theme_id=>42
-,p_name=>'ICONS_SQUARE'
-,p_static_id=>'icons-square'
-,p_display_name=>'Square'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--iconsSquare'
-,p_group_id=>wwv_flow_imp.id(32110360098542294157)
-,p_template_types=>'REGION'
-,p_help_text=>'The icons are displayed within a square.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327142014124396607)
-,p_theme_id=>42
-,p_name=>'FEATURED'
-,p_static_id=>'featured'
-,p_display_name=>'Featured'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--featured'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327142682224396607)
-,p_theme_id=>42
-,p_name=>'STACKED_FEATURED'
-,p_static_id=>'stacked-featured'
-,p_display_name=>'Stacked Featured'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_css_classes=>'t-HeroRegion--featured t-HeroRegion--centered'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110630387600294330)
-,p_plug_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110630958851294330)
-,p_plug_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>false
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110631364913294331)
-,p_plug_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_name=>'Smart Filters'
-,p_placeholder=>'SMART_FILTERS'
-,p_apexlang_name=>'smartFilters'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110631955491294331)
-,p_plug_template_id=>wwv_flow_imp.id(239439680240687898678)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/inline_dialog
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439680417704898679)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div id="#REGION_STATIC_ID#_parent">',
-'<div id="#REGION_STATIC_ID#" class="t-DialogRegion #REGION_CSS_CLASSES# js-regionDialog" #REGION_ATTRIBUTES# style="display:none" title="#TITLE!ATTR#">',
-'  <div class="t-DialogRegion-wrap">',
-'    <div class="t-DialogRegion-bodyWrapperOut"><div class="t-DialogRegion-bodyWrapperIn"><div class="t-DialogRegion-body">#BODY##SUB_REGIONS#</div></div></div>',
-'    <div class="t-DialogRegion-buttons">',
-'       <div class="t-ButtonRegion t-ButtonRegion--dialogRegion">',
-'         <div class="t-ButtonRegion-wrap">',
-'           <div class="t-ButtonRegion-col t-ButtonRegion-col--left"><div class="t-ButtonRegion-buttons">#PREVIOUS##DELETE##CLOSE#</div></div>',
-'           <div class="t-ButtonRegion-col t-ButtonRegion-col--right"><div class="t-ButtonRegion-buttons">#EDIT##CREATE##NEXT#</div></div>',
-'         </div>',
-'       </div>',
-'    </div>',
-'  </div>',
-'</div>',
-'</div>'))
-,p_page_plug_template_name=>'Inline Dialog'
-,p_static_id=>'inline-dialog'
-,p_internal_name=>'INLINE_DIALOG'
-,p_theme_id=>42
-,p_theme_class_id=>24
-,p_default_template_options=>'js-modal:js-draggable:js-resizable'
-,p_preset_template_options=>'js-dialog-size600x400'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2671226943886536762,2540,'inline-dialog',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327147463504396610)
-,p_theme_id=>42
-,p_name=>'AUTO_HEIGHT_INLINE_DIALOG'
-,p_static_id=>'auto-height-inline-dialog'
-,p_display_name=>'Auto Height'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-dialog-autoheight'
-,p_template_types=>'REGION'
-,p_help_text=>'This option will set the height of the dialog to fit its contents.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439680544762898679)
-,p_theme_id=>42
-,p_name=>'DRAGGABLE'
-,p_static_id=>'draggable'
-,p_display_name=>'Draggable'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-draggable'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439680948097898679)
-,p_theme_id=>42
-,p_name=>'MODAL'
-,p_static_id=>'modal'
-,p_display_name=>'Modal'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-modal'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281558089184186449)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>5
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'t-DialogRegion--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the padding around the region body.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439681116341898679)
-,p_theme_id=>42
-,p_name=>'RESIZABLE'
-,p_static_id=>'resizable'
-,p_display_name=>'Resizable'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-resizable'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439680830399898679)
-,p_theme_id=>42
-,p_name=>'LARGE_720X480'
-,p_static_id=>'large-720x480'
-,p_display_name=>'Large (720x480)'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-dialog-size720x480'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439680933515898679)
-,p_theme_id=>42
-,p_name=>'MEDIUM_600X400'
-,p_static_id=>'medium-600x400'
-,p_display_name=>'Medium (600x400)'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-dialog-size600x400'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110644828175294338)
-,p_theme_id=>42
-,p_name=>'NONE'
-,p_static_id=>'none'
-,p_display_name=>'None'
-,p_display_sequence=>5
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-dialog-nosize'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439681182607898679)
-,p_theme_id=>42
-,p_name=>'SMALL_480X320'
-,p_static_id=>'small-480x320'
-,p_display_name=>'Small (480x320)'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_css_classes=>'js-dialog-size480x320'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110640483359294336)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110641019114294336)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110641518854294336)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110641987737294337)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110642537665294337)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110643031712294337)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110643512305294337)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110644025258294338)
-,p_plug_template_id=>wwv_flow_imp.id(239439680417704898679)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/inline_drawer
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(32110744856661294406)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div id="#REGION_STATIC_ID#_parent">',
-'  <div id="#REGION_STATIC_ID#" class="t-DrawerRegion js-dialog-class-ui-dialog--drawer #REGION_CSS_CLASSES# js-regionDialog" #REGION_ATTRIBUTES# style="display:none" title="#TITLE!ATTR#">',
-'    <div class="t-DrawerRegion-wrap">',
-'      <div class="t-DrawerRegion-bodyWrapperOut">',
-'        <div class="t-DrawerRegion-bodyWrapperIn">',
-'          <div class="t-DrawerRegion-body">#BODY##SUB_REGIONS#</div>',
-'        </div>',
-'      </div>',
-'      <div class="t-DrawerRegion-buttons">',
-'        <div class="t-ButtonRegion t-ButtonRegion--dialogRegion">',
-'          <div class="t-ButtonRegion-wrap">',
-'            <div class="t-ButtonRegion-col t-ButtonRegion-col--left">',
-'              <div class="t-ButtonRegion-buttons">#PREVIOUS##DELETE##CLOSE#</div>',
-'            </div>',
-'            <div class="t-ButtonRegion-col t-ButtonRegion-col--right">',
-'              <div class="t-ButtonRegion-buttons">#EDIT##CREATE##NEXT#</div>',
-'            </div>',
-'          </div>',
-'        </div>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_page_plug_template_name=>'Inline Drawer'
-,p_static_id=>'inline-drawer'
-,p_internal_name=>'INLINE_DRAWER'
-,p_theme_id=>42
-,p_theme_class_id=>24
-,p_default_template_options=>'js-modal'
-,p_preset_template_options=>'js-dialog-class-t-Drawer--pullOutEnd'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(1659526333647509386,2540,'inline-drawer',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110750903112294410)
-,p_theme_id=>42
-,p_name=>'MODAL'
-,p_static_id=>'modal'
-,p_display_name=>'Modal'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-modal'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110752549835294411)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>5
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'t-DialogRegion--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the padding around the region body.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110749303055294410)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_EXTRA_LARGE'
-,p_static_id=>'drawer-size-extra-large'
-,p_display_name=>'Extra Large'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-class-t-Drawer--xl'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110749696805294410)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_LARGE'
-,p_static_id=>'drawer-size-large'
-,p_display_name=>'Large'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-class-t-Drawer--lg'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110750092818294410)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_MEDIUM'
-,p_static_id=>'drawer-size-medium'
-,p_display_name=>'Medium'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-class-t-Drawer--md'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110750521914294410)
-,p_theme_id=>42
-,p_name=>'DRAWER_SIZE_SMALL'
-,p_static_id=>'drawer-size-small'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-class-t-Drawer--sm'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110751299864294411)
-,p_theme_id=>42
-,p_name=>'NONE'
-,p_static_id=>'none'
-,p_display_name=>'None (Auto)'
-,p_display_sequence=>5
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-nosize'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110751705760294411)
-,p_theme_id=>42
-,p_name=>'POSITION_END'
-,p_static_id=>'position-end'
-,p_display_name=>'End'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-class-t-Drawer--pullOutEnd'
-,p_group_id=>wwv_flow_imp.id(32110364156536294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110752099636294411)
-,p_theme_id=>42
-,p_name=>'POSITION_START'
-,p_static_id=>'position-start'
-,p_display_name=>'Start'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_css_classes=>'js-dialog-class-t-Drawer--pullOutStart'
-,p_group_id=>wwv_flow_imp.id(32110364156536294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110745278024294407)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110745841542294407)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110746328582294407)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110746847664294408)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110747279422294408)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110747806100294408)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110748274095294409)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110748814344294409)
-,p_plug_template_id=>wwv_flow_imp.id(32110744856661294406)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/inline_popup
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(47281593995092186536)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div id="#REGION_STATIC_ID#_parent">',
-'<div id="#REGION_STATIC_ID#" class="t-DialogRegion #REGION_CSS_CLASSES# js-regionPopup" #REGION_ATTRIBUTES# style="display:none" title="#TITLE!ATTR#">',
-'  <div class="t-DialogRegion-wrap">',
-'    <div class="t-DialogRegion-bodyWrapperOut"><div class="t-DialogRegion-bodyWrapperIn"><div class="t-DialogRegion-body">#BODY##SUB_REGIONS#</div></div></div>',
-'    <div class="t-DialogRegion-buttons">',
-'       <div class="t-ButtonRegion t-ButtonRegion--dialogRegion">',
-'         <div class="t-ButtonRegion-wrap">',
-'           <div class="t-ButtonRegion-col t-ButtonRegion-col--left"><div class="t-ButtonRegion-buttons">#PREVIOUS##DELETE##CLOSE#</div></div>',
-'           <div class="t-ButtonRegion-col t-ButtonRegion-col--right"><div class="t-ButtonRegion-buttons">#EDIT##CREATE##NEXT#</div></div>',
-'         </div>',
-'       </div>',
-'    </div>',
-'  </div>',
-'</div>',
-'</div>'))
-,p_page_plug_template_name=>'Inline Popup'
-,p_static_id=>'inline-popup'
-,p_internal_name=>'INLINE_POPUP'
-,p_theme_id=>42
-,p_theme_class_id=>24
-,p_preset_template_options=>'js-dialog-size600x400'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(1483922538999385230,2540,'inline-popup',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281594965010186543)
-,p_theme_id=>42
-,p_name=>'AUTO_HEIGHT_INLINE_DIALOG'
-,p_static_id=>'auto-height-inline-dialog'
-,p_display_name=>'Auto Height'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-dialog-autoheight'
-,p_template_types=>'REGION'
-,p_help_text=>'This option will set the height of the dialog to fit its contents.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110657300368294347)
-,p_theme_id=>42
-,p_name=>'DISPLAY_POPUP_CALLOUT'
-,p_static_id=>'display-popup-callout'
-,p_display_name=>'Display Popup Callout'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-callout'
-,p_template_types=>'REGION'
-,p_help_text=>'Use this option to add display a callout for the popup. Note that callout will only be displayed if the data-parent-element custom attribute is defined.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281597380240186548)
-,p_theme_id=>42
-,p_name=>'REMOVE_BODY_PADDING'
-,p_static_id=>'remove-body-padding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'t-DialogRegion--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes the padding around the region body.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281597011289186546)
-,p_theme_id=>42
-,p_name=>'REMOVE_PAGE_OVERLAY'
-,p_static_id=>'remove-page-overlay'
-,p_display_name=>'Remove Page Overlay'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-noOverlay'
-,p_template_types=>'REGION'
-,p_help_text=>'This option will display the inline dialog without an overlay on the background.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110660150725294348)
-,p_theme_id=>42
-,p_name=>'ABOVE'
-,p_static_id=>'above'
-,p_display_name=>'Above'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-pos-above'
-,p_group_id=>wwv_flow_imp.id(32110355673248294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Positions the callout above or typically on top of the parent.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110658033360294347)
-,p_theme_id=>42
-,p_name=>'AFTER'
-,p_static_id=>'after'
-,p_display_name=>'After'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-pos-after'
-,p_group_id=>wwv_flow_imp.id(32110355673248294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Positions the callout after or typically to the right of the parent.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110656949438294347)
-,p_theme_id=>42
-,p_name=>'BEFORE'
-,p_static_id=>'before'
-,p_display_name=>'Before'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-pos-before'
-,p_group_id=>wwv_flow_imp.id(32110355673248294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Positions the callout before or typically to the left of the parent.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110659440061294348)
-,p_theme_id=>42
-,p_name=>'BELOW'
-,p_static_id=>'below'
-,p_display_name=>'Below'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-pos-below'
-,p_group_id=>wwv_flow_imp.id(32110355673248294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Positions the callout below or typically to the bottom of the parent.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110658703343294348)
-,p_theme_id=>42
-,p_name=>'INSIDE'
-,p_static_id=>'inside'
-,p_display_name=>'Inside'
-,p_display_sequence=>50
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-popup-pos-inside'
-,p_group_id=>wwv_flow_imp.id(32110355673248294155)
-,p_template_types=>'REGION'
-,p_help_text=>'Positions the callout inside of the parent. This is useful when the parent is sufficiently large, such as a report or large region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281596637441186546)
-,p_theme_id=>42
-,p_name=>'LARGE_720X480'
-,p_static_id=>'large-720x480'
-,p_display_name=>'Large (720x480)'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-dialog-size720x480'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281596175287186545)
-,p_theme_id=>42
-,p_name=>'MEDIUM_600X400'
-,p_static_id=>'medium-600x400'
-,p_display_name=>'Medium (600x400)'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-dialog-size600x400'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281595421226186544)
-,p_theme_id=>42
-,p_name=>'NONE'
-,p_static_id=>'none'
-,p_display_name=>'None'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-dialog-nosize'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281595815588186544)
-,p_theme_id=>42
-,p_name=>'SMALL_480X320'
-,p_static_id=>'small-480x320'
-,p_display_name=>'Small (480x320)'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_css_classes=>'js-dialog-size480x320'
-,p_group_id=>wwv_flow_imp.id(32110357268980294155)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110652593686294345)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110653101898294345)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110653600366294345)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110654132873294345)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110654580275294345)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110655099830294346)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110655578681294346)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110656132553294346)
-,p_plug_template_id=>wwv_flow_imp.id(47281593995092186536)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/interactive_report
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439681265247898679)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES# class="t-IRR-region #REGION_CSS_CLASSES#">#PREVIOUS##BODY##SUB_REGIONS##NEXT#</div>',
-''))
-,p_page_plug_template_name=>'Interactive Report'
-,p_static_id=>'interactive-report'
-,p_internal_name=>'INTERACTIVE_REPORT'
-,p_theme_id=>42
-,p_theme_class_id=>9
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2099079838218790610,2540,'interactive-report',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439681360234898679)
-,p_theme_id=>42
-,p_name=>'REMOVEBORDERS'
-,p_static_id=>'removeborders'
-,p_display_name=>'Remove Borders'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681265247898679)
-,p_css_classes=>'t-IRR-region--noBorders'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes borders around the Interactive Report'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439681485458898679)
-,p_theme_id=>42
-,p_name=>'SHOW_MAXIMIZE_BUTTON'
-,p_static_id=>'show-maximize-button'
-,p_display_name=>'Show Maximize Button'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681265247898679)
-,p_css_classes=>'js-showMaximizeButton'
-,p_template_types=>'REGION'
-,p_help_text=>'Displays a button in the Interactive Reports toolbar to maximize the report. Clicking this button will toggle the maximize state and stretch the report to fill the screen.'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110669049372294355)
-,p_plug_template_id=>wwv_flow_imp.id(239439681265247898679)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110669523262294355)
-,p_plug_template_id=>wwv_flow_imp.id(239439681265247898679)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110670047643294355)
-,p_plug_template_id=>wwv_flow_imp.id(239439681265247898679)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110670478644294355)
-,p_plug_template_id=>wwv_flow_imp.id(239439681265247898679)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/login
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439681563277898679)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-Login-region t-Form--stretchInputs t-Form--labelsAbove #REGION_CSS_CLASSES#" id="#REGION_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-Login-header">',
-'    <span class="t-Login-logo #ICON_CSS_CLASSES#" aria-hidden="true"></span>',
-'    <h1 class="t-Login-title" id="#REGION_STATIC_ID#_heading" data-apex-heading>#TITLE#</h1>',
-'  </div>',
-'  <div class="t-Login-body">#BODY#</div>',
-'  <div class="t-Login-buttons">#NEXT#</div>',
-'  <div class="t-Login-links">#EDIT##CREATE#</div>',
-'  <div class="t-Login-subRegions">#SUB_REGIONS#</div>',
-'</div>'))
-,p_page_plug_template_name=>'Login'
-,p_static_id=>'login'
-,p_internal_name=>'LOGIN'
-,p_theme_id=>42
-,p_theme_class_id=>23
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2672711194551076376,2540,'login',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110676713437294359)
-,p_theme_id=>42
-,p_name=>'LOGIN_HEADER_ICON'
-,p_static_id=>'login-header-icon'
-,p_display_name=>'Icon'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_css_classes=>'t-Login-region--headerIcon'
-,p_group_id=>wwv_flow_imp.id(32110362902313294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Displays only the Region Icon in the Login region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110677374703294360)
-,p_theme_id=>42
-,p_name=>'LOGIN_HEADER_TITLE'
-,p_static_id=>'login-header-title'
-,p_display_name=>'Title'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_css_classes=>'t-Login-region--headerTitle js-removeLandmark'
-,p_group_id=>wwv_flow_imp.id(32110362902313294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Displays only the Region Title in the Login region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110678123518294360)
-,p_theme_id=>42
-,p_name=>'LOGO_HEADER_HIDDEN'
-,p_static_id=>'logo-header-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_css_classes=>'t-Login-region--headerHidden js-removeLandmark'
-,p_group_id=>wwv_flow_imp.id(32110362902313294158)
-,p_template_types=>'REGION'
-,p_help_text=>'Hides both the Region Icon and Title from the Login region.'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110673901928294358)
-,p_plug_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110674419678294358)
-,p_plug_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110674924498294358)
-,p_plug_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110675422201294358)
-,p_plug_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110675863844294358)
-,p_plug_template_id=>wwv_flow_imp.id(239439681563277898679)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/standard
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439681746599898680)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-Region #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-' <div class="t-Region-header">',
-'  <div class="t-Region-headerItems t-Region-headerItems--title">',
-'    <span class="t-Region-headerIcon"><span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span></span>',
-'    <h2 class="t-Region-title" id="#REGION_STATIC_ID#_heading" data-apex-heading>#TITLE#</h2>',
-'  </div>',
-'  <div class="t-Region-headerItems t-Region-headerItems--buttons">#COPY##EDIT#<span class="js-maximizeButtonContainer"></span></div>',
-' </div>',
-' <div class="t-Region-bodyWrap">',
-'   <div class="t-Region-buttons t-Region-buttons--top">',
-'    <div class="t-Region-buttons-left">#PREVIOUS#</div>',
-'    <div class="t-Region-buttons-right">#NEXT#</div>',
-'   </div>',
-'   <div class="t-Region-body">',
-'     #BODY#',
-'     #SUB_REGIONS#',
-'   </div>',
-'   <div class="t-Region-buttons t-Region-buttons--bottom">',
-'    <div class="t-Region-buttons-left">#CLOSE##HELP#</div>',
-'    <div class="t-Region-buttons-right">#DELETE##CHANGE##CREATE#</div>',
-'   </div>',
-' </div>',
-'</div>',
-''))
-,p_page_plug_template_name=>'Standard'
-,p_static_id=>'standard'
-,p_internal_name=>'STANDARD'
-,p_theme_id=>42
-,p_theme_class_id=>8
-,p_preset_template_options=>'t-Region--scrollBody'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070912133526059312,2540,'standard',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683267791898683)
-,p_theme_id=>42
-,p_name=>'NOBODYPADDING'
-,p_static_id=>'nobodypadding'
-,p_display_name=>'Remove Body Padding'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--noPadding'
-,p_template_types=>'REGION'
-,p_help_text=>'Removes padding from region body.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683704370898683)
-,p_theme_id=>42
-,p_name=>'SHOW_MAXIMIZE_BUTTON'
-,p_static_id=>'show-maximize-button'
-,p_display_name=>'Show Maximize Button'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'js-showMaximizeButton'
-,p_template_types=>'REGION'
-,p_help_text=>'Displays a button in the Region Header to maximize the region. Clicking this button will toggle the maximize state and stretch the region to fill the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281565972288186469)
-,p_theme_id=>42
-,p_name=>'SHOW_REGION_ICON'
-,p_static_id=>'show-region-icon'
-,p_display_name=>'Show Region Icon'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--showIcon'
-,p_template_types=>'REGION'
-,p_help_text=>'Displays the region icon in the region header beside the region title'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682505297898680)
-,p_theme_id=>42
-,p_name=>'ACCENT_1'
-,p_static_id=>'accent-1'
-,p_display_name=>'Accent 1'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent1'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327158231368396617)
-,p_theme_id=>42
-,p_name=>'ACCENT_10'
-,p_static_id=>'accent-10'
-,p_display_name=>'Accent 10'
-,p_display_sequence=>100
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent10'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327158907921396617)
-,p_theme_id=>42
-,p_name=>'ACCENT_11'
-,p_static_id=>'accent-11'
-,p_display_name=>'Accent 11'
-,p_display_sequence=>110
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent11'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327159562707396618)
-,p_theme_id=>42
-,p_name=>'ACCENT_12'
-,p_static_id=>'accent-12'
-,p_display_name=>'Accent 12'
-,p_display_sequence=>120
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent12'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327160139867396619)
-,p_theme_id=>42
-,p_name=>'ACCENT_13'
-,p_static_id=>'accent-13'
-,p_display_name=>'Accent 13'
-,p_display_sequence=>130
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent13'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327160899941396619)
-,p_theme_id=>42
-,p_name=>'ACCENT_14'
-,p_static_id=>'accent-14'
-,p_display_name=>'Accent 14'
-,p_display_sequence=>140
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent14'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327161633443396620)
-,p_theme_id=>42
-,p_name=>'ACCENT_15'
-,p_static_id=>'accent-15'
-,p_display_name=>'Accent 15'
-,p_display_sequence=>150
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent15'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682549626898681)
-,p_theme_id=>42
-,p_name=>'ACCENT_2'
-,p_static_id=>'accent-2'
-,p_display_name=>'Accent 2'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent2'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682687766898681)
-,p_theme_id=>42
-,p_name=>'ACCENT_3'
-,p_static_id=>'accent-3'
-,p_display_name=>'Accent 3'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent3'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682803431898681)
-,p_theme_id=>42
-,p_name=>'ACCENT_4'
-,p_static_id=>'accent-4'
-,p_display_name=>'Accent 4'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent4'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682848422898681)
-,p_theme_id=>42
-,p_name=>'ACCENT_5'
-,p_static_id=>'accent-5'
-,p_display_name=>'Accent 5'
-,p_display_sequence=>50
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent5'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327155377640396615)
-,p_theme_id=>42
-,p_name=>'ACCENT_6'
-,p_static_id=>'accent-6'
-,p_display_name=>'Accent 6'
-,p_display_sequence=>60
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent6'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327156133314396616)
-,p_theme_id=>42
-,p_name=>'ACCENT_7'
-,p_static_id=>'accent-7'
-,p_display_name=>'Accent 7'
-,p_display_sequence=>70
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent7'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327156782874396616)
-,p_theme_id=>42
-,p_name=>'ACCENT_8'
-,p_static_id=>'accent-8'
-,p_display_name=>'Accent 8'
-,p_display_sequence=>80
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent8'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327157442595396617)
-,p_theme_id=>42
-,p_name=>'ACCENT_9'
-,p_static_id=>'accent-9'
-,p_display_name=>'Accent 9'
-,p_display_sequence=>90
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--accent9'
-,p_group_id=>wwv_flow_imp.id(32110351745502294153)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682094498898680)
-,p_theme_id=>42
-,p_name=>'240PX'
-,p_static_id=>'240px'
-,p_display_name=>'240px'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'i-h240'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets region body height to 240px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682212127898680)
-,p_theme_id=>42
-,p_name=>'320PX'
-,p_static_id=>'320px'
-,p_display_name=>'320px'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'i-h320'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-,p_help_text=>'Sets region body height to 320px.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682283913898680)
-,p_theme_id=>42
-,p_name=>'480PX'
-,p_static_id=>'480px'
-,p_display_name=>'480px'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'i-h480'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682361435898680)
-,p_theme_id=>42
-,p_name=>'640PX'
-,p_static_id=>'640px'
-,p_display_name=>'640px'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'i-h640'
-,p_group_id=>wwv_flow_imp.id(32110354119457294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683123568898683)
-,p_theme_id=>42
-,p_name=>'HIDEOVERFLOW'
-,p_static_id=>'hideoverflow'
-,p_display_name=>'Hide'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--hiddenOverflow'
-,p_group_id=>wwv_flow_imp.id(32110354507891294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683592999898683)
-,p_theme_id=>42
-,p_name=>'SCROLLBODY'
-,p_static_id=>'scrollbody'
-,p_display_name=>'Scroll - Default'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--scrollBody'
-,p_group_id=>wwv_flow_imp.id(32110354507891294154)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439682975737898681)
-,p_theme_id=>42
-,p_name=>'HIDDENHEADERNOAT'
-,p_static_id=>'hiddenheadernoat'
-,p_display_name=>'Hidden'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--removeHeader js-removeLandmark'
-,p_group_id=>wwv_flow_imp.id(32110358557148294156)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683200276898683)
-,p_theme_id=>42
-,p_name=>'HIDEREGIONHEADER'
-,p_static_id=>'hideregionheader'
-,p_display_name=>'Hidden but accessible'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--hideHeader'
-,p_group_id=>wwv_flow_imp.id(32110358557148294156)
-,p_template_types=>'REGION'
-,p_help_text=>'This option will hide the region header.  Note that the region title will still be audible for Screen Readers. Buttons placed in the region header will be hidden and inaccessible.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683420420898683)
-,p_theme_id=>42
-,p_name=>'NOBORDER'
-,p_static_id=>'noborder'
-,p_display_name=>'Remove Borders'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--noBorder'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes borders from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683504372898683)
-,p_theme_id=>42
-,p_name=>'REMOVE_UI_DECORATION'
-,p_static_id=>'remove-ui-decoration'
-,p_display_name=>'Remove UI Decoration'
-,p_display_sequence=>30
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--noUI'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes UI decoration (borders, backgrounds, shadows, etc) from the region.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439683787176898683)
-,p_theme_id=>42
-,p_name=>'STACKED'
-,p_static_id=>'stacked'
-,p_display_name=>'Stack Region'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--stacked'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Removes side borders and shadows, and can be useful for accordions and regions that need to be grouped together vertically.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327162301937396620)
-,p_theme_id=>42
-,p_name=>'TEXT_CONTENT'
-,p_static_id=>'text-content'
-,p_display_name=>'Text Content'
-,p_display_sequence=>40
-,p_region_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_css_classes=>'t-Region--textContent'
-,p_group_id=>wwv_flow_imp.id(32110365705391294159)
-,p_template_types=>'REGION'
-,p_help_text=>'Useful for displaying primarily text-based content, such as FAQs and more.'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110685060908294364)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Change'
-,p_placeholder=>'CHANGE'
-,p_apexlang_name=>'change'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110685649200294365)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110686119876294365)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Copy'
-,p_placeholder=>'COPY'
-,p_apexlang_name=>'copy'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110686640822294365)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110687147894294365)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110687569695294366)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110688145035294366)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Help'
-,p_placeholder=>'HELP'
-,p_apexlang_name=>'help'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110688615136294366)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110689144478294366)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110689637910294367)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110690127339294367)
-,p_plug_template_id=>wwv_flow_imp.id(239439681746599898680)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-,p_max_fixed_grid_columns=>12
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/tabs_container
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439683884166898683)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-TabsRegion #REGION_CSS_CLASSES# apex-tabs-region" #REGION_ATTRIBUTES# id="#REGION_STATIC_ID#">',
-'  #BODY#',
-'  <div class="t-TabsRegion-items">#SUB_REGIONS#</div>',
-'</div>'))
-,p_sub_plug_template=>'<div data-label="#SUB_REGION_TITLE#" id="SR_#SUB_REGION_ID#">#SUB_REGION#</div>'
-,p_page_plug_template_name=>'Tabs Container'
-,p_static_id=>'tabs-container'
-,p_internal_name=>'TABS_CONTAINER'
-,p_javascript_file_urls=>'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.apexTabs#MIN#.js?v=#APEX_VERSION#'
-,p_theme_id=>42
-,p_theme_class_id=>5
-,p_preset_template_options=>'t-TabsRegion-mod--simple'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(3221725015618492759,2540,'tabs-container',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439684563948898684)
-,p_theme_id=>42
-,p_name=>'REMEMBER_ACTIVE_TAB'
-,p_static_id=>'remember-active-tab'
-,p_display_name=>'Remember Active Tab'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_css_classes=>'js-useLocalStorage'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439684250102898683)
-,p_theme_id=>42
-,p_name=>'FILL_TAB_LABELS'
-,p_static_id=>'fill-tab-labels'
-,p_display_name=>'Fill Tab Labels'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_css_classes=>'t-TabsRegion-mod--fillLabels'
-,p_group_id=>wwv_flow_imp.id(32110362475586294158)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439684522835898683)
-,p_theme_id=>42
-,p_name=>'PILL'
-,p_static_id=>'pill'
-,p_display_name=>'Pill'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_css_classes=>'t-TabsRegion-mod--pill'
-,p_group_id=>wwv_flow_imp.id(32110366476882294160)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439684695599898684)
-,p_theme_id=>42
-,p_name=>'SIMPLE'
-,p_static_id=>'simple'
-,p_display_name=>'Simple'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_css_classes=>'t-TabsRegion-mod--simple'
-,p_group_id=>wwv_flow_imp.id(32110366476882294160)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439684955551898684)
-,p_theme_id=>42
-,p_name=>'TABS_SMALL'
-,p_static_id=>'tabs-small'
-,p_display_name=>'Small'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_css_classes=>'t-TabsRegion-mod--small'
-,p_group_id=>wwv_flow_imp.id(32110366148616294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439684918233898684)
-,p_theme_id=>42
-,p_name=>'TABSLARGE'
-,p_static_id=>'tabslarge'
-,p_display_name=>'Large'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_css_classes=>'t-TabsRegion-mod--large'
-,p_group_id=>wwv_flow_imp.id(32110366148616294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110720565896294390)
-,p_plug_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110721157724294391)
-,p_plug_template_id=>wwv_flow_imp.id(239439683884166898683)
-,p_name=>'Tabs'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'tabs'
-,p_has_grid_support=>false
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/title_bar
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439685070481898684)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<nav aria-label="#TITLE!ATTR#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES# class="t-BreadcrumbRegion #REGION_CSS_CLASSES#">',
-'  <div class="t-BreadcrumbRegion-top">',
-'    <div class="t-BreadcrumbRegion-body">',
-'      <div class="t-BreadcrumbRegion-breadcrumb">#BODY#</div>',
-'        <div class="t-BreadcrumbRegion-title">',
-'        <h1 id="#REGION_STATIC_ID#_heading" class="t-BreadcrumbRegion-titleText" data-apex-heading>#TITLE#</h1>',
-'      </div>',
-'    </div>',
-'    <div class="t-BreadcrumbRegion-buttons">#PREVIOUS##CLOSE##DELETE##HELP##CHANGE##EDIT##COPY##CREATE##NEXT#</div>',
-'  </div>',
-'  <div class="t-BreadcrumbRegion-bottom">#SMART_FILTERS#</div>',
-'</nav>',
-''))
-,p_page_plug_template_name=>'Title Bar'
-,p_static_id=>'title-bar'
-,p_internal_name=>'TITLE_BAR'
-,p_theme_id=>42
-,p_theme_class_id=>6
-,p_default_template_options=>'t-BreadcrumbRegion--showBreadcrumb'
-,p_preset_template_options=>'t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2530016523834132090,2540,'title-bar',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439685380382898684)
-,p_theme_id=>42
-,p_name=>'HIDE_BREADCRUMB'
-,p_static_id=>'hide-breadcrumb'
-,p_display_name=>'Show Breadcrumbs'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_css_classes=>'t-BreadcrumbRegion--showBreadcrumb'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281589143963186524)
-,p_theme_id=>42
-,p_name=>'USE_COMPACT_STYLE'
-,p_static_id=>'use-compact-style'
-,p_display_name=>'Use Compact Style'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_css_classes=>'t-BreadcrumbRegion--compactTitle'
-,p_template_types=>'REGION'
-,p_help_text=>'Uses a compact style for the breadcrumbs.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110735945475294400)
-,p_theme_id=>42
-,p_name=>'HEADING_FONT_ALTERNATIVE'
-,p_static_id=>'heading-font-alternative'
-,p_display_name=>'Alternative'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_css_classes=>'t-BreadcrumbRegion--headingFontAlt'
-,p_group_id=>wwv_flow_imp.id(32110358909705294156)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439685291728898684)
-,p_theme_id=>42
-,p_name=>'GET_TITLE_FROM_BREADCRUMB'
-,p_static_id=>'get-title-from-breadcrumb'
-,p_display_name=>'Use Current Breadcrumb Entry'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_css_classes=>'t-BreadcrumbRegion--useBreadcrumbTitle'
-,p_group_id=>wwv_flow_imp.id(32110364894219294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439685493576898684)
-,p_theme_id=>42
-,p_name=>'REGION_HEADER_VISIBLE'
-,p_static_id=>'region-header-visible'
-,p_display_name=>'Use Region Title'
-,p_display_sequence=>1
-,p_region_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_css_classes=>'t-BreadcrumbRegion--useRegionTitle'
-,p_group_id=>wwv_flow_imp.id(32110364894219294159)
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110729633305294397)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Change'
-,p_placeholder=>'CHANGE'
-,p_apexlang_name=>'change'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110730098388294397)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110730622777294397)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Copy'
-,p_placeholder=>'COPY'
-,p_apexlang_name=>'copy'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110731127681294398)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Create'
-,p_placeholder=>'CREATE'
-,p_apexlang_name=>'create'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110731589926294398)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Delete'
-,p_placeholder=>'DELETE'
-,p_apexlang_name=>'delete'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110732101949294398)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Edit'
-,p_placeholder=>'EDIT'
-,p_apexlang_name=>'edit'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110732599958294398)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Help'
-,p_placeholder=>'HELP'
-,p_apexlang_name=>'help'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110733071324294399)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110733597719294399)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110734059897294399)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110734603859294399)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Smart Filters'
-,p_placeholder=>'SMART_FILTERS'
-,p_apexlang_name=>'smartFilters'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110735072357294400)
-,p_plug_template_id=>wwv_flow_imp.id(239439685070481898684)
-,p_name=>'Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'subRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>true
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/region/wizard_container
-begin
-wwv_flow_imp_shared.create_plug_template(
- p_id=>wwv_flow_imp.id(239439685574834898685)
-,p_layout=>'TABLE'
-,p_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div role="region" aria-label="#TITLE!ATTR#" class="t-Wizard #REGION_CSS_CLASSES#" id="#REGION_STATIC_ID#" #REGION_ATTRIBUTES#>',
-'  <div class="t-Wizard-header">',
-'    <h1 class="t-Wizard-title" id="#REGION_STATIC_ID#_heading" data-apex-heading>#TITLE#</h1>',
-'    <div class="u-Table t-Wizard-controls">',
-'      <div class="u-Table-fit t-Wizard-buttons">#PREVIOUS##CLOSE#</div>',
-'      <div class="u-Table-fill t-Wizard-steps">#BODY#</div>',
-'      <div class="u-Table-fit t-Wizard-buttons">#NEXT#</div>',
-'    </div>',
-'  </div>',
-'  <div class="t-Wizard-body">#SUB_REGIONS#</div>',
-'</div>'))
-,p_page_plug_template_name=>'Wizard Container'
-,p_static_id=>'wizard-container'
-,p_internal_name=>'WIZARD_CONTAINER'
-,p_theme_id=>42
-,p_theme_class_id=>8
-,p_preset_template_options=>'t-Wizard--hideStepsXSmall'
-,p_default_label_alignment=>'RIGHT'
-,p_default_field_alignment=>'LEFT'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2117602213152591491,2540,'wizard-container',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439686066800898685)
-,p_theme_id=>42
-,p_name=>'SHOW_TITLE'
-,p_static_id=>'show-title'
-,p_display_name=>'Show Title'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_css_classes=>'t-Wizard--showTitle'
-,p_template_types=>'REGION'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439685856475898685)
-,p_theme_id=>42
-,p_name=>'HIDESMALLSCREENS'
-,p_static_id=>'hidesmallscreens'
-,p_display_name=>'Small Screens (Tablet)'
-,p_display_sequence=>20
-,p_region_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_css_classes=>'t-Wizard--hideStepsSmall'
-,p_group_id=>wwv_flow_imp.id(32110359675311294157)
-,p_template_types=>'REGION'
-,p_help_text=>'Hides the wizard progress steps for screens that are smaller than 768px wide.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439685950231898685)
-,p_theme_id=>42
-,p_name=>'HIDEXSMALLSCREENS'
-,p_static_id=>'hidexsmallscreens'
-,p_display_name=>'X Small Screens (Mobile)'
-,p_display_sequence=>10
-,p_region_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_css_classes=>'t-Wizard--hideStepsXSmall'
-,p_group_id=>wwv_flow_imp.id(32110359675311294157)
-,p_template_types=>'REGION'
-,p_help_text=>'Hides the wizard progress steps for screens that are smaller than 768px wide.'
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110740911604294403)
-,p_plug_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_name=>'Close'
-,p_placeholder=>'CLOSE'
-,p_apexlang_name=>'close'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110741415464294404)
-,p_plug_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_name=>'Next'
-,p_placeholder=>'NEXT'
-,p_apexlang_name=>'next'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110741926153294404)
-,p_plug_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_name=>'Previous'
-,p_placeholder=>'PREVIOUS'
-,p_apexlang_name=>'previous'
-,p_has_grid_support=>false
-,p_has_region_support=>false
-,p_has_item_support=>false
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110742406349294404)
-,p_plug_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_name=>'Region Body'
-,p_placeholder=>'BODY'
-,p_apexlang_name=>'regionBody'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>true
-,p_has_button_support=>true
-,p_glv_new_row=>true
-);
-wwv_flow_imp_shared.create_plug_tmpl_display_point(
- p_id=>wwv_flow_imp.id(32110742875551294404)
-,p_plug_template_id=>wwv_flow_imp.id(239439685574834898685)
-,p_name=>'Wizard Sub Regions'
-,p_placeholder=>'SUB_REGIONS'
-,p_apexlang_name=>'wizardSubRegions'
-,p_has_grid_support=>true
-,p_has_region_support=>true
-,p_has_item_support=>false
-,p_has_button_support=>false
-,p_glv_new_row=>false
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/badge_list
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439693981105898694)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-BadgeList-item #A02# is-current" aria-current="page">',
-'  <a class="t-BadgeList-wrap u-color #A04#" href="#LINK#" #A03#>',
-'    <span class="t-BadgeList-label">#TEXT#</span>',
-'    <span class="t-BadgeList-value">#A01#</span>',
-'  </a>',
-'</li>',
-''))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-BadgeList-item #A02#">',
-'  <a class="t-BadgeList-wrap u-color #A04#" href="#LINK#" #A03#>',
-'    <span class="t-BadgeList-label">#TEXT#</span>',
-'    <span class="t-BadgeList-value">#A01#</span>',
-'  </a>',
-'</li>',
-''))
-,p_list_template_name=>'Badge List'
-,p_static_id=>'badge-list'
-,p_internal_name=>'BADGE_LIST'
-,p_theme_id=>42
-,p_theme_class_id=>3
-,p_preset_template_options=>'t-BadgeList--large:t-BadgeList--cols t-BadgeList--3cols:t-BadgeList--circular'
-,p_list_template_before_rows=>'<ul class="t-BadgeList #COMPONENT_CSS_CLASSES#">'
-,p_list_template_after_rows=>'</ul>'
-,p_a01_label=>'Value'
-,p_a02_label=>'List item CSS Classes'
-,p_a03_label=>'Link Attributes'
-,p_a04_label=>'Link Classes'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2062482847268086664,2550,'badge-list',8842,null,'universal-theme')
-,p_list_template_comment=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'A01: Large Number',
-'A02: List Item Classes',
-'A03: Link Attributes'))
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281598422512186560)
-,p_theme_id=>42
-,p_name=>'APPLY_THEME_COLORS'
-,p_static_id=>'apply-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'u-colors'
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694965349898700)
-,p_theme_id=>42
-,p_name=>'LARGE'
-,p_static_id=>'large'
-,p_display_name=>'64px'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--large'
-,p_group_id=>wwv_flow_imp.id(32110343712682294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695074166898700)
-,p_theme_id=>42
-,p_name=>'MEDIUM'
-,p_static_id=>'medium'
-,p_display_name=>'48px'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--medium'
-,p_group_id=>wwv_flow_imp.id(32110343712682294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695316828898700)
-,p_theme_id=>42
-,p_name=>'SMALL'
-,p_static_id=>'small'
-,p_display_name=>'32px'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--small'
-,p_group_id=>wwv_flow_imp.id(32110343712682294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695508631898700)
-,p_theme_id=>42
-,p_name=>'XLARGE'
-,p_static_id=>'xlarge'
-,p_display_name=>'96px'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--xlarge'
-,p_group_id=>wwv_flow_imp.id(32110343712682294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695573436898700)
-,p_theme_id=>42
-,p_name=>'XXLARGE'
-,p_static_id=>'xxlarge'
-,p_display_name=>'128px'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--xxlarge'
-,p_group_id=>wwv_flow_imp.id(32110343712682294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694141945898699)
-,p_theme_id=>42
-,p_name=>'2COLUMNGRID'
-,p_static_id=>'2columngrid'
-,p_display_name=>'2 Column Grid'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Arrange badges in a two column grid'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694269525898699)
-,p_theme_id=>42
-,p_name=>'3COLUMNGRID'
-,p_static_id=>'3columngrid'
-,p_display_name=>'3 Column Grid'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--cols t-BadgeList--3cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Arrange badges in a 3 column grid'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694368302898700)
-,p_theme_id=>42
-,p_name=>'4COLUMNGRID'
-,p_static_id=>'4columngrid'
-,p_display_name=>'4 Column Grid'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--cols t-BadgeList--4cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Arrange badges in 4 column grid'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694515482898700)
-,p_theme_id=>42
-,p_name=>'5COLUMNGRID'
-,p_static_id=>'5columngrid'
-,p_display_name=>'5 Column Grid'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--cols t-BadgeList--5cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Arrange badges in a 5 column grid'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694633362898700)
-,p_theme_id=>42
-,p_name=>'FIXED'
-,p_static_id=>'fixed'
-,p_display_name=>'Span Horizontally'
-,p_display_sequence=>60
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--fixed'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Span badges horizontally'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694730055898700)
-,p_theme_id=>42
-,p_name=>'FLEXIBLEBOX'
-,p_static_id=>'flexiblebox'
-,p_display_name=>'Flexible Box'
-,p_display_sequence=>80
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--flex'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Use flexbox to arrange items'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439694771159898700)
-,p_theme_id=>42
-,p_name=>'FLOATITEMS'
-,p_static_id=>'floatitems'
-,p_display_name=>'Float Items'
-,p_display_sequence=>70
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--float'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Float badges to left'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695346112898700)
-,p_theme_id=>42
-,p_name=>'STACKED'
-,p_static_id=>'stacked'
-,p_display_name=>'Stacked'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--stacked'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Stack badges on top of each other'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281599048632186562)
-,p_theme_id=>42
-,p_name=>'CIRCULAR'
-,p_static_id=>'circular'
-,p_display_name=>'Circular'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--circular'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281599800871186563)
-,p_theme_id=>42
-,p_name=>'GRID'
-,p_static_id=>'grid'
-,p_display_name=>'Grid'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439693981105898694)
-,p_css_classes=>'t-BadgeList--dash'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/cards
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439695652225898700)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Cards-item is-active #A04#" aria-current="page">',
-'  <div class="t-Card">',
-'    <a href="#LINK#" class="t-Card-wrap" #A05#>',
-'      <div class="t-Card-icon u-color #A06#"><span class="t-Icon #ICON_CSS_CLASSES#"><span class="t-Card-initials" role="presentation">#A03#</span></span></div>',
-'      <div class="t-Card-titleWrap">',
-'        <h3 class="t-Card-title">#TEXT#</h3>',
-'        <h4 class="t-Card-subtitle">#A07#</h4>',
-'      </div>',
-'      <div class="t-Card-body">',
-'        <div class="t-Card-desc">#A01#</div>',
-'        <div class="t-Card-info">#A02#</div>',
-'      </div>',
-'      <span class="t-Card-colorFill u-color #A06#" aria-hidden="true"></span>',
-'    </a>',
-'  </div>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Cards-item #A04#">',
-'  <div class="t-Card">',
-'    <a href="#LINK#" class="t-Card-wrap" #A05#>',
-'      <div class="t-Card-icon u-color #A06#"><span class="t-Icon #ICON_CSS_CLASSES#"><span class="t-Card-initials" role="presentation">#A03#</span></span></div>',
-'      <div class="t-Card-titleWrap">',
-'        <h3 class="t-Card-title">#TEXT#</h3>',
-'        <h4 class="t-Card-subtitle">#A07#</h4>',
-'      </div>',
-'      <div class="t-Card-body">',
-'        <div class="t-Card-desc">#A01#</div>',
-'        <div class="t-Card-info">#A02#</div>',
-'      </div>',
-'      <span class="t-Card-colorFill u-color #A06#" aria-hidden="true"></span>',
-'    </a>',
-'  </div>',
-'</li>'))
-,p_list_template_name=>'Cards'
-,p_static_id=>'cards'
-,p_internal_name=>'CARDS'
-,p_theme_id=>42
-,p_theme_class_id=>4
-,p_preset_template_options=>'t-Cards--animColorFill:t-Cards--3cols:t-Cards--basic'
-,p_list_template_before_rows=>'<ul class="t-Cards #COMPONENT_CSS_CLASSES#">'
-,p_list_template_after_rows=>'</ul>'
-,p_a01_label=>'Description'
-,p_a02_label=>'Secondary Information'
-,p_a03_label=>'Initials'
-,p_a04_label=>'List Item CSS Classes'
-,p_a05_label=>'Link Attributes'
-,p_a06_label=>'Card Color Class'
-,p_a07_label=>'Subtitle'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2885322685880632508,2550,'cards',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281611055386186606)
-,p_theme_id=>42
-,p_name=>'DISPLAY_SUBTITLE'
-,p_static_id=>'display-subtitle'
-,p_display_name=>'Display Subtitle'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--displaySubtitle'
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697723795898702)
-,p_theme_id=>42
-,p_name=>'USE_THEME_COLORS'
-,p_static_id=>'use-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'u-colors'
-,p_template_types=>'LIST'
-,p_help_text=>'Applies the colors from the theme''s color palette to the icons or initials within cards.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327203330536396665)
-,p_theme_id=>42
-,p_name=>'COLOR_FILL'
-,p_static_id=>'color-fill'
-,p_display_name=>'Color Fill'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--animColorFill'
-,p_group_id=>wwv_flow_imp.id(32110343341531294149)
-,p_template_types=>'LIST'
-,p_help_text=>'Fills the card background with the color of the icon or default link style.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327203955472396665)
-,p_theme_id=>42
-,p_name=>'RAISE_CARD'
-,p_static_id=>'raise-card'
-,p_display_name=>'Raise Card'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--animRaiseCard'
-,p_group_id=>wwv_flow_imp.id(32110343341531294149)
-,p_template_types=>'LIST'
-,p_help_text=>'Raises the card so it pops up.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695977057898701)
-,p_theme_id=>42
-,p_name=>'2_LINES'
-,p_static_id=>'2-lines'
-,p_display_name=>'2 Lines'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--desc-2ln'
-,p_group_id=>wwv_flow_imp.id(32110344146686294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696165936898701)
-,p_theme_id=>42
-,p_name=>'3_LINES'
-,p_static_id=>'3-lines'
-,p_display_name=>'3 Lines'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--desc-3ln'
-,p_group_id=>wwv_flow_imp.id(32110344146686294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696426020898701)
-,p_theme_id=>42
-,p_name=>'4_LINES'
-,p_static_id=>'4-lines'
-,p_display_name=>'4 Lines'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--desc-4ln'
-,p_group_id=>wwv_flow_imp.id(32110344146686294149)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697368788898702)
-,p_theme_id=>42
-,p_name=>'HIDDEN_BODY_TEXT'
-,p_static_id=>'hidden-body-text'
-,p_display_name=>'Hidden'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--hideBody'
-,p_group_id=>wwv_flow_imp.id(32110344146686294149)
-,p_template_types=>'LIST'
-,p_help_text=>'This option hides the card body which contains description and subtext.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281610721548186605)
-,p_theme_id=>42
-,p_name=>'ICONS_ROUNDED'
-,p_static_id=>'icons-rounded'
-,p_display_name=>'Rounded Corners'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--iconsRounded'
-,p_group_id=>wwv_flow_imp.id(32110346534880294150)
-,p_template_types=>'LIST'
-,p_help_text=>'The icons are displayed within a square with rounded corners.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281610029928186602)
-,p_theme_id=>42
-,p_name=>'ICONS_SQUARE'
-,p_static_id=>'icons-square'
-,p_display_name=>'Square'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--iconsSquare'
-,p_group_id=>wwv_flow_imp.id(32110346534880294150)
-,p_template_types=>'LIST'
-,p_help_text=>'The icons are displayed within a square shape.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697028230898701)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ICONS'
-,p_static_id=>'display-icons'
-,p_display_name=>'Display Icons'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--displayIcons'
-,p_group_id=>wwv_flow_imp.id(32110346137713294150)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697083103898702)
-,p_theme_id=>42
-,p_name=>'DISPLAY_INITIALS'
-,p_static_id=>'display-initials'
-,p_display_name=>'Display Initials'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--displayInitials'
-,p_group_id=>wwv_flow_imp.id(32110346137713294150)
-,p_template_types=>'LIST'
-,p_help_text=>'Initials come from List Attribute 3'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439695746946898701)
-,p_theme_id=>42
-,p_name=>'2_COLUMNS'
-,p_static_id=>'2-columns'
-,p_display_name=>'2 Columns'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696114201898701)
-,p_theme_id=>42
-,p_name=>'3_COLUMNS'
-,p_static_id=>'3-columns'
-,p_display_name=>'3 Columns'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--3cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696307502898701)
-,p_theme_id=>42
-,p_name=>'4_COLUMNS'
-,p_static_id=>'4-columns'
-,p_display_name=>'4 Columns'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--4cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696528029898701)
-,p_theme_id=>42
-,p_name=>'5_COLUMNS'
-,p_static_id=>'5-columns'
-,p_display_name=>'5 Columns'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--5cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327202565287396664)
-,p_theme_id=>42
-,p_name=>'CARDS_STACKED'
-,p_static_id=>'cards-stacked'
-,p_display_name=>'Stacked'
-,p_display_sequence=>5
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--stacked'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Stacks the cards on top of each other.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697329417898702)
-,p_theme_id=>42
-,p_name=>'FLOAT'
-,p_static_id=>'float'
-,p_display_name=>'Float'
-,p_display_sequence=>60
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--float'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697469058898702)
-,p_theme_id=>42
-,p_name=>'SPAN_HORIZONTALLY'
-,p_static_id=>'span-horizontally'
-,p_display_name=>'Span Horizontally'
-,p_display_sequence=>70
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--spanHorizontally'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696663721898701)
-,p_theme_id=>42
-,p_name=>'BASIC'
-,p_static_id=>'basic'
-,p_display_name=>'Basic'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--basic'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281611784841186608)
-,p_theme_id=>42
-,p_name=>'BLOCK'
-,p_static_id=>'block'
-,p_display_name=>'Block'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--featured t-Cards--block force-fa-lg'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439696803300898701)
-,p_theme_id=>42
-,p_name=>'COMPACT'
-,p_static_id=>'compact'
-,p_display_name=>'Compact'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--compact'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option when you want to show smaller cards.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697197327898702)
-,p_theme_id=>42
-,p_name=>'FEATURED'
-,p_static_id=>'featured'
-,p_display_name=>'Featured'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439695652225898700)
-,p_css_classes=>'t-Cards--featured force-fa-lg'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/links_list
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439697782872898702)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-LinksList-item is-current #A03#" aria-current="page">',
-'  <a href="#LINK#" class="t-LinksList-link" #A02#>',
-'    <span class="t-LinksList-icon" aria-hidden="true"><span class="t-Icon #ICON_CSS_CLASSES#"></span></span>',
-'    <span class="t-LinksList-label">#TEXT#</span>',
-'    <span class="t-LinksList-badge">#A01#</span>',
-'  </a>',
-'</li>',
-''))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-LinksList-item #A03#">',
-'  <a href="#LINK#" class="t-LinksList-link" #A02#>',
-'    <span class="t-LinksList-icon" aria-hidden="true"><span class="t-Icon #ICON_CSS_CLASSES#"></span></span>',
-'    <span class="t-LinksList-label">#TEXT#</span>',
-'    <span class="t-LinksList-badge">#A01#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_name=>'Links List'
-,p_static_id=>'links-list'
-,p_internal_name=>'LINKS_LIST'
-,p_theme_id=>42
-,p_theme_class_id=>18
-,p_list_template_before_rows=>'<ul class="t-LinksList #COMPONENT_CSS_CLASSES#" id="#LIST_ID#">'
-,p_list_template_after_rows=>'</ul>'
-,p_before_sub_list=>'<ul class="t-LinksList-list">'
-,p_after_sub_list=>'</ul>'
-,p_sub_list_item_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-LinksList-item is-current #A03#" aria-current="page">',
-'  <a href="#LINK#" class="t-LinksList-link" #A02#>',
-'    <span class="t-LinksList-icon" aria-hidden="true"><span class="t-Icon #ICON_CSS_CLASSES#"></span></span>',
-'    <span class="t-LinksList-label">#TEXT#</span>',
-'    <span class="t-LinksList-badge">#A01#</span>',
-'  </a>',
-'</li>',
-''))
-,p_sub_list_item_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-LinksList-item #A03#">',
-'  <a href="#LINK#" class="t-LinksList-link" #A02#>',
-'    <span class="t-LinksList-icon" aria-hidden="true"><span class="t-Icon #ICON_CSS_CLASSES#"></span></span>',
-'    <span class="t-LinksList-label">#TEXT#</span>',
-'    <span class="t-LinksList-badge">#A01#</span>',
-'  </a>',
-'</li>',
-''))
-,p_item_templ_curr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-LinksList-item is-current #A03#" aria-current="page">',
-'  <a href="#LINK#" class="t-LinksList-link" #A02#>',
-'    <span class="t-LinksList-icon" aria-hidden="true"><span class="t-Icon #ICON_CSS_CLASSES#"></span></span>',
-'    <span class="t-LinksList-label">#TEXT#</span>',
-'    <span class="t-LinksList-badge">#A01#</span>',
-'  </a>',
-'  #SUB_LISTS#',
-'</li>'))
-,p_item_templ_noncurr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-LinksList-item #A03#">',
-'  <a href="#LINK#" class="t-LinksList-link" #A02#>',
-'    <span class="t-LinksList-icon" aria-hidden="true"><span class="t-Icon #ICON_CSS_CLASSES#"></span></span>',
-'    <span class="t-LinksList-label">#TEXT#</span>',
-'    <span class="t-LinksList-badge">#A01#</span>',
-'  </a>',
-'</li>'))
-,p_a01_label=>'Badge Value'
-,p_a02_label=>'Link Attributes'
-,p_a03_label=>'List Item CSS Classes'
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070914341144059318,2550,'links-list',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697982920898702)
-,p_theme_id=>42
-,p_name=>'DISABLETEXTWRAPPING'
-,p_static_id=>'disabletextwrapping'
-,p_display_name=>'Disable Text Wrapping'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
-,p_css_classes=>'t-LinksList--nowrap'
-,p_template_types=>'LIST'
-,p_help_text=>'Do not allow link text to wrap to new lines. Truncate with ellipsis.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698070475898702)
-,p_theme_id=>42
-,p_name=>'SHOWBADGES'
-,p_static_id=>'showbadges'
-,p_display_name=>'Show Badges'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
-,p_css_classes=>'t-LinksList--showBadge'
-,p_template_types=>'LIST'
-,p_help_text=>'Show badge to right of link (requires Attribute 1 to be populated)'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698235018898702)
-,p_theme_id=>42
-,p_name=>'SHOWGOTOARROW'
-,p_static_id=>'showgotoarrow'
-,p_display_name=>'Show Right Arrow'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
-,p_css_classes=>'t-LinksList--showArrow'
-,p_template_types=>'LIST'
-,p_help_text=>'Show arrow to the right of link'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698396779898702)
-,p_theme_id=>42
-,p_name=>'SHOWICONS'
-,p_static_id=>'showicons'
-,p_display_name=>'For All Items'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
-,p_css_classes=>'t-LinksList--showIcons'
-,p_group_id=>wwv_flow_imp.id(32110345739113294150)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698463183898703)
-,p_theme_id=>42
-,p_name=>'SHOWTOPICONS'
-,p_static_id=>'showtopicons'
-,p_display_name=>'For Top Level Items Only'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
-,p_css_classes=>'t-LinksList--showTopIcons'
-,p_group_id=>wwv_flow_imp.id(32110345739113294150)
-,p_template_types=>'LIST'
-,p_help_text=>'This will show icons for top level items of the list only. It will not show icons for sub lists.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439697896736898702)
-,p_theme_id=>42
-,p_name=>'ACTIONS'
-,p_static_id=>'actions'
-,p_display_name=>'Actions'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
-,p_css_classes=>'t-LinksList--actions'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Render as actions to be placed on the right side column.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/media_list
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439698595518898703)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MediaList-item is-active #A04#" aria-current="page">',
-'  <a href="#LINK#" class="t-MediaList-itemWrap #A05#" #A03#>',
-'    <div class="t-MediaList-iconWrap" aria-hidden="true">',
-'      <span class="t-MediaList-icon u-color #A06#"><span class="t-Icon #ICON_CSS_CLASSES#" #IMAGE_ATTR#></span></span>',
-'    </div>',
-'    <div class="t-MediaList-body">',
-'      <h3 class="t-MediaList-title">#TEXT#</h3>',
-'      <p class="t-MediaList-desc">#A01#</p>',
-'    </div>',
-'    <div class="t-MediaList-badgeWrap">',
-'      <span class="t-MediaList-badge">#A02#</span>',
-'    </div>',
-'  </a>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MediaList-item  #A04#">',
-'  <a href="#LINK#" class="t-MediaList-itemWrap #A05#" #A03#>',
-'    <div class="t-MediaList-iconWrap" aria-hidden="true">',
-'      <span class="t-MediaList-icon u-color #A06#"><span class="t-Icon #ICON_CSS_CLASSES#" #IMAGE_ATTR#></span></span>',
-'    </div>',
-'    <div class="t-MediaList-body">',
-'      <h3 class="t-MediaList-title">#TEXT#</h3>',
-'      <p class="t-MediaList-desc">#A01#</p>',
-'    </div>',
-'    <div class="t-MediaList-badgeWrap">',
-'      <span class="t-MediaList-badge">#A02#</span>',
-'    </div>',
-'  </a>',
-'</li>'))
-,p_list_template_name=>'Media List'
-,p_static_id=>'media-list'
-,p_internal_name=>'MEDIA_LIST'
-,p_theme_id=>42
-,p_theme_class_id=>5
-,p_default_template_options=>'t-MediaList--showIcons:t-MediaList--showDesc'
-,p_list_template_before_rows=>'<ul class="t-MediaList #COMPONENT_CSS_CLASSES#">'
-,p_list_template_after_rows=>'</ul>'
-,p_a01_label=>'Description'
-,p_a02_label=>'Badge Value'
-,p_a03_label=>'Link Attributes'
-,p_a04_label=>'List Item CSS Classes'
-,p_a05_label=>'Link Class'
-,p_a06_label=>'Icon Color Class'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2066548068783481421,2550,'media-list',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327218834371396677)
-,p_theme_id=>42
-,p_name=>'APPLY_THEME_COLORS'
-,p_static_id=>'apply-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'u-colors'
-,p_template_types=>'LIST'
-,p_help_text=>'Applies colors from the Theme''s color palette to icons in the list.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699097101898703)
-,p_theme_id=>42
-,p_name=>'SHOW_BADGES'
-,p_static_id=>'show-badges'
-,p_display_name=>'Show Badges'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--showBadges'
-,p_template_types=>'LIST'
-,p_help_text=>'Show a badge (Attribute 2) to the right of the list item.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699200068898703)
-,p_theme_id=>42
-,p_name=>'SHOW_DESCRIPTION'
-,p_static_id=>'show-description'
-,p_display_name=>'Show Description'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--showDesc'
-,p_template_types=>'LIST'
-,p_help_text=>'Shows the description (Attribute 1) for each list item.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699252918898703)
-,p_theme_id=>42
-,p_name=>'SHOW_ICONS'
-,p_static_id=>'show-icons'
-,p_display_name=>'Show Icons'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--showIcons'
-,p_template_types=>'LIST'
-,p_help_text=>'Display an icon next to the list item.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281629698529186646)
-,p_theme_id=>42
-,p_name=>'ICONS_ROUNDED'
-,p_static_id=>'icons-rounded'
-,p_display_name=>'Rounded Corners'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--iconsRounded'
-,p_group_id=>wwv_flow_imp.id(32110346534880294150)
-,p_template_types=>'LIST'
-,p_help_text=>'The icons are displayed within a square with rounded corners.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281628945694186645)
-,p_theme_id=>42
-,p_name=>'ICONS_SQUARE'
-,p_static_id=>'icons-square'
-,p_display_name=>'Square'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--iconsSquare'
-,p_group_id=>wwv_flow_imp.id(32110346534880294150)
-,p_template_types=>'LIST'
-,p_help_text=>'The icons are displayed within a square shape.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698697754898703)
-,p_theme_id=>42
-,p_name=>'2COLUMNGRID'
-,p_static_id=>'2columngrid'
-,p_display_name=>'2 Column Grid'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--cols t-MediaList--2cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698790078898703)
-,p_theme_id=>42
-,p_name=>'3COLUMNGRID'
-,p_static_id=>'3columngrid'
-,p_display_name=>'3 Column Grid'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--cols t-MediaList--3cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698879874898703)
-,p_theme_id=>42
-,p_name=>'4COLUMNGRID'
-,p_static_id=>'4columngrid'
-,p_display_name=>'4 Column Grid'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--cols t-MediaList--4cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439698997206898703)
-,p_theme_id=>42
-,p_name=>'5COLUMNGRID'
-,p_static_id=>'5columngrid'
-,p_display_name=>'5 Column Grid'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--cols t-MediaList--5cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699389807898703)
-,p_theme_id=>42
-,p_name=>'SPANHORIZONTAL'
-,p_static_id=>'spanhorizontal'
-,p_display_name=>'Span Horizontal'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--horizontal'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Show all list items in one horizontal row.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327219472044396677)
-,p_theme_id=>42
-,p_name=>'LIST_SIZE_LARGE'
-,p_static_id=>'list-size-large'
-,p_display_name=>'Large'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
-,p_css_classes=>'t-MediaList--large force-fa-lg'
-,p_group_id=>wwv_flow_imp.id(32110348497408294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Increases the size of the text and icons in the list.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/menu_bar
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439699527769898704)
-,p_list_template_current=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_list_template_noncurrent=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_list_template_name=>'Menu Bar'
-,p_static_id=>'menu-bar'
-,p_internal_name=>'MENU_BAR'
-,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'var e = apex.jQuery("##PARENT_STATIC_ID#_menubar", apex.gPageContext$);',
-'if (e.hasClass("js-addActions")) {',
-'  apex.actions.addFromMarkup( e );',
-'}',
-'e.menu({',
-'  behaveLikeTabs: e.hasClass("js-tabLike"),',
-'  menubarShowSubMenuIcon: e.hasClass("js-showSubMenuIcons") || null,',
-'  iconType: ''fa'',',
-'  menubar: true,',
-'  menubarOverflow: true,',
-'  callout: e.hasClass("js-menu-callout")',
-'});'))
-,p_theme_id=>42
-,p_theme_class_id=>20
-,p_default_template_options=>'js-showSubMenuIcons'
-,p_list_template_before_rows=>'<div class="t-MenuBar #COMPONENT_CSS_CLASSES#" id="#PARENT_STATIC_ID#_menubar"><ul style="display:none">'
-,p_list_template_after_rows=>'</ul></div>'
-,p_before_sub_list=>'<ul>'
-,p_after_sub_list=>'</ul></li>'
-,p_sub_list_item_current=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_sub_list_item_noncurrent=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_item_templ_curr_w_child=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_item_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_curr_w_child=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_a01_label=>'Menu Item ID / Action Name'
-,p_a02_label=>'Disabled (True/False)'
-,p_a03_label=>'Hidden (True/False)'
-,p_a04_label=>'Title Attribute (Used By Actions Only)'
-,p_a05_label=>'Shortcut'
-,p_a06_label=>'Link Target'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2008709236185638887,2550,'menu-bar',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699542929898704)
-,p_theme_id=>42
-,p_name=>'ADD_ACTIONS'
-,p_static_id=>'add-actions'
-,p_display_name=>'Add Actions'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439699527769898704)
-,p_css_classes=>'js-addActions'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add shortcuts for menu items. Note that actions.js must be included on your page to support this functionality.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699741055898704)
-,p_theme_id=>42
-,p_name=>'BEHAVE_LIKE_TABS'
-,p_static_id=>'behave-like-tabs'
-,p_display_name=>'Behave Like Tabs'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439699527769898704)
-,p_css_classes=>'js-tabLike'
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110789024242294443)
-,p_theme_id=>42
-,p_name=>'DISPLAY_MENU_CALLOUT'
-,p_static_id=>'display-menu-callout'
-,p_display_name=>'Display Menu Callout'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439699527769898704)
-,p_css_classes=>'js-menu-callout'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add display a callout for the menu.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439699887479898704)
-,p_theme_id=>42
-,p_name=>'SHOW_SUB_MENU_ICONS'
-,p_static_id=>'show-sub-menu-icons'
-,p_display_name=>'Show Sub Menu Icons'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439699527769898704)
-,p_css_classes=>'js-showSubMenuIcons'
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/menu_popup
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439699987268898704)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>',
-''))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>',
-''))
-,p_list_template_name=>'Menu Popup'
-,p_static_id=>'menu-popup'
-,p_internal_name=>'MENU_POPUP'
-,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'var e = apex.jQuery("##PARENT_STATIC_ID#_menu", apex.gPageContext$);',
-'if (e.hasClass("js-addActions")) {',
-'  apex.actions.addFromMarkup( e );',
-'}',
-'e.menu({ iconType: ''fa'', callout: e.hasClass("js-menu-callout")});'))
-,p_theme_id=>42
-,p_theme_class_id=>20
-,p_list_template_before_rows=>'<div id="#PARENT_STATIC_ID#_menu" class="#COMPONENT_CSS_CLASSES#" style="display:none;"><ul>'
-,p_list_template_after_rows=>'</ul></div>'
-,p_before_sub_list=>'<ul>'
-,p_after_sub_list=>'</ul></li>'
-,p_sub_list_item_current=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_sub_list_item_noncurrent=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_item_templ_curr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_item_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_curr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_a01_label=>'Menu Item ID / Action Name'
-,p_a02_label=>'Disabled (True/False)'
-,p_a03_label=>'Hidden (True/False)'
-,p_a04_label=>'Title Attribute (Used By Actions Only)'
-,p_a05_label=>'Shortcut'
-,p_a06_label=>'Link Target'
-,p_reference_id=>wwv_imp_util.get_subscription_id(3492264004432431646,2550,'menu-popup',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281638806868186665)
-,p_theme_id=>42
-,p_name=>'ADD_ACTIONS'
-,p_static_id=>'add-actions'
-,p_display_name=>'Add Actions'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439699987268898704)
-,p_css_classes=>'js-addActions'
-,p_template_types=>'LIST'
-,p_help_text=>'Enables you to define a keyboard shortcut to activate the menu item.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110790876579294444)
-,p_theme_id=>42
-,p_name=>'DISPLAY_MENU_CALLOUT'
-,p_static_id=>'display-menu-callout'
-,p_display_name=>'Display Menu Callout'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439699987268898704)
-,p_css_classes=>'js-menu-callout'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add display a callout for the menu. Note that callout will only be displayed if the data-parent-element custom attribute is defined.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/navigation_bar
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439700137651898704)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item is-active #A02#" aria-current="page">',
-'  <a class="t-Button t-Button--icon t-Button--header t-Button--navBar" href="#LINK#" title="#A04#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true" #IMAGE_ATTR#></span><span class="t-Button-label">#TEXT_ESC_SC#</span><span class="t-Button-badge">#A01#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item #A02#">',
-'  <a class="t-Button t-Button--icon t-Button--header t-Button--navBar" href="#LINK#" title="#A04#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true" #IMAGE_ATTR#></span><span class="t-Button-label">#TEXT_ESC_SC#</span><span class="t-Button-badge">#A01#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_name=>'Navigation Bar'
-,p_static_id=>'navigation-bar'
-,p_internal_name=>'NAVIGATION_BAR'
-,p_theme_id=>42
-,p_theme_class_id=>20
-,p_list_template_before_rows=>'<ul class="t-NavigationBar #COMPONENT_CSS_CLASSES#" id="#LIST_ID#">'
-,p_list_template_after_rows=>'</ul>'
-,p_before_sub_list=>'<div class="t-NavigationBar-menu" style="display: none" id="menu_#PARENT_LIST_ITEM_ID#"><ul>'
-,p_after_sub_list=>'</ul></div></li>'
-,p_sub_list_item_current=>'<li data-current="true" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#">#TEXT_ESC_SC#</a></li>'
-,p_sub_list_item_noncurrent=>'<li data-current="false" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#">#TEXT_ESC_SC#</a></li>'
-,p_item_templ_curr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item is-active #A02#" aria-current="page">',
-'  <button class="t-Button t-Button--icon t-Button t-Button--header t-Button--navBar js-menuButton" type="button" id="#LIST_ITEM_ID#" data-menu="menu_#LIST_ITEM_ID#" title="#A04#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true" #IMAGE_ATTR#></span><span class="t-Button-label">#TEXT_ESC_SC#</span><span class="t-Button-badge">#A01#</span><span class="a-Icon icon-down-arrow" aria-hidden="true"></span>',
-'  </button>'))
-,p_item_templ_noncurr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavigationBar-item #A02#">',
-'  <button class="t-Button t-Button--icon t-Button t-Button--header t-Button--navBar js-menuButton" type="button" id="#LIST_ITEM_ID#" data-menu="menu_#LIST_ITEM_ID#" title="#A04#">',
-'      <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true" #IMAGE_ATTR#></span><span class="t-Button-label">#TEXT_ESC_SC#</span><span class="t-Button-badge">#A01#</span><span class="a-Icon icon-down-arrow" aria-hidden="true"></span>',
-'  </button>'))
-,p_sub_templ_curr_w_child=>'<li data-current="true" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#">#TEXT_ESC_SC#</a></li>'
-,p_sub_templ_noncurr_w_child=>'<li data-current="false" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#">#TEXT_ESC_SC#</a></li>'
-,p_a01_label=>'Badge Value'
-,p_a02_label=>'List  Item CSS Classes'
-,p_a04_label=>'Title Attribute'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2846096252961119197,2550,'navigation-bar',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110792249719294446)
-,p_theme_id=>42
-,p_name=>'DISPLAY_MENU_CALLOUT'
-,p_static_id=>'display-menu-callout'
-,p_display_name=>'Display Menu Callout'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700137651898704)
-,p_css_classes=>'js-menu-callout'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add display a callout for the menu.'
-);
-end;
-/
 prompt --application/shared_components/user_interface/templates/list/navigation_bar_with_alt_attributes
 begin
 wwv_flow_imp_shared.create_list_template(
@@ -95899,2959 +85500,6 @@ wwv_flow_imp_shared.create_list_template(
 ,p_a01_label=>'Badge Value'
 ,p_a02_label=>'List  Item CSS Classes'
 ,p_a03_label=>'Custom ID'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/side_navigation_menu
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439700208288898705)
-,p_list_template_current=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_list_template_noncurrent=>'<li data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_list_template_name=>'Side Navigation Menu'
-,p_static_id=>'side-navigation-menu'
-,p_internal_name=>'SIDE_NAVIGATION_MENU'
-,p_javascript_file_urls=>'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.treeView#MIN#.js?v=#APEX_VERSION#'
-,p_javascript_code_onload=>'apex.jQuery(''body'').addClass(''t-PageBody--leftNav'');'
-,p_theme_id=>42
-,p_theme_class_id=>19
-,p_default_template_options=>'js-defaultCollapsed'
-,p_preset_template_options=>'js-navCollapsed--hidden:t-TreeNav--styleA'
-,p_list_template_before_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Body-nav" id="t_Body_nav" role="navigation" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL".">',
-'  <div class="t-TreeNav #COMPONENT_CSS_CLASSES#" id="t_TreeNav" data-id="#PARENT_STATIC_ID#_tree" aria-label="&"APP_TEXT$APEX.TEMPLATE.MAIN_NAV_LABEL".">',
-'    <ul style="display:none">',
-''))
-,p_list_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'    </ul>',
-'  </div>',
-'</div>',
-'<script>(sessionStorage.getItem("ORA_WWV_apex.toggleCore.nav.&APP_ID..preferenceForExpanded") === "true" && window.matchMedia("(min-width: " + getComputedStyle(document.documentElement).getPropertyValue("--js-mq-lg") + ")").matches) && document.getEl'
-||'ementById(''t_PageBody'').classList.add(''js-navExpanded'');</script>'))
-,p_before_sub_list=>'<ul>'
-,p_after_sub_list=>'</ul></li>'
-,p_sub_list_item_current=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_sub_list_item_noncurrent=>'<li data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_item_templ_curr_w_child=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_item_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_curr_w_child=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-icon="#ICON_CSS_CLASSES#" data-shortcut="#A05#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_a01_label=>'ID Attribute'
-,p_a02_label=>'Disabled (True/False)'
-,p_a04_label=>'Title Attribute (Used By Actions Only)'
-,p_a05_label=>'Shortcut Key'
-,p_a06_label=>'Link Target'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2466292414354694776,2550,'side-navigation-menu',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110793941295294448)
-,p_theme_id=>42
-,p_name=>'ADD_ACTIONS'
-,p_static_id=>'add-actions'
-,p_display_name=>'Add Actions'
-,p_display_sequence=>1
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'js-addActions'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add shortcuts for menu items. Note that actions.js must be included on your page to support this functionality.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281642066299186674)
-,p_theme_id=>42
-,p_name=>'COLLAPSED_DEFAULT'
-,p_static_id=>'collapsed-default'
-,p_display_name=>'Collapsed by Default'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'js-defaultCollapsed'
-,p_template_types=>'LIST'
-,p_help_text=>'This option will load the side navigation menu in a collapsed state by default.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110794591316294448)
-,p_theme_id=>42
-,p_name=>'COLLAPSE_STYLE_HIDDEN'
-,p_static_id=>'collapse-style-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'js-navCollapsed--hidden'
-,p_group_id=>wwv_flow_imp.id(32110344461395294149)
-,p_template_types=>'LIST'
-,p_help_text=>'Completely hide the navigation menu when it is collapsed.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110793502139294448)
-,p_theme_id=>42
-,p_name=>'ICON_DEFAULT'
-,p_static_id=>'icon-default'
-,p_display_name=>'Icon (Default)'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'js-navCollapsed--default'
-,p_group_id=>wwv_flow_imp.id(32110344461395294149)
-,p_template_types=>'LIST'
-,p_help_text=>'Display icons when the navigation menu is collapsed for large screens.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281640285827186670)
-,p_theme_id=>42
-,p_name=>'STYLE_A'
-,p_static_id=>'style-a'
-,p_display_name=>'Style A'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'t-TreeNav--styleA'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Style Variation A'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281641011583186672)
-,p_theme_id=>42
-,p_name=>'STYLE_B'
-,p_static_id=>'style-b'
-,p_display_name=>'Style B'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'t-TreeNav--styleB'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Style Variation B'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281641654384186673)
-,p_theme_id=>42
-,p_name=>'STYLE_C'
-,p_static_id=>'style-c'
-,p_display_name=>'Classic'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700208288898705)
-,p_css_classes=>'t-TreeNav--classic'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Classic Style'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/tabs
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439700337078898705)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Tabs-item is-active #A03#" aria-current="page" id="#A01#">',
-'  <a href="#LINK#" class="t-Tabs-link #A04#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span>',
-'    <span class="t-Tabs-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Tabs-item #A03#" id="#A01#">',
-'  <a href="#LINK#" class="t-Tabs-link #A04#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span>',
-'    <span class="t-Tabs-label">#TEXT#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_name=>'Tabs'
-,p_static_id=>'tabs'
-,p_internal_name=>'TABS'
-,p_javascript_file_urls=>'#IMAGE_PREFIX#libraries/apex/#MIN_DIRECTORY#widget.apexTabs#MIN#.js?v=#APEX_VERSION#'
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_preset_template_options=>'t-Tabs--simple'
-,p_list_template_before_rows=>'<ul class="t-Tabs #COMPONENT_CSS_CLASSES#">'
-,p_list_template_after_rows=>'</ul>'
-,p_a01_label=>'List Item ID'
-,p_a03_label=>'List Item Class'
-,p_a04_label=>'Link Class'
-,p_reference_id=>wwv_imp_util.get_subscription_id(3288206686691809997,2550,'tabs',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439700374391898705)
-,p_theme_id=>42
-,p_name=>'ABOVE_LABEL'
-,p_static_id=>'above-label'
-,p_display_name=>'Above Label'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--iconsAbove'
-,p_group_id=>wwv_flow_imp.id(32110346137713294150)
-,p_template_types=>'LIST'
-,p_help_text=>'Places icons above tab label.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439700544992898705)
-,p_theme_id=>42
-,p_name=>'INLINE_WITH_LABEL'
-,p_static_id=>'inline-with-label'
-,p_display_name=>'Inline with Label'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--inlineIcons'
-,p_group_id=>wwv_flow_imp.id(32110346137713294150)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439700474926898705)
-,p_theme_id=>42
-,p_name=>'FILL_LABELS'
-,p_static_id=>'fill-labels'
-,p_display_name=>'Fill Labels'
-,p_display_sequence=>1
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--fillLabels'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Stretch tabs to fill to the width of the tabs container.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439700814927898706)
-,p_theme_id=>42
-,p_name=>'LARGE'
-,p_static_id=>'large'
-,p_display_name=>'Large'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--large'
-,p_group_id=>wwv_flow_imp.id(32110348497408294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Increases font size and white space around tab items.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439701095687898706)
-,p_theme_id=>42
-,p_name=>'SMALL'
-,p_static_id=>'small'
-,p_display_name=>'Small'
-,p_display_sequence=>5
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--small'
-,p_group_id=>wwv_flow_imp.id(32110348497408294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439700924355898706)
-,p_theme_id=>42
-,p_name=>'PILL'
-,p_static_id=>'pill'
-,p_display_name=>'Pill'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--pill'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Displays tabs in a pill container.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439701006927898706)
-,p_theme_id=>42
-,p_name=>'SIMPLE'
-,p_static_id=>'simple'
-,p_display_name=>'Simple'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439700337078898705)
-,p_css_classes=>'t-Tabs--simple'
-,p_group_id=>wwv_flow_imp.id(32110348913579294151)
-,p_template_types=>'LIST'
-,p_help_text=>'A very simplistic tab UI.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/top_navigation_mega_menu
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(32110811255482294460)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item t-MegaMenu-item--top t-MegaMenu-item--noSub is-active #A04#" data-current="true" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item t-MegaMenu-item--top t-MegaMenu-item--noSub #A04#" data-current="false" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>',
-'</li>'))
-,p_list_template_name=>'Top Navigation Mega Menu'
-,p_static_id=>'top-navigation-mega-menu'
-,p_internal_name=>'TOP_NAVIGATION_MEGA_MENU'
-,p_theme_id=>42
-,p_theme_class_id=>20
-,p_list_template_before_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-MegaMenu #COMPONENT_CSS_CLASSES#" id="t_MenuNav" style="display:none;">',
-'  <div class="a-Menu-content t-MegaMenu-container">',
-'    <div class="t-MegaMenu-body">',
-'    <ul class="t-MegaMenu-list t-MegaMenu-list--top">'))
-,p_list_template_after_rows=>' </ul></div></div></div>'
-,p_before_sub_list=>'<ul class="t-MegaMenu-list t-MegaMenu-list--sub">'
-,p_after_sub_list=>'</ul></li>'
-,p_sub_list_item_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item is-active #A04#" data-current="true" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>',
-'</li>'))
-,p_sub_list_item_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item #A04#" data-current="false" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>',
-'</li>'))
-,p_item_templ_curr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item t-MegaMenu-item--top t-MegaMenu-item--hasSub is-active #A04#" data-current="true" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>'))
-,p_item_templ_noncurr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item t-MegaMenu-item--top t-MegaMenu-item--hasSub #A04#" data-current="false" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>',
-'</li>'))
-,p_sub_templ_curr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item is-active #A04#" data-current="true" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>'))
-,p_sub_templ_noncurr_w_child=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MegaMenu-item #A04#" data-current="false" data-id="#A01#" data-shortcut="#A05#">',
-'  <span class="a-Menu-item t-MegaMenu-itemBody #A08#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#"></span>',
-'    <a class="a-Menu-label t-MegaMenu-labelWrap" href="#LINK#" target="#A06#">',
-'      <span class="t-MegaMenu-label">#TEXT_ESC_SC#</span>',
-'      <span class="t-MegaMenu-desc">#A03#</span>',
-'    </a>',
-'    <span class="t-MegaMenu-badge #A07#">#A02#</span>',
-'  </span>'))
-,p_a01_label=>'ID Attribute'
-,p_a02_label=>'Badge Value'
-,p_a03_label=>'Description'
-,p_a04_label=>'List Item Class'
-,p_a05_label=>'Shortcut Key'
-,p_a06_label=>'Link Target'
-,p_a07_label=>'Badge Class'
-,p_a08_label=>'Menu Item Class'
-,p_reference_id=>wwv_imp_util.get_subscription_id(1665447133514362075,2550,'top-navigation-mega-menu',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110813290778294462)
-,p_theme_id=>42
-,p_name=>'ADD_ACTIONS'
-,p_static_id=>'add-actions'
-,p_display_name=>'Add Actions'
-,p_display_sequence=>1
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'js-addActions'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add shortcuts for menu items. Note that actions.js must be included on your page to support this functionality.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110814067108294462)
-,p_theme_id=>42
-,p_name=>'DISPLAY_MENU_CALLOUT'
-,p_static_id=>'display-menu-callout'
-,p_display_name=>'Display Menu Callout'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'js-menu-callout'
-,p_template_types=>'LIST'
-,p_help_text=>'Displays a callout arrow that points to where the menu was activated from.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110814546746294462)
-,p_theme_id=>42
-,p_name=>'FULL_WIDTH'
-,p_static_id=>'full-width'
-,p_display_name=>'Full Width'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--fullWidth'
-,p_template_types=>'LIST'
-,p_help_text=>'Stretches the menu to fill the width of the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110811719738294461)
-,p_theme_id=>42
-,p_name=>'2_COLUMNS'
-,p_static_id=>'2-columns'
-,p_display_name=>'2 Columns'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--layout2Cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110812139412294461)
-,p_theme_id=>42
-,p_name=>'3_COLUMNS'
-,p_static_id=>'3-columns'
-,p_display_name=>'3 Columns'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--layout3Cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110812470107294461)
-,p_theme_id=>42
-,p_name=>'4_COLUMNS'
-,p_static_id=>'4-columns'
-,p_display_name=>'4 Columns'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--layout4Cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110812944829294461)
-,p_theme_id=>42
-,p_name=>'5_COLUMNS'
-,p_static_id=>'5-columns'
-,p_display_name=>'5 Columns'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--layout5Cols'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110813716209294462)
-,p_theme_id=>42
-,p_name=>'CUSTOM'
-,p_static_id=>'custom'
-,p_display_name=>'Custom'
-,p_display_sequence=>60
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--layoutCustom'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110814895481294462)
-,p_theme_id=>42
-,p_name=>'STACKED'
-,p_static_id=>'stacked'
-,p_display_name=>'Stacked'
-,p_display_sequence=>60
-,p_list_template_id=>wwv_flow_imp.id(32110811255482294460)
-,p_css_classes=>'t-MegaMenu--layoutStacked'
-,p_group_id=>wwv_flow_imp.id(32110347754277294151)
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/top_navigation_menu
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439701168507898706)
-,p_list_template_current=>'<li class="a-MenuBar-item a-Menu--current" data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a class="a-MenuBar-label" href="#LINK#" title="#A04#" target="#A06#">#TEXT_ES'
-||'C_SC#</a></li>'
-,p_list_template_noncurrent=>'<li class="a-MenuBar-item" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a class="a-MenuBar-label" href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_list_template_name=>'Top Navigation Menu'
-,p_static_id=>'top-navigation-menu'
-,p_internal_name=>'TOP_NAVIGATION_MENU'
-,p_javascript_code_onload=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'var e = apex.jQuery("#t_MenuNav", apex.gPageContext$);',
-'if (e.hasClass("js-addActions")) {',
-'  apex.actions.addFromMarkup( e );',
-'}',
-'e.menu({',
-'  behaveLikeTabs: e.hasClass("js-tabLike"),',
-'  menubarShowSubMenuIcon: e.hasClass("js-showSubMenuIcons") || null,',
-'  menubar: true,',
-'  menubarOverflow: true,',
-'  callout: e.hasClass("js-menu-callout")',
-'});',
-''))
-,p_theme_id=>42
-,p_theme_class_id=>20
-,p_default_template_options=>'js-tabLike'
-,p_list_template_before_rows=>'<div class="t-Header-nav-list #COMPONENT_CSS_CLASSES#" id="t_MenuNav"><ul>'
-,p_list_template_after_rows=>'</ul></div>'
-,p_before_sub_list=>'<ul style="display: none">'
-,p_after_sub_list=>'</ul></li>'
-,p_sub_list_item_current=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_sub_list_item_noncurrent=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a></li>'
-,p_item_templ_curr_w_child=>'<li class="a-MenuBar-item a-Menu--current" data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a class="a-MenuBar-label" href="#LINK#" title="#A04#" target="#A06#">#TEXT_ES'
-||'C_SC#</a>'
-,p_item_templ_noncurr_w_child=>'<li class="a-MenuBar-item" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a class="a-MenuBar-label" href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_curr_w_child=>'<li data-current="true" data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_sub_templ_noncurr_w_child=>'<li data-id="#A01#" data-disabled="#A02#" data-hide="#A03#" data-shortcut="#A05#" data-icon="#ICON_CSS_CLASSES#"><a href="#LINK#" title="#A04#" target="#A06#">#TEXT_ESC_SC#</a>'
-,p_a01_label=>'Menu Item ID / Action Name'
-,p_a02_label=>'Disabled (True/False)'
-,p_a03_label=>'Hidden (True/False)'
-,p_a04_label=>'Title Attribute (Used By Actions Only)'
-,p_a05_label=>'Shortcut Key'
-,p_a06_label=>'Link Target'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2525307901300239072,2550,'top-navigation-menu',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439701259550898706)
-,p_theme_id=>42
-,p_name=>'ADD_ACTIONS'
-,p_static_id=>'add-actions'
-,p_display_name=>'Add Actions'
-,p_display_sequence=>1
-,p_list_template_id=>wwv_flow_imp.id(239439701168507898706)
-,p_css_classes=>'js-addActions'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add shortcuts for menu items. Note that actions.js must be included on your page to support this functionality.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439701343047898706)
-,p_theme_id=>42
-,p_name=>'BEHAVE_LIKE_TABS'
-,p_static_id=>'behave-like-tabs'
-,p_display_name=>'Behave Like Tabs'
-,p_display_sequence=>1
-,p_list_template_id=>wwv_flow_imp.id(239439701168507898706)
-,p_css_classes=>'js-tabLike'
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110803732982294454)
-,p_theme_id=>42
-,p_name=>'DISPLAY_MENU_CALLOUT'
-,p_static_id=>'display-menu-callout'
-,p_display_name=>'Display Menu Callout'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(239439701168507898706)
-,p_css_classes=>'js-menu-callout'
-,p_template_types=>'LIST'
-,p_help_text=>'Use this option to add display a callout for the menu.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439701543008898706)
-,p_theme_id=>42
-,p_name=>'SHOW_SUB_MENU_ICONS'
-,p_static_id=>'show-sub-menu-icons'
-,p_display_name=>'Show Sub Menu Icons'
-,p_display_sequence=>1
-,p_list_template_id=>wwv_flow_imp.id(239439701168507898706)
-,p_css_classes=>'js-showSubMenuIcons'
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/top_navigation_tabs
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(47281653559876186699)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavTabs-item #A03# is-active" aria-current="page" id="#A01#">',
-'  <a href="#LINK#" class="t-NavTabs-link #A04# " title="#TEXT_ESC_SC#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span>',
-'    <span class="t-NavTabs-label">#TEXT_ESC_SC#</span>',
-'    <span class="t-NavTabs-badge #A05#">#A02#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-NavTabs-item #A03#" id="#A01#">',
-'  <a href="#LINK#" class="t-NavTabs-link #A04# " title="#TEXT_ESC_SC#">',
-'    <span class="t-Icon #ICON_CSS_CLASSES#" aria-hidden="true"></span>',
-'    <span class="t-NavTabs-label">#TEXT_ESC_SC#</span>',
-'    <span class="t-NavTabs-badge #A05#">#A02#</span>',
-'  </a>',
-'</li>'))
-,p_list_template_name=>'Top Navigation Tabs'
-,p_static_id=>'top-navigation-tabs'
-,p_internal_name=>'TOP_NAVIGATION_TABS'
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_preset_template_options=>'t-NavTabs--inlineLabels-lg:t-NavTabs--displayLabels-sm'
-,p_list_template_before_rows=>'<ul class="t-NavTabs #COMPONENT_CSS_CLASSES#" id="#PARENT_STATIC_ID#_navtabs">'
-,p_list_template_after_rows=>'</ul>'
-,p_a01_label=>'List Item ID'
-,p_a02_label=>'Badge Value'
-,p_a03_label=>'List Item Class'
-,p_a04_label=>'Link Class'
-,p_a05_label=>'Badge Class'
-,p_reference_id=>wwv_imp_util.get_subscription_id(1453011561172885578,2550,'top-navigation-tabs',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281655731553186706)
-,p_theme_id=>42
-,p_name=>'LABEL_ABOVE_LG'
-,p_static_id=>'label-above-lg'
-,p_display_name=>'Display labels above'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(47281653559876186699)
-,p_css_classes=>'t-NavTabs--stacked'
-,p_group_id=>wwv_flow_imp.id(32110345264703294150)
-,p_template_types=>'LIST'
-,p_help_text=>'Display the label stacked above the icon and badge'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281655260280186705)
-,p_theme_id=>42
-,p_name=>'LABEL_INLINE_LG'
-,p_static_id=>'label-inline-lg'
-,p_display_name=>'Display labels inline'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(47281653559876186699)
-,p_css_classes=>'t-NavTabs--inlineLabels-lg'
-,p_group_id=>wwv_flow_imp.id(32110345264703294150)
-,p_template_types=>'LIST'
-,p_help_text=>'Display the label inline with the icon and badge'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281654495573186703)
-,p_theme_id=>42
-,p_name=>'NO_LABEL_LG'
-,p_static_id=>'no-label-lg'
-,p_display_name=>'Do not display labels'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(47281653559876186699)
-,p_css_classes=>'t-NavTabs--hiddenLabels-lg'
-,p_group_id=>wwv_flow_imp.id(32110345264703294150)
-,p_template_types=>'LIST'
-,p_help_text=>'Hides the label for the list item'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281654038729186703)
-,p_theme_id=>42
-,p_name=>'DISPLAY_LABELS_SM'
-,p_static_id=>'display-labels-sm'
-,p_display_name=>'Display labels'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(47281653559876186699)
-,p_css_classes=>'t-NavTabs--displayLabels-sm'
-,p_group_id=>wwv_flow_imp.id(32110348111840294151)
-,p_template_types=>'LIST'
-,p_help_text=>'Displays the label for the list items below the icon'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281654914584186704)
-,p_theme_id=>42
-,p_name=>'HIDE_LABELS_SM'
-,p_static_id=>'hide-labels-sm'
-,p_display_name=>'Do not display labels'
-,p_display_sequence=>50
-,p_list_template_id=>wwv_flow_imp.id(47281653559876186699)
-,p_css_classes=>'t-NavTabs--hiddenLabels-sm'
-,p_group_id=>wwv_flow_imp.id(32110348111840294151)
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/list/wizard_progress
-begin
-wwv_flow_imp_shared.create_list_template(
- p_id=>wwv_flow_imp.id(239439701679294898706)
-,p_list_template_current=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-WizardSteps-step is-active" aria-current="step" id="#LIST_ITEM_ID#">',
-'  <div class="t-WizardSteps-wrap" data-link="#LINK#">',
-'    <span class="t-WizardSteps-marker" aria-hidden="true"></span>',
-'    <span class="t-WizardSteps-label">#TEXT# <span aria-hidden="true" class="t-WizardSteps-labelState"></span></span>',
-'  </div>',
-'</li>'))
-,p_list_template_noncurrent=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-WizardSteps-step" id="#LIST_ITEM_ID#">',
-'  <div class="t-WizardSteps-wrap" data-link="#LINK#">',
-'    <span class="t-WizardSteps-marker" aria-hidden="true"></span>',
-'    <span class="t-WizardSteps-label">#TEXT# <span aria-hidden="true" class="t-WizardSteps-labelState"></span></span>',
-'  </div>',
-'</li>'))
-,p_list_template_name=>'Wizard Progress'
-,p_static_id=>'wizard-progress'
-,p_internal_name=>'WIZARD_PROGRESS'
-,p_javascript_code_onload=>'apex.theme.initWizardProgressBar();'
-,p_theme_id=>42
-,p_theme_class_id=>17
-,p_preset_template_options=>'t-WizardSteps--displayLabels'
-,p_list_template_before_rows=>'<ul aria-label="#CURRENT_PROGRESS#" class="t-WizardSteps #COMPONENT_CSS_CLASSES#" id="#LIST_ID#">'
-,p_list_template_after_rows=>'</ul>'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2008702338707394488,2550,'wizard-progress',8842,null,'universal-theme')
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327233397783396689)
-,p_theme_id=>42
-,p_name=>'VERTICAL_LIST'
-,p_static_id=>'vertical-list'
-,p_display_name=>'Vertical Orientation'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
-,p_css_classes=>'t-WizardSteps--vertical'
-,p_template_types=>'LIST'
-,p_help_text=>'Displays the wizard progress list in a vertical orientation and is suitable for displaying within a side column of a page.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281650895280186693)
-,p_theme_id=>42
-,p_name=>'WIZARD_PROGRESS_LINKS'
-,p_static_id=>'wizard-progress-links'
-,p_display_name=>'Make Wizard Steps Clickable'
-,p_display_sequence=>40
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
-,p_css_classes=>'js-wizardProgressLinks'
-,p_template_types=>'LIST'
-,p_help_text=>'This option will make the wizard steps clickable links.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439701899852898706)
-,p_theme_id=>42
-,p_name=>'ALLSTEPS'
-,p_static_id=>'allsteps'
-,p_display_name=>'All Steps'
-,p_display_sequence=>10
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
-,p_css_classes=>'t-WizardSteps--displayLabels'
-,p_group_id=>wwv_flow_imp.id(32110347333607294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439702029558898706)
-,p_theme_id=>42
-,p_name=>'CURRENTSTEPONLY'
-,p_static_id=>'currentsteponly'
-,p_display_name=>'Current Step Only'
-,p_display_sequence=>20
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
-,p_css_classes=>'t-WizardSteps--displayCurrentLabelOnly'
-,p_group_id=>wwv_flow_imp.id(32110347333607294151)
-,p_template_types=>'LIST'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439702133743898707)
-,p_theme_id=>42
-,p_name=>'HIDELABELS'
-,p_static_id=>'hidelabels'
-,p_display_name=>'Hide Labels'
-,p_display_sequence=>30
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
-,p_css_classes=>'t-WizardSteps--hideLabels'
-,p_group_id=>wwv_flow_imp.id(32110347333607294151)
-,p_template_types=>'LIST'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/alerts
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439686214444898685)
-,p_row_template_name=>'Alerts'
-,p_static_id=>'alerts'
-,p_internal_name=>'ALERTS'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Alert t-Alert--horizontal t-Alert--colorBG t-Alert--defaultIcons t-Alert--#ALERT_TYPE#" role="alert">',
-'  <div class="t-Alert-wrap">',
-'    <div class="t-Alert-icon">',
-'      <span class="t-Icon" aria-hidden="true"></span>',
-'    </div>',
-'    <div class="t-Alert-content">',
-'      <div class="t-Alert-header">',
-'        <h2 class="t-Alert-title">#ALERT_TITLE#</h2>',
-'      </div>',
-'      <div class="t-Alert-body">',
-'        #ALERT_DESC#',
-'      </div>',
-'    </div>',
-'    <div class="t-Alert-buttons">',
-'      #ALERT_ACTION#',
-'    </div>',
-'  </div>',
-'</div>'))
-,p_row_template_before_rows=>'<div class="t-Alerts #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_alerts" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</div>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>14
-,p_reference_id=>wwv_imp_util.get_subscription_id(2881456138952347027,2580,'alerts',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/badge_list
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439686263426898687)
-,p_row_template_name=>'Badge List'
-,p_static_id=>'badge-list'
-,p_internal_name=>'BADGE_LIST'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-BadgeList-item">',
-'  <span class="t-BadgeList-wrap u-color">',
-'    <span class="t-BadgeList-label">#COLUMN_HEADER#</span>',
-'    <span class="t-BadgeList-value">#COLUMN_VALUE#</span>',
-'  </span>',
-'</li>'))
-,p_row_template_before_rows=>'<ul class="t-BadgeList #COMPONENT_CSS_CLASSES#" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'GENERIC_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>6
-,p_preset_template_options=>'t-BadgeList--large:t-BadgeList--fixed:t-BadgeList--circular'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2103197159775914759,2580,'badge-list',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281656977864186714)
-,p_theme_id=>42
-,p_name=>'APPLY_THEME_COLORS'
-,p_static_id=>'apply-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'u-colors'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439686511343898687)
-,p_theme_id=>42
-,p_name=>'128PX'
-,p_static_id=>'128px'
-,p_display_name=>'128px'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--xxlarge'
-,p_group_id=>wwv_flow_imp.id(32110368119171294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439686742710898687)
-,p_theme_id=>42
-,p_name=>'32PX'
-,p_static_id=>'32px'
-,p_display_name=>'32px'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--small'
-,p_group_id=>wwv_flow_imp.id(32110368119171294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687016720898687)
-,p_theme_id=>42
-,p_name=>'48PX'
-,p_static_id=>'48px'
-,p_display_name=>'48px'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--medium'
-,p_group_id=>wwv_flow_imp.id(32110368119171294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687303506898688)
-,p_theme_id=>42
-,p_name=>'64PX'
-,p_static_id=>'64px'
-,p_display_name=>'64px'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--large'
-,p_group_id=>wwv_flow_imp.id(32110368119171294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687388256898688)
-,p_theme_id=>42
-,p_name=>'96PX'
-,p_static_id=>'96px'
-,p_display_name=>'96px'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--xlarge'
-,p_group_id=>wwv_flow_imp.id(32110368119171294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439686707050898687)
-,p_theme_id=>42
-,p_name=>'2COLUMNGRID'
-,p_static_id=>'2columngrid'
-,p_display_name=>'2 Column Grid'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'Arrange badges in a two column grid'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439686855688898687)
-,p_theme_id=>42
-,p_name=>'3COLUMNGRID'
-,p_static_id=>'3columngrid'
-,p_display_name=>'3 Column Grid'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--cols t-BadgeList--3cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'Arrange badges in a 3 column grid'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687097783898687)
-,p_theme_id=>42
-,p_name=>'4COLUMNGRID'
-,p_static_id=>'4columngrid'
-,p_display_name=>'4 Column Grid'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--cols t-BadgeList--4cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687143718898687)
-,p_theme_id=>42
-,p_name=>'5COLUMNGRID'
-,p_static_id=>'5columngrid'
-,p_display_name=>'5 Column Grid'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--cols t-BadgeList--5cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687522988898688)
-,p_theme_id=>42
-,p_name=>'FIXED'
-,p_static_id=>'fixed'
-,p_display_name=>'Span Horizontally'
-,p_display_sequence=>60
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--fixed'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687559364898688)
-,p_theme_id=>42
-,p_name=>'FLEXIBLEBOX'
-,p_static_id=>'flexiblebox'
-,p_display_name=>'Flexible Box'
-,p_display_sequence=>80
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--flex'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687695903898688)
-,p_theme_id=>42
-,p_name=>'FLOATITEMS'
-,p_static_id=>'floatitems'
-,p_display_name=>'Float Items'
-,p_display_sequence=>70
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--float'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439687850964898688)
-,p_theme_id=>42
-,p_name=>'STACKED'
-,p_static_id=>'stacked'
-,p_display_name=>'Stacked'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--stacked'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281657727076186716)
-,p_theme_id=>42
-,p_name=>'CIRCULAR'
-,p_static_id=>'circular'
-,p_display_name=>'Circular'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--circular'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281658344795186719)
-,p_theme_id=>42
-,p_name=>'GRID'
-,p_static_id=>'grid'
-,p_display_name=>'Grid'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439686263426898687)
-,p_css_classes=>'t-BadgeList--dash'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/cards
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439688015737898688)
-,p_row_template_name=>'Cards'
-,p_static_id=>'cards'
-,p_internal_name=>'CARDS'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Cards-item #CARD_MODIFIERS#">',
-'  <div class="t-Card">',
-'    <a href="#CARD_LINK#" class="t-Card-wrap">',
-'      <div class="t-Card-icon u-color #CARD_COLOR#"><span class="t-Icon fa #CARD_ICON#"><span class="t-Card-initials" role="presentation">#CARD_INITIALS#</span></span></div>',
-'      <div class="t-Card-titleWrap"><h3 class="t-Card-title">#CARD_TITLE#</h3><h4 class="t-Card-subtitle">#CARD_SUBTITLE#</h4></div>',
-'      <div class="t-Card-body">',
-'        <div class="t-Card-desc">#CARD_TEXT#</div>',
-'        <div class="t-Card-info">#CARD_SUBTEXT#</div>',
-'      </div>',
-'      <span class="t-Card-colorFill u-color #CARD_COLOR#"></span>',
-'    </a>',
-'  </div>',
-'</li>'))
-,p_row_template_condition1=>':CARD_LINK is not null'
-,p_row_template2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Cards-item #CARD_MODIFIERS#">',
-'  <div class="t-Card">',
-'    <div class="t-Card-wrap">',
-'      <div class="t-Card-icon u-color #CARD_COLOR#"><span class="t-Icon fa #CARD_ICON#"><span class="t-Card-initials" role="presentation">#CARD_INITIALS#</span></span></div>',
-'      <div class="t-Card-titleWrap"><h3 class="t-Card-title">#CARD_TITLE#</h3><h4 class="t-Card-subtitle">#CARD_SUBTITLE#</h4></div>',
-'      <div class="t-Card-body">',
-'        <div class="t-Card-desc">#CARD_TEXT#</div>',
-'        <div class="t-Card-info">#CARD_SUBTEXT#</div>',
-'      </div>',
-'      <span class="t-Card-colorFill u-color #CARD_COLOR#"></span>',
-'    </div>',
-'  </div>',
-'</li>'))
-,p_row_template_before_rows=>'<ul class="t-Cards #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_cards" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_row_template_display_cond1=>'NOT_CONDITIONAL'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_preset_template_options=>'t-Cards--animColorFill:t-Cards--3cols:t-Cards--basic'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2973535649510699732,2580,'cards',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281670505964186740)
-,p_theme_id=>42
-,p_name=>'DISPLAY_SUBTITLE'
-,p_static_id=>'display-subtitle'
-,p_display_name=>'Display Subtitle'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--displaySubtitle'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689967959898690)
-,p_theme_id=>42
-,p_name=>'USE_THEME_COLORS'
-,p_static_id=>'use-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'u-colors'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327245897005396705)
-,p_theme_id=>42
-,p_name=>'CARD_RAISE_CARD'
-,p_static_id=>'card-raise-card'
-,p_display_name=>'Raise Card'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--animRaiseCard'
-,p_group_id=>wwv_flow_imp.id(32110367697752294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47327245222187396704)
-,p_theme_id=>42
-,p_name=>'CARDS_COLOR_FILL'
-,p_static_id=>'cards-color-fill'
-,p_display_name=>'Color Fill'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--animColorFill'
-,p_group_id=>wwv_flow_imp.id(32110367697752294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688250536898688)
-,p_theme_id=>42
-,p_name=>'2_LINES'
-,p_static_id=>'2-lines'
-,p_display_name=>'2 Lines'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--desc-2ln'
-,p_group_id=>wwv_flow_imp.id(32110368479493294161)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688521639898688)
-,p_theme_id=>42
-,p_name=>'3_LINES'
-,p_static_id=>'3-lines'
-,p_display_name=>'3 Lines'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--desc-3ln'
-,p_group_id=>wwv_flow_imp.id(32110368479493294161)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688681394898689)
-,p_theme_id=>42
-,p_name=>'4_LINES'
-,p_static_id=>'4-lines'
-,p_display_name=>'4 Lines'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--desc-4ln'
-,p_group_id=>wwv_flow_imp.id(32110368479493294161)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689642933898689)
-,p_theme_id=>42
-,p_name=>'HIDDEN_BODY_TEXT'
-,p_static_id=>'hidden-body-text'
-,p_display_name=>'Hidden'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--hideBody'
-,p_group_id=>wwv_flow_imp.id(32110368479493294161)
-,p_template_types=>'REPORT'
-,p_help_text=>'This option hides the card body which contains description and subtext.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281669382282186738)
-,p_theme_id=>42
-,p_name=>'ICONS_ROUNDED'
-,p_static_id=>'icons-rounded'
-,p_display_name=>'Rounded Corners'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--iconsRounded'
-,p_group_id=>wwv_flow_imp.id(32110373748468294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'The icons are displayed within a square with rounded corners.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281668723277186737)
-,p_theme_id=>42
-,p_name=>'ICONS_SQUARE'
-,p_static_id=>'icons-square'
-,p_display_name=>'Square'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--iconsSquare'
-,p_group_id=>wwv_flow_imp.id(32110373748468294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'The icons are displayed within a square shape.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689311838898689)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ICONS'
-,p_static_id=>'display-icons'
-,p_display_name=>'Display Icons'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--displayIcons'
-,p_group_id=>wwv_flow_imp.id(32110373264974294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689368832898689)
-,p_theme_id=>42
-,p_name=>'DISPLAY_INITIALS'
-,p_static_id=>'display-initials'
-,p_display_name=>'Display Initials'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--displayInitials'
-,p_group_id=>wwv_flow_imp.id(32110373264974294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688079907898688)
-,p_theme_id=>42
-,p_name=>'2_COLUMNS'
-,p_static_id=>'2-columns'
-,p_display_name=>'2 Columns'
-,p_display_sequence=>15
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688354300898688)
-,p_theme_id=>42
-,p_name=>'3_COLUMNS'
-,p_static_id=>'3-columns'
-,p_display_name=>'3 Columns'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--3cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688550061898688)
-,p_theme_id=>42
-,p_name=>'4_COLUMNS'
-,p_static_id=>'4-columns'
-,p_display_name=>'4 Columns'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--4cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688819536898689)
-,p_theme_id=>42
-,p_name=>'5_COLUMNS'
-,p_static_id=>'5-columns'
-,p_display_name=>'5 Columns'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--5cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689640265898689)
-,p_theme_id=>42
-,p_name=>'FLOAT'
-,p_static_id=>'float'
-,p_display_name=>'Float'
-,p_display_sequence=>60
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--float'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689753093898690)
-,p_theme_id=>42
-,p_name=>'SPAN_HORIZONTALLY'
-,p_static_id=>'span-horizontally'
-,p_display_name=>'Span Horizontally'
-,p_display_sequence=>70
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--spanHorizontally'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439688966266898689)
-,p_theme_id=>42
-,p_name=>'BASIC'
-,p_static_id=>'basic'
-,p_display_name=>'Basic'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--basic'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281670049498186739)
-,p_theme_id=>42
-,p_name=>'BLOCK'
-,p_static_id=>'block'
-,p_display_name=>'Block'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--featured t-Cards--block force-fa-lg'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689070575898689)
-,p_theme_id=>42
-,p_name=>'COMPACT'
-,p_static_id=>'compact'
-,p_display_name=>'Compact'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--compact'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-,p_help_text=>'Use this option when you want to show smaller cards.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439689456945898689)
-,p_theme_id=>42
-,p_name=>'FEATURED'
-,p_static_id=>'featured'
-,p_display_name=>'Featured'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439688015737898688)
-,p_css_classes=>'t-Cards--featured force-fa-lg'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/comments
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439690132020898690)
-,p_row_template_name=>'Comments'
-,p_static_id=>'comments'
-,p_internal_name=>'COMMENTS'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Comments-item #COMMENT_MODIFIERS#">',
-'  <div class="t-Comments-icon">',
-'    <div class="t-Comments-userIcon #ICON_MODIFIER#" aria-hidden="true">#USER_ICON#</div>',
-'  </div>',
-'  <div class="t-Comments-body">',
-'    <div class="t-Comments-info">',
-'      #USER_NAME# <span class="t-Comments-date">#COMMENT_DATE#</span> <span class="t-Comments-actions">#ACTIONS#</span>',
-'    </div>',
-'    <div class="t-Comments-comment">',
-'      #COMMENT_TEXT##ATTRIBUTE_1##ATTRIBUTE_2##ATTRIBUTE_3##ATTRIBUTE_4#',
-'    </div>',
-'  </div>',
-'</li>'))
-,p_row_template_before_rows=>'<ul class="t-Comments #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_report" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>',
-''))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_preset_template_options=>'t-Comments--chat'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2611722012730764232,2580,'comments',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439690317237898690)
-,p_theme_id=>42
-,p_name=>'BASIC'
-,p_static_id=>'basic'
-,p_display_name=>'Basic'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439690132020898690)
-,p_css_classes=>'t-Comments--basic'
-,p_group_id=>wwv_flow_imp.id(32110371737425294162)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439690356247898690)
-,p_theme_id=>42
-,p_name=>'SPEECH_BUBBLES'
-,p_static_id=>'speech-bubbles'
-,p_display_name=>'Speech Bubbles'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439690132020898690)
-,p_css_classes=>'t-Comments--chat'
-,p_group_id=>wwv_flow_imp.id(32110371737425294162)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281684769434186767)
-,p_theme_id=>42
-,p_name=>'ICONS_ROUNDED'
-,p_static_id=>'icons-rounded'
-,p_display_name=>'Rounded Corners'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439690132020898690)
-,p_css_classes=>'t-Comments--iconsRounded'
-,p_group_id=>wwv_flow_imp.id(32110373748468294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'The icons are displayed within a square with rounded corners.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281684044612186765)
-,p_theme_id=>42
-,p_name=>'ICONS_SQUARE'
-,p_static_id=>'icons-square'
-,p_display_name=>'Square'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439690132020898690)
-,p_css_classes=>'t-Comments--iconsSquare'
-,p_group_id=>wwv_flow_imp.id(32110373748468294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'The icons are displayed within a square shape.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/content_row
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(32110864409702294501)
-,p_row_template_name=>'Content Row'
-,p_static_id=>'content-row'
-,p_internal_name=>'CONTENT_ROW'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-ContentRow-item #ITEM_CLASSES#">',
-'  <div class="t-ContentRow-wrap">',
-'    <div class="t-ContentRow-selection">#SELECTION#</div>',
-'    <div class="t-ContentRow-iconWrap">',
-'      <span class="t-ContentRow-icon #ICON_CLASS#">#ICON_HTML#</span>',
-'    </div>',
-'    <div class="t-ContentRow-body">',
-'      <div class="t-ContentRow-content">',
-'        <h3 class="t-ContentRow-title">#TITLE#</h3>',
-'        <div class="t-ContentRow-description">#DESCRIPTION#</div>',
-'      </div>',
-'      <div class="t-ContentRow-misc">#MISC#</div>',
-'      <div class="t-ContentRow-actions">#ACTIONS#</div>',
-'    </div>',
-'  </div>',
-'</li>'))
-,p_row_template_before_rows=>'<ul class="t-ContentRow #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_report" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>4
-,p_reference_id=>wwv_imp_util.get_subscription_id(1797843454948280151,2580,'content-row',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110864948216294502)
-,p_theme_id=>42
-,p_name=>'ACTIONS_HIDDEN'
-,p_static_id=>'actions-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>60
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--hideActions'
-,p_group_id=>wwv_flow_imp.id(32110369266175294161)
-,p_template_types=>'REPORT'
-,p_help_text=>'Hides the Actions column from being rendered on the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110865745133294503)
-,p_theme_id=>42
-,p_name=>'DESCRIPTION_HIDDEN'
-,p_static_id=>'description-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--hideDescription'
-,p_group_id=>wwv_flow_imp.id(32110369725106294161)
-,p_template_types=>'REPORT'
-,p_help_text=>'Hides the Description from being rendered on the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110867646052294504)
-,p_theme_id=>42
-,p_name=>'TITLE_HIDDEN'
-,p_static_id=>'title-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--hideTitle'
-,p_group_id=>wwv_flow_imp.id(32110370061519294161)
-,p_template_types=>'REPORT'
-,p_help_text=>'Hides the Title from being rendered on the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110866129896294503)
-,p_theme_id=>42
-,p_name=>'ICON_HIDDEN'
-,p_static_id=>'icon-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--hideIcon'
-,p_group_id=>wwv_flow_imp.id(32110370482081294161)
-,p_template_types=>'REPORT'
-,p_help_text=>'Hides the Icon from being rendered on the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110866556704294503)
-,p_theme_id=>42
-,p_name=>'MISC_HIDDEN'
-,p_static_id=>'misc-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--hideMisc'
-,p_group_id=>wwv_flow_imp.id(32110370911103294162)
-,p_template_types=>'REPORT'
-,p_help_text=>'Hides the Misc column from being rendered on the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110866832042294503)
-,p_theme_id=>42
-,p_name=>'SELECTION_HIDDEN'
-,p_static_id=>'selection-hidden'
-,p_display_name=>'Hidden'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--hideSelection'
-,p_group_id=>wwv_flow_imp.id(32110371310874294162)
-,p_template_types=>'REPORT'
-,p_help_text=>'Hides the Selection column from being rendered on the screen.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110865330016294502)
-,p_theme_id=>42
-,p_name=>'ALIGNMENT_TOP'
-,p_static_id=>'alignment-top'
-,p_display_name=>'Top'
-,p_display_sequence=>100
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--alignTop'
-,p_group_id=>wwv_flow_imp.id(32110372116171294162)
-,p_template_types=>'REPORT'
-,p_help_text=>'Aligns the content to the top of the row. This is useful when you expect that yours rows will vary in height (e.g. some rows will have longer descriptions than others).'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110867174489294504)
-,p_theme_id=>42
-,p_name=>'STYLE_COMPACT'
-,p_static_id=>'style-compact'
-,p_display_name=>'Compact'
-,p_display_sequence=>1
-,p_report_template_id=>wwv_flow_imp.id(32110864409702294501)
-,p_css_classes=>'t-ContentRow--styleCompact'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-,p_help_text=>'This option reduces the padding and font sizes to present a compact display of the same information.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/contextual_info
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(32110867913540294504)
-,p_row_template_name=>'Contextual Info'
-,p_static_id=>'contextual-info'
-,p_internal_name=>'CONTEXTUAL_INFO'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-ContextualInfo-item">',
-'  <span class="t-ContextualInfo-label">#COLUMN_HEADER#</span>',
-'  <span class="t-ContextualInfo-value">#COLUMN_VALUE#</span>',
-'</div>'))
-,p_row_template_before_rows=>' <div class="t-ContextualInfo #COMPONENT_CSS_CLASSES#" id="report_#REGION_STATIC_ID#" #REPORT_ATTRIBUTES# data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</div>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'GENERIC_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>6
-,p_reference_id=>wwv_imp_util.get_subscription_id(2114325881116323585,2580,'contextual-info',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110868391881294505)
-,p_theme_id=>42
-,p_name=>'DISPLAY_ITEMS_STACKED'
-,p_static_id=>'display-items-stacked'
-,p_display_name=>'Stacked'
-,p_display_sequence=>1
-,p_report_template_id=>wwv_flow_imp.id(32110867913540294504)
-,p_css_classes=>'t-ContextualInfo-item--stacked'
-,p_group_id=>wwv_flow_imp.id(32110372551931294162)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110868785145294505)
-,p_theme_id=>42
-,p_name=>'DISPLAY_LABELS_STACKED'
-,p_static_id=>'display-labels-stacked'
-,p_display_name=>'Stacked'
-,p_display_sequence=>1
-,p_report_template_id=>wwv_flow_imp.id(32110867913540294504)
-,p_css_classes=>'t-ContextualInfo-label--stacked'
-,p_group_id=>wwv_flow_imp.id(32110372903898294163)
-,p_template_types=>'REPORT'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/media_list
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(47281704212197186804)
-,p_row_template_name=>'Media List'
-,p_static_id=>'media-list'
-,p_internal_name=>'MEDIA_LIST'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MediaList-item #LIST_CLASS#">',
-'  <a href="#LINK#" class="t-MediaList-itemWrap #LINK_CLASS#" #LINK_ATTR#>',
-'    <div class="t-MediaList-iconWrap" aria-hidden"true">',
-'      <span class="t-MediaList-icon u-color #ICON_COLOR_CLASS#"><span class="t-Icon #ICON_CLASS#"></span></span>',
-'    </div>',
-'    <div class="t-MediaList-body">',
-'      <h3 class="t-MediaList-title">#LIST_TITLE#</h3>',
-'      <p class="t-MediaList-desc">#LIST_TEXT#</p>',
-'    </div>',
-'    <div class="t-MediaList-badgeWrap">',
-'      <span class="t-MediaList-badge">#LIST_BADGE#</span>',
-'    </div>',
-'  </a>',
-'</li>',
-''))
-,p_row_template_condition1=>':LINK is not null'
-,p_row_template2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-MediaList-item #LIST_CLASS#">',
-'  <div class="t-MediaList-itemWrap #LINK_CLASS#" #LINK_ATTR#>',
-'    <div class="t-MediaList-iconWrap" aria-hidden"true">',
-'      <span class="t-MediaList-icon u-color #ICON_COLOR_CLASS#"><span class="t-Icon #ICON_CLASS#"></span></span>',
-'    </div>',
-'    <div class="t-MediaList-body">',
-'      <h3 class="t-MediaList-title">#LIST_TITLE#</h3>',
-'      <p class="t-MediaList-desc">#LIST_TEXT#</p>',
-'    </div>',
-'    <div class="t-MediaList-badgeWrap">',
-'      <span class="t-MediaList-badge">#LIST_BADGE#</span>',
-'    </div>',
-'  </div>',
-'</li>',
-''))
-,p_row_template_before_rows=>'<ul class="t-MediaList #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_report" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_row_template_display_cond1=>'NOT_CONDITIONAL'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>1
-,p_default_template_options=>'t-MediaList--showDesc:t-MediaList--showIcons'
-,p_preset_template_options=>'t-MediaList--stack'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2092157460408299055,2580,'media-list',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-,p_row_template_comment=>' (SELECT link_text, link_target, detail1, detail2, last_modified)'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281709444637186820)
-,p_theme_id=>42
-,p_name=>'APPLY_THEME_COLORS'
-,p_static_id=>'apply-theme-colors'
-,p_display_name=>'Apply Theme Colors'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'u-colors'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281707870081186818)
-,p_theme_id=>42
-,p_name=>'SHOW_BADGES'
-,p_static_id=>'show-badges'
-,p_display_name=>'Show Badges'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--showBadges'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281708257734186818)
-,p_theme_id=>42
-,p_name=>'SHOW_DESCRIPTION'
-,p_static_id=>'show-description'
-,p_display_name=>'Show Description'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--showDesc'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281708699466186819)
-,p_theme_id=>42
-,p_name=>'SHOW_ICONS'
-,p_static_id=>'show-icons'
-,p_display_name=>'Show Icons'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--showIcons'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281706662678186816)
-,p_theme_id=>42
-,p_name=>'ICONS_ROUNDED'
-,p_static_id=>'icons-rounded'
-,p_display_name=>'Rounded Corners'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--iconsRounded'
-,p_group_id=>wwv_flow_imp.id(32110373748468294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'The icons are displayed within a square with rounded corners.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281707123980186816)
-,p_theme_id=>42
-,p_name=>'ICONS_SQUARE'
-,p_static_id=>'icons-square'
-,p_display_name=>'Square'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--iconsSquare'
-,p_group_id=>wwv_flow_imp.id(32110373748468294163)
-,p_template_types=>'REPORT'
-,p_help_text=>'The icons are displayed within a square shape.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281704642522186810)
-,p_theme_id=>42
-,p_name=>'2_COLUMN_GRID'
-,p_static_id=>'2-column-grid'
-,p_display_name=>'2 Column Grid'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--cols t-MediaList--2cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281705039885186811)
-,p_theme_id=>42
-,p_name=>'3_COLUMN_GRID'
-,p_static_id=>'3-column-grid'
-,p_display_name=>'3 Column Grid'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--cols t-MediaList--3cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281705496537186812)
-,p_theme_id=>42
-,p_name=>'4_COLUMN_GRID'
-,p_static_id=>'4-column-grid'
-,p_display_name=>'4 Column Grid'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--cols t-MediaList--4cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281705854397186812)
-,p_theme_id=>42
-,p_name=>'5_COLUMN_GRID'
-,p_static_id=>'5-column-grid'
-,p_display_name=>'5 Column Grid'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--cols t-MediaList--5cols'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281706300481186815)
-,p_theme_id=>42
-,p_name=>'SPAN_HORIZONTAL'
-,p_static_id=>'span-horizontal'
-,p_display_name=>'Span Horizontal'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--horizontal'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281709049953186820)
-,p_theme_id=>42
-,p_name=>'STACK'
-,p_static_id=>'stack'
-,p_display_name=>'Stack'
-,p_display_sequence=>5
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--stack'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(47281707495745186817)
-,p_theme_id=>42
-,p_name=>'LARGE'
-,p_static_id=>'large'
-,p_display_name=>'Large'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(47281704212197186804)
-,p_css_classes=>'t-MediaList--large force-fa-lg'
-,p_group_id=>wwv_flow_imp.id(32110376155449294164)
-,p_template_types=>'REPORT'
-,p_help_text=>'Increases the size of the text and icons in the list.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/search_results
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439690502159898690)
-,p_row_template_name=>'Search Results'
-,p_static_id=>'search-results'
-,p_internal_name=>'SEARCH_RESULTS'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'  <li class="t-SearchResults-item">',
-'    <h3 class="t-SearchResults-title"><a href="#SEARCH_LINK#">#SEARCH_TITLE#</a></h3>',
-'    <div class="t-SearchResults-info">',
-'      <p class="t-SearchResults-desc">#SEARCH_DESC#</p>',
-'      <span class="t-SearchResults-misc">#LABEL_01#: #VALUE_01#</span>',
-'    </div>',
-'  </li>'))
-,p_row_template_condition1=>':LABEL_02 is null'
-,p_row_template2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'  <li class="t-SearchResults-item">',
-'    <h3 class="t-SearchResults-title"><a href="#SEARCH_LINK#">#SEARCH_TITLE#</a></h3>',
-'    <div class="t-SearchResults-info">',
-'      <p class="t-SearchResults-desc">#SEARCH_DESC#</p>',
-'      <span class="t-SearchResults-misc">#LABEL_01#: #VALUE_01#</span>',
-'      <span class="t-SearchResults-misc">#LABEL_02#: #VALUE_02#</span>',
-'    </div>',
-'  </li>'))
-,p_row_template_condition2=>':LABEL_03 is null'
-,p_row_template3=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'  <li class="t-SearchResults-item">',
-'    <h3 class="t-SearchResults-title"><a href="#SEARCH_LINK#">#SEARCH_TITLE#</a></h3>',
-'    <div class="t-SearchResults-info">',
-'      <p class="t-SearchResults-desc">#SEARCH_DESC#</p>',
-'      <span class="t-SearchResults-misc">#LABEL_01#: #VALUE_01#</span>',
-'      <span class="t-SearchResults-misc">#LABEL_02#: #VALUE_02#</span>',
-'      <span class="t-SearchResults-misc">#LABEL_03#: #VALUE_03#</span>',
-'    </div>',
-'  </li>'))
-,p_row_template_condition3=>':LABEL_04 is null'
-,p_row_template4=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'  <li class="t-SearchResults-item">',
-'    <h3 class="t-SearchResults-title"><a href="#SEARCH_LINK#">#SEARCH_TITLE#</a></h3>',
-'    <div class="t-SearchResults-info">',
-'      <p class="t-SearchResults-desc">#SEARCH_DESC#</p>',
-'      <span class="t-SearchResults-misc">#LABEL_01#: #VALUE_01#</span>',
-'      <span class="t-SearchResults-misc">#LABEL_02#: #VALUE_02#</span>',
-'      <span class="t-SearchResults-misc">#LABEL_03#: #VALUE_03#</span>',
-'      <span class="t-SearchResults-misc">#LABEL_04#: #VALUE_04#</span>',
-'    </div>',
-'  </li>'))
-,p_row_template_before_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-SearchResults #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_report" data-region-id="#REGION_STATIC_ID#">',
-'<ul class="t-SearchResults-list">'))
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>',
-'</div>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_row_template_display_cond1=>'NOT_CONDITIONAL'
-,p_row_template_display_cond2=>'NOT_CONDITIONAL'
-,p_row_template_display_cond3=>'NOT_CONDITIONAL'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>1
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070913431524059316,2580,'search-results',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-,p_row_template_comment=>' (SELECT link_text, link_target, detail1, detail2, last_modified)'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/standard
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439690593921898691)
-,p_row_template_name=>'Standard'
-,p_static_id=>'standard'
-,p_internal_name=>'STANDARD'
-,p_row_template1=>'<td class="t-Report-cell" #ALIGNMENT# headers="#COLUMN_HEADER_NAME#">#COLUMN_VALUE#</td>'
-,p_row_template_before_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Report #COMPONENT_CSS_CLASSES#" id="report_#REGION_STATIC_ID#" #REPORT_ATTRIBUTES# data-region-id="#REGION_STATIC_ID#">',
-'  <div class="t-Report-wrap">',
-'    <table class="t-Report-pagination" role="presentation">#TOP_PAGINATION#</table>',
-'    <div class="t-Report-tableWrap">',
-'    <table class="t-Report-report" id="report_table_#REGION_STATIC_ID#" aria-label="#REGION_TITLE#">'))
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'      </tbody>',
-'    </table>',
-'    </div>',
-'    <div class="t-Report-links">#EXTERNAL_LINK##CSV_LINK#</div>',
-'    <table class="t-Report-pagination t-Report-pagination--bottom" role="presentation">#PAGINATION#</table>',
-'  </div>',
-'</div>'))
-,p_row_template_before_first=>'<tr>'
-,p_row_template_after_last=>'</tr>'
-,p_row_template_type=>'GENERIC_COLUMNS'
-,p_before_column_heading=>'<thead>'
-,p_column_heading_template=>'<th class="t-Report-colHead" #ALIGNMENT# id="#COLUMN_HEADER_NAME#" #COLUMN_WIDTH#>#COLUMN_HEADER#</th>'
-,p_after_column_heading=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</thead>',
-'<tbody>'))
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>4
-,p_preset_template_options=>'t-Report--altRowsDefault:t-Report--rowHighlight'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2537207537838287671,2580,'standard',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691650565898692)
-,p_theme_id=>42
-,p_name=>'STRETCHREPORT'
-,p_static_id=>'stretchreport'
-,p_display_name=>'Stretch Report'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--stretch'
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439690798139898691)
-,p_theme_id=>42
-,p_name=>'ALTROWCOLORSDISABLE'
-,p_static_id=>'altrowcolorsdisable'
-,p_display_name=>'Disable'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--staticRowColors'
-,p_group_id=>wwv_flow_imp.id(32110367356583294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439690884752898691)
-,p_theme_id=>42
-,p_name=>'ALTROWCOLORSENABLE'
-,p_static_id=>'altrowcolorsenable'
-,p_display_name=>'Enable'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--altRowsDefault'
-,p_group_id=>wwv_flow_imp.id(32110367356583294160)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691301196898691)
-,p_theme_id=>42
-,p_name=>'HORIZONTALBORDERS'
-,p_static_id=>'horizontalborders'
-,p_display_name=>'Horizontal Only'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--horizontalBorders'
-,p_group_id=>wwv_flow_imp.id(32110375343321294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691416574898691)
-,p_theme_id=>42
-,p_name=>'REMOVEALLBORDERS'
-,p_static_id=>'removeallborders'
-,p_display_name=>'No Borders'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--noBorders'
-,p_group_id=>wwv_flow_imp.id(32110375343321294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691441784898692)
-,p_theme_id=>42
-,p_name=>'REMOVEOUTERBORDERS'
-,p_static_id=>'removeouterborders'
-,p_display_name=>'No Outer Borders'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--inline'
-,p_group_id=>wwv_flow_imp.id(32110375343321294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691742487898692)
-,p_theme_id=>42
-,p_name=>'VERTICALBORDERS'
-,p_static_id=>'verticalborders'
-,p_display_name=>'Vertical Only'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--verticalBorders'
-,p_group_id=>wwv_flow_imp.id(32110375343321294164)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691107369898691)
-,p_theme_id=>42
-,p_name=>'ENABLE'
-,p_static_id=>'enable'
-,p_display_name=>'Enable'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--rowHighlight'
-,p_group_id=>wwv_flow_imp.id(32110375744517294164)
-,p_template_types=>'REPORT'
-,p_help_text=>'Enable row highlighting on mouse over'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439691567386898692)
-,p_theme_id=>42
-,p_name=>'ROWHIGHLIGHTDISABLE'
-,p_static_id=>'rowhighlightdisable'
-,p_display_name=>'Disable'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439690593921898691)
-,p_css_classes=>'t-Report--rowHighlightOff'
-,p_group_id=>wwv_flow_imp.id(32110375744517294164)
-,p_template_types=>'REPORT'
-,p_help_text=>'Disable row highlighting on mouse over'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/timeline
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439691901561898692)
-,p_row_template_name=>'Timeline'
-,p_static_id=>'timeline'
-,p_internal_name=>'TIMELINE'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Timeline-item #EVENT_MODIFIERS#" #EVENT_ATTRIBUTES#>',
-'  <div class="t-Timeline-wrap">',
-'    <div class="t-Timeline-user">',
-'      <div class="t-Timeline-avatar #USER_COLOR#" role="presentation">',
-'        #USER_AVATAR#',
-'      </div>',
-'      <div class="t-Timeline-userinfo">',
-'        <span class="t-Timeline-username">#USER_NAME#</span>',
-'        <span class="t-Timeline-date">#EVENT_DATE#</span>',
-'      </div>',
-'    </div>',
-'    <div class="t-Timeline-content">',
-'      <div class="t-Timeline-typeWrap">',
-'        <div class="t-Timeline-type #EVENT_STATUS#">',
-'          <span class="t-Icon #EVENT_ICON#"></span>',
-'          <span class="t-Timeline-typename">#EVENT_TYPE#</span>',
-'        </div>',
-'      </div>',
-'      <div class="t-Timeline-body">',
-'        <h3 class="t-Timeline-title">#EVENT_TITLE#</h3>',
-'        <p class="t-Timeline-desc">#EVENT_DESC#</p>',
-'      </div>',
-'    </div>',
-'  </div>',
-'</li>'))
-,p_row_template_condition1=>':EVENT_LINK is null'
-,p_row_template2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<li class="t-Timeline-item #EVENT_MODIFIERS#" #EVENT_ATTRIBUTES#>',
-'  <a href="#EVENT_LINK#" class="t-Timeline-wrap">',
-'    <div class="t-Timeline-user">',
-'      <div class="t-Timeline-avatar #USER_COLOR#" role="presentation">',
-'        #USER_AVATAR#',
-'      </div>',
-'      <div class="t-Timeline-userinfo">',
-'        <span class="t-Timeline-username">#USER_NAME#</span>',
-'        <span class="t-Timeline-date">#EVENT_DATE#</span>',
-'      </div>',
-'    </div>',
-'    <div class="t-Timeline-content">',
-'      <div class="t-Timeline-typeWrap">',
-'        <div class="t-Timeline-type #EVENT_STATUS#">',
-'          <span class="t-Icon #EVENT_ICON#"></span>',
-'          <span class="t-Timeline-typename">#EVENT_TYPE#</span>',
-'        </div>',
-'      </div>',
-'      <div class="t-Timeline-body">',
-'        <h3 class="t-Timeline-title">#EVENT_TITLE#</h3>',
-'        <p class="t-Timeline-desc">#EVENT_DESC#</p>',
-'      </div>',
-'    </div>',
-'  </a>',
-'</li>'))
-,p_row_template_before_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<ul class="t-Timeline #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="#REGION_STATIC_ID#_timeline" data-region-id="#REGION_STATIC_ID#">',
-''))
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</ul>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_row_template_display_cond1=>'NOT_CONDITIONAL'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_reference_id=>wwv_imp_util.get_subscription_id(1513373588340069864,2580,'timeline',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692000278898692)
-,p_theme_id=>42
-,p_name=>'COMPACT'
-,p_static_id=>'compact'
-,p_display_name=>'Compact'
-,p_display_sequence=>1
-,p_report_template_id=>wwv_flow_imp.id(239439691901561898692)
-,p_css_classes=>'t-Timeline--compact'
-,p_group_id=>wwv_flow_imp.id(32110376541663294164)
-,p_template_types=>'REPORT'
-,p_help_text=>'Displays a compact version of timeline with smaller text and fewer columns.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/value_attribute_pairs_column
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439692092707898692)
-,p_row_template_name=>'Value Attribute Pairs - Column'
-,p_static_id=>'value-attribute-pairs-column'
-,p_internal_name=>'VALUE_ATTRIBUTE_PAIRS_COLUMN'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<dt class="t-AVPList-label">',
-'  #COLUMN_HEADER#',
-'</dt>',
-'<dd class="t-AVPList-value">',
-'  #COLUMN_VALUE#',
-'</dd>'))
-,p_row_template_before_rows=>'<dl class="t-AVPList #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</dl>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'GENERIC_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>6
-,p_preset_template_options=>'t-AVPList--leftAligned'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2099068636272681754,2580,'value-attribute-pairs-column',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692273979898692)
-,p_theme_id=>42
-,p_name=>'FIXED_LARGE'
-,p_static_id=>'fixed-large'
-,p_display_name=>'Fixed - Large'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--fixedLabelLarge'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692343983898692)
-,p_theme_id=>42
-,p_name=>'FIXED_MEDIUM'
-,p_static_id=>'fixed-medium'
-,p_display_name=>'Fixed - Medium'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--fixedLabelMedium'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692448574898692)
-,p_theme_id=>42
-,p_name=>'FIXED_SMALL'
-,p_static_id=>'fixed-small'
-,p_display_name=>'Fixed - Small'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--fixedLabelSmall'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692831863898693)
-,p_theme_id=>42
-,p_name=>'VARIABLE_LARGE'
-,p_static_id=>'variable-large'
-,p_display_name=>'Variable - Large'
-,p_display_sequence=>60
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--variableLabelLarge'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692891660898693)
-,p_theme_id=>42
-,p_name=>'VARIABLE_MEDIUM'
-,p_static_id=>'variable-medium'
-,p_display_name=>'Variable - Medium'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--variableLabelMedium'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693007337898693)
-,p_theme_id=>42
-,p_name=>'VARIABLE_SMALL'
-,p_static_id=>'variable-small'
-,p_display_name=>'Variable - Small'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--variableLabelSmall'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692597833898692)
-,p_theme_id=>42
-,p_name=>'LEFT_ALIGNED_DETAILS'
-,p_static_id=>'left-aligned-details'
-,p_display_name=>'Left Aligned Details'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--leftAligned'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439692674701898693)
-,p_theme_id=>42
-,p_name=>'RIGHT_ALIGNED_DETAILS'
-,p_static_id=>'right-aligned-details'
-,p_display_name=>'Right Aligned Details'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439692092707898692)
-,p_css_classes=>'t-AVPList--rightAligned'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/report/value_attribute_pairs_row
-begin
-wwv_flow_imp_shared.create_row_template(
- p_id=>wwv_flow_imp.id(239439693095558898693)
-,p_row_template_name=>'Value Attribute Pairs - Row'
-,p_static_id=>'value-attribute-pairs-row'
-,p_internal_name=>'VALUE_ATTRIBUTE_PAIRS_ROW'
-,p_row_template1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<dt class="t-AVPList-label">',
-'  #1#',
-'</dt>',
-'<dd class="t-AVPList-value">',
-'  #2#',
-'</dd>'))
-,p_row_template_before_rows=>'<dl class="t-AVPList #COMPONENT_CSS_CLASSES#" #REPORT_ATTRIBUTES# id="report_#REGION_STATIC_ID#" data-region-id="#REGION_STATIC_ID#">'
-,p_row_template_after_rows=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</dl>',
-'<table class="t-Report-pagination" role="presentation">#PAGINATION#</table>'))
-,p_row_template_type=>'NAMED_COLUMNS'
-,p_pagination_template=>'<span class="t-Report-paginationText">#TEXT#</span>'
-,p_next_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_page_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS#',
-'</a>'))
-,p_next_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--next">',
-'  #PAGINATION_NEXT_SET#<span class="a-Icon icon-right-arrow" aria-hidden="true"></span>',
-'</a>'))
-,p_previous_set_template=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<a href="#LINK#" class="t-Button t-Button--small t-Button--noUI t-Report-paginationLink t-Report-paginationLink--prev">',
-'  <span class="a-Icon icon-left-arrow" aria-hidden="true"></span>#PAGINATION_PREVIOUS_SET#',
-'</a>'))
-,p_theme_id=>42
-,p_theme_class_id=>7
-,p_preset_template_options=>'t-AVPList--leftAligned'
-,p_reference_id=>wwv_imp_util.get_subscription_id(2099068321678681753,2580,'value-attribute-pairs-row',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693203719898693)
-,p_theme_id=>42
-,p_name=>'FIXED_LARGE'
-,p_static_id=>'fixed-large'
-,p_display_name=>'Fixed - Large'
-,p_display_sequence=>30
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--fixedLabelLarge'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693261586898693)
-,p_theme_id=>42
-,p_name=>'FIXED_MEDIUM'
-,p_static_id=>'fixed-medium'
-,p_display_name=>'Fixed - Medium'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--fixedLabelMedium'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693398137898693)
-,p_theme_id=>42
-,p_name=>'FIXED_SMALL'
-,p_static_id=>'fixed-small'
-,p_display_name=>'Fixed - Small'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--fixedLabelSmall'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693659152898693)
-,p_theme_id=>42
-,p_name=>'VARIABLE_LARGE'
-,p_static_id=>'variable-large'
-,p_display_name=>'Variable - Large'
-,p_display_sequence=>60
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--variableLabelLarge'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693813883898693)
-,p_theme_id=>42
-,p_name=>'VARIABLE_MEDIUM'
-,p_static_id=>'variable-medium'
-,p_display_name=>'Variable - Medium'
-,p_display_sequence=>50
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--variableLabelMedium'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693882626898693)
-,p_theme_id=>42
-,p_name=>'VARIABLE_SMALL'
-,p_static_id=>'variable-small'
-,p_display_name=>'Variable - Small'
-,p_display_sequence=>40
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--variableLabelSmall'
-,p_group_id=>wwv_flow_imp.id(32110374079377294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693466697898693)
-,p_theme_id=>42
-,p_name=>'LEFT_ALIGNED_DETAILS'
-,p_static_id=>'left-aligned-details'
-,p_display_name=>'Left Aligned Details'
-,p_display_sequence=>10
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--leftAligned'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(239439693611089898693)
-,p_theme_id=>42
-,p_name=>'RIGHT_ALIGNED_DETAILS'
-,p_static_id=>'right-aligned-details'
-,p_display_name=>'Right Aligned Details'
-,p_display_sequence=>20
-,p_report_template_id=>wwv_flow_imp.id(239439693095558898693)
-,p_css_classes=>'t-AVPList--rightAligned'
-,p_group_id=>wwv_flow_imp.id(32110374475129294163)
-,p_template_types=>'REPORT'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/hidden
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(239439702167244898707)
-,p_template_name=>'Hidden'
-,p_static_id=>'hidden'
-,p_internal_name=>'HIDDEN'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer t-Form-labelContainer--hiddenLabel col col-#LABEL_COLUMN_SPAN_NUMBER#">',
-'<label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label u-VisuallyHidden">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</label>',
-'</div>'))
-,p_before_item=>'<div class="t-Form-fieldContainer t-Form-fieldContainer--hiddenLabel rel-col #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>'<div class="t-Form-inputContainer col col-#ITEM_COLUMN_SPAN_NUMBER#"><div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'
-,p_after_element=>'#ITEM_POST_TEXT##HELP_TEMPLATE#</div>#INLINE_HELP_TEMPLATE##ERROR_TEMPLATE#</div>'
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<span class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</span>'
-,p_error_template=>'<span class="t-Form-error">#ERROR_MESSAGE#</span>'
-,p_theme_id=>42
-,p_theme_class_id=>13
-,p_reference_id=>wwv_imp_util.get_subscription_id(2039339104148359505,2520,'hidden',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/optional
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(239439702322174898709)
-,p_template_name=>'Optional'
-,p_static_id=>'optional'
-,p_internal_name=>'OPTIONAL'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer col col-#LABEL_COLUMN_SPAN_NUMBER#">',
-'<label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</label>',
-'</div>',
-''))
-,p_before_item=>'<div class="t-Form-fieldContainer rel-col #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>'<div class="t-Form-inputContainer col col-#ITEM_COLUMN_SPAN_NUMBER#"><div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'
-,p_after_element=>'#ITEM_POST_TEXT##HELP_TEMPLATE#</div>#INLINE_HELP_TEMPLATE##ERROR_TEMPLATE#</div>'
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<span class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</span>'
-,p_error_template=>'<span class="t-Form-error">#ERROR_MESSAGE#</span>'
-,p_theme_id=>42
-,p_theme_class_id=>3
-,p_reference_id=>wwv_imp_util.get_subscription_id(2317154212072806530,2520,'optional',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/optional_above
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(239439702379594898709)
-,p_template_name=>'Optional - Above'
-,p_static_id=>'optional-above'
-,p_internal_name=>'OPTIONAL_ABOVE'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer">',
-'<label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</label>#HELP_TEMPLATE#',
-'</div>'))
-,p_before_item=>'<div class="t-Form-fieldContainer t-Form-fieldContainer--stacked #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>'<div class="t-Form-inputContainer"><div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'
-,p_after_element=>'#ITEM_POST_TEXT#</div>#INLINE_HELP_TEMPLATE##ERROR_TEMPLATE#</div>'
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<span class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</span>'
-,p_error_template=>'<span class="t-Form-error">#ERROR_MESSAGE#</span>'
-,p_theme_id=>42
-,p_theme_class_id=>3
-,p_reference_id=>wwv_imp_util.get_subscription_id(3030114864004968404,2520,'optional-above',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/optional_floating
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(47281710793380186828)
-,p_template_name=>'Optional - Floating'
-,p_static_id=>'optional-floating'
-,p_internal_name=>'OPTIONAL_FLOATING'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer">',
-'<label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'</label>',
-'</div>'))
-,p_before_item=>'<div class="t-Form-fieldContainer t-Form-fieldContainer--floatingLabel #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>'<div class="t-Form-inputContainer"><div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'
-,p_after_element=>'#ITEM_POST_TEXT##HELP_TEMPLATE#</div>#INLINE_HELP_TEMPLATE##ERROR_TEMPLATE#</div>'
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<span class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</span>'
-,p_error_template=>'<span class="t-Form-error">#ERROR_MESSAGE#</span>'
-,p_theme_id=>42
-,p_theme_class_id=>3
-,p_reference_id=>wwv_imp_util.get_subscription_id(1607675164727151865,2520,'optional-floating',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/required
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(239439702508677898709)
-,p_template_name=>'Required'
-,p_static_id=>'required'
-,p_internal_name=>'REQUIRED'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer col col-#LABEL_COLUMN_SPAN_NUMBER#">',
-'  <label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-' <span class="u-VisuallyHidden">(#VALUE_REQUIRED#)</span></label>',
-'</div>'))
-,p_before_item=>'<div class="t-Form-fieldContainer is-required rel-col #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-inputContainer col col-#ITEM_COLUMN_SPAN_NUMBER#">',
-'  <div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'))
-,p_after_element=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#ITEM_POST_TEXT##HELP_TEMPLATE#',
-'  </div>',
-'  <div class="t-Form-itemAssistance">',
-'    #ERROR_TEMPLATE#',
-'    <div class="t-Form-itemRequired" aria-hidden="true">#REQUIRED#</div>',
-'  </div>',
-'  #INLINE_HELP_TEMPLATE#',
-'</div>'))
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<div class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</div>'
-,p_error_template=>'<div class="t-Form-error">#ERROR_MESSAGE#</div>'
-,p_theme_id=>42
-,p_theme_class_id=>4
-,p_reference_id=>wwv_imp_util.get_subscription_id(2525313812251712801,2520,'required',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110870517732294512)
-,p_theme_id=>42
-,p_name=>'INDICATOR_ASTERISK'
-,p_static_id=>'indicator-asterisk'
-,p_display_name=>'Asterisk'
-,p_display_sequence=>10
-,p_field_template_id=>wwv_flow_imp.id(239439702508677898709)
-,p_css_classes=>'t-Form-fieldContainer--indicatorAsterisk'
-,p_group_id=>wwv_flow_imp.id(32110341716060294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays an asterisk * on required items.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110871165583294512)
-,p_theme_id=>42
-,p_name=>'INDICATOR_LABEL'
-,p_static_id=>'indicator-label'
-,p_display_name=>'Inline Label'
-,p_display_sequence=>20
-,p_field_template_id=>wwv_flow_imp.id(239439702508677898709)
-,p_css_classes=>'t-Form-fieldContainer--indicatorLabel'
-,p_group_id=>wwv_flow_imp.id(32110341716060294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays "Required" inline.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/required_above
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(239439702570917898709)
-,p_template_name=>'Required - Above'
-,p_static_id=>'required-above'
-,p_internal_name=>'REQUIRED_ABOVE'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer">',
-'  <label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-' <span class="u-VisuallyHidden">(#VALUE_REQUIRED#)</span></label> #HELP_TEMPLATE#',
-'</div>'))
-,p_before_item=>'<div class="t-Form-fieldContainer t-Form-fieldContainer--stacked is-required #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-inputContainer">',
-'  <div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'))
-,p_after_element=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#ITEM_POST_TEXT##HELP_TEMPLATE#',
-'  </div>',
-'  <div class="t-Form-itemAssistance">',
-'    #ERROR_TEMPLATE#',
-'    <div class="t-Form-itemRequired" aria-hidden="true">#REQUIRED#</div>',
-'  </div>',
-'  #INLINE_HELP_TEMPLATE#',
-'</div>'))
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<div class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</div>'
-,p_error_template=>'<div class="t-Form-error">#ERROR_MESSAGE#</div>'
-,p_theme_id=>42
-,p_theme_class_id=>4
-,p_reference_id=>wwv_imp_util.get_subscription_id(3030115129444970113,2520,'required-above',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110873298665294514)
-,p_theme_id=>42
-,p_name=>'INDICATOR_ASTERISK'
-,p_static_id=>'indicator-asterisk'
-,p_display_name=>'Asterisk'
-,p_display_sequence=>10
-,p_field_template_id=>wwv_flow_imp.id(239439702570917898709)
-,p_css_classes=>'t-Form-fieldContainer--indicatorAsterisk'
-,p_group_id=>wwv_flow_imp.id(32110341716060294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays an asterisk * on required items.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110874036672294514)
-,p_theme_id=>42
-,p_name=>'INDICATOR_LABEL'
-,p_static_id=>'indicator-label'
-,p_display_name=>'Inline Label'
-,p_display_sequence=>20
-,p_field_template_id=>wwv_flow_imp.id(239439702570917898709)
-,p_css_classes=>'t-Form-fieldContainer--indicatorLabel'
-,p_group_id=>wwv_flow_imp.id(32110341716060294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays "Required" inline.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/label/required_floating
-begin
-wwv_flow_imp_shared.create_field_template(
- p_id=>wwv_flow_imp.id(47281711101389186830)
-,p_template_name=>'Required - Floating'
-,p_static_id=>'required-floating'
-,p_internal_name=>'REQUIRED_FLOATING'
-,p_template_body1=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-labelContainer">',
-'  <label for="#CURRENT_ITEM_NAME#" id="#LABEL_ID#" class="t-Form-label">'))
-,p_template_body2=>wwv_flow_string.join(wwv_flow_t_varchar2(
-' <span class="u-VisuallyHidden">(#VALUE_REQUIRED#)</span></label>',
-'</div>'))
-,p_before_item=>'<div class="t-Form-fieldContainer t-Form-fieldContainer--floatingLabel is-required #ITEM_CSS_CLASSES#" id="#CURRENT_ITEM_CONTAINER_ID#">'
-,p_after_item=>'</div>'
-,p_item_pre_text=>'<span class="t-Form-itemText t-Form-itemText--pre">#CURRENT_ITEM_PRE_TEXT#</span>'
-,p_item_post_text=>'<span class="t-Form-itemText t-Form-itemText--post">#CURRENT_ITEM_POST_TEXT#</span>'
-,p_before_element=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<div class="t-Form-inputContainer">',
-'  <div class="t-Form-itemRequired-marker" aria-hidden="true"></div>',
-'  <div class="t-Form-itemWrapper">#ITEM_PRE_TEXT#'))
-,p_after_element=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'#ITEM_POST_TEXT##HELP_TEMPLATE#',
-'  </div>',
-'  <div class="t-Form-itemAssistance">',
-'    #ERROR_TEMPLATE#',
-'    <div class="t-Form-itemRequired" aria-hidden="true">#REQUIRED#</div>',
-'  </div>',
-'  #INLINE_HELP_TEMPLATE#',
-'</div>'))
-,p_help_link=>'<button class="t-Form-helpButton js-itemHelp" data-itemhelp="#CURRENT_ITEM_ID#" title="#CURRENT_ITEM_HELP_LABEL#" aria-label="#CURRENT_ITEM_HELP_LABEL#" tabindex="-1" type="button"><span class="a-Icon icon-help" aria-hidden="true"></span></button>'
-,p_inline_help_text=>'<div class="t-Form-inlineHelp">#CURRENT_ITEM_INLINE_HELP_TEXT#</div>'
-,p_error_template=>'<div class="t-Form-error">#ERROR_MESSAGE#</div>'
-,p_theme_id=>42
-,p_theme_class_id=>4
-,p_reference_id=>wwv_imp_util.get_subscription_id(1607675344320152883,2520,'required-floating',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110876113194294516)
-,p_theme_id=>42
-,p_name=>'INDICATOR_ASTERISK'
-,p_static_id=>'indicator-asterisk'
-,p_display_name=>'Asterisk'
-,p_display_sequence=>10
-,p_field_template_id=>wwv_flow_imp.id(47281711101389186830)
-,p_css_classes=>'t-Form-fieldContainer--indicatorAsterisk'
-,p_group_id=>wwv_flow_imp.id(32110341716060294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays an asterisk * on required items.'
-);
-wwv_flow_imp_shared.create_template_option(
- p_id=>wwv_flow_imp.id(32110876810485294517)
-,p_theme_id=>42
-,p_name=>'INDICATOR_LABEL'
-,p_static_id=>'indicator-label'
-,p_display_name=>'Inline Label'
-,p_display_sequence=>20
-,p_field_template_id=>wwv_flow_imp.id(47281711101389186830)
-,p_css_classes=>'t-Form-fieldContainer--indicatorLabel'
-,p_group_id=>wwv_flow_imp.id(32110341716060294148)
-,p_template_types=>'FIELD'
-,p_help_text=>'Displays "Required" inline.'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/breadcrumb/breadcrumb
-begin
-wwv_flow_imp_shared.create_menu_template(
- p_id=>wwv_flow_imp.id(239439703295495898712)
-,p_name=>'Breadcrumb'
-,p_static_id=>'breadcrumb'
-,p_internal_name=>'BREADCRUMB'
-,p_before_first=>'<ul class="t-Breadcrumb #COMPONENT_CSS_CLASSES#">'
-,p_current_page_option=>'<li class="t-Breadcrumb-item is-active" aria-current="page"><h1 class="t-Breadcrumb-label">#NAME#</h1></li>'
-,p_non_current_page_option=>'<li class="t-Breadcrumb-item"><a href="#LINK#" class="t-Breadcrumb-label">#NAME#</a></li>'
-,p_after_last=>'</ul>'
-,p_max_levels=>6
-,p_start_with_node=>'PARENT_TO_LEAF'
-,p_theme_id=>42
-,p_theme_class_id=>1
-,p_reference_id=>wwv_imp_util.get_subscription_id(4070916542570059325,2560,'breadcrumb',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-);
-end;
-/
-prompt --application/shared_components/user_interface/templates/popuplov/search_dialog
-begin
-wwv_flow_imp_shared.create_popup_lov_template(
- p_id=>wwv_flow_imp.id(239439703490510898718)
-,p_page_name=>'winlov'
-,p_page_title=>'Search Dialog'
-,p_static_id=>'search-dialog'
-,p_page_html_head=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'<!DOCTYPE html>',
-'<html lang="&BROWSER_LANGUAGE.">',
-'<head>',
-'<title>#TITLE#</title>',
-'#APEX_CSS#',
-'#THEME_CSS#',
-'#THEME_STYLE_CSS#',
-'#FAVICONS#',
-'#APEX_JAVASCRIPT#',
-'#THEME_JAVASCRIPT#',
-'<meta name="viewport" content="width=device-width,initial-scale=1.0" />',
-'</head>'))
-,p_page_body_attr=>'onload="first_field()" class="t-Page t-Page--popupLOV"'
-,p_before_field_text=>'<div class="t-PopupLOV-actions t-Form--large">'
-,p_filter_width=>'20'
-,p_filter_max_width=>'100'
-,p_filter_text_attr=>'class="apex-item-text"'
-,p_find_button_text=>'Search'
-,p_find_button_attr=>'class="t-Button t-Button--hot t-Button--padLeft"'
-,p_close_button_text=>'Close'
-,p_close_button_attr=>'class="t-Button u-pullRight"'
-,p_next_button_text=>'Next &gt;'
-,p_next_button_attr=>'class="t-Button t-PopupLOV-button"'
-,p_prev_button_text=>'&lt; Previous'
-,p_prev_button_attr=>'class="t-Button t-PopupLOV-button"'
-,p_after_field_text=>'</div>'
-,p_scrollbars=>'1'
-,p_resizable=>'1'
-,p_width=>'380'
-,p_result_row_x_of_y=>'<div class="t-PopupLOV-pagination">Row(s) #FIRST_ROW# - #LAST_ROW#</div>'
-,p_result_rows_per_pg=>100
-,p_before_result_set=>'<div class="t-PopupLOV-links">'
-,p_theme_id=>42
-,p_theme_class_id=>1
-,p_reference_id=>wwv_imp_util.get_subscription_id(2885398517835871876,2590,'search-dialog',8842,null,'universal-theme')
-,p_translate_this_template=>'N'
-,p_after_result_set=>'</div>'
 );
 end;
 /
@@ -99141,7 +85789,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'built-with-love-using-apex'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_05'
 ,p_plug_item_display_point=>'ABOVE'
@@ -99267,7 +85915,7 @@ wwv_flow_imp_page.create_page(
 '    position: relative;',
 '    left: 25%;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_protection_level=>'C'
 ,p_help_text=>'No help is available for this page.'
@@ -99283,13 +85931,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_plug_display_condition_type=>'NEVER'
 );
@@ -99299,7 +85947,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_static_id=>'by-community'
 ,p_region_name=>'communityReport'
 ,p_parent_plug_id=>wwv_flow_imp.id(47777967674207297101)
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--noBorder:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--staticRowColors:t-Report--rowHighlight'
@@ -99384,7 +86032,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P1_SELECT_EVENT_ID'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -99552,7 +86200,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_static_id=>'by-track'
 ,p_region_name=>'event-by-track-rpt-id'
 ,p_parent_plug_id=>wwv_flow_imp.id(47777967674207297101)
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--noBorder:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -99624,7 +86272,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P1_SELECT_EVENT_ID'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>20
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -99899,7 +86547,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_static_id=>'event'
 ,p_region_name=>'eventStatsRegion'
 ,p_parent_plug_id=>wwv_flow_imp.id(47777967674207297101)
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -99932,7 +86580,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P1_SELECT_EVENT_ID'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -100014,7 +86662,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'event-by-the-numbers'
 ,p_region_template_options=>'#DEFAULT#:js-showMaximizeButton:t-Region--accent15:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>25
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -100029,7 +86677,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'privacy-information-notice'
 ,p_region_template_options=>'#DEFAULT#:t-Alert--colorBG:t-Alert--wizard:t-Alert--defaultIcons:t-Alert--warning'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>5
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -100048,7 +86696,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'selected-event-track'
 ,p_region_template_options=>'#DEFAULT#:t-Alert--horizontal:t-Alert--noIcon:t-Alert--warning:t-Form--xlarge'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>15
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -100064,7 +86712,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(121390356307437644674)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'Y'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -100140,7 +86788,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'ok'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--primary:t-Button--simple'
-,p_button_template_id=>wwv_flow_imp.id(239439702682486898710)
+,p_button_template_id=>2352535364915922073
 ,p_button_image_alt=>'Ok'
 ,p_button_position=>'BELOW_BOX'
 ,p_button_alignment=>'RIGHT'
@@ -100156,7 +86804,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'view-sessions'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--large:t-Button--iconRight:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Click to view sessions'
 ,p_button_position=>'BELOW_BOX'
@@ -100197,7 +86845,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -100214,7 +86862,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_RADIOGROUP'
 ,p_named_lov=>'EVENT_BY_NUMBERS_REPORT_TYPE'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large:margin-left-md:t-Form-fieldContainer--radioButtonGroup'
 ,p_lov_display_extra=>'NO'
 ,p_security_scheme=>wwv_flow_imp.id(47700299886470638522)
@@ -100257,7 +86905,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -101108,7 +87756,7 @@ wwv_flow_imp_page.create_page(
 '}',
 '',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439666605433898651)
+,p_step_template=>2530078137798257870
 ,p_page_template_options=>'#DEFAULT#'
 ,p_protection_level=>'C'
 ,p_help_text=>'No help is available for this page.'
@@ -101124,13 +87772,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_plug_display_condition_type=>'NEVER'
 );
@@ -101139,7 +87787,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Committee Members'
 ,p_static_id=>'committee-members'
 ,p_region_name=>'voting-members'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>40
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--scrollBody'
@@ -101157,7 +87805,7 @@ wwv_flow_imp_page.create_report_region(
 'order by 1'))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_headings_type=>'NO_HEADINGS'
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -101194,7 +87842,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'expandsidebar'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_01'
@@ -101215,14 +87863,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'t-LinksList--showBadge:t-LinksList--actions'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_02'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(239614906217352121418)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439697782872898702)
+,p_list_template_id=>4075788786379660133
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_plug_header=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '<button class="t-Body-actionsToggle side-body" type="button" id="collapseTags" title="Collapse"> <span class="t-Icon fa fa-chevron-left" aria-hidden="true"></span></button>',
@@ -101235,7 +87883,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'sessions'
 ,p_region_name=>'sessionsIR'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -101959,7 +88607,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'tag-actions'
 ,p_region_template_options=>'#DEFAULT#:margin-top-sm:margin-bottom-md'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_02'
@@ -101973,7 +88621,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(230621980713201505829)
 ,p_name=>'Totals'
 ,p_static_id=>'totals'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>30
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--scrollBody'
@@ -102067,7 +88715,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -102147,7 +88795,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'goalsRegion'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:t-Region--noUI:t-Region--scrollBody:t-Form--labelsAbove'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_03'
@@ -102163,7 +88811,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'track-name'
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--xlarge'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_03'
@@ -102181,7 +88829,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Add Session'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
 ,p_button_redirect_url=>'f?p=&APP_ID.:3:&SESSION.::&DEBUG.:RP,3:P3_EVENT_ID,P3_EVENT_TRACK_ID:&P1_EVENT_ID.,&P1_TRACK_ID.'
@@ -102197,7 +88845,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'edit-goals'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--noUI'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'&EDIT_BUTTON.'
 ,p_button_position=>'RIGHT_OF_TITLE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:4:&SESSION.::&DEBUG.:RP,4:P4_ID:&P1_TRACK_ID.'
@@ -102212,7 +88860,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'maintain-tags'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight:t-Button--gapLeft:t-Button--gapTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Maintain Tags'
 ,p_button_position=>'NEXT'
 ,p_button_redirect_url=>'f?p=&APP_ID.:7:&SESSION.::&DEBUG.:RP,7::'
@@ -102227,7 +88875,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'more-stats'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--noUI:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'More stats'
 ,p_button_position=>'BELOW_BOX'
 ,p_button_alignment=>'RIGHT'
@@ -102242,7 +88890,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'view-members'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--noUI:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'View Members'
 ,p_button_position=>'BELOW_BOX'
 ,p_button_alignment=>'RIGHT'
@@ -102302,7 +88950,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'30-mins'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -102323,7 +88971,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'50-mins'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -102344,7 +88992,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'60-mins'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -102365,7 +89013,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Comps'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -102384,7 +89032,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Sessions'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -102414,7 +89062,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Track Name'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702167244898707)
+,p_field_template=>2044213549383960320
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -103124,7 +89772,7 @@ wwv_flow_imp_page.create_page(
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
 ,p_javascript_code=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';',
+'',
 'var htmldb_ch_message=''"OK_TO_GET_NEXT_PREV_PK_VALUE"'';'))
 ,p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'td[headers="FULL_NAME"] {white-space: nowrap;}',
@@ -103179,7 +89827,7 @@ wwv_flow_imp_page.create_page(
 '}',
 '',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#:ui-dialog--stretch'
 ,p_dialog_height=>'800'
 ,p_dialog_width=>'1000'
@@ -103188,7 +89836,7 @@ wwv_flow_imp_page.create_page(
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180030Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261207033742Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
 ,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -103199,7 +89847,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_css_classes=>'kv-solid-background'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:js-showMaximizeButton:t-Region--noUI:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103228,7 +89876,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'additional'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:js-useLocalStorage:is-collapsed:t-Region--scrollBody:t-Form--labelsAbove'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>70
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -103246,7 +89894,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967943650031393)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>60
 ,p_plug_new_grid_row=>false
 ,p_plug_display_column=>8
@@ -103263,7 +89911,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#:t-ButtonRegion--slimPadding:t-ButtonRegion--noUI'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103279,7 +89927,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_static_id=>'chart'
 ,p_region_name=>'voteStatsRegion'
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967943650031393)
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -103313,7 +89961,7 @@ wwv_flow_imp_page.create_report_region(
 ', (select count(*) total_votes from ks_session_votes v where v.session_id = :P3_ID and v.vote_type = ''BLIND'' and v.vote is not null) t;'))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -103385,7 +90033,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967685932031390)
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103399,7 +90047,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Committee Votes'
 ,p_static_id=>'committee-votes'
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967762888031391)
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -103419,7 +90067,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>25
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -103469,7 +90117,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Details'
 ,p_static_id=>'details'
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967932691031392)
-,p_template=>wwv_flow_imp.id(239439678122711898670)
+,p_template=>2667762537863948531
 ,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -103488,7 +90136,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>50
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -103541,7 +90189,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'internalRegion'
 ,p_region_template_options=>'#DEFAULT#:js-dialog-size600x400'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439680417704898679)
+,p_plug_template=>2676101389122137577
 ,p_plug_display_sequence=>90
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103559,7 +90207,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenter-nav-buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -103574,7 +90222,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967685932031390)
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_display_point=>'SUB_REGIONS'
@@ -103591,7 +90239,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47328967932691031392)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103607,7 +90255,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'detailsRegion'
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--labelsAbove'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -103627,7 +90275,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_css_classes=>'kv-solid-background'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:js-showMaximizeButton:t-Region--noUI:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103656,7 +90304,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'votes'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>80
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -103675,7 +90323,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'abstract'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--iconRight:t-Button--pill'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Abstract'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.:RP,5:P5_ID,P5_SHOW_TYPE:&P3_ID.,SESSION_ABSTRACT'
 ,p_button_condition=>'P3_ID'
@@ -103694,7 +90342,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'admin-edit'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Edit'
 ,p_button_position=>'CREATE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:15:&SESSION.::&DEBUG.:RP,15:P15_ID:&P3_ID.'
@@ -103711,7 +90359,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -103724,7 +90372,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Session'
 ,p_button_position=>'CREATE'
@@ -103740,16 +90388,18 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(239439712598833898877)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition_type=>'NEVER'
 ,p_security_scheme=>wwv_flow_imp.id(239441922505549462239)
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(239439715478343899273)
@@ -103759,7 +90409,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'get-next-session-id'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--pillEnd'
-,p_button_template_id=>wwv_flow_imp.id(239439702682486898710)
+,p_button_template_id=>2352535364915922073
 ,p_button_image_alt=>'Next'
 ,p_button_redirect_url=>'javascript:apex.submit(''GET_NEXT_SESSION_ID'')'
 ,p_button_condition=>'P3_ID_NEXT'
@@ -103780,7 +90430,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'get-previous-session-id'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--pillStart'
-,p_button_template_id=>wwv_flow_imp.id(239439702682486898710)
+,p_button_template_id=>2352535364915922073
 ,p_button_image_alt=>'Previous'
 ,p_button_redirect_url=>'javascript:apex.submit(''GET_PREVIOUS_SESSION_ID'')'
 ,p_button_condition=>'P3_ID_PREV'
@@ -103801,7 +90451,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'move'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Move Session'
 ,p_button_position=>'CREATE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:6:&SESSION.::&DEBUG.:RP,6:P6_ID:&P3_ID.'
@@ -103819,7 +90469,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_static_id=>'BIO_BTN'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--link'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Presenter Bio'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.:RP,5:P5_ID,P5_SHOW_TYPE,P5_PRESENTER,P5_PRESENTER_USER_ID:&P3_ID.,PRESENTER_BIOGRAPHY,&P3_PRESENTER.,&P3_PRESENTER_USER_ID.'
 ,p_grid_new_row=>'N'
@@ -103835,7 +90485,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Save'
 ,p_button_position=>'CREATE'
@@ -103853,7 +90503,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save-internal'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Save'
 ,p_button_position=>'CREATE'
@@ -103871,7 +90521,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'summary'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--iconRight:t-Button--pillStart'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Summary'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.:RP,5:P5_ID,P5_SHOW_TYPE:&P3_ID.,SESSION_SUMMARY'
 ,p_button_condition=>'P3_ID'
@@ -103891,7 +90541,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'video'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--iconRight:t-Button--pillEnd'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Video'
 ,p_button_redirect_url=>'javascript:window.open($v(''P3_VIDEO_LINK''), ''_blank'')'
 ,p_button_condition=>'P3_VIDEO_LINK'
@@ -103977,7 +90627,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_grid_label_column_span=>1
 ,p_display_when=>'P3_ID'
 ,p_display_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -103997,7 +90647,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104032,7 +90682,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Presenter''s company name.<br>',
@@ -104061,7 +90711,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>2
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104087,7 +90737,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>2
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104150,7 +90800,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_grid_label_column_span=>2
 ,p_display_when=>'P3_ID'
 ,p_display_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104202,7 +90852,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>2
 ,p_grid_column=>3
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104225,7 +90875,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>70
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Notes internal and only visible to admins, track owners and viewers.'
 ,p_encrypt_session_state_yn=>'N'
@@ -104253,7 +90903,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_grid_label_column_span=>2
 ,p_display_when=>'P3_OTHER_SESSIONS'
 ,p_display_when_type=>'ITEM_IS_NOT_ZERO'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104291,7 +90941,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
 ,p_read_only_when_type=>'ALWAYS'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104327,7 +90977,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
 ,p_read_only_when_type=>'ALWAYS'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104368,7 +91018,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>500
 ,p_colspan=>4
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--postTextBlock'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104393,7 +91043,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>30
 ,p_cMaxlength=>500
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--postTextBlock'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104415,7 +91065,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>20
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104438,15 +91088,15 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>5
 ,p_begin_on_new_line=>'N'
 ,p_grid_column=>5
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Enter a numeric value that represents the ranking of this session. In general this is useful for Alternate session.'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20251210015540Z')
-,p_updated_by=>'JORGE@RIMBLAS.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045110Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47698863395775269688)
@@ -104465,7 +91115,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>2
 ,p_grid_column=>1
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -104488,7 +91138,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>500
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104517,15 +91167,15 @@ wwv_flow_imp_page.create_page_item(
 ,p_grid_label_column_span=>1
 ,p_read_only_when=>'P3_ID'
 ,p_read_only_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_protection_level=>'S'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20240219194806Z')
-,p_updated_by=>'JORGE@RIMBLAS.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(239439713717105899200)
@@ -104550,7 +91200,7 @@ wwv_flow_imp_page.create_page_item(
 ''))
 ,p_cSize=>30
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_inline_help_text=>'Preferred format: &P3_PREFERRED_FORMAT.'
 ,p_encrypt_session_state_yn=>'N'
@@ -104580,7 +91230,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -104626,7 +91276,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104647,7 +91297,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'SUB_CATEGORY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104675,7 +91325,7 @@ wwv_flow_imp_page.create_page_item(
 ' order by tag_count desc, tag'))
 ,p_lov_display_null=>'YES'
 ,p_colspan=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -104710,7 +91360,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>30
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -104734,7 +91384,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>70
 ,p_colspan=>5
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104762,7 +91412,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_grid_label_column_span=>1
 ,p_display_when=>'P3_ID'
 ,p_display_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104782,7 +91432,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -104803,7 +91453,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_display_when=>'P3_VIDEO_LINK'
 ,p_display_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_css_classes=>'markdown '
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
@@ -105146,7 +91796,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(239441922505549462239)
 ,p_dialog_width=>'1024px'
@@ -105154,8 +91804,8 @@ wwv_flow_imp_page.create_page(
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20240105051732Z')
-,p_last_updated_by=>'JORGE@RIMBLAS.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(181706301731900343987)
@@ -105163,7 +91813,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -105179,7 +91829,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'counts-per-length'
 ,p_parent_plug_id=>wwv_flow_imp.id(181706301308572343976)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_new_grid_row=>false
 ,p_plug_display_point=>'SUB_REGIONS'
@@ -105200,7 +91850,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47328757164330674119)
 ,p_region_template_options=>'#DEFAULT#:is-expanded:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -105215,7 +91865,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47328757164330674119)
 ,p_region_template_options=>'#DEFAULT#:is-expanded:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_display_point=>'SUB_REGIONS'
@@ -105230,7 +91880,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'edit-track-goals'
 ,p_region_template_options=>'#DEFAULT#:t-Form--large'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -105245,7 +91895,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'session-counts'
 ,p_parent_plug_id=>wwv_flow_imp.id(181706301308572343976)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>3
@@ -105265,7 +91915,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'track'
 ,p_parent_plug_id=>wwv_flow_imp.id(181706301308572343976)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -105283,7 +91933,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'voter-instructions-help'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noBorder:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -105300,7 +91950,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -105313,7 +91963,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -105334,7 +91984,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>30
 ,p_cMaxlength=>32
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'An optional alternate name you want to use for this track. (i.e. BI for Business Intelligence or APEX for Oracle Application Express)'
 ,p_encrypt_session_state_yn=>'N'
@@ -105360,7 +92010,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>4000
 ,p_cHeight=>5
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'If set, this field overrides the default system message shown to public voters while voting on this track. <br>',
@@ -105386,7 +92036,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>30
 ,p_cMaxlength=>4000
 ,p_cHeight=>5
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'If set, this field overrides the default system message shown to committee members while voting on this track. <br>',
@@ -105425,7 +92075,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>6
 ,p_grid_label_column_span=>6
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of <b>30-minute</b> sessions this track can accept.<br>',
@@ -105450,7 +92100,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>6
 ,p_grid_label_column_span=>6
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of <b>50-minute</b> sessions this track can accept.<br>',
@@ -105475,7 +92125,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>6
 ,p_grid_label_column_span=>6
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of <b>60-minute</b> sessions this track can accept.<br>',
@@ -105501,7 +92151,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>6
 ,p_cMaxlength=>255
 ,p_grid_label_column_span=>6
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of event comps (speakers) this track can accept.<br>',
@@ -105509,9 +92159,9 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20240105051732Z')
-,p_updated_by=>'JORGE@RIMBLAS.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(181706304156950344061)
@@ -105525,7 +92175,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>6
 ,p_grid_label_column_span=>6
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of sessions this track can accept.<br>',
@@ -105533,9 +92183,9 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20240105051732Z')
-,p_updated_by=>'JORGE@RIMBLAS.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(121390357356321644685)
@@ -105547,7 +92197,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'NAME'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -105676,25 +92326,21 @@ wwv_flow_imp_page.create_page(
 '}',
 'apex.util.getTopApex().jQuery(".P5-Page .ui-dialog-content").dialog("option", "title", show_title);',
 ''))
-,p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'img.avatar {',
-'    width: 240px;',
-'}'))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_css_classes=>'P5-Page'
 ,p_dialog_chained=>'N'
 ,p_page_component_map=>'03'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261207040355Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261207041539Z')
 ,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(47329251138053910490)
 ,p_plug_name=>'Content'
 ,p_static_id=>'content'
-,p_region_template_options=>'#DEFAULT#:t-Region--hideHeader:t-Region--textContent:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_region_template_options=>'#DEFAULT#:t-Region--hideHeader js-addHiddenHeadingRoleDesc:t-Region--textContent:t-Region--scrollBody'
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -105738,7 +92384,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(21392492097048823)
 ,p_name=>'{Presenter}'
 ,p_static_id=>'presenter'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-ContextualInfo-item--stacked:t-ContextualInfo-label--stacked:t-Report--hideNoPagination'
@@ -105752,7 +92398,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_display_condition_type=>'VAL_OF_ITEM_IN_COND_EQ_COND2'
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(32110867913540294504)
+,p_query_row_template=>2119200326351924400
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
@@ -105762,7 +92408,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_sort_null=>'L'
 ,p_plug_query_strip_html=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20261207032521Z')
-,p_updated_on=>wwv_flow_imp.dz('20261207040355Z')
+,p_updated_on=>wwv_flow_imp.dz('20261207041416Z')
 ,p_created_by=>'JORGE'
 ,p_updated_by=>'JORGE'
 );
@@ -105920,7 +92566,9 @@ wwv_flow_imp_page.create_report_columns(
 ,p_column_display_sequence=>30
 ,p_column_html_expression=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '<div class="u-flex u-align-items-center">',
-'    <div class="u-order-1 u-align-self-center"><img src="#PROFILE_PICTURE#" class="avatar"></div>',
+'    <div class="u-order-1 u-align-self-center">',
+'        <span class="t-Avatar t-Avatar--image t-Avatar--xl"><img src="#PROFILE_PICTURE#"></span>',
+'    </div>',
 '    <div class="u-order-2">',
 '        <div class="u-text-title-3">#FULL_NAME#</div>',
 '        <div class="u-text-body-md">#COMPANY#</div>',
@@ -105934,7 +92582,7 @@ wwv_flow_imp_page.create_report_columns(
 ,p_disable_sort_column=>'N'
 ,p_derived_column=>'N'
 ,p_include_in_export=>'Y'
-,p_updated_on=>wwv_flow_imp.dz('20261207040354Z')
+,p_updated_on=>wwv_flow_imp.dz('20261207041416Z')
 ,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_report_columns(
@@ -106040,14 +92688,14 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>'Move Session between Tracks'
 ,p_autocomplete_on_off=>'OFF'
 ,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#:ui-dialog--stretch'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20211101024853Z')
-,p_last_updated_by=>'KCANNELL@THTECHNOLOGY.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(47348820717591743409)
@@ -106055,7 +92703,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -106071,7 +92719,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'move-session-between-tracks'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -106087,7 +92735,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47347812881050288614)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -106102,7 +92750,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'new-track-details'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noUI:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>30
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -106118,7 +92766,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'detailsRegion'
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--labelsAbove'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -106137,7 +92785,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47347812881050288614)
 ,p_region_template_options=>'#DEFAULT#:t-Alert--horizontal:t-Alert--defaultIcons:t-Alert--warning'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_display_column=>8
@@ -106159,7 +92807,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'CLOSE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:3:&SESSION.::&DEBUG.:RP::'
@@ -106173,7 +92821,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -106194,7 +92842,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>30
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Presenter''s company name.<br>',
@@ -106221,7 +92869,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>2
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -106245,7 +92893,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>2
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -106283,7 +92931,7 @@ wwv_flow_imp_page.create_page_item(
 'from ks_events_tracks_v',
 'where event_id = :P6_EVENT_ID',
 'order by 1'))
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -106315,7 +92963,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_lov=>'STATIC2:Track Owners;Y'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -106336,7 +92984,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_lov=>'STATIC2:All Voters;Y'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -106370,7 +93018,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>500
 ,p_colspan=>4
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--postTextBlock'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -106395,13 +93043,15 @@ wwv_flow_imp_page.create_page_item(
 ,p_grid_label_column_span=>1
 ,p_read_only_when=>'P6_ID'
 ,p_read_only_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_protection_level=>'S'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47348854282251825119)
@@ -106424,7 +93074,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_cascade_parent_items=>'P6_EVENT_TRACK_ID'
 ,p_ajax_items_to_submit=>'P6_EVENT_ID'
 ,p_ajax_optimize_refresh=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -106447,7 +93097,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -106476,7 +93126,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_cascade_parent_items=>'P6_EVENT_TRACK_ID'
 ,p_ajax_items_to_submit=>'P6_EVENT_ID'
 ,p_ajax_optimize_refresh=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -106501,7 +93151,7 @@ wwv_flow_imp_page.create_page_item(
 ' where content_type = ''SESSION'' || '':'' || :P6_EVENT_TRACK_ID',
 ' order by tag_count desc, tag'))
 ,p_lov_display_null=>'YES'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -106530,7 +93180,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>70
 ,p_colspan=>5
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -106679,7 +93329,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Maintain Tags'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_component_map=>'03'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
@@ -106692,7 +93342,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -106706,7 +93356,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(47358583816263321893)
 ,p_name=>'Empty Tags'
 ,p_static_id=>'empty-tags'
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -106719,7 +93369,7 @@ wwv_flow_imp_page.create_report_region(
 '  and tag_count = 0'))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_no_data_found=>'There are no zero count tags.'
@@ -106772,7 +93422,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -106785,7 +93435,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'delete-empty-tags'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Remove Empty Tags'
 ,p_button_position=>'NEXT'
 ,p_icon_css_classes=>'fa-tag'
@@ -106868,7 +93518,7 @@ wwv_flow_imp_page.create_page(
 ,p_autocomplete_on_off=>'OFF'
 ,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
 ,p_inline_css=>'#event-admins .L {font-weight: bold;}'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_chained=>'N'
 ,p_protection_level=>'C'
@@ -106882,7 +93532,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Event Admins'
 ,p_static_id=>'event-admins'
 ,p_region_name=>'event-admins'
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#'
@@ -106927,7 +93577,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'event-track-committee'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -107132,7 +93782,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Comp Details'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'03'
@@ -107144,7 +93794,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(47778954792747146213)
 ,p_name=>'Comp Speakers'
 ,p_static_id=>'comp-speakers'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--noBorder:t-Region--scrollBody'
@@ -107183,7 +93833,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -107287,7 +93937,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'18'
@@ -107302,20 +93952,20 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(223635873346344899817)
 ,p_name=>'Company Counts (Top 10)'
 ,p_static_id=>'company-counts-top'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:i-h320:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -107332,7 +93982,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>10
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_no_data_found=>'No data found.'
@@ -107376,7 +94026,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(230621981430822505836)
 ,p_name=>'Content Category'
 ,p_static_id=>'content-category'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>40
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#:i-h320:t-Region--scrollBody'
@@ -107394,7 +94044,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -107434,7 +94084,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Content Tags'
 ,p_static_id=>'content-tags'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>60
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -107560,7 +94210,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(230621981685173505839)
 ,p_name=>'Content Type'
 ,p_static_id=>'content-type'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>50
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#:i-h320:t-Region--scrollBody'
@@ -107578,7 +94228,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -107619,7 +94269,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'legend'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>70
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -107633,7 +94283,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(239477469765945256752)
 ,p_name=>'Status Counts'
 ,p_static_id=>'status-counts'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:i-h320:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -107670,7 +94320,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_no_data_found=>'No data found.'
@@ -107772,7 +94422,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Change Event Track'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
@@ -107785,7 +94435,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'change-event-track'
 ,p_region_template_options=>'#DEFAULT#:t-Region--removeHeader js-removeLandmark:t-Region--noUI:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -107842,7 +94492,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -107953,7 +94603,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SPEAKERS-MINUTES-ACCEPTED-NO-TRACKS'
 ,p_step_title=>'Speakers Minutes Accepted - No tracks'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -107968,7 +94618,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -107987,7 +94637,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Speaker Minutes Accepted'
 ,p_static_id=>'speaker-minutes-accepted'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -108202,7 +94852,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -108257,15 +94907,14 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Admin Session Edit'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20231228110741Z')
-,p_last_updated_by=>'KIBEHA@GMAIL.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(47712190761957494440)
@@ -108273,7 +94922,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'admin-session-edit'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -108289,7 +94938,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47712190761957494440)
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -108304,7 +94953,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -108322,7 +94971,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'CLOSE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:3:&SESSION.::&DEBUG.:RP::'
@@ -108336,7 +94985,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Create'
 ,p_button_position=>'NEXT'
@@ -108350,17 +94999,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47712191442497494442)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P15_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47712191282468494442)
@@ -108370,7 +95021,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -108391,7 +95042,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>30
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108414,7 +95065,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108434,7 +95085,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CONTAINS_DEMO_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108454,7 +95105,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108475,7 +95126,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108496,7 +95147,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>20
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108515,7 +95166,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108534,7 +95185,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108556,7 +95207,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_named_lov=>'EVENTS'
 ,p_lov_display_null=>'YES'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -108580,7 +95231,7 @@ wwv_flow_imp_page.create_page_item(
 'order by 1'))
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -108600,7 +95251,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>20
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108639,7 +95290,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'&LOV_NULL_TEXT.'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108662,7 +95313,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108681,7 +95332,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'PRESENTED_ANYTHING_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108702,7 +95353,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108724,7 +95375,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'PRESENTED_BEFORE_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108745,7 +95396,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108768,7 +95419,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108790,7 +95441,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108811,7 +95462,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108833,7 +95484,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>20
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108853,14 +95504,14 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>5
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20231228110105Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47712174307661333688)
@@ -108872,7 +95523,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_YES_NO'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108892,7 +95543,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'&LOV_NULL_TEXT.'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -108914,7 +95565,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>255
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108938,7 +95589,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>500
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -108960,12 +95611,14 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>255
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47712201301351494732)
@@ -108980,7 +95633,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109003,7 +95656,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109026,7 +95679,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Pending -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -109044,7 +95697,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'SUBMISSION_DATE'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109067,7 +95720,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109089,7 +95742,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>1000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109110,7 +95763,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>60
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109134,7 +95787,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>500
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109157,7 +95810,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>500
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109176,7 +95829,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109195,7 +95848,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109217,7 +95870,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109239,7 +95892,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'WEBINAR_WILLING_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -109495,7 +96148,7 @@ wwv_flow_imp_page.create_page(
 '',
 '/* END pie */',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_component_map=>'18'
 ,p_created_on=>wwv_flow_imp.dz('20211115180031Z')
@@ -109509,13 +96162,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_report_region(
@@ -109523,7 +96176,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Committee Votes'
 ,p_static_id=>'committee-votes'
 ,p_region_name=>'voteStatsRegion'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>40
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody:t-Form--slimPadding'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -109555,7 +96208,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -109620,7 +96273,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'list-of-all-votes'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:js-showMaximizeButton:t-Region--noBorder:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>110
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -110008,7 +96661,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Public Votes'
 ,p_static_id=>'public-votes'
 ,p_region_name=>'blindVoteStatsRegion'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>50
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody:t-Form--slimPadding'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -110040,7 +96693,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -110103,7 +96756,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(47329693563241813883)
 ,p_name=>'Session Voting Stats'
 ,p_static_id=>'session-voting-stats'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>80
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
@@ -110153,7 +96806,7 @@ wwv_flow_imp_page.create_report_region(
 ''))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -110298,7 +96951,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'sessions-with-zero-committee-votes'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>90
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -110434,7 +97087,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'sessions-with-zero-public-votes'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>100
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_new_grid_row=>false
@@ -110576,7 +97229,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>5
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -110642,7 +97295,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>5
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -110806,7 +97459,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
@@ -110820,7 +97473,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'preferences'
 ,p_parent_plug_id=>wwv_flow_imp.id(223629990306654896579)
 ,p_region_template_options=>'#DEFAULT#:t-Region--noUI:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>5
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -110840,7 +97493,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629990306654896579)
 ,p_region_template_options=>'#DEFAULT#:t-Alert--horizontal:t-Alert--noIcon:t-Alert--warning'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -110855,7 +97508,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'user-preferences'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -110872,7 +97525,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'TOP'
 ,p_button_alignment=>'RIGHT'
@@ -110886,7 +97539,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'TOP'
@@ -110912,7 +97565,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'EXPRESSION'
 ,p_source_language=>'PLSQL'
 ,p_display_as=>'NATIVE_SINGLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'A Confetti "explosion" happens whenever a session is "Accepted". To disable the confetti, turn this option on.'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -110935,7 +97588,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>254
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -110957,7 +97610,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>50
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -110994,7 +97647,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>50
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -111014,7 +97667,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>200
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -111031,7 +97684,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>200
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -111048,7 +97701,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>200
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -111065,7 +97718,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_protection_level=>'S'
 ,p_encrypt_session_state_yn=>'N'
@@ -111241,7 +97894,7 @@ wwv_flow_imp_page.create_page(
 ,p_name=>'Spotlight Redirect Page'
 ,p_step_title=>'Spotlight Redirect Page'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20211115180032Z')
@@ -111254,7 +97907,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'no-access'
 ,p_region_template_options=>'#DEFAULT#:t-Alert--horizontal:t-Alert--defaultIcons:t-Alert--danger'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -111385,7 +98038,7 @@ wwv_flow_imp_page.create_page(
 '    height: 73px;',
 '    border-radius: 0;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439667558322898652)
+,p_step_template=>2104585595298951431
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_is_public_y_n=>'Y'
 ,p_page_component_map=>'12'
@@ -111399,7 +98052,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'odtug-abstract-review'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681563277898679)
+,p_plug_template=>2677585639786677191
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -111416,7 +98069,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'forgot-password'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--noUI'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Forgot password?'
 ,p_button_position=>'NEXT'
 );
@@ -111428,7 +98081,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'login'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Log In'
 ,p_button_position=>'NEXT'
@@ -111482,7 +98135,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_PASSWORD'
 ,p_cSize=>40
 ,p_cMaxlength=>100
-,p_field_template=>wwv_flow_imp.id(239439702167244898707)
+,p_field_template=>2044213549383960320
 ,p_item_css_classes=>'icon-login-password'
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
@@ -111500,7 +98153,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_when=>'apex_authentication.persistent_cookies_enabled'
 ,p_display_when2=>'PLSQL'
 ,p_display_when_type=>'EXPRESSION'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'use_defaults', 'Y')).to_clob
@@ -111522,7 +98175,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>40
 ,p_cMaxlength=>100
-,p_field_template=>wwv_flow_imp.id(239439702167244898707)
+,p_field_template=>2044213549383960320
 ,p_item_css_classes=>'icon-login-username'
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
@@ -111664,7 +98317,7 @@ wwv_flow_imp_page.create_page(
 ,p_first_item=>'AUTO_FIRST_ITEM'
 ,p_autocomplete_on_off=>'OFF'
 ,p_inline_css=>'#P102_USERNAME_DISPLAY {text-transform: uppercase;}'
-,p_step_template=>wwv_flow_imp.id(239439667558322898652)
+,p_step_template=>2104585595298951431
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_is_public_y_n=>'Y'
 ,p_protection_level=>'C'
@@ -111680,7 +98333,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_icon_css_classes=>'fa-key'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681563277898679)
+,p_plug_template=>2677585639786677191
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -111697,7 +98350,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'reset-password'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Reset Password'
 ,p_button_position=>'NEXT'
@@ -111724,7 +98377,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_PASSWORD'
 ,p_cSize=>30
 ,p_cMaxlength=>100
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_css_classes=>'icon-login-password'
 ,p_item_template_options=>'#DEFAULT#'
 ,p_inline_help_text=>'<i>10 character minimum. Multi-word phrases are more <a href="https://xkcd.com/936/" target="_blank">secure</a></i>'
@@ -111743,7 +98396,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_PASSWORD'
 ,p_cSize=>30
 ,p_cMaxlength=>100
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_css_classes=>'icon-login-password'
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -111765,7 +98418,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Username'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702167244898707)
+,p_field_template=>2044213549383960320
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -111868,7 +98521,7 @@ wwv_flow_imp_page.create_page(
 ,p_name=>'Reports'
 ,p_step_title=>'Reports'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_component_map=>'06'
 ,p_created_on=>wwv_flow_imp.dz('20211115180032Z')
@@ -111882,13 +98535,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -111898,13 +98551,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:u-colors'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(47329665221480595316)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
+,p_list_template_id=>2071422514019082236
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 end;
@@ -111920,7 +98573,7 @@ wwv_flow_imp_page.create_page(
 '#P1010_SELECT_EVENT_ID_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -111936,13 +98589,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -111951,7 +98604,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'general-voting-report'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -111967,7 +98620,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47329601128921601993)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -112318,7 +98971,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -112377,7 +99030,7 @@ wwv_flow_imp_page.create_page(
 '    width: 20px;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -112392,7 +99045,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'all-sessions'
 ,p_region_name=>'sessionsIR'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>30
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -113036,13 +99689,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -113051,7 +99704,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -113075,7 +99728,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -113247,7 +99900,7 @@ wwv_flow_imp_page.create_page(
 '#P1030_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -113263,13 +99916,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -113278,7 +99931,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters-with-multiple-sessions'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -113435,7 +100088,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -113457,7 +100110,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -113600,7 +100253,7 @@ wwv_flow_imp_page.create_page(
 '#P1040_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -113616,13 +100269,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -113631,7 +100284,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'submission-trend'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -113779,7 +100432,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -113863,7 +100516,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Week Zoom'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'03'
@@ -113875,7 +100528,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(47710260674187051770)
 ,p_name=>'Week Zoom'
 ,p_static_id=>'week-zoom'
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -113892,7 +100545,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P1041_EVENT_ID,P1041_YEAR,P1041_WEEK'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_no_data_found=>'No data found.'
@@ -113953,7 +100606,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -113970,7 +100623,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Year'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -113994,7 +100647,7 @@ wwv_flow_imp_page.create_page(
 '#P1040_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -114010,14 +100663,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'breadcrumb'
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_created_on=>wwv_flow_imp.dz('20211218044206Z')
 ,p_updated_on=>wwv_flow_imp.dz('20211218044621Z')
@@ -114029,7 +100682,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Submissions by Track'
 ,p_static_id=>'submissions-by-track'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -114231,7 +100884,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -114340,7 +100993,7 @@ wwv_flow_imp_page.create_page(
 '#P1040_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -114355,7 +101008,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Abstracts by Track'
 ,p_static_id=>'abstracts-by-track'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -114557,7 +101210,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -114665,7 +101318,7 @@ wwv_flow_imp_page.create_page(
 '#P1050_EXCLUDE_ME_CONTAINER .t-Form-labelContainer {',
 ' width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'18'
@@ -114680,13 +101333,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -114695,7 +101348,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'page-views-activity-log'
 ,p_region_template_options=>'#DEFAULT#:js-showMaximizeButton'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -114974,7 +101627,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Exclude me?'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_encrypt_session_state_yn=>'N'
@@ -115021,7 +101674,7 @@ wwv_flow_imp_page.create_page(
 '#P1030_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -115036,14 +101689,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'breadcrumb'
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_created_on=>wwv_flow_imp.dz('20211115181527Z')
 ,p_updated_on=>wwv_flow_imp.dz('20211115181859Z')
@@ -115056,7 +101709,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters-with-multiple-accepted-sessions'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -115214,7 +101867,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -115236,7 +101889,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -115380,7 +102033,7 @@ wwv_flow_imp_page.create_page(
 '#P1030_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -115394,7 +102047,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'ACE Presenters with No Sessions Accepted'
 ,p_static_id=>'ace-presenters-with-no-sessions-accepted'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -115547,14 +102200,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'breadcrumb'
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_created_on=>wwv_flow_imp.dz('20211115181552Z')
 ,p_updated_on=>wwv_flow_imp.dz('20211115183123Z')
@@ -115577,7 +102230,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -115599,7 +102252,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -115698,7 +102351,7 @@ wwv_flow_imp_page.create_page(
 '#P1030_COUNT_CONTAINER .t-Form-labelContainer {',
 '    width: auto;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -115713,14 +102366,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'breadcrumb'
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_created_on=>wwv_flow_imp.dz('20211115183102Z')
 ,p_updated_on=>wwv_flow_imp.dz('20211115183138Z')
@@ -115732,7 +102385,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Companies with Multiple Presenters per Track'
 ,p_static_id=>'companies-with-multiple-presenters-per-track'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -115945,7 +102598,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -115969,7 +102622,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -116066,7 +102719,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SPEAKERS-MINUTES-ACCEPTED'
 ,p_step_title=>'Speakers Minutes Accepted'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -116083,13 +102736,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250217201055Z')
@@ -116102,7 +102755,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -116121,7 +102774,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Speaker Minutes Accepted'
 ,p_static_id=>'speaker-minutes-accepted'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -116351,7 +103004,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -116406,7 +103059,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'COMPANY-ACCEPTED-SESSION-COUNT'
 ,p_step_title=>'Company Accepted Session Count'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -116423,13 +103076,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250218071315Z')
@@ -116442,7 +103095,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Company Accepted Session Count'
 ,p_static_id=>'company-accepted-session-count'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -116894,7 +103547,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -116923,7 +103576,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -116978,7 +103631,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'KSCOPE24-SESSION-SCHEDULE'
 ,p_step_title=>'Kscope24 Session Schedule'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'23'
@@ -116992,7 +103645,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Kscope24 Session Schedule'
 ,p_static_id=>'kscope24-session-schedule'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(32110752824036294412)
+,p_plug_template=>2076152157930740558
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -117035,7 +103688,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_help_text=>'No help is available for this page.'
@@ -117051,13 +103704,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -117067,13 +103720,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:u-colors'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(223629780391464480521)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
+,p_list_template_id=>2071422514019082236
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_plug_required_role=>wwv_flow_imp.id(47700299886470638522)
 );
@@ -117084,14 +103737,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:u-colors'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_new_grid_row=>false
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(223629790314175484332)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
+,p_list_template_id=>2071422514019082236
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_plug_required_role=>wwv_flow_imp.id(47700299886470638522)
 );
@@ -117106,7 +103759,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_help_text=>'No help is available for this page.'
@@ -117122,13 +103775,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -117137,7 +103790,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'track-seed'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -117295,7 +103948,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Track'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -117362,16 +104015,15 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_protection_level=>'C'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180032Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20181019160016Z')
-,p_last_updated_by=>'JRIMBLAS'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223629441503864315795)
@@ -117380,7 +104032,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629570613875783853)
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -117397,7 +104049,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -117413,7 +104065,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'maintain-track-seed'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -117430,7 +104082,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -117443,7 +104095,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Track'
 ,p_button_position=>'NEXT'
@@ -117458,17 +104110,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(223629571252453783858)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5015_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(223629571048773783858)
@@ -117478,7 +104132,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -117499,7 +104153,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'ACTIVE_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117519,7 +104173,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>32
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117539,7 +104193,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117559,7 +104213,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117593,12 +104247,14 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>5
 ,p_cMaxlength=>255
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(223629574111629783902)
@@ -117627,7 +104283,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>100
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117646,7 +104302,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117666,7 +104322,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -117763,7 +104419,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_help_text=>'No help is available for this page.'
@@ -117779,13 +104435,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -117795,7 +104451,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'eventsRegion'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -118112,7 +104768,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Event'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -118180,8 +104836,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_width=>'1024px'
@@ -118189,8 +104844,8 @@ wwv_flow_imp_page.create_page(
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180032Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20251026162343Z')
-,p_last_updated_by=>'JORGE@RIMBLAS.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223629680457572282271)
@@ -118199,7 +104854,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629630531471249846)
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>60
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118216,7 +104871,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118233,7 +104888,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629630531471249846)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_column_span=>6
 ,p_plug_display_column=>2
@@ -118251,7 +104906,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629630531471249846)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_display_point=>'SUB_REGIONS'
@@ -118269,7 +104924,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47777775083871361683)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118397,7 +105052,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47777775083871361683)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118549,7 +105204,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629630531471249846)
 ,p_region_template_options=>'#DEFAULT#:margin-top-md'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118563,7 +105218,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Event Admins'
 ,p_static_id=>'event-admins'
 ,p_parent_plug_id=>wwv_flow_imp.id(47633297455835113513)
-,p_template=>wwv_flow_imp.id(47327190723353396649)
+,p_template=>2325543309974442989
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-ContentBlock--h3'
 ,p_component_template_options=>'t-Report--stretch:t-Report--staticRowColors:t-Report--rowHighlightOff:t-Report--noBorders'
@@ -118580,7 +105235,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_display_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_headings_type=>'NO_HEADINGS'
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
@@ -118621,7 +105276,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'maintain-event'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -118637,7 +105292,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'eventAdmin'
 ,p_region_template_options=>'#DEFAULT#:js-dialog-size480x320'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439680417704898679)
+,p_plug_template=>2676101389122137577
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118653,7 +105308,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629630531471249846)
 ,p_region_template_options=>'#DEFAULT#:t-Alert--horizontal:t-Alert--noIcon:t-Alert--warning'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>70
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -118670,7 +105325,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'tracks'
 ,p_parent_plug_id=>wwv_flow_imp.id(47777775083871361683)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -119028,7 +105683,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223629630531471249846)
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:t-TabsRegion-mod--simple'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>40
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -119045,7 +105700,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'add'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Admin'
 ,p_button_position=>'CREATE'
@@ -119060,7 +105715,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'add-comped-user'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Add New User'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5170:&SESSION.::&DEBUG.:5170:P5170_EVENT_ID:&P5025_ID.'
@@ -119074,7 +105729,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'add-event-admin'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--iconRight:t-Button--gapLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Add'
 ,p_button_position=>'RIGHT_OF_TITLE'
 ,p_warn_on_unsaved_changes=>null
@@ -119088,7 +105743,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -119101,7 +105756,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Event'
 ,p_button_position=>'NEXT'
@@ -119118,7 +105773,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create-community'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'New Community'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5160:&SESSION.::&DEBUG.:5160:P5160_EVENT_ID:&P5025_ID.'
@@ -119132,7 +105787,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create-track'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'New Track'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5026:&SESSION.::&DEBUG.:5026:P5026_EVENT_ID:&P5025_ID.'
@@ -119144,17 +105799,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(223629631228716249850)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5025_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(223629631028739249850)
@@ -119164,7 +105821,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -119195,7 +105852,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
 ,p_grid_column=>2
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119228,7 +105885,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>32
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'If define, the Alias will be used when the name is presented. Use when there''s a short colloquial name to use for the event.'
 ,p_encrypt_session_state_yn=>'N'
@@ -119253,20 +105910,27 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'BEGIN_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_cMaxlength=>255
 ,p_tag_attributes=>'readonly'
 ,p_colspan=>6
 ,p_grid_column=>1
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208044738Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47327793092880359702)
@@ -119282,19 +105946,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'BLIND_VOTE_BEGIN_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_cMaxlength=>255
 ,p_tag_attributes=>'readonly'
 ,p_colspan=>6
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47327793152722359703)
@@ -119310,19 +105981,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'BLIND_VOTE_END_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_cMaxlength=>255
 ,p_tag_attributes=>'readonly'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'Y')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47540383275850615988)
@@ -119336,7 +106014,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_lov=>'STATIC:;Y'
 ,p_grid_column=>2
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>'If set, the "Public Voting" will be <i>blind</i> which means they will not see the Presenter or Company. Additionally, the Summary and Abstract will be de-identified of references to the Presenter, Co-presenter, and Company.'
@@ -119360,18 +106038,25 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'COMMITTEE_VOTE_BEGIN_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_tag_attributes=>'readonly'
 ,p_colspan=>6
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47327793395442359705)
@@ -119387,18 +106072,25 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'COMMITTEE_VOTE_END_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_tag_attributes=>'readonly'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47777966418143297088)
@@ -119410,7 +106102,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_post_element_text=>'<span class="legend">&nbsp;Recommended</span>'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'This option will copy known communities from the last event. If there''s a community you don''t want or need you''ll be able to remove it. You will need to assign tracks to the community.'
 ,p_encrypt_session_state_yn=>'N'
@@ -119427,7 +106119,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Copy last year tags'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_required_patch=>wwv_flow_imp.id(223631530751020918314)
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -119448,7 +106140,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119468,7 +106160,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119491,19 +106183,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'END_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_cMaxlength=>255
 ,p_tag_attributes=>'readonly'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208044739Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47328427903716448608)
@@ -119525,7 +106224,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
 ,p_grid_column=>2
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -119559,7 +106258,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>200
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119582,7 +106281,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>100
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119610,7 +106309,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_null_text=>'- Choose -'
 ,p_lov_cascade_parent_items=>'P5025_SELECT2_REFRESH'
 ,p_ajax_optimize_refresh=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -119629,7 +106328,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_post_element_text=>'<span class="legend">&nbsp;Recommended</span>'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'This option will create the known tracks under the event.  If there''s a track you don''t want or need you''ll be able to remove it.'
 ,p_encrypt_session_state_yn=>'N'
@@ -119660,7 +106359,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'QUERY'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Indicates is Session Board is enabled or Configured'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119683,7 +106382,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -119703,7 +106402,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -120455,16 +107154,15 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180033Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20231231114418Z')
-,p_last_updated_by=>'KIBEHA@GMAIL.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223629770308986446151)
@@ -120472,7 +107170,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>40
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -120488,7 +107186,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -120504,7 +107202,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'event-track'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -120517,7 +107215,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(47520766091536577764)
 ,p_name=>'Users with Access'
 ,p_static_id=>'users-with-access'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:t-Region--noBorder:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--stretch:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -120541,7 +107239,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P5026_ID'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -120606,7 +107304,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'vote-help-text'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:js-useLocalStorage:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -120623,7 +107321,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'CLOSE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5025:&SESSION.::&DEBUG.:RP::'
@@ -120637,7 +107335,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Track'
 ,p_button_position=>'NEXT'
@@ -120651,17 +107349,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(223629691311656315474)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5026_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(223629691068259315474)
@@ -120671,7 +107371,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -120701,7 +107401,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Indicates if the record is active or inactive.'
 ,p_encrypt_session_state_yn=>'N'
@@ -120724,7 +107424,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>32
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -120747,19 +107447,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'BLIND_VOTE_BEGIN_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_tag_attributes=>'readonly'
 ,p_grid_column=>1
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Date for when public voting begins. If this field is empty, public voting will default to this track''s event''s public voting date.'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47328103875915006374)
@@ -120775,19 +107482,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'BLIND_VOTE_END_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_tag_attributes=>'readonly'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Date for when public voting end. If this field is empty, public voting will default to this track''s event''s public voting date.'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47328754016310674087)
@@ -120803,7 +107517,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>4000
 ,p_cHeight=>5
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_help_text=>'This text is displayed to public voters once before voting on this track. If left empty, the public voter will see the default public voter text for the application instead.'
 ,p_encrypt_session_state_yn=>'N'
@@ -120827,19 +107541,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'COMMITTEE_VOTE_BEGIN_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_tag_attributes=>'readonly'
 ,p_grid_column=>1
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Date for when committee voting begins. If this field is empty, committee voting will default to this track''s event''s committee voting date.'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47328104523984011578)
@@ -120855,19 +107576,26 @@ wwv_flow_imp_page.create_page_item(
 ,p_format_mask=>'&DATE_FORMAT_MASK.'
 ,p_source=>'COMMITTEE_VOTE_END_DATE'
 ,p_source_type=>'DB_COLUMN'
-,p_display_as=>'NATIVE_DATE_PICKER'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
 ,p_cSize=>12
 ,p_tag_attributes=>'readonly'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Date for when committee voting ends. If this field is empty, committee voting will default to this track''s event''s committee voting date.'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'navigation_list_for', 'NONE',
-  'show', 'both',
-  'show_other_months', 'N')).to_clob
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'max_static', '',
+  'min_date', 'NONE',
+  'min_static', '',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045046Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47328753856847674086)
@@ -120882,7 +107610,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>30
 ,p_cMaxlength=>4000
 ,p_cHeight=>5
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_help_text=>'This text is displayed to committee voters once before voting on this track. If left empty, the committee voter will see the default committee voter text for the application instead.'
 ,p_encrypt_session_state_yn=>'N'
@@ -120902,7 +107630,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -120922,7 +107650,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -120957,12 +107685,14 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>5
 ,p_cMaxlength=>255
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(223629694357617315581)
@@ -120981,7 +107711,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_grid_label_column_span=>3
 ,p_read_only_when_type=>'ALWAYS'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -121015,7 +107745,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>5
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of sessions this track can accept.<br>',
@@ -121023,11 +107753,11 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20231231114108Z')
-,p_updated_on=>wwv_flow_imp.dz('20231231114417Z')
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
 ,p_created_by=>'KIBEHA@GMAIL.COM'
-,p_updated_by=>'KIBEHA@GMAIL.COM'
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(41905053579435291412)
@@ -121042,7 +107772,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>5
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of sessions this track can accept.<br>',
@@ -121050,11 +107780,11 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20231231114108Z')
-,p_updated_on=>wwv_flow_imp.dz('20231231114418Z')
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
 ,p_created_by=>'KIBEHA@GMAIL.COM'
-,p_updated_by=>'KIBEHA@GMAIL.COM'
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(41905053633775291413)
@@ -121069,7 +107799,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>5
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of sessions this track can accept.<br>',
@@ -121077,11 +107807,11 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20231231114108Z')
-,p_updated_on=>wwv_flow_imp.dz('20231231114418Z')
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
 ,p_created_by=>'KIBEHA@GMAIL.COM'
-,p_updated_by=>'KIBEHA@GMAIL.COM'
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(181696922865290614351)
@@ -121095,7 +107825,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>5
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of event comps/speakers this track can accept.<br>',
@@ -121103,9 +107833,9 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20231231114417Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(181696922824960614350)
@@ -121119,7 +107849,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>5
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'Number of sessions this track can accept.<br>',
@@ -121127,9 +107857,9 @@ wwv_flow_imp_page.create_page_item(
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20231231114417Z')
-,p_updated_by=>'KIBEHA@GMAIL.COM'
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(223629695193830315585)
@@ -121145,7 +107875,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_cMaxlength=>100
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -121169,7 +107899,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_display_when=>'P5026_ID'
 ,p_display_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Sessions loaded into this track'
 ,p_encrypt_session_state_yn=>'N'
@@ -121189,7 +107919,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -121209,7 +107939,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -121476,7 +108206,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'17'
@@ -121488,12 +108218,13 @@ wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223630363430717307144)
 ,p_plug_name=>'Data Load Process Train'
 ,p_static_id=>'data-load-process-train'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(223630360498832307098)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_translate_title=>'N'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
@@ -121504,7 +108235,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;"'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -121521,7 +108252,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;"'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -121538,7 +108269,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223630363729952307148)
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -121554,7 +108285,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(223630363430717307144)
 ,p_region_template_options=>'#DEFAULT#:t-Alert--colorBG:t-Alert--horizontal:t-Alert--defaultIcons:t-Alert--danger'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -121578,7 +108309,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5000:&SESSION.::&DEBUG.'
@@ -121591,7 +108322,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'next'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Next'
 ,p_button_position=>'NEXT'
@@ -121616,7 +108347,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_named_lov=>'DATE_FORMAT_OPTION'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Select this box if you would like to use the application Date/Timestamp formats during your data loading.'
@@ -121638,7 +108369,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_SELECT_LIST'
 ,p_named_lov=>'DATA_LOAD_CHARSET'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'DATA_LOAD.CHAR_SET_ITEM_HELP'
@@ -121656,7 +108387,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXTAREA'
 ,p_cSize=>80
 ,p_cHeight=>10
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -121680,7 +108411,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>2
 ,p_cMaxlength=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'If your data contains international currency symbol, enter it here. For example, if your data has "&euro;1,234.56" or "&yen;1,234.56", enter "&euro;" or "&yen;".  Otherwise the data will not load correctly.'
 ,p_encrypt_session_state_yn=>'N'
@@ -121702,7 +108433,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>2
 ,p_cMaxlength=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '<p>The decimal character separates the integer and decimal parts of a number.</p>',
@@ -121732,7 +108463,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>2
 ,p_cMaxlength=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Enter a delimiter character. You can use this character to delineate the starting and ending boundary of a data value. If you specify a delimiter character, Data Workshop ignores whitespace occurring before the starting and ending boundary of a data '
 ||'value. You can also use this option to enclose a data value with the specified delimiter character.'
@@ -121756,7 +108487,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -121771,7 +108502,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'File Name'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_FILE'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Name of the file to upload'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -121790,7 +108521,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_named_lov=>'FIRST_ROW_OPTION'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Select this box if your data contains column names in the first row.'
@@ -121812,7 +108543,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>2
 ,p_cMaxlength=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '<p>A group separator is a character that separates integer groups, for example to show thousands and millions.</p>',
@@ -121842,7 +108573,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_RADIOGROUP'
 ,p_named_lov=>'DATA_LOAD_OPTION'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -121862,7 +108593,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>2
 ,p_cMaxlength=>2
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Identify a column separator character. Use <code>\t</code> for tab separators.'
 ,p_encrypt_session_state_yn=>'N'
@@ -121905,7 +108636,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_grid_column=>6
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>'You need to be the track owner to load content.'
@@ -122082,7 +108813,7 @@ wwv_flow_imp_page.create_page(
 ,p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '#mappingRegion td {padding: 0 2px;}',
 '.rc-content-main {height: 400px; overflow: auto !important;}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'17'
@@ -122094,12 +108825,13 @@ wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223630393854837307265)
 ,p_plug_name=>'Data Load Process Train'
 ,p_static_id=>'data-load-process-train'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(223630360498832307098)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_translate_title=>'N'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
@@ -122111,7 +108843,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;"'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_source_type=>'NATIVE_DATA_UPLOAD_COLUMN_MAPPING'
@@ -122127,7 +108859,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5000:&SESSION.::&DEBUG.'
@@ -122140,7 +108872,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'next'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Next'
 ,p_button_position=>'NEXT'
@@ -122154,7 +108886,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'previous'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Previous'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5030:&SESSION.::&DEBUG.'
@@ -122332,7 +109064,7 @@ wwv_flow_imp_page.create_page(
 'table.standardLook td {',
 '    border: 1px solid #D4D4D4;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'03'
@@ -122344,12 +109076,13 @@ wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223630397423795307270)
 ,p_plug_name=>'Data Load Process Train'
 ,p_static_id=>'data-load-process-train'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(223630360498832307098)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_translate_title=>'N'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
@@ -122357,7 +109090,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(223630397743484307271)
 ,p_name=>'Data Validation'
 ,p_static_id=>'data-validation'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;" '
@@ -122833,7 +109566,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5000:&SESSION.::&DEBUG.'
@@ -122846,7 +109579,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'next'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--primary:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Load Sessions'
 ,p_button_position=>'NEXT'
 ,p_button_redirect_url=>'javascript:apex.submit({ request:"NEXT", showWait:true});'
@@ -122860,7 +109593,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'previous'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Previous'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5031:&SESSION.::&DEBUG.'
@@ -122928,7 +109661,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'03'
@@ -122940,12 +109673,13 @@ wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223630419249086307326)
 ,p_plug_name=>'Data Load Process Train'
 ,p_static_id=>'data-load-process-train'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(223630360498832307098)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_translate_title=>'N'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
@@ -122956,7 +109690,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;"'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -122969,7 +109703,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(223630422419683307332)
 ,p_name=>'Failed Records'
 ,p_static_id=>'failed-records'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;" '
@@ -123455,7 +110189,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(223630442179850307371)
 ,p_name=>'Records Changed by Another User.'
 ,p_static_id=>'records-changed-by-another-user'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>30
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_region_attributes=>'style="width:100%;max-width:none;" '
@@ -123944,7 +110678,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5000:&SESSION.::&DEBUG.'
@@ -123957,7 +110691,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'finish'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--primary'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'View Sessions'
 ,p_button_position=>'NEXT'
 ,p_button_redirect_url=>'f?p=&APP_ID.:2:&SESSION.::&DEBUG.::P1_EVENT_ID,P1_TRACK_ID:&P5030_EVENT_ID.,&P5030_TRACK_ID.'
@@ -123974,7 +110708,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_tag_attributes=>'class="fielddata"'
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -123993,7 +110727,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_tag_attributes=>'class="fielddata"'
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -124012,7 +110746,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_tag_attributes=>'class="fielddata"'
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -124031,7 +110765,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_tag_attributes=>'class="fielddata"'
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -124050,7 +110784,7 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>'Import Sessions'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'16'
@@ -124065,14 +110799,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -124082,7 +110816,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47326605896890545324)
 ,p_region_template_options=>'#DEFAULT#:t-ButtonRegion--noPadding:t-ButtonRegion--noUI'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -124098,7 +110832,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47326605896890545324)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -124115,7 +110849,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47326605896890545324)
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -124133,13 +110867,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Load Sessions'
 ,p_static_id=>'load-sessions'
 ,p_region_template_options=>'#DEFAULT#:t-Wizard--hideStepsXSmall'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685574834898685)
+,p_plug_template=>2122476658388192306
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(47326604574453545318)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -124148,7 +110883,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'warning'
 ,p_region_name=>'warn_pre_populated'
 ,p_region_template_options=>'#DEFAULT#:t-Alert--colorBG:t-Alert--horizontal:t-Alert--defaultIcons:t-Alert--danger'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -124170,7 +110905,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5040:&SESSION.::&DEBUG.:::'
@@ -124183,7 +110918,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'manage-load-mapping'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--primary:t-Button--simple:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Mapping...'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5045:&SESSION.::&DEBUG.:RP::'
@@ -124197,7 +110932,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'next'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Next'
 ,p_button_position=>'NEXT'
@@ -124211,7 +110946,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'purge'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Purge...'
 ,p_button_position=>'CLOSE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5055:&SESSION.::&DEBUG.:RP,5055::'
@@ -124241,7 +110976,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Select Event -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>'Choose which event will contain your sessions.'
@@ -124259,7 +110994,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_FILE'
 ,p_cSize=>30
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Select an XLSX Excel file to import new sessions.'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -124461,7 +111196,7 @@ wwv_flow_imp_page.create_page(
 '  color: #666666            !important;',
 '  text-decoration: line-through !important;',
 '}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'03'
@@ -124476,14 +111211,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_report_region(
@@ -124491,7 +111226,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Data To Upload (<b>&P5041_NUM_ROWS. Rows</b>)'
 ,p_static_id=>'data-to-upload-b-p5041-num-rows-rows-b'
 ,p_region_name=>'DATA_TO_UPLOAD'
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>40
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -124539,7 +111274,7 @@ wwv_flow_imp_page.create_report_region(
 'order by external_sys_ref'))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -124644,15 +111379,16 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'validate-data'
 ,p_region_name=>'Wizard'
 ,p_region_template_options=>'#DEFAULT#:t-Wizard--hideStepsXSmall'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685574834898685)
+,p_plug_template=>2122476658388192306
 ,p_plug_display_sequence=>10
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(47326604574453545318)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_button(
@@ -124664,7 +111400,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_static_id=>'DISABLED_NEXT'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Confirm Upload'
 ,p_button_position=>'NEXT'
@@ -124682,7 +111418,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'next'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Confirm Upload'
 ,p_button_position=>'NEXT'
@@ -124699,7 +111435,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'previous'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702682486898710)
+,p_button_template_id=>2352535364915922073
 ,p_button_image_alt=>'Previous'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5040:&SESSION.::&DEBUG.:RP::'
@@ -124836,7 +111572,7 @@ wwv_flow_imp_page.create_page(
 ,p_name=>'Submission Results'
 ,p_step_title=>'Submission Results'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'03'
@@ -124851,14 +111587,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -124866,9 +111602,9 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Instructions'
 ,p_static_id=>'instructions'
 ,p_parent_plug_id=>wwv_flow_imp.id(47702274483694241425)
-,p_region_template_options=>'#DEFAULT#:t-Region--hideHeader:t-Region--scrollBody:margin-top-lg'
+,p_region_template_options=>'#DEFAULT#:t-Region--hideHeader js-addHiddenHeadingRoleDesc:t-Region--scrollBody:margin-top-lg'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -124888,7 +111624,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47326613883514545330)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_display_point=>'SUB_REGIONS'
@@ -124904,7 +111640,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_static_id=>'session-loaded-summary'
 ,p_region_name=>'sessionSummary'
 ,p_parent_plug_id=>wwv_flow_imp.id(47326613883514545330)
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight:t-Report--inline'
@@ -124920,7 +111656,7 @@ wwv_flow_imp_page.create_report_region(
 ' order by c.track_name'))
 ,p_ajax_enabled=>'Y'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_num_rows_type=>'ROW_RANGES_IN_SELECT_LIST'
@@ -124975,13 +111711,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Submission Results'
 ,p_static_id=>'submission-results'
 ,p_region_template_options=>'#DEFAULT#:t-Wizard--hideStepsXSmall'
+,p_component_template_options=>'#DEFAULT#:t-WizardSteps--displayLabels'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685574834898685)
+,p_plug_template=>2122476658388192306
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_list_id=>wwv_flow_imp.id(47326604574453545318)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439701679294898706)
+,p_list_template_id=>2013576783942995303
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -124991,7 +111728,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47326613816343545330)
 ,p_region_template_options=>'#DEFAULT#:margin-left-lg:margin-right-lg'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -125008,7 +111745,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'done'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Done (no notifications)'
 ,p_button_position=>'NEXT'
@@ -125021,7 +111758,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'notify'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Send Notifications'
 ,p_button_position=>'BELOW_BOX'
@@ -125045,7 +111782,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_lov=>'STATIC2:Track Owners;OWNER'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--radioButtonGroup'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -125066,7 +111803,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_lov=>'STATIC2:All Voters;VOTER'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--radioButtonGroup'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -125084,7 +111821,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'&P5041_ROW_COUNT. sessions in &P5042_TRACK_COUNT. tracks successfully uploaded'
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -125112,7 +111849,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Email Template'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'This is the name of the template that contains the email text.  Go to Admin -&gt; Templates to change the text, or got to Admin -&gt; Parameters and change the <code>LOAD_NOTIFICATION_TEMPLATE</code> parameter to use a different template.'
 ,p_encrypt_session_state_yn=>'N'
@@ -125299,7 +112036,7 @@ wwv_flow_imp_page.create_page(
 '  cursor: move;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -125315,14 +112052,14 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -125332,7 +112069,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'loadMappingsID'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -125542,7 +112279,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'back'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5040:&SESSION.::&DEBUG.:RP::'
@@ -125556,7 +112293,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Map'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -125677,8 +112414,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Column Mapping'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_height=>'350'
@@ -125686,8 +112422,8 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20191028162806Z')
-,p_last_updated_by=>'JRIMBLAS@INSUM.CA'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(224469486732701035689)
@@ -125695,7 +112431,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -125711,7 +112447,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -125727,7 +112463,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'maintain-load-mapping'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -125744,7 +112480,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -125757,7 +112493,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Map'
 ,p_button_position=>'NEXT'
@@ -125772,17 +112508,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47780775910281625546)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5050_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47780775721720625546)
@@ -125792,7 +112530,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -125810,7 +112548,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -125829,7 +112567,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -125863,12 +112601,14 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>5
 ,p_cMaxlength=>35
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47780779661911625816)
@@ -125883,7 +112623,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>4000
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -125945,7 +112685,7 @@ wwv_flow_imp_page.create_page_item(
 'order by 1'))
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'&LOV_NULL_TEXT.'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -125964,7 +112704,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -125984,7 +112724,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126098,7 +112838,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Purge Event Sessions'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'16'
@@ -126112,7 +112852,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'purge-options'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -126129,7 +112869,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'BOTTOM'
 ,p_button_alignment=>'LEFT'
@@ -126144,7 +112884,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'confirm-purge'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Confirm Purge'
 ,p_button_position=>'BOTTOM'
 ,p_button_alignment=>'RIGHT'
@@ -126168,7 +112908,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Force Purge?'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'By default, if an event has votes, the purge will be aborted. If you wish to ignore this, select <b>Yes</b>.'
 ,p_encrypt_session_state_yn=>'N'
@@ -126190,7 +112930,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ITEM'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_named_lov=>'EVENTS_SECURE'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -126217,7 +112957,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- All Tracks -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Select an option if you wish to delete the information of a specific track. This is <i>optional</i>.'
@@ -126234,7 +112974,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Only Votes?'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Select <b>Yes</b> to delete only the votes. Select <b>No</b> to delete sessions, votes and tags.'
 ,p_encrypt_session_state_yn=>'N'
@@ -126311,7 +113051,7 @@ wwv_flow_imp_page.create_page(
 '  white-space: nowrap;    ',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_page_component_map=>'18'
@@ -126326,13 +113066,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -126341,7 +113081,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -126509,7 +113249,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Parameter'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -126574,15 +113314,14 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Maintain Parameters'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20171101211358Z')
-,p_last_updated_by=>'JRIMBLAS'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(224019029525099536241)
@@ -126590,7 +113329,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -126606,7 +113345,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -126622,7 +113361,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'form-on-ks-parameters'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -126639,7 +113378,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -126652,7 +113391,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Parameter'
 ,p_button_position=>'NEXT'
@@ -126667,17 +113406,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47524637891712588143)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5065_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47330331940318138598)
@@ -126687,7 +113428,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -126709,7 +113450,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>100
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126728,7 +113469,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126748,7 +113489,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126770,7 +113511,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126807,7 +113548,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>100
 ,p_read_only_when=>'P5065_ID'
 ,p_read_only_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126826,7 +113567,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126846,7 +113587,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126868,7 +113609,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>2
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -126976,7 +113717,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'ON'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_help_text=>'No help is available for this page.'
@@ -126992,13 +113733,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -127007,7 +113748,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'users'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -127252,7 +113993,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New User'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -127319,8 +114060,7 @@ wwv_flow_imp_page.create_page(
 ,p_reload_on_submit=>'A'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_chained=>'N'
@@ -127328,8 +114068,8 @@ wwv_flow_imp_page.create_page(
 ,p_help_text=>'No help is available for this page.'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20240221154145Z')
-,p_last_updated_by=>'KIBEHA@GMAIL.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223629831311362555284)
@@ -127337,7 +114077,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -127353,7 +114093,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'maintain-users'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -127368,7 +114108,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'user-roles'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -127520,7 +114260,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -127535,7 +114275,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel-back'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'CLOSE'
 ,p_button_redirect_url=>'f?p=&APP_ID.:&P5105_CALLING_PAGE.:&SESSION.::&DEBUG.:RP::'
@@ -127551,7 +114291,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add User'
 ,p_button_position=>'NEXT'
@@ -127566,17 +114306,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(223629831311362555284)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5105_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47702024798566412723)
@@ -127587,7 +114329,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_static_id=>'BTN_RESET_PASSWORD'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Reset Password'
 ,p_button_condition=>'P5105_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
@@ -127603,7 +114345,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -127643,7 +114385,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'ACTIVE_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Indicates if the record is active or inactive.'
 ,p_encrypt_session_state_yn=>'N'
@@ -127662,7 +114404,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_YES_NO'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_security_scheme=>wwv_flow_imp.id(223630300611290881415)
 ,p_help_text=>'System Admins have visibility to all events and tracks. They can also create users and make them admin users.'
@@ -127693,7 +114435,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>254
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -127714,7 +114456,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>40
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -127737,7 +114479,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>50
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -127773,7 +114515,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>32
 ,p_cMaxlength=>50
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -127795,7 +114537,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>60
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -128055,7 +114797,7 @@ wwv_flow_imp_page.create_page(
 '    width: auto;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_page_component_map=>'18'
@@ -128070,7 +114812,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47326690807905812523)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128335,13 +115077,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -128350,7 +115092,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'tabs'
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:t-TabsRegion-mod--simple'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128368,7 +115110,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_static_id=>'tracks'
 ,p_region_name=>'tracksRegion'
 ,p_parent_plug_id=>wwv_flow_imp.id(47326690807905812523)
-,p_template=>wwv_flow_imp.id(239439681746599898680)
+,p_template=>4075786578761660127
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:t-Region--removeHeader js-removeLandmark:t-Region--scrollBody'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -128388,7 +115130,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P5110_EVENT_ID'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>15
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -128463,7 +115205,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Assign New User'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5115:&SESSION.::&DEBUG.:5115::'
@@ -128485,7 +115227,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_named_lov=>'EVENTS_SECURE'
 ,p_cHeight=>1
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -128824,7 +115566,6 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'User Assignment'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
 ,p_inline_css=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '#P5115_OWER_WARNING {',
 '    position: relative;',
@@ -128832,15 +115573,15 @@ wwv_flow_imp_page.create_page(
 '    left: 110px;',
 '}',
 '#P5115_OWER_WARNING .fa:before {color: orange;}'))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_chained=>'N'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20211101024853Z')
-,p_last_updated_by=>'KCANNELL@THTECHNOLOGY.COM'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(47327377140345270018)
@@ -128848,7 +115589,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128865,7 +115606,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47327418052653288618)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128880,7 +115621,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'event-information'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128895,7 +115636,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'existing-user'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128913,7 +115654,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47327376439038270018)
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -128931,7 +115672,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47327418052653288618)
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_new_grid_row=>false
 ,p_plug_display_point=>'SUB_REGIONS'
@@ -128947,7 +115688,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'user-creation'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'BELOW'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -128964,7 +115705,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -128977,7 +115718,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Assign User'
 ,p_button_position=>'NEXT'
@@ -128992,17 +115733,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47327377140345270018)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Remove assignment'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5115_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47328196506216160697)
@@ -129012,7 +115755,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'edit-user'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--simple:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Edit User'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5105:&SESSION.::&DEBUG.:RP,5105:P5105_ID,P5105_CALLING_PAGE:&P5115_USER_ID.,'
 ,p_icon_css_classes=>'fa-user-edit'
@@ -129029,7 +115772,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_static_id=>'BTN_RESET_PASSWORD'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--small:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Reset Password'
 ,p_button_condition=>'P5115_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
@@ -129045,7 +115788,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -129062,7 +115805,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'switch-role'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Switch Role...    '
 ,p_button_condition=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'select 1',
@@ -129107,7 +115850,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>55
 ,p_cMaxlength=>254
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'The email will also be used as the username.'
 ,p_encrypt_session_state_yn=>'N'
@@ -129132,7 +115875,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_read_only_when=>'P5115_ID'
 ,p_read_only_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -129152,7 +115895,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_null_text=>'- Choose -'
 ,p_display_when=>'P5115_ID'
 ,p_display_when_type=>'ITEM_IS_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -129173,7 +115916,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>50
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129192,7 +115935,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>50
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129225,7 +115968,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>50
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129244,7 +115987,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_CHECKBOX'
 ,p_lov=>'STATIC:;Y'
 ,p_lov_display_null=>'YES'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Send an email to the new user letting them know of their new account and temporary password.'
@@ -129262,7 +116005,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'<span class="fa fa-exception" aria-hidden="true"></span> Make Abstract Reviewer?'
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129285,7 +116028,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- None -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -129303,7 +116046,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_plug_id=>wwv_flow_imp.id(47328195054258160683)
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702167244898707)
+,p_field_template=>2044213549383960320
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129322,7 +116065,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_grid_column=>11
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702167244898707)
+,p_field_template=>2044213549383960320
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129354,7 +116097,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_read_only_when=>'P5115_ID'
 ,p_read_only_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -129372,7 +116115,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_named_lov=>'USERS'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -129418,7 +116161,7 @@ wwv_flow_imp_page.create_page_item(
 '    and s.event_track_id = :P5115_TRACK_ID',
 '    and sv.session_id = s.id'))
 ,p_read_only_when_type=>'EXISTS'
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_lov_display_extra=>'NO'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
@@ -129763,7 +116506,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Switch Voting Role'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
@@ -129776,7 +116519,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'event-track'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -129791,7 +116534,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'switch-roles-information'
 ,p_region_template_options=>'#DEFAULT#:t-Alert--colorBG:t-Alert--horizontal:t-Alert--defaultIcons:t-Alert--warning'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439672168514898657)
+,p_plug_template=>2044111091335791563
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -129811,7 +116554,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'BOTTOM'
 ,p_button_alignment=>'LEFT'
@@ -129825,7 +116568,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'switch-roles'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Switch Roles'
 ,p_button_position=>'BOTTOM'
 ,p_button_alignment=>'RIGHT'
@@ -129857,7 +116600,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_named_lov=>'EVENTS_SECURE'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -129882,7 +116625,7 @@ wwv_flow_imp_page.create_page_item(
 'where event_id = :P5120_EVENT_ID'))
 ,p_cHeight=>1
 ,p_read_only_when_type=>'ALWAYS'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -129898,7 +116641,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_named_lov=>'USERS'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -129927,7 +116670,7 @@ wwv_flow_imp_page.create_page_item(
 '        )'))
 ,p_source_type=>'QUERY'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -129952,7 +116695,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_grid_column=>5
 ,p_grid_label_column_span=>3
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--large'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -129989,7 +116732,7 @@ wwv_flow_imp_page.create_page(
 ,p_name=>'Event Types'
 ,p_step_title=>'Event Types'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_page_component_map=>'18'
@@ -130004,13 +116747,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -130019,7 +116762,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'event-types'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -130183,7 +116926,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Event Type'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -130248,15 +116991,14 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Maintain Event Type'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20181019160016Z')
-,p_last_updated_by=>'JRIMBLAS'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(223823767475787772737)
@@ -130264,7 +117006,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -130280,7 +117022,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -130296,7 +117038,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'form-on-ks-event-types'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -130313,7 +117055,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -130326,7 +117068,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Event Type'
 ,p_button_position=>'NEXT'
@@ -130341,17 +117083,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47329375842400824639)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5135_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47329375643158824639)
@@ -130361,7 +117105,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -130382,7 +117126,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'ACTIVE_IND'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'PLUGIN_COM.ORACLE.APEX.SIMPLE_CHECKBOX'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130404,7 +117148,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>32
 ,p_read_only_when=>'P5135_ID'
 ,p_read_only_when_type=>'ITEM_IS_NOT_NULL'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130423,7 +117167,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130443,7 +117187,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130477,12 +117221,14 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_NUMBER_FIELD'
 ,p_cSize=>5
 ,p_cMaxlength=>255
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'number_alignment', 'right',
-  'virtual_keyboard', 'text')).to_clob
+  'virtual_keyboard', 'decimal')).to_clob
+,p_updated_on=>wwv_flow_imp.dz('20261208045205Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(47329379025042824803)
@@ -130510,7 +117256,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>32
 ,p_cMaxlength=>60
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130529,7 +117275,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130549,7 +117295,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -130650,7 +117396,7 @@ wwv_flow_imp_page.create_page(
 '}',
 '',
 '.t-Report-links a {font-size: 1.5 rem;}'))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_page_component_map=>'03'
@@ -130665,7 +117411,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(47329600772897601990)
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>5
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -130699,13 +117445,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_report_region(
@@ -130713,7 +117459,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_name=>'Report'
 ,p_static_id=>'report'
 ,p_parent_plug_id=>wwv_flow_imp.id(47329600772897601990)
-,p_template=>wwv_flow_imp.id(239439673644708898666)
+,p_template=>4504868307683981366
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
@@ -130740,7 +117486,7 @@ wwv_flow_imp_page.create_report_region(
 ,p_ajax_enabled=>'Y'
 ,p_ajax_items_to_submit=>'P5140_EVENT_ID'
 ,p_lazy_loading=>false
-,p_query_row_template=>wwv_flow_imp.id(239439690593921898691)
+,p_query_row_template=>2542081983073888486
 ,p_query_num_rows=>20
 ,p_query_options=>'DERIVED_REPORT_COLUMNS'
 ,p_query_show_nulls_as=>'-'
@@ -130849,7 +117595,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'votes-report'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -130874,7 +117620,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -130915,7 +117661,7 @@ wwv_flow_imp_page.create_page(
 ,p_name=>'Email Templates'
 ,p_step_title=>'Email Templates'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_page_component_map=>'18'
@@ -130930,13 +117676,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 );
 wwv_flow_imp_page.create_page_plug(
@@ -130945,7 +117691,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'report'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -131082,7 +117828,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add New Template'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -131147,15 +117893,14 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Maintain Email Templates'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20181119214235Z')
-,p_last_updated_by=>'JRIMBLAS'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(224587800000861046598)
@@ -131163,7 +117908,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -131179,7 +117924,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -131195,7 +117940,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'form-on-ks-email-templates'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -131212,7 +117957,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -131225,7 +117970,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Template'
 ,p_button_position=>'NEXT'
@@ -131240,16 +117985,18 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47703823314035880435)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5155_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47703823056848880435)
@@ -131259,7 +118006,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -131277,7 +118024,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131297,7 +118044,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131333,7 +118080,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>60
 ,p_cMaxlength=>255
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131356,7 +118103,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>wwv_flow_string.join(wwv_flow_t_varchar2(
 'The following substitution strings are available for a template:',
@@ -131401,7 +118148,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131421,7 +118168,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131517,16 +118264,15 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Community'
 ,p_autocomplete_on_off=>'OFF'
-,p_javascript_code=>'var htmldb_delete_message=''"DELETE_CONFIRM_MSG"'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_chained=>'N'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'02'
 ,p_created_on=>wwv_flow_imp.dz('20211115180034Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20191015141955Z')
-,p_last_updated_by=>'JRIMBLAS'
+,p_last_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_last_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(224272532507983769620)
@@ -131534,7 +118280,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -131550,7 +118296,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -131566,7 +118312,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'maintain-event-communities'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -131583,7 +118329,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -131596,7 +118342,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add Community'
 ,p_button_position=>'NEXT'
@@ -131611,17 +118357,19 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_plug_id=>wwv_flow_imp.id(47777793163726441552)
 ,p_button_name=>'DELETE'
 ,p_static_id=>'delete'
-,p_button_action=>'REDIRECT_URL'
+,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
-,p_button_redirect_url=>'javascript:apex.confirm(htmldb_delete_message,''DELETE'');'
 ,p_button_execute_validations=>'N'
+,p_confirm_message=>'&APP_TEXT$DELETE_MSG!RAW.'
 ,p_button_condition=>'P5160_ID'
 ,p_button_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_icon_css_classes=>'fa-trash'
 ,p_database_action=>'DELETE'
+,p_updated_on=>wwv_flow_imp.dz('20261208045231Z')
+,p_updated_by=>'JORGE'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(47777792972497441552)
@@ -131631,7 +118379,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -131649,7 +118397,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131669,7 +118417,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131694,7 +118442,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_null_text=>'&LOV_NULL_TEXT.'
 ,p_cHeight=>1
 ,p_read_only_when_type=>'ALWAYS'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -131728,7 +118476,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>35
 ,p_cMaxlength=>60
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131747,7 +118495,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131767,7 +118515,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -131861,7 +118609,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Add Tracks'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_chained=>'N'
@@ -131877,7 +118625,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons-region'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_display_point=>'REGION_POSITION_03'
@@ -131893,7 +118641,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'track-list'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_include_in_reg_disp_sel_yn=>'Y'
 ,p_plug_item_display_point=>'ABOVE'
@@ -131910,7 +118658,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apply-changes'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'BELOW_BOX'
@@ -131924,7 +118672,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_button_execute_validations=>'N'
@@ -131974,7 +118722,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_when=>':P5165_DISPLAY_MESSAGE = ''Y'''
 ,p_display_when2=>'PLSQL'
 ,p_display_when_type=>'EXPRESSION'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -132017,7 +118765,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_when=>'nvl(:P5165_DISPLAY_MESSAGE, ''~'') not in (''Y'')'
 ,p_display_when2=>'PLSQL'
 ,p_display_when_type=>'EXPRESSION'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_encrypt_session_state_yn=>'N'
@@ -132190,7 +118938,7 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>'Comped User'
 ,p_autocomplete_on_off=>'OFF'
 ,p_javascript_code=>'var page_delete_message=''Would you like to remove this user from Comped Users list?'';'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_dialog_height=>'380'
@@ -132207,7 +118955,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'audit'
 ,p_region_template_options=>'#DEFAULT#:is-collapsed:t-Region--scrollBody'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -132223,7 +118971,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -132239,7 +118987,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'comped-user'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -132256,7 +119004,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'add-multiple'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add and Add again'
 ,p_button_position=>'NEXT'
@@ -132273,7 +119021,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -132286,7 +119034,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add'
 ,p_button_position=>'NEXT'
@@ -132303,7 +119051,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'delete'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Remove'
 ,p_button_position=>'DELETE'
 ,p_button_redirect_url=>'javascript:apex.confirm(page_delete_message,''DELETE'');'
@@ -132321,7 +119069,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -132347,7 +119095,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -132367,7 +119115,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'CREATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -132392,7 +119140,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_null_text=>'&LOV_NULL_TEXT.'
 ,p_cHeight=>1
 ,p_read_only_when_type=>'ALWAYS'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -132425,7 +119173,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>50
 ,p_cMaxlength=>250
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Optional short reason of why this member is excluded from global comp counts.'
 ,p_encrypt_session_state_yn=>'N'
@@ -132450,7 +119198,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_BY'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -132470,7 +119218,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source=>'UPDATED_ON'
 ,p_source_type=>'DB_COLUMN'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -132506,7 +119254,7 @@ wwv_flow_imp_page.create_page_item(
 'order by 1'))
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'&LOV_NULL_TEXT.'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_encrypt_session_state_yn=>'N'
@@ -132601,7 +119349,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-EVENT-MAPPING'
 ,p_step_title=>'Sessionboard Event Mapping'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_protection_level=>'C'
@@ -132618,13 +119366,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_created_on=>wwv_flow_imp.dz('20250105154831Z')
 ,p_updated_on=>wwv_flow_imp.dz('20250105154831Z')
@@ -132636,7 +119384,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Sessionboard Mapping'
 ,p_static_id=>'sessionboard-mapping'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>30
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -132952,7 +119700,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'force-refresh'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Force Refresh of Sessionboard Data'
 ,p_button_execute_validations=>'N'
@@ -132978,7 +119726,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'FUNCTION_BODY'
 ,p_source_language=>'PLSQL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -133077,7 +119825,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Sessionboard Track Mapping'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(223630300611290881415)
 ,p_protection_level=>'C'
@@ -133092,7 +119840,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Track Mapping'
 ,p_static_id=>'track-mapping'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>40
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -133452,7 +120200,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-REPORTS'
 ,p_step_title=>'Sessionboard Reports'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -133469,13 +120217,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250217195551Z')
@@ -133490,13 +120238,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_title=>'Sessionboard Reports'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:u-colors'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
 ,p_list_id=>wwv_flow_imp.id(12115842223669659617)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
+,p_list_template_id=>2071422514019082236
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250217194607Z')
 ,p_updated_on=>wwv_flow_imp.dz('20250217194627Z')
@@ -133528,7 +120276,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-SPEAKER-DUPLICATES'
 ,p_step_title=>'Sessionboard Speaker Duplicates'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -133545,13 +120293,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250217195622Z')
@@ -133564,7 +120312,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -133583,7 +120331,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Speaker Duplicates'
 ,p_static_id=>'speaker-duplicates'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -133859,7 +120607,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -133914,7 +120662,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-SPEAKER-DATA'
 ,p_step_title=>'Sessionboard Speaker Data'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -133931,13 +120679,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250219180451Z')
@@ -133950,7 +120698,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -133969,7 +120717,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Speaker Data from Sessionboard'
 ,p_static_id=>'speaker-data-from-sessionboard'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -134651,7 +121399,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -134706,7 +121454,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-SESSION-DATA'
 ,p_step_title=>'Sessionboard Session Data'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -134723,13 +121471,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250220193211Z')
@@ -134742,7 +121490,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -134761,7 +121509,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Session Data'
 ,p_static_id=>'session-data'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -135479,7 +122227,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -135534,7 +122282,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-SESSION-AND-SPEAKER-DATA'
 ,p_step_title=>'Sessionboard Session And Speaker Data'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -135551,13 +122299,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250220200824Z')
@@ -135570,7 +122318,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -135589,7 +122337,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Session And Speaker Data'
 ,p_static_id=>'session-and-speaker-data'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -136258,7 +123006,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -136313,7 +123061,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SESSIONBOARD-VERSUS-APEX-SESSION-DIFFS'
 ,p_step_title=>'Sessionboard versus APEX Session Diffs'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -136330,13 +123078,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250307112712Z')
@@ -136349,7 +123097,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -136368,7 +123116,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Sessionboard versus APEX Diffs'
 ,p_static_id=>'sessionboard-versus-apex-diffs'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -136843,7 +123591,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -136898,7 +123646,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING'
 ,p_step_title=>'Scheduling'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -136916,7 +123664,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'tabGrids'
 ,p_parent_plug_id=>wwv_flow_imp.id(105849648494885802615)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -137300,7 +124048,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'links'
 ,p_parent_plug_id=>wwv_flow_imp.id(105849648494885802615)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>40
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -137653,7 +124401,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -137674,7 +124422,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'tabRooms'
 ,p_parent_plug_id=>wwv_flow_imp.id(105849648494885802615)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -138019,7 +124767,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'tabs'
 ,p_region_name=>'tabsContainer'
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:t-TabsRegion-mod--simple:t-TabsRegion-mod--large'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -138041,7 +124789,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'tabTimeslots'
 ,p_parent_plug_id=>wwv_flow_imp.id(105849648494885802615)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -138488,7 +125236,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -138752,7 +125500,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Schedule Grid Definition'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#:ui-dialog--stretch'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -138782,7 +125530,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Rooms'
 ,p_static_id=>'rooms'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>30
 ,p_plug_grid_column_span=>3
 ,p_plug_item_display_point=>'ABOVE'
@@ -139014,7 +125762,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Timeslots'
 ,p_static_id=>'timeslots'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_item_display_point=>'ABOVE'
@@ -139498,7 +126246,7 @@ wwv_flow_imp_page.create_page_item(
 'where id = :P5501_EVENT_ID'))
 ,p_source_type=>'QUERY'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -139537,7 +126285,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'QUERY'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -139627,7 +126375,7 @@ wwv_flow_imp_page.create_page(
 ' animation: -ks-glow-blue 1s infinite alternate;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -139642,7 +126390,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Header'
 ,p_static_id=>'header'
 ,p_region_template_options=>'#DEFAULT#:margin-top-sm:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_display_point=>'REGION_POSITION_08'
 ,p_plug_item_display_point=>'ABOVE'
@@ -139662,7 +126410,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'SchedGrid'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_region_attributes=>'style="transform: scale(&P5510_GRID_ZOOM.); transform-origin: top left;"'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -139889,7 +126637,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'colors'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_image_alt=>'Colors'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5512:&SESSION.::&DEBUG.::P5512_EVENT_ID:&P5510_EVENT_ID.'
 ,p_grid_new_row=>'Y'
@@ -139920,7 +126668,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>2
 ,p_grid_column=>2
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -139992,7 +126740,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>1
 ,p_grid_column=>4
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_lov_display_extra=>'YES'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -140032,7 +126780,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>4
 ,p_grid_column=>9
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -140062,7 +126810,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>2
 ,p_grid_column=>5
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -140093,7 +126841,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>2
 ,p_grid_column=>7
 ,p_grid_label_column_span=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -140372,7 +127120,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'OLD UNUSED Schedule Grid Cell'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_height=>'800'
 ,p_dialog_width=>'1024'
@@ -140391,7 +127139,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -140410,7 +127158,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Callparms}'
 ,p_static_id=>'callparms'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -140427,7 +127175,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Schedule Grid Cell'
 ,p_static_id=>'schedule-grid-cell'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -140452,7 +127200,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -140469,7 +127217,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Create'
 ,p_button_position=>'NEXT'
@@ -140490,7 +127238,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'delete'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
 ,p_button_execute_validations=>'N'
@@ -140513,7 +127261,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -140580,7 +127328,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'{All tracks}'
 ,p_cSize=>30
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -140662,7 +127410,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Presenter'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -140723,7 +127471,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_named_lov=>'SESSION_PICKER_LOV'
 ,p_lov_display_null=>'YES'
 ,p_cSize=>30
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -140787,7 +127535,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Title'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -140997,7 +127745,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Schedule Track Colors'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_attributes=>'position:top'
 ,p_dialog_resizable=>'Y'
@@ -141013,7 +127761,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Schedule Track Colors'
 ,p_static_id=>'schedule-track-colors'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -141076,7 +127824,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Schedule Grid Cell'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_height=>'800'
 ,p_dialog_width=>'1024'
@@ -141095,7 +127843,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -141115,7 +127863,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Callparms}'
 ,p_static_id=>'callparms'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -141133,7 +127881,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Schedule Grid Cell'
 ,p_static_id=>'schedule-grid-cell'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -141159,7 +127907,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -141176,7 +127924,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Add to Schedule'
 ,p_button_position=>'NEXT'
@@ -141198,7 +127946,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'delete'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--simple:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Remove from schedule'
 ,p_button_position=>'DELETE'
 ,p_button_execute_validations=>'N'
@@ -141222,7 +127970,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -141290,7 +128038,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'{All tracks}'
 ,p_cSize=>30
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -141375,7 +128123,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Presenter'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -141460,7 +128208,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_cascade_parent_items=>'P5513_EVENT_TRACK_ID'
 ,p_ajax_optimize_refresh=>'N'
 ,p_cSize=>30
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -141519,7 +128267,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_prompt=>'Title'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -141792,7 +128540,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'TEST-KBH'
 ,p_step_title=>'test kbh'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'18'
@@ -141807,7 +128555,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'test-kbh'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -141943,7 +128691,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Create'
 ,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
@@ -141994,7 +128742,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'test kbh form'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(32110522190239294255)
+,p_step_template=>1664614232864994871
 ,p_page_template_options=>'#DEFAULT#:js-dialog-class-t-Drawer--pullOutEnd'
 ,p_dialog_chained=>'N'
 ,p_dialog_resizable=>'Y'
@@ -142011,7 +128759,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673748979898667)
+,p_plug_template=>2129856781885180476
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_03'
 ,p_plug_item_display_point=>'ABOVE'
@@ -142031,7 +128779,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'test-kbh-form'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'TABLE'
@@ -142055,7 +128803,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'CLOSE'
 ,p_warn_on_unsaved_changes=>null
@@ -142072,7 +128820,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'create'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Create'
 ,p_button_position=>'NEXT'
@@ -142093,7 +128841,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'delete'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Delete'
 ,p_button_position=>'DELETE'
 ,p_button_execute_validations=>'N'
@@ -142116,7 +128864,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'save'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Changes'
 ,p_button_position=>'NEXT'
@@ -142146,7 +128894,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>255
 ,p_cHeight=>1
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -142174,7 +128922,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>255
 ,p_cHeight=>1
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -142240,7 +128988,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>255
 ,p_cHeight=>1
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -142267,7 +129015,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_cMaxlength=>255
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702508677898709)
+,p_field_template=>2530188257487313616
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_lov_display_extra=>'YES'
@@ -142367,7 +129115,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-REPORTS'
 ,p_step_title=>'Scheduling Reports'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -142384,13 +129132,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250205064950Z')
@@ -142405,13 +129153,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_title=>'Scheduling Reports'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_component_template_options=>'#DEFAULT#:u-colors'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
 ,p_list_id=>wwv_flow_imp.id(8202513305251566123)
 ,p_plug_source_type=>'NATIVE_LIST'
-,p_list_template_id=>wwv_flow_imp.id(239439698595518898703)
+,p_list_template_id=>2071422514019082236
 ,p_created_on=>wwv_flow_imp.dz('20250205064646Z')
 ,p_updated_on=>wwv_flow_imp.dz('20250205065258Z')
 ,p_created_by=>'KIBEHA@GMAIL.COM'
@@ -142442,7 +129190,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-SUMMARY'
 ,p_step_title=>'Scheduling Summary'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -142459,13 +129207,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250205065023Z')
@@ -142478,7 +129226,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Counts by Track'
 ,p_static_id=>'counts-by-track'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -142836,7 +129584,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -142865,7 +129613,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -142920,7 +129668,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-COLLISIONS-BY-SPEAKER'
 ,p_step_title=>'Scheduling Collisions By Speaker'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -142937,13 +129685,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250222103421Z')
@@ -142956,7 +129704,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Collisions By Speaker'
 ,p_static_id=>'collisions-by-speaker'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -143493,7 +130241,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -143522,7 +130270,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -143577,7 +130325,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-COLLISIONS-BY-COMPANY'
 ,p_step_title=>'Scheduling Collisions By Company'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -143594,13 +130342,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250222105949Z')
@@ -143613,7 +130361,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Collisions By Company'
 ,p_static_id=>'collisions-by-company'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -143936,7 +130684,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -143965,7 +130713,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -144020,7 +130768,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-SPEAKER-DAILY-COUNTS'
 ,p_step_title=>'Scheduling Speaker Daily Counts'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -144037,13 +130785,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250222112022Z')
@@ -144056,7 +130804,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -144075,7 +130823,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Speaker Daily Counts'
 ,p_static_id=>'speaker-daily-counts'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -144476,7 +131224,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -144531,7 +131279,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-GRID-ERRORS-AND-WARNINGS'
 ,p_step_title=>'Scheduling Grid Errors And Warnings'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -144548,13 +131296,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250222141829Z')
@@ -144567,7 +131315,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Grid Errors And Warnings'
 ,p_static_id=>'grid-errors-and-warnings'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -145054,7 +131802,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -145083,7 +131831,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -145106,7 +131854,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_SINGLE_CHECKBOX'
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -145160,7 +131908,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'SCHEDULING-GRID-CELL-CONTENT'
 ,p_step_title=>'Scheduling Grid Cell Content'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_protection_level=>'C'
@@ -145177,13 +131925,13 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_template_options=>'#DEFAULT#:t-BreadcrumbRegion--useBreadcrumbTitle'
 ,p_component_template_options=>'#DEFAULT#'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685070481898684)
+,p_plug_template=>2534890969069732905
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_01'
 ,p_plug_item_display_point=>'ABOVE'
 ,p_menu_id=>wwv_flow_imp.id(239439709477581898785)
 ,p_plug_source_type=>'NATIVE_BREADCRUMB'
-,p_menu_template_id=>wwv_flow_imp.id(239439703295495898712)
+,p_menu_template_id=>4075790987805660140
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20250306200920Z')
@@ -145196,7 +131944,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Grid Cell Content'
 ,p_static_id=>'grid-cell-content'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_query_type=>'SQL'
@@ -145484,7 +132232,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Parameters}'
 ,p_static_id=>'parameters'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -145513,7 +132261,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_null=>'YES'
 ,p_lov_null_text=>'- Choose -'
 ,p_cHeight=>1
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'YES'
@@ -145591,7 +132339,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Banner'
 ,p_static_id=>'banner'
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_row_css_classes=>'u-flex u-justify-content-center u-align-items-center'
 ,p_plug_display_point=>'REGION_POSITION_08'
@@ -145612,7 +132360,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_parent_plug_id=>wwv_flow_imp.id(267186040370486303391)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-right-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>2
@@ -145654,7 +132402,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'disclaimer'
 ,p_parent_plug_id=>wwv_flow_imp.id(267186040781920303395)
 ,p_region_template_options=>'#DEFAULT#:::::::margin-top-none:margin-bottom-none::'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>60
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>3
@@ -145676,7 +132424,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'filters'
 ,p_parent_plug_id=>wwv_flow_imp.id(267186040370486303391)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-left-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_grid_row_css_classes=>'ks_filter'
 ,p_plug_grid_column_span=>10
@@ -145700,7 +132448,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'SessionGrid'
 ,p_region_template_options=>'#DEFAULT#::::::::::'
 ,p_region_attributes=>'style="transform: scale(&P5742_GRID_ZOOM.); transform-origin: top left;"'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -146067,7 +132815,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'grid-tabs'
 ,p_parent_plug_id=>wwv_flow_imp.id(267186040781920303395)
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(32110752824036294412)
+,p_plug_template=>2076152157930740558
 ,p_plug_display_sequence=>50
 ,p_plug_grid_column_span=>9
 ,p_plug_display_column=>1
@@ -146136,7 +132884,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'grid-zoom'
 ,p_parent_plug_id=>wwv_flow_imp.id(354441152442625741275)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:margin-top-none:margin-bottom-none:margin-right-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>1
@@ -146158,7 +132906,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Header'
 ,p_static_id=>'header'
 ,p_region_template_options=>'#DEFAULT#:margin-top-sm:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_08'
 ,p_plug_item_display_point=>'ABOVE'
@@ -146179,7 +132927,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'left-links'
 ,p_parent_plug_id=>wwv_flow_imp.id(354441152442625741275)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(32110752824036294412)
+,p_plug_template=>2076152157930740558
 ,p_plug_display_sequence=>20
 ,p_plug_grid_column_span=>2
 ,p_plug_display_column=>1
@@ -146234,7 +132982,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'left-old'
 ,p_parent_plug_id=>wwv_flow_imp.id(354441152442625741275)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-left-md:margin-right-md'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>999
 ,p_plug_grid_row_css_classes=>'ks_filter'
 ,p_plug_grid_column_span=>2
@@ -146259,7 +133007,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(267186040781920303395)
 ,p_region_css_classes=>'ks_filter'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:is-collapsed:t-Region--accent6:t-Region--noBorder:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>40
 ,p_plug_grid_column_span=>12
 ,p_plug_grid_column_css_classes=>'ks_filter'
@@ -146281,7 +133029,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'legend-grid'
 ,p_parent_plug_id=>wwv_flow_imp.id(267186040860626303396)
 ,p_region_template_options=>'#DEFAULT#:margin-top-md'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>10
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -146344,7 +133092,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_css_classes=>'ks_filter'
 ,p_icon_css_classes=>'fa-filter'
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:is-collapsed:t-Region--accent12:t-Region--noBorder:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>30
 ,p_plug_grid_column_span=>12
 ,p_plug_grid_column_css_classes=>'ks_filter'
@@ -146365,7 +133113,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'{Variables}'
 ,p_static_id=>'variables'
 ,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439681746599898680)
+,p_plug_template=>4075786578761660127
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'REGION_POSITION_07'
 ,p_plug_item_display_point=>'ABOVE'
@@ -146386,7 +133134,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'analytics-labs'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Analytics Labs'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/analytics-lab'',''_blank'')'
@@ -146404,7 +133152,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apex-bootcamp'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'APEX Bootcamp'
 ,p_button_redirect_url=>'javascript:window.open(''https://assets.noviams.com/novi-file-uploads/odtug/Bootcamp_Schedule-APEX_Conference_at_ODTUG_Kscope24-updated.pdf'',''_blank'')'
@@ -146423,7 +133171,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apex-conference'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'APEX Conference'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/apex-conference'',''_blank'')'
@@ -146442,7 +133190,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apex-sunday-symposium'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'APEX Symposium'
 ,p_button_redirect_url=>'javascript:window.open(''https://drive.google.com/file/d/1ns_BXZsbtJ2kND0Y2NrXXCmT1gWXe8C7/view'',''_blank'')'
@@ -146461,7 +133209,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'breakout-room-map'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Breakout Room Map'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5745:&SESSION.::&DEBUG.:::'
@@ -146479,7 +133227,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'clear-filter'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Clear Highlights'
 ,p_warn_on_unsaved_changes=>null
@@ -146497,7 +133245,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'daily-events'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Daily Events'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/kscope24-daily-events'',''_blank'')'
@@ -146516,7 +133264,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filter'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--success:t-Button--stretch:t-Button--gapTop:t-Button--gapBottom'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Highlights'
 ,p_grid_new_row=>'Y'
@@ -146533,7 +133281,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filtered-list'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--stretch:t-Button--gapBottom'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'List Search Results'
 ,p_warn_on_unsaved_changes=>null
@@ -146551,7 +133299,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'hands-on-labs'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Hands On Labs'
 ,p_button_redirect_url=>'f?p=&APP_ID.:5746:&SESSION.::&DEBUG.:::'
@@ -146569,7 +133317,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'overall-agenda'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Overall Agenda'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/agenda'',''_blank'')'
@@ -146587,7 +133335,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'sunday-symposiums'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Sunday Symposiums'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/sunday-symposiums-and-events'',''_blank'')'
@@ -146632,7 +133380,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -146686,7 +133434,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -146715,7 +133463,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -146749,7 +133497,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>12
 ,p_grid_column=>1
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -146805,7 +133553,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>1
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -146855,7 +133603,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_RADIOGROUP'
 ,p_lov=>'STATIC2:33%;0.33,50%;0.50,66%;0.66,80%;0.80,100%;1.00'
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-none:margin-right-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -146952,7 +133700,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_colspan=>6
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -147007,7 +133755,7 @@ wwv_flow_imp_page.create_page_item(
 'order by sp.last_name'))
 ,p_cSize=>40
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -147044,7 +133792,7 @@ wwv_flow_imp_page.create_page_item(
 'order by tu.name'))
 ,p_cSize=>40
 ,p_colspan=>5
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -147076,7 +133824,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -147691,7 +134439,7 @@ wwv_flow_imp_page.create_page(
 '    --ut-field-padding-y: 2px;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -147819,7 +134567,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters'
 ,p_parent_plug_id=>wwv_flow_imp.id(354112474531776647037)
 ,p_region_template_options=>'#DEFAULT#:t-TabsRegion-mod--simple:t-TabsRegion-mod--large'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>240
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -148106,7 +134854,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148132,7 +134880,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148176,7 +134924,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148202,7 +134950,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148228,7 +134976,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148253,7 +135001,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148278,7 +135026,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148304,7 +135052,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148329,7 +135077,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148354,7 +135102,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148379,7 +135127,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148422,7 +135170,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148480,7 +135228,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148540,7 +135288,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148565,7 +135313,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148591,7 +135339,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -148645,7 +135393,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Session List'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -148663,7 +135411,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Info'
 ,p_static_id=>'info'
 ,p_region_template_options=>'#DEFAULT#:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -148680,7 +135428,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(268625280342962959749)
 ,p_name=>'Session List'
 ,p_static_id=>'session-list'
-,p_template=>wwv_flow_imp.id(47327189262793396642)
+,p_template=>3374665444246510938
 ,p_display_sequence=>20
 ,p_region_template_options=>'#DEFAULT#:t-Form--standardPadding:margin-top-none:margin-bottom-lg'
 ,p_source_type=>'NATIVE_SQL_REPORT'
@@ -149114,7 +135862,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'Session URL'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_height=>'200'
 ,p_dialog_width=>'720'
@@ -149132,7 +135880,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'URL'
 ,p_static_id=>'url'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -149152,7 +135900,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'copy'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Copy permalink URL to clipboard'
 ,p_warn_on_unsaved_changes=>null
@@ -149244,7 +135992,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ITEM'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_is_persistent=>'N'
@@ -149359,7 +136107,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Banner'
 ,p_static_id=>'banner'
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_row_css_classes=>'u-flex u-justify-content-center u-align-items-center'
 ,p_plug_display_point=>'REGION_POSITION_08'
@@ -149379,7 +136127,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_parent_plug_id=>wwv_flow_imp.id(245943631742603053174)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-right-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>2
@@ -149419,7 +136167,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'disclaimer'
 ,p_parent_plug_id=>wwv_flow_imp.id(245943632154037053178)
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>50
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -149439,7 +136187,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'filters'
 ,p_parent_plug_id=>wwv_flow_imp.id(245943631742603053174)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-left-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_grid_row_css_classes=>'ks_filter'
 ,p_plug_grid_column_span=>10
@@ -149462,7 +136210,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'SessionGrid'
 ,p_region_template_options=>'#DEFAULT#'
 ,p_region_attributes=>'style="transform: scale(&P6042_GRID_ZOOM.); transform-origin: top left;"'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -149778,7 +136526,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'grid-zoom'
 ,p_parent_plug_id=>wwv_flow_imp.id(333198743814742491058)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:margin-top-none:margin-bottom-none:margin-right-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>1
@@ -149799,7 +136547,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Header'
 ,p_static_id=>'header'
 ,p_region_template_options=>'#DEFAULT#:margin-top-sm:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_08'
 ,p_plug_item_display_point=>'ABOVE'
@@ -149818,7 +136566,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'left'
 ,p_parent_plug_id=>wwv_flow_imp.id(333198743814742491058)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-left-md:margin-right-md'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_row_css_classes=>'ks_filter'
 ,p_plug_grid_column_span=>2
@@ -149841,7 +136589,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(245943632154037053178)
 ,p_region_css_classes=>'ks_filter'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:is-collapsed:t-Region--accent6:t-Region--noBorder:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>40
 ,p_plug_grid_column_span=>12
 ,p_plug_grid_column_css_classes=>'ks_filter'
@@ -149862,7 +136610,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'legend-grid'
 ,p_parent_plug_id=>wwv_flow_imp.id(245943632232743053179)
 ,p_region_template_options=>'#DEFAULT#:margin-top-md'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>10
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -149924,7 +136672,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_css_classes=>'ks_filter'
 ,p_icon_css_classes=>'fa-filter'
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:is-collapsed:t-Region--accent12:t-Region--noBorder:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>30
 ,p_plug_grid_column_span=>12
 ,p_plug_grid_column_css_classes=>'ks_filter'
@@ -149947,7 +136695,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'analytics-labs'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Analytics Labs'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/analytics-lab'',''_blank'')'
@@ -149965,7 +136713,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apex-bootcamp'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'APEX Bootcamp'
 ,p_button_redirect_url=>'javascript:window.open(''https://assets.noviams.com/novi-file-uploads/odtug/Bootcamp_Schedule-APEX_Conference_at_ODTUG_Kscope24-updated.pdf'',''_blank'')'
@@ -149984,7 +136732,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apex-conference'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'APEX Conference'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/apex-conference'',''_blank'')'
@@ -150003,7 +136751,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'apex-sunday-symposium'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'APEX Symposium'
 ,p_button_redirect_url=>'javascript:window.open(''https://drive.google.com/file/d/1ns_BXZsbtJ2kND0Y2NrXXCmT1gWXe8C7/view'',''_blank'')'
@@ -150022,7 +136770,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'breakout-room-map'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Breakout Room Map'
 ,p_button_redirect_url=>'f?p=&APP_ID.:6045:&SESSION.::&DEBUG.:::'
@@ -150040,7 +136788,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'clear-filter'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Clear Highlights'
 ,p_warn_on_unsaved_changes=>null
@@ -150058,7 +136806,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'daily-events'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Daily Events'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/kscope24-daily-events'',''_blank'')'
@@ -150077,7 +136825,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filter'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--success:t-Button--stretch:t-Button--gapTop:t-Button--gapBottom'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Highlights'
 ,p_grid_new_row=>'Y'
@@ -150094,7 +136842,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filtered-list'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--stretch:t-Button--gapBottom'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'List Search Results'
 ,p_warn_on_unsaved_changes=>null
@@ -150112,7 +136860,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'hands-on-labs'
 ,p_button_action=>'REDIRECT_PAGE'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Hands On Labs'
 ,p_button_redirect_url=>'f?p=&APP_ID.:6046:&SESSION.::&DEBUG.:::'
@@ -150130,7 +136878,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'overall-agenda'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Overall Agenda'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/agenda'',''_blank'')'
@@ -150148,7 +136896,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'sunday-symposiums'
 ,p_button_action=>'REDIRECT_URL'
 ,p_button_template_options=>'#DEFAULT#:t-Button--stretch:t-Button--padTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Sunday Symposiums'
 ,p_button_redirect_url=>'javascript:window.open(''https://www.odtug.com/sunday-symposiums-and-events'',''_blank'')'
@@ -150179,7 +136927,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -150201,7 +136949,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -150231,7 +136979,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -150265,7 +137013,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_colspan=>12
 ,p_grid_column=>1
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -150293,7 +137041,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>1
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -150314,7 +137062,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_RADIOGROUP'
 ,p_lov=>'STATIC2:33%;0.33,50%;0.50,66%;0.66,80%;0.80,100%;1.00'
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-none:margin-right-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -150380,7 +137128,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_colspan=>6
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -150407,7 +137155,7 @@ wwv_flow_imp_page.create_page_item(
 'order by sp.last_name'))
 ,p_cSize=>40
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -150444,7 +137192,7 @@ wwv_flow_imp_page.create_page_item(
 'order by tu.name'))
 ,p_cSize=>40
 ,p_colspan=>5
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -150476,7 +137224,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -150779,7 +137527,7 @@ wwv_flow_imp_page.create_page(
 '    --ut-field-padding-y: 2px;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -151071,7 +137819,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters'
 ,p_parent_plug_id=>wwv_flow_imp.id(331407729327957369231)
 ,p_region_template_options=>'#DEFAULT#:t-TabsRegion-mod--simple:t-TabsRegion-mod--large'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>240
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -151170,7 +137918,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151195,7 +137943,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151238,7 +137986,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151263,7 +138011,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151288,7 +138036,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151312,7 +138060,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151336,7 +138084,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151361,7 +138109,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151385,7 +138133,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151409,7 +138157,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151433,7 +138181,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151474,7 +138222,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151529,7 +138277,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151586,7 +138334,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151610,7 +138358,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151635,7 +138383,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -151688,7 +138436,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'ODTUG Kscope24 Search Results'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -151705,7 +138453,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(245911752423805636000)
 ,p_name=>'Session List'
 ,p_static_id=>'session-list'
-,p_template=>wwv_flow_imp.id(47327189262793396642)
+,p_template=>3374665444246510938
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Form--standardPadding:margin-top-lg:margin-bottom-lg'
 ,p_source_type=>'NATIVE_SQL_REPORT'
@@ -152076,7 +138824,7 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>'ODTUG Kscope24 Breakout Rooms'
 ,p_warn_on_unsaved_changes=>'N'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_height=>'500'
 ,p_dialog_width=>'1000'
@@ -152099,7 +138847,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'based_on', 'URL')).to_clob
@@ -152119,7 +138867,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'ODTUG Kscope24 Hands On Labs'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -152136,7 +138884,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(255982286077548819306)
 ,p_name=>'HOL Sessions'
 ,p_static_id=>'hol-sessions'
-,p_template=>wwv_flow_imp.id(47327189262793396642)
+,p_template=>3374665444246510938
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Form--standardPadding:margin-top-lg:margin-bottom-lg'
 ,p_source_type=>'NATIVE_SQL_REPORT'
@@ -152440,7 +139188,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'Banner'
 ,p_parent_plug_id=>wwv_flow_imp.id(8569428760846759516)
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -152462,7 +139210,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'daily-events'
 ,p_parent_plug_id=>wwv_flow_imp.id(8569428760846759516)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>60
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>1
@@ -152658,7 +139406,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'SessionGrid'
 ,p_parent_plug_id=>wwv_flow_imp.id(8569428760846759516)
 ,p_region_template_options=>'#DEFAULT#:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>30
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -152802,7 +139550,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'LegendGrid'
 ,p_parent_plug_id=>wwv_flow_imp.id(8569428760846759516)
 ,p_region_template_options=>'#DEFAULT#:margin-top-lg'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>50
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -152862,7 +139610,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'mobileappandroid'
 ,p_parent_plug_id=>wwv_flow_imp.id(8569428760846759516)
 ,p_region_template_options=>'#DEFAULT#:margin-top-lg'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>90
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>1
@@ -152884,7 +139632,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'mobileappapple'
 ,p_parent_plug_id=>wwv_flow_imp.id(8569428760846759516)
 ,p_region_template_options=>'#DEFAULT#:margin-top-lg'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>80
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>1
@@ -152907,7 +139655,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'PageContainer'
 ,p_region_template_options=>'#DEFAULT#:t-Form--noPadding:margin-top-none:margin-bottom-none:margin-left-none:margin-right-none'
 ,p_region_attributes=>'style="width: 3775px; transform: scale(&P6047_GRIDZOOM.); transform-origin: top left;"'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -152930,7 +139678,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-lg:margin-right-lg'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -152952,7 +139700,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-lg:margin-right-lg'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -152974,7 +139722,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:margin-bottom-lg'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -153012,7 +139760,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_language=>'PLSQL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:t-Form-fieldContainer--xlarge:margin-top-lg'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -153034,7 +139782,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-lg:margin-right-lg'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -153056,7 +139804,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-lg:margin-right-lg'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -153184,7 +139932,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'Banner'
 ,p_parent_plug_id=>wwv_flow_imp.id(20518084585132052955)
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -153207,7 +139955,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'SessionGrid'
 ,p_parent_plug_id=>wwv_flow_imp.id(20518084585132052955)
 ,p_region_template_options=>'#DEFAULT#:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>30
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -153355,7 +140103,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_name=>'PageContainer'
 ,p_region_template_options=>'#DEFAULT#:t-Form--noPadding:margin-top-none:margin-bottom-none:margin-left-none:margin-right-none'
 ,p_region_attributes=>'style="width: 3775px; transform: scale(&P6048_GRIDZOOM.); transform-origin: top left;"'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -153379,7 +140127,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:margin-bottom-lg'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -153493,7 +140241,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Banner'
 ,p_static_id=>'banner'
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_row_css_classes=>'u-flex u-justify-content-center u-align-items-center'
 ,p_plug_display_point=>'REGION_POSITION_08'
@@ -153513,7 +140261,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'buttons'
 ,p_parent_plug_id=>wwv_flow_imp.id(122668509033067950923)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-right-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>2
@@ -153553,7 +140301,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'filters'
 ,p_parent_plug_id=>wwv_flow_imp.id(122668509033067950923)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-left-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>30
 ,p_plug_grid_row_css_classes=>'ks_filter'
 ,p_plug_grid_column_span=>10
@@ -153574,7 +140322,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Grid'
 ,p_static_id=>'grid'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -153885,7 +140633,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'grid-zoom'
 ,p_parent_plug_id=>wwv_flow_imp.id(209923621105207388807)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:margin-top-none:margin-bottom-none:margin-right-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>40
 ,p_plug_new_grid_row=>false
 ,p_plug_grid_column_span=>1
@@ -153906,7 +140654,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Header'
 ,p_static_id=>'header'
 ,p_region_template_options=>'#DEFAULT#:margin-top-sm:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'REGION_POSITION_08'
 ,p_plug_item_display_point=>'ABOVE'
@@ -153925,7 +140673,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'left'
 ,p_parent_plug_id=>wwv_flow_imp.id(209923621105207388807)
 ,p_region_template_options=>'#DEFAULT#:t-Form--slimPadding:t-Form--stretchInputs:margin-top-none:margin-bottom-none:margin-left-md:margin-right-md'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_row_css_classes=>'ks_filter'
 ,p_plug_grid_column_span=>2
@@ -153948,7 +140696,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_parent_plug_id=>wwv_flow_imp.id(122668509444501950927)
 ,p_region_css_classes=>'ks_filter'
 ,p_region_template_options=>'#DEFAULT#:t-Region--noPadding:is-collapsed:t-Region--accent6:t-Region--noBorder:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>40
 ,p_plug_grid_column_span=>12
 ,p_plug_grid_column_css_classes=>'ks_filter'
@@ -153969,7 +140717,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'legend-grid'
 ,p_parent_plug_id=>wwv_flow_imp.id(122668509523207950928)
 ,p_region_template_options=>'#DEFAULT#:margin-top-md'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>10
 ,p_plug_grid_column_span=>12
 ,p_plug_display_column=>1
@@ -154031,7 +140779,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_region_css_classes=>'ks_filter'
 ,p_icon_css_classes=>'fa-filter'
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:is-collapsed:t-Region--accent12:t-Region--noBorder:t-Region--scrollBody'
-,p_plug_template=>wwv_flow_imp.id(239439678122711898670)
+,p_plug_template=>2667762537863948531
 ,p_plug_display_sequence=>30
 ,p_plug_grid_column_span=>12
 ,p_plug_grid_column_css_classes=>'ks_filter'
@@ -154054,7 +140802,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'clear-filter'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--danger:t-Button--stretch'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Clear Highlights'
 ,p_warn_on_unsaved_changes=>null
@@ -154072,7 +140820,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filter'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--success:t-Button--stretch:t-Button--gapTop:t-Button--gapBottom'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Apply Highlights'
 ,p_grid_new_row=>'Y'
@@ -154089,7 +140837,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filtered-list'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--warning:t-Button--stretch:t-Button--gapBottom'
-,p_button_template_id=>wwv_flow_imp.id(239439702813883898712)
+,p_button_template_id=>4075790603270660137
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'List Search Results'
 ,p_warn_on_unsaved_changes=>null
@@ -154110,7 +140858,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -154143,7 +140891,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -154165,7 +140913,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -154195,7 +140943,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -154227,7 +140975,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -154255,7 +141003,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>1
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -154276,7 +141024,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_RADIOGROUP'
 ,p_lov=>'STATIC2:33%;0.33,50%;0.50,66%;0.66,80%;0.80,100%;1.00'
-,p_field_template=>wwv_flow_imp.id(239439702379594898709)
+,p_field_template=>3034989309240569219
 ,p_item_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none:margin-left-none:margin-right-none'
 ,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -154342,7 +141090,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cHeight=>1
 ,p_colspan=>6
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -154369,7 +141117,7 @@ wwv_flow_imp_page.create_page_item(
 'order by sp.last_name'))
 ,p_cSize=>40
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -154406,7 +141154,7 @@ wwv_flow_imp_page.create_page_item(
 'order by tu.name'))
 ,p_cSize=>40
 ,p_colspan=>5
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -154438,7 +141186,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>6
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:margin-top-none:margin-bottom-none'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -154692,7 +141440,7 @@ wwv_flow_imp_page.create_page(
 '    --ut-field-padding-y: 2px;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -154969,7 +141717,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters'
 ,p_parent_plug_id=>wwv_flow_imp.id(208132741040593276765)
 ,p_region_template_options=>'#DEFAULT#:t-TabsRegion-mod--simple:t-TabsRegion-mod--large'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>240
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -155068,7 +141816,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155093,7 +141841,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155136,7 +141884,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155160,7 +141908,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155185,7 +141933,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155208,7 +141956,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155232,7 +141980,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155257,7 +142005,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155280,7 +142028,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155304,7 +142052,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155328,7 +142076,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155369,7 +142117,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155424,7 +142172,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155481,7 +142229,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155505,7 +142253,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155530,7 +142278,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -155583,7 +142331,7 @@ wwv_flow_imp_page.create_page(
 ,p_page_mode=>'MODAL'
 ,p_step_title=>'ODTUG Kscope24 Search Results'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -155599,7 +142347,7 @@ wwv_flow_imp_page.create_report_region(
  p_id=>wwv_flow_imp.id(122637910356351826786)
 ,p_name=>'Session List'
 ,p_static_id=>'session-list'
-,p_template=>wwv_flow_imp.id(47327189262793396642)
+,p_template=>3374665444246510938
 ,p_display_sequence=>10
 ,p_region_template_options=>'#DEFAULT#:t-Form--standardPadding:margin-top-lg:margin-bottom-lg'
 ,p_source_type=>'NATIVE_SQL_REPORT'
@@ -156004,7 +142752,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Banner'
 ,p_static_id=>'banner'
 ,p_region_template_options=>'#DEFAULT#:margin-top-none:margin-bottom-none'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>10
 ,p_plug_grid_row_css_classes=>'u-flex u-justify-content-center u-align-items-center'
 ,p_plug_display_point=>'REGION_POSITION_08'
@@ -156023,7 +142771,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Grid'
 ,p_static_id=>'grid'
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(47327189262793396642)
+,p_plug_template=>3374665444246510938
 ,p_plug_display_sequence=>20
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -156401,7 +143149,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Header'
 ,p_static_id=>'header'
 ,p_region_template_options=>'#DEFAULT#:margin-top-sm:margin-bottom-sm'
-,p_plug_template=>wwv_flow_imp.id(239439673644708898666)
+,p_plug_template=>4504868307683981366
 ,p_plug_display_sequence=>20
 ,p_plug_grid_row_css_classes=>'u-flex u-justify-content-center u-align-items-center'
 ,p_plug_grid_column_css_classes=>'u-flex u-justify-content-center u-align-items-center'
@@ -156424,7 +143172,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'clear-filter'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft:t-Button--gapTop'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Clear filter'
 ,p_warn_on_unsaved_changes=>null
 ,p_grid_new_row=>'N'
@@ -156442,7 +143190,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'filter'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Filter'
 ,p_grid_new_row=>'N'
@@ -156466,7 +143214,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>2
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -156490,7 +143238,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'STATIC'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -156520,7 +143268,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>2
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs'
 ,p_is_persistent=>'N'
 ,p_protection_level=>'I'
@@ -156546,7 +143294,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov=>'STATIC2:ANY tag;ANY,ALL tags;ALL'
 ,p_begin_on_new_line=>'N'
 ,p_begin_on_new_field=>'N'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'NO'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -156596,7 +143344,7 @@ wwv_flow_imp_page.create_page_item(
 'order by j.name'))
 ,p_cSize=>40
 ,p_begin_on_new_line=>'N'
-,p_field_template=>wwv_flow_imp.id(47281710793380186828)
+,p_field_template=>1612549609962752680
 ,p_item_template_options=>'#DEFAULT#:t-Form-fieldContainer--stretchInputs:t-Form-fieldContainer--xlarge'
 ,p_warn_on_unsaved_changes=>'I'
 ,p_lov_display_extra=>'NO'
@@ -156693,7 +143441,7 @@ wwv_flow_imp_page.create_page(
 '    --ut-field-padding-y: 2px;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_page_is_public_y_n=>'Y'
@@ -157113,7 +143861,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters'
 ,p_parent_plug_id=>wwv_flow_imp.id(209406988226626699823)
 ,p_region_template_options=>'#DEFAULT#:t-TabsRegion-mod--simple:t-TabsRegion-mod--large'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>240
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -157212,7 +143960,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157237,7 +143985,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157280,7 +144028,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157305,7 +144053,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157330,7 +144078,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157354,7 +144102,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157378,7 +144126,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157403,7 +144151,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157427,7 +144175,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157451,7 +144199,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157475,7 +144223,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157516,7 +144264,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157571,7 +144319,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157628,7 +144376,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157652,7 +144400,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157677,7 +144425,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -157729,7 +144477,7 @@ wwv_flow_imp_page.create_page(
 ,p_alias=>'KS24-SESSIONBOARD-REPORTS'
 ,p_step_title=>'KS24 Sessionboard Reports'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439670990719898655)
+,p_step_template=>4075783602716660119
 ,p_page_template_options=>'#DEFAULT#'
 ,p_required_role=>wwv_flow_imp.id(47700299886470638522)
 ,p_required_patch=>wwv_flow_imp.id(1693989467967173094)
@@ -157746,7 +144494,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'collisions-and-short-room-changes'
 ,p_parent_plug_id=>wwv_flow_imp.id(128340870749960084414)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>50
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -158124,7 +144872,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_name=>'Selector'
 ,p_static_id=>'selector'
 ,p_region_template_options=>'#DEFAULT#:js-useLocalStorage:t-TabsRegion-mod--simple'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>40
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -158145,7 +144893,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'sessions-with-files'
 ,p_parent_plug_id=>wwv_flow_imp.id(128340870749960084414)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>30
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -158480,7 +145228,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'sessions-with-speaker-roles'
 ,p_parent_plug_id=>wwv_flow_imp.id(128340870749960084414)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>20
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -158876,7 +145624,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'speakers-with-photos'
 ,p_parent_plug_id=>wwv_flow_imp.id(128340870749960084414)
 ,p_region_template_options=>'#DEFAULT#'
-,p_plug_template=>wwv_flow_imp.id(239439681265247898679)
+,p_plug_template=>2103954283454391425
 ,p_plug_display_sequence=>50
 ,p_plug_display_point=>'SUB_REGIONS'
 ,p_plug_item_display_point=>'ABOVE'
@@ -159221,7 +145969,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'force-refresh'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Force Refresh of Sessionboard Data'
 ,p_button_execute_validations=>'N'
@@ -159247,7 +145995,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_source_type=>'FUNCTION_BODY'
 ,p_source_language=>'PLSQL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159341,7 +146089,7 @@ wwv_flow_imp_page.create_page(
 '    --ut-field-padding-y: 2px;',
 '}',
 ''))
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
 ,p_page_template_options=>'#DEFAULT#'
 ,p_dialog_width=>'1000'
 ,p_dialog_chained=>'N'
@@ -159469,7 +146217,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_static_id=>'presenters'
 ,p_parent_plug_id=>wwv_flow_imp.id(396340354350254294145)
 ,p_region_template_options=>'#DEFAULT#:t-TabsRegion-mod--simple:t-TabsRegion-mod--large'
-,p_plug_template=>wwv_flow_imp.id(239439683884166898683)
+,p_plug_template=>3226599460854093574
 ,p_plug_display_sequence=>240
 ,p_plug_item_display_point=>'ABOVE'
 ,p_location=>null
@@ -159765,7 +146513,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159791,7 +146539,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159836,7 +146584,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159862,7 +146610,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159888,7 +146636,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159913,7 +146661,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159938,7 +146686,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159964,7 +146712,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -159989,7 +146737,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160014,7 +146762,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160039,7 +146787,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160082,7 +146830,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160140,7 +146888,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_IMAGE'
 ,p_begin_on_new_line=>'N'
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160200,7 +146948,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160225,7 +146973,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_colspan=>12
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160251,7 +146999,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>3
 ,p_grid_label_column_span=>0
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
 ,p_item_template_options=>'#DEFAULT#'
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160306,7 +147054,8 @@ wwv_flow_imp_page.create_page(
 ,p_step_title=>'Feedback'
 ,p_first_item=>'AUTO_FIRST_ITEM'
 ,p_autocomplete_on_off=>'OFF'
-,p_step_template=>wwv_flow_imp.id(239439669713115898654)
+,p_step_template=>2103835248774687739
+,p_page_template_options=>'#DEFAULT#'
 ,p_page_is_public_y_n=>'Y'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20211115180035Z')
@@ -160317,8 +147066,9 @@ wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(47333433839207176363)
 ,p_plug_name=>'Feedback'
 ,p_static_id=>'feedback'
+,p_region_template_options=>'#DEFAULT#:t-Wizard--hideStepsXSmall'
 ,p_escape_on_http_output=>'N'
-,p_plug_template=>wwv_flow_imp.id(239439685574834898685)
+,p_plug_template=>2122476658388192306
 ,p_plug_display_sequence=>10
 ,p_plug_item_display_point=>'ABOVE'
 ,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
@@ -160335,7 +147085,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'cancel'
 ,p_button_action=>'DEFINED_BY_DA'
 ,p_button_template_options=>'t-Button--iconLeft'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_image_alt=>'Cancel'
 ,p_button_position=>'TOP'
 ,p_button_alignment=>'RIGHT'
@@ -160350,7 +147100,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_static_id=>'submit'
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#:t-Button--iconRight'
-,p_button_template_id=>wwv_flow_imp.id(239439702929161898712)
+,p_button_template_id=>2086257187394300437
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Submit Feedback'
 ,p_button_position=>'TOP'
@@ -160369,7 +147119,8 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_tag_attributes=>'class="fielddatabold"'
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
+,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Identifies Application.'
 ,p_encrypt_session_state_yn=>'N'
@@ -160391,7 +147142,8 @@ wwv_flow_imp_page.create_page_item(
 ,p_cMaxlength=>4000
 ,p_cHeight=>4
 ,p_label_alignment=>'ABOVE'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
+,p_item_template_options=>'#DEFAULT#'
 ,p_help_text=>'Enter your feedback and press the submit feedback button.'
 ,p_encrypt_session_state_yn=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
@@ -160410,7 +147162,8 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>20
 ,p_cMaxlength=>100
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
+,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Please identify the type of feedback you are providing.'
 ,p_encrypt_session_state_yn=>'N'
@@ -160427,7 +147180,8 @@ wwv_flow_imp_page.create_page_item(
 ,p_cSize=>60
 ,p_tag_attributes=>'class="fielddatabold"'
 ,p_label_alignment=>'RIGHT'
-,p_field_template=>wwv_flow_imp.id(239439702322174898709)
+,p_field_template=>2322028657308407345
+,p_item_template_options=>'#DEFAULT#'
 ,p_lov_display_extra=>'YES'
 ,p_help_text=>'Identifies page within application.'
 ,p_encrypt_session_state_yn=>'N'

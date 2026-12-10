@@ -14,7 +14,7 @@ app KSCOPEREVIEW (
         }
     }
     navigationMenu {
-        listTemplate: @side-navigation-menu
+        listTemplate: @/side-navigation-menu
         templateOptions: [
             #DEFAULT#
             js-defaultCollapsed
@@ -25,7 +25,7 @@ app KSCOPEREVIEW (
     }
     navigationBar {
         list: @desktop-navigation-bar
-        listTemplate: @navigation-bar
+        listTemplate: @/navigation-bar
         templateOptions: #DEFAULT#
     }
     userInterface {
@@ -64,7 +64,8 @@ app KSCOPEREVIEW (
         documentDirection: leftToRight
     }
     progressiveWebApp {
-        enable: false
+        installable: true
+        display: fullscreen
     }
     reportPrinting {
         type: useInstanceSettings
@@ -77,7 +78,6 @@ app KSCOPEREVIEW (
     }
     advanced {
         passEcid: false
-        modernizeApp: true
     }
 
     substitution EDIT_BUTTON (

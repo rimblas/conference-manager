@@ -3,7 +3,7 @@ page 20000 (
     alias: VIEW_USER_PROFILE
     title: User Profile
     appearance {
-        pageTemplate: @left-side-column
+        pageTemplate: @/left-side-column
         templateOptions: #DEFAULT#
     }
     css {
@@ -37,7 +37,7 @@ page 20000 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @hero
+            template: @/hero
             templateOptions: [
                 #DEFAULT#
                 t-HeroRegion--hideIcon
@@ -50,10 +50,10 @@ page 20000 (
         type: staticContent
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: #DEFAULT#
         }
     )
@@ -114,7 +114,7 @@ page 20000 (
             slot: leftColumn
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
             cssClasses: profile-block
         }
@@ -165,8 +165,9 @@ page 20000 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
+            templateOptions: #DEFAULT#
         }
         behavior {
             action: redirectThisApp

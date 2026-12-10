@@ -3,7 +3,8 @@ page 20010 (
     alias: IMAGE
     title: Profile Photo Download
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
     }
     security {
         pageAccessProtection: unrestricted

@@ -4,7 +4,7 @@ page 5523 (
     title: test kbh form
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @drawer
+        dialogTemplate: @/drawer
         templateOptions: [
             #DEFAULT#
             js-dialog-class-t-Drawer--pullOutEnd
@@ -22,7 +22,7 @@ page 5523 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         settings {
@@ -42,7 +42,7 @@ page 5523 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         edit {
@@ -72,7 +72,7 @@ page 5523 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -103,7 +103,7 @@ page 5523 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -167,7 +167,7 @@ page 5523 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -195,7 +195,7 @@ page 5523 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         validation {
@@ -217,7 +217,7 @@ page 5523 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -237,7 +237,7 @@ page 5523 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -264,7 +264,7 @@ page 5523 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconLeft
@@ -296,7 +296,7 @@ page 5523 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

@@ -3,7 +3,7 @@ page 5025 (
     title: Maintain Event
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -12,9 +12,6 @@ page 5025 (
     }
     navigation {
         warnOnUnsavedChanges: false
-    }
-    javaScript {
-        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
     }
     security {
         authorizationScheme: @event-admin
@@ -36,7 +33,7 @@ page 5025 (
             slot: subRegions
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 is-collapsed
@@ -57,7 +54,7 @@ page 5025 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         settings {
@@ -76,7 +73,7 @@ page 5025 (
             columnSpan: 6
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -91,7 +88,7 @@ page 5025 (
             startNewRow: false
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -118,7 +115,7 @@ page 5025 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -310,7 +307,7 @@ page 5025 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -506,7 +503,7 @@ page 5025 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-md
@@ -535,7 +532,7 @@ page 5025 (
             slot: subRegions
         }
         appearance {
-            template: @content-block
+            template: @/content-block
             templateOptions: [
                 #DEFAULT#
                 t-ContentBlock--h3
@@ -546,7 +543,7 @@ page 5025 (
             item: P5025_ID
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 t-Report--stretch
                 t-Report--staticRowColors
@@ -608,7 +605,7 @@ page 5025 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         settings {
@@ -624,7 +621,7 @@ page 5025 (
             slot: contentBody
         }
         appearance {
-            template: @inline-dialog
+            template: @/inline-dialog
             templateOptions: [
                 #DEFAULT#
                 js-dialog-size480x320
@@ -645,7 +642,7 @@ page 5025 (
             slot: subRegions
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--horizontal
@@ -710,7 +707,7 @@ page 5025 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         serverSideCondition {
@@ -1195,7 +1192,7 @@ page 5025 (
             slot: subRegions
         }
         appearance {
-            template: @tabs-container
+            template: @/tabs-container
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -1221,7 +1218,7 @@ page 5025 (
             column: 2
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         validation {
@@ -1273,7 +1270,7 @@ page 5025 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -1294,13 +1291,10 @@ page 5025 (
     )
 
     pageItem P5025_BEGIN_DATE (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: Event Date
             alignment: left
-        }
-        settings {
-            show: both
         }
         layout {
             sequence: 10
@@ -1312,7 +1306,7 @@ page 5025 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             formatMask: &DATE_FORMAT_MASK.
             width: 12
@@ -1341,13 +1335,10 @@ page 5025 (
     )
 
     pageItem P5025_BLIND_VOTE_BEGIN_DATE (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: Public Voting
             alignment: left
-        }
-        settings {
-            show: both
         }
         layout {
             sequence: 50
@@ -1358,7 +1349,7 @@ page 5025 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATE_FORMAT_MASK.
             width: 12
@@ -1386,14 +1377,10 @@ page 5025 (
     )
 
     pageItem P5025_BLIND_VOTE_END_DATE (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: to
             alignment: left
-        }
-        settings {
-            show: both
-            showOtherMonths: true
         }
         layout {
             sequence: 60
@@ -1404,7 +1391,7 @@ page 5025 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATE_FORMAT_MASK.
             width: 12
@@ -1450,7 +1437,7 @@ page 5025 (
             column: 2
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -1467,13 +1454,10 @@ page 5025 (
     )
 
     pageItem P5025_COMMITTEE_VOTE_BEGIN_DT (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: Committee Voting
             alignment: left
-        }
-        settings {
-            show: both
         }
         layout {
             sequence: 30
@@ -1484,7 +1468,7 @@ page 5025 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATE_FORMAT_MASK.
             width: 12
@@ -1509,13 +1493,10 @@ page 5025 (
     )
 
     pageItem P5025_COMMITTEE_VOTE_END_DT (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: to
             alignment: left
-        }
-        settings {
-            show: both
         }
         layout {
             sequence: 40
@@ -1526,7 +1507,7 @@ page 5025 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATE_FORMAT_MASK.
             width: 12
@@ -1566,7 +1547,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1600,7 +1581,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         default {
@@ -1635,7 +1616,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
         }
         source {
@@ -1661,7 +1642,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             formatMask: &DATETIME_FORMAT_MASK.
         }
@@ -1676,13 +1657,10 @@ page 5025 (
     )
 
     pageItem P5025_END_DATE (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: to
             alignment: left
-        }
-        settings {
-            show: both
         }
         layout {
             sequence: 20
@@ -1693,7 +1671,7 @@ page 5025 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATE_FORMAT_MASK.
             width: 12
@@ -1745,7 +1723,7 @@ page 5025 (
             column: 2
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -1797,7 +1775,7 @@ page 5025 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -1831,7 +1809,7 @@ page 5025 (
             labelColumnSpan: 3
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -1883,7 +1861,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1910,7 +1888,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -1957,7 +1935,7 @@ page 5025 (
             startNewRow: false
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -1987,7 +1965,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -2013,7 +1991,7 @@ page 5025 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             formatMask: &DATETIME_FORMAT_MASK.
         }
@@ -2036,7 +2014,7 @@ page 5025 (
             slot: create
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -2058,7 +2036,7 @@ page 5025 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -2087,7 +2065,7 @@ page 5025 (
             slot: rightOfTitle
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--small
@@ -2110,7 +2088,7 @@ page 5025 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -2127,7 +2105,7 @@ page 5025 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -2154,7 +2132,7 @@ page 5025 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -2183,7 +2161,7 @@ page 5025 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight
@@ -2212,7 +2190,7 @@ page 5025 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--danger
@@ -2221,11 +2199,13 @@ page 5025 (
             icon: fa-trash
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: itemIsNotNull
@@ -2242,7 +2222,7 @@ page 5025 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

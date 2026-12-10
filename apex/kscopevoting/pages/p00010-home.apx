@@ -3,7 +3,7 @@ page 10 (
     alias: HOME
     title: &A_APPLICATION_TITLE.
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     javaScript {
@@ -13,12 +13,12 @@ page 10 (
         inline:
             ```css
             .t-Report-cell[headers="TRACK"] {
-                font-size: 1.5rem;
+                --ut-report-cell-font-size: 1.2rem;
             }
             
             .t-Report-cell[headers="TRACK"] .vote_extra_info {
              color: #777;
-             font-size: 1.1rem;
+             font-size: 1rem;
              margin-top: 2px;
             }
             
@@ -42,7 +42,7 @@ page 10 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @hero
+            template: @/hero
             templateOptions: #DEFAULT#
             icon: app-icon
         }
@@ -56,10 +56,10 @@ page 10 (
         }
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -140,10 +140,10 @@ page 10 (
         }
         layout {
             sequence: 20
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--wizard
@@ -155,7 +155,7 @@ page 10 (
             numberOfRows: 9999
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--stretch
@@ -327,7 +327,7 @@ page 10 (
             slot: belowBox
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--primary

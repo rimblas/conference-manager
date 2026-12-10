@@ -4,7 +4,7 @@ page 5744 (
     title: Session List
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -30,7 +30,7 @@ page 5744 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-bottom-none
@@ -308,7 +308,7 @@ page 5744 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: [
                 #DEFAULT#
                 t-Form--standardPadding

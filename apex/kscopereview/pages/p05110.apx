@@ -2,7 +2,7 @@ page 5110 (
     name: Admin: User Track Assignments
     title: User Track Assignments
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -67,7 +67,7 @@ page 5110 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         link {
@@ -477,14 +477,14 @@ page 5110 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -497,7 +497,7 @@ page 5110 (
             slot: body
         }
         appearance {
-            template: @tabs-container
+            template: @/tabs-container
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -539,7 +539,7 @@ page 5110 (
             slot: tabs
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -551,7 +551,7 @@ page 5110 (
             htmlDomId: tracksRegion
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--altRowsDefault
@@ -673,7 +673,7 @@ page 5110 (
             labelColumnSpan: 1
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--xlarge
@@ -700,7 +700,7 @@ page 5110 (
             column: 6
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

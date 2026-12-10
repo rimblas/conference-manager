@@ -3,7 +3,7 @@ page 6101 (
     alias: KS24-SESSIONBOARD-REPORTS
     title: KS24 Sessionboard Reports
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     security {
@@ -82,7 +82,7 @@ page 6101 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         pagination {
@@ -439,7 +439,7 @@ page 6101 (
             slot: body
         }
         appearance {
-            template: @tabs-container
+            template: @/tabs-container
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -490,7 +490,7 @@ page 6101 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         pagination {
@@ -884,7 +884,7 @@ page 6101 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         pagination {
@@ -1344,7 +1344,7 @@ page 6101 (
             slot: tabs
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: #DEFAULT#
         }
         pagination {
@@ -1660,7 +1660,7 @@ page 6101 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -1687,7 +1687,7 @@ page 6101 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#

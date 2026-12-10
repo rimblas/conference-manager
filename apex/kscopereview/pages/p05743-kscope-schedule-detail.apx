@@ -4,7 +4,7 @@ page 5743 (
     title: Session Detail
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
@@ -118,7 +118,7 @@ page 5743 (
             slot: regionBody
         }
         appearance {
-            template: @tabs-container
+            template: @/tabs-container
             templateOptions: [
                 #DEFAULT#
                 t-TabsRegion-mod--simple
@@ -380,7 +380,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -409,7 +409,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -459,7 +459,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -489,7 +489,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -518,7 +518,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -550,7 +550,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -579,7 +579,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -608,7 +608,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -640,7 +640,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -669,7 +669,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -698,7 +698,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -740,7 +740,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -799,7 +799,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -857,7 +857,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -886,7 +886,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -916,7 +916,7 @@ page 5743 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {

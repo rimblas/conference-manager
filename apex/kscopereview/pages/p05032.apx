@@ -2,7 +2,7 @@ page 5032 (
     name: Data Validation
     title: Data Validation
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -42,7 +42,11 @@ page 5032 (
             excludeTitleFromTranslation: true
         }
         componentAppearance {
-            listTemplate: @wizard-progress
+            listTemplate: @/wizard-progress
+            templateOptions: [
+                #DEFAULT#
+                t-WizardSteps--displayLabels
+            ]
         }
     )
 
@@ -82,7 +86,7 @@ page 5032 (
             slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -825,7 +829,7 @@ page 5032 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -846,7 +850,7 @@ page 5032 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--primary
@@ -870,7 +874,7 @@ page 5032 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {

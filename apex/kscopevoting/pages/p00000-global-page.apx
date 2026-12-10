@@ -1,8 +1,5 @@
 page 0 (
     name: Global Page - Desktop
-    appearance {
-        templateOptions: #DEFAULT#
-    }
 
     region built-with-love-using-apex (
         name: Built with love using APEX
@@ -12,7 +9,7 @@ page 0 (
             slot: footer
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {

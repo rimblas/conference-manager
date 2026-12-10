@@ -37,7 +37,7 @@ page 5742 (
             ]
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-none
@@ -58,7 +58,7 @@ page 5742 (
             columnSpan: 2
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--slimPadding
@@ -95,7 +95,7 @@ page 5742 (
             columnSpan: 3
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-none
@@ -117,7 +117,7 @@ page 5742 (
             columnCssClasses: ks_filter
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--slimPadding
@@ -490,7 +490,7 @@ page 5742 (
             slot: body
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -539,7 +539,7 @@ page 5742 (
             columnSpan: 9
         }
         appearance {
-            template: @cards-container
+            template: @/cards-container
             templateOptions: [
                 #DEFAULT#
                 margin-top-none
@@ -590,7 +590,7 @@ page 5742 (
             columnCssClasses: ks_filter
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--slimPadding
@@ -609,7 +609,7 @@ page 5742 (
             slot: fullWidthContent
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 margin-top-sm
@@ -648,7 +648,7 @@ page 5742 (
             columnSpan: 2
         }
         appearance {
-            template: @cards-container
+            template: @/cards-container
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -693,7 +693,7 @@ page 5742 (
             columnCssClasses: ks_filter
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: [
                 #DEFAULT#
                 t-Form--slimPadding
@@ -721,7 +721,7 @@ page 5742 (
             columnCssClasses: ks_filter
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 t-Region--noPadding
@@ -791,7 +791,7 @@ page 5742 (
             columnSpan: 12
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: [
                 #DEFAULT#
                 margin-top-md
@@ -811,7 +811,7 @@ page 5742 (
             columnCssClasses: ks_filter
         }
         appearance {
-            template: @collapsible
+            template: @/collapsible
             templateOptions: [
                 #DEFAULT#
                 js-useLocalStorage
@@ -833,7 +833,7 @@ page 5742 (
             slot: banner
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -883,7 +883,7 @@ page 5742 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -946,7 +946,7 @@ page 5742 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -999,7 +999,7 @@ page 5742 (
             columnSpan: 6
         }
         appearance {
-            template: @optional-floating
+            template: @/optional-floating
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1032,7 +1032,7 @@ page 5742 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1099,7 +1099,7 @@ page 5742 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         validation {
@@ -1154,7 +1154,7 @@ page 5742 (
             alignment: left
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 margin-top-none
@@ -1263,7 +1263,7 @@ page 5742 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -1332,7 +1332,7 @@ page 5742 (
             columnSpan: 6
         }
         appearance {
-            template: @optional-floating
+            template: @/optional-floating
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1382,7 +1382,7 @@ page 5742 (
             columnSpan: 5
         }
         appearance {
-            template: @optional-floating
+            template: @/optional-floating
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1411,7 +1411,7 @@ page 5742 (
             columnSpan: 6
         }
         appearance {
-            template: @optional-floating
+            template: @/optional-floating
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -1434,7 +1434,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1459,7 +1459,7 @@ page 5742 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1484,7 +1484,7 @@ page 5742 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1509,7 +1509,7 @@ page 5742 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1533,7 +1533,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1559,7 +1559,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1582,7 +1582,7 @@ page 5742 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1605,7 +1605,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1629,7 +1629,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1652,7 +1652,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1678,7 +1678,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -1701,7 +1701,7 @@ page 5742 (
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             hot: true
             templateOptions: [
                 #DEFAULT#

@@ -2,7 +2,7 @@ page 5041 (
     name: Validate Data
     title: Validate Data
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     css {
@@ -36,7 +36,7 @@ page 5041 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
@@ -46,7 +46,7 @@ page 5041 (
             regionDisplaySelector: true
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -104,7 +104,7 @@ page 5041 (
             slot: body-1
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -114,7 +114,7 @@ page 5041 (
             htmlDomId: DATA_TO_UPLOAD
         }
         componentAppearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Report--altRowsDefault
@@ -261,7 +261,7 @@ page 5041 (
             columnSpan: 12
         }
         appearance {
-            template: @wizard-container
+            template: @/wizard-container
             templateOptions: [
                 #DEFAULT#
                 t-Wizard--hideStepsXSmall
@@ -271,7 +271,11 @@ page 5041 (
             htmlDomId: Wizard
         }
         componentAppearance {
-            listTemplate: @wizard-progress
+            listTemplate: @/wizard-progress
+            templateOptions: [
+                #DEFAULT#
+                t-WizardSteps--displayLabels
+            ]
         }
     )
 
@@ -320,7 +324,7 @@ page 5041 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -351,7 +355,7 @@ page 5041 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -377,7 +381,7 @@ page 5041 (
             slot: previous
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: #DEFAULT#
             icon: fa-chevron-left
         }

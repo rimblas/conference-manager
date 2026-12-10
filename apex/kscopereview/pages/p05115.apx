@@ -3,15 +3,12 @@ page 5115 (
     title: User Assignment
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
     }
     dialog {
         chained: false
         resizable: false
-    }
-    javaScript {
-        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
     }
     css {
         inline:
@@ -36,7 +33,7 @@ page 5115 (
             slot: dialogFooter
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: #DEFAULT#
         }
         settings {
@@ -53,7 +50,7 @@ page 5115 (
             slot: subRegions
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
     )
@@ -66,7 +63,7 @@ page 5115 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -82,7 +79,7 @@ page 5115 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
         advanced {
@@ -103,7 +100,7 @@ page 5115 (
             slot: subRegions
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -125,7 +122,7 @@ page 5115 (
             startNewRow: false
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
         }
     )
@@ -138,7 +135,7 @@ page 5115 (
             slot: contentBody
         }
         appearance {
-            template: @blank-with-attributes
+            template: @/blank-with-attributes
             templateOptions: #DEFAULT#
             renderComponents: belowContent
         }
@@ -175,7 +172,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             width: 55
         }
@@ -209,7 +206,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -249,7 +246,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--stretchInputs
@@ -277,7 +274,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -305,7 +302,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -354,7 +351,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             width: 32
         }
@@ -383,7 +380,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         security {
@@ -410,7 +407,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -441,7 +438,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--large
@@ -478,7 +475,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
         }
         security {
@@ -501,7 +498,7 @@ page 5115 (
             labelColumnSpan: 0
         }
         appearance {
-            template: @hidden
+            template: @/hidden
             templateOptions: #DEFAULT#
         }
         security {
@@ -537,7 +534,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @required
+            template: @/required
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -578,7 +575,7 @@ page 5115 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
         }
         source {
@@ -627,7 +624,7 @@ page 5115 (
             startNewRow: false
         }
         appearance {
-            template: @optional-above
+            template: @/optional-above
             templateOptions: [
                 #DEFAULT#
                 t-Form-fieldContainer--large
@@ -674,7 +671,7 @@ page 5115 (
             slot: close
         }
         appearance {
-            buttonTemplate: @text
+            buttonTemplate: @/text
             templateOptions: #DEFAULT#
         }
         behavior {
@@ -691,7 +688,7 @@ page 5115 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -718,7 +715,7 @@ page 5115 (
             slot: delete
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--danger
@@ -727,11 +724,13 @@ page 5115 (
             icon: fa-trash
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: itemIsNotNull
@@ -750,7 +749,7 @@ page 5115 (
             columnSpan: 2
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--small
@@ -784,7 +783,7 @@ page 5115 (
             startNewRow: false
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--small
@@ -814,7 +813,7 @@ page 5115 (
             slot: next
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             hot: true
             templateOptions: [
                 #DEFAULT#
@@ -843,7 +842,7 @@ page 5115 (
             newColumn: false
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--warning

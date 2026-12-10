@@ -3,7 +3,7 @@ page 9998 (
     alias: EXPIRED
     title: Expired Session/Error Page
     appearance {
-        pageTemplate: @minimal-no-navigation
+        pageTemplate: @/minimal-no-navigation
         templateOptions: #DEFAULT#
     }
     security {
@@ -19,10 +19,10 @@ page 9998 (
         }
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @alert
+            template: @/alert
             templateOptions: [
                 #DEFAULT#
                 t-Alert--colorBG
@@ -45,7 +45,7 @@ page 9998 (
             slot: belowBox
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--iconRight

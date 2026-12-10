@@ -2,7 +2,7 @@ page 5000 (
     name: Admin
     title: Admin
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
         templateOptions: #DEFAULT#
     }
     navigation {
@@ -31,14 +31,14 @@ page 5000 (
             slot: breadcrumbBar
         }
         appearance {
-            template: @title-bar
+            template: @/title-bar
             templateOptions: [
                 #DEFAULT#
                 t-BreadcrumbRegion--useBreadcrumbTitle
             ]
         }
         componentAppearance {
-            breadcrumbTemplate: @breadcrumb
+            breadcrumbTemplate: @/breadcrumb
             templateOptions: #DEFAULT#
         }
     )
@@ -54,7 +54,7 @@ page 5000 (
             slot: body
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -67,7 +67,7 @@ page 5000 (
             authorizationScheme: @event-admin
         }
         componentAppearance {
-            listTemplate: @media-list
+            listTemplate: @/media-list
             templateOptions: [
                 #DEFAULT#
                 u-colors
@@ -87,7 +87,7 @@ page 5000 (
             startNewRow: false
         }
         appearance {
-            template: @standard
+            template: @/standard
             templateOptions: [
                 #DEFAULT#
                 t-Region--scrollBody
@@ -100,7 +100,7 @@ page 5000 (
             authorizationScheme: @event-admin
         }
         componentAppearance {
-            listTemplate: @media-list
+            listTemplate: @/media-list
             templateOptions: [
                 #DEFAULT#
                 u-colors

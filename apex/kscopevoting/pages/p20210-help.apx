@@ -4,7 +4,8 @@ page 20210 (
     title: About
     pageGroup: @administration
     appearance {
-        pageTemplate: @standard
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
     }
     navigation {
         cursorFocus: firstItemOnPage
@@ -39,12 +40,12 @@ page 20210 (
         }
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
             startNewRow: false
             columnSpan: 4
         }
         appearance {
-            template: @hero
+            template: @/hero
             templateOptions: [
                 #DEFAULT#
                 t-HeroRegion--featured t-HeroRegion--centered
@@ -56,7 +57,7 @@ page 20210 (
             htmlDomId: logoRegion
         }
         componentAppearance {
-            template: @value-attribute-pairs-column
+            template: @/value-attribute-pairs-column
             templateOptions: [
                 #DEFAULT#
                 t-AVPList--leftAligned
@@ -125,7 +126,7 @@ page 20210 (
             slot: subRegions
         }
         appearance {
-            template: @content-block
+            template: @/content-block
             templateOptions: [
                 #DEFAULT#
                 t-ContentBlock--padded
@@ -140,10 +141,10 @@ page 20210 (
         type: staticContent
         layout {
             sequence: 10
-            slot: contentBody
+            slot: body
         }
         appearance {
-            template: @blank-with-attributes-no-grid
+            template: @/blank-with-attributes-no-grid
             templateOptions: #DEFAULT#
         }
     )

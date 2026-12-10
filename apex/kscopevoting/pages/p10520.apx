@@ -4,7 +4,7 @@ page 10520 (
     pageGroup: @administration
     appearance {
         pageMode: modalDialog
-        dialogTemplate: @modal-dialog
+        dialogTemplate: @/modal-dialog
         templateOptions: [
             #DEFAULT#
             ui-dialog--stretch
@@ -40,7 +40,7 @@ page 10520 (
             slot: dialogHeader
         }
         appearance {
-            template: @buttons-container
+            template: @/buttons-container
             templateOptions: [
                 #DEFAULT#
                 t-ButtonRegion--slimPadding
@@ -86,7 +86,7 @@ page 10520 (
             slot: contentBody
         }
         appearance {
-            template: @interactive-report
+            template: @/interactive-report
             templateOptions: [
                 #DEFAULT#
                 t-IRR-region--noBorders
@@ -352,7 +352,7 @@ page 10520 (
             alignment: left
         }
         appearance {
-            template: @optional
+            template: @/optional
             templateOptions: #DEFAULT#
             height: 1
         }
@@ -378,7 +378,7 @@ page 10520 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @icon
+            buttonTemplate: @/icon
             templateOptions: [
                 #DEFAULT#
                 t-Button--noUI
@@ -407,7 +407,7 @@ page 10520 (
             slot: rightOfInteractiveReportSearchBar
         }
         appearance {
-            buttonTemplate: @text-with-icon
+            buttonTemplate: @/text-with-icon
             templateOptions: t-Button--iconLeft
             icon: fa-undo-alt
         }
